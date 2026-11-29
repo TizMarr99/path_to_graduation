@@ -10,7 +10,7 @@ Prima di modificare il progetto leggere `README.md`, `docs/STATO_PROGETTO.md` e 
 - Eseguire `git status --short` prima delle modifiche; preservare interventi dell'utente non committati.
 - Non pubblicare credenziali o contenuti di `.env.local`. Usare placeholder; non prefissare chiavi server con `VITE_`.
 - Non inviare email reali, resettare giocatori o modificare servizi remoti per una semplice verifica locale.
-- Build e lint sono i comandi di verifica disponibili. Non esiste uno script `npm test`. Distinguere errori preesistenti da regressioni.
+- Eseguire build, lint e `node --test --test-concurrency=1 "tests/*.test.mjs" "scripts/*.test.mjs"`. Distinguere errori preesistenti da regressioni.
 - Aggiornare la documentazione quando cambiano funzionalità o contratti. Una build riuscita non certifica il flusso end-to-end.
 
 Il design storico delle ombre e i vecchi documenti email non sono un inventario di funzioni completate. Usare l'indice corrente.
