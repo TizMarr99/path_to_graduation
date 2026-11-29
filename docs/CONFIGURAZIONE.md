@@ -18,8 +18,11 @@ npm run dev
 | `npm run build` | Build frontend in `dist/` |
 | `npm run lint` | ESLint |
 | `npm run preview` | Anteprima statica; non esegue gli handler email |
+| `node --test --test-concurrency=1 "tests/*.test.mjs" "scripts/*.test.mjs"` | Test di regressione Node e rendering React |
 
 `vite.config.js` carica anche variabili server da `.env.local` e `.env` mediante parser custom. Non assumere tutte le funzionalità dotenv. `vercel.json` mantiene `/api/*` e riscrive gli altri percorsi verso la SPA. Il deploy deve ospitare frontend e funzioni Node.
+
+Il workflow GitHub Actions **Verifiche progetto** esegue `npm ci`, lint, build e la suite Node su ogni pull request verso `main`, con Node 24 su Linux. Per verificare l'accesso e la persistenza nel browser serve un backend Supabase di test con un profilo fittizio.
 
 ## Variabili lette dal codice
 
