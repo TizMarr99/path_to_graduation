@@ -42,6 +42,14 @@ Il workflow GitHub Actions **Verifiche progetto** esegue `npm ci`, lint, build e
 
 Le variabili `VITE_` sono pubbliche. Non usarle per chiavi privilegiate. Non condividere `.env.local` nelle chat.
 
+## Preview Vercel e database di collaudo
+
+Le pull request possono generare una Preview Vercel protetta dall'accesso all'account Vercel. Le variabili `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` di **Preview** puntano al progetto **La Mostra delle Ombre - Test**. `VITE_API_BASE_URL=/` mantiene le richieste sul dominio della Preview. Le chiavi privilegiate Supabase e Resend sono fuori da Preview, quindi i premi si possono provare con un profilo fittizio senza consegnare email.
+
+Il database di collaudo è stato inizializzato con la struttura delle tabelle, funzioni e policy del gioco e con codici fittizi. Per usare lo stesso backend da Codex Cloud, configura URL e chiave pubblica del progetto di test nell'ambiente Cloud e consenti il suo hostname nelle impostazioni di rete. Le nuove impostazioni valgono dopo la ripubblicazione dell'ambiente.
+
+Per il collaudo della Preview verifica che il deploy corrisponda al commit della pull request. Usa un codice di test, entra in una stanza, poi ricarica la pagina e controlla che la sessione riprenda dal punto salvato.
+
 ## Contratto Supabase
 
 Fonte: `src/lib/supabaseGameApi.js`. Questa tabella descrive le chiamate attese, non lo schema SQL completo.
