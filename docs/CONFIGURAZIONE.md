@@ -88,7 +88,7 @@ Client: `src/lib/emailApi.js`. Trigger: `src/components/PrizeEmailNotice.jsx`, d
 
 Gli handler verificano snapshot e condizioni premio, controllano il tracking, scelgono `TEST_EMAIL` oppure `access_codes.email`, inviano con Resend e aggiornano `email_state`. Template HTML inline nei quattro file. Un invio già registrato può produrre 409. Non ci sono handler dedicati a cura-corpo.
 
-I quattro invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130002244_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
+I quattro invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130005149_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
 
 ## Diagnosi
 
