@@ -1,10 +1,12 @@
 ﻿import AdminPlayerPanel from '../components/admin/AdminPlayerPanel.jsx'
+import AdminChallengePanel from '../components/admin/AdminChallengePanel.jsx'
 import { getCategories } from '../lib/challengeData'
 import { challengeTypeLabels } from '../lib/challengeRegistry'
 
 function DevPage() {
   return <div className="space-y-6">
     <AdminPlayerPanel />
+    <AdminChallengePanel />
     <details className="rounded-3xl border border-slate-700 bg-slate-950/75 p-5 sm:p-7">
       <summary className="cursor-pointer text-lg font-semibold text-white">Inventario dei contenuti</summary>
       <div className="mt-5 grid gap-4 lg:grid-cols-3">

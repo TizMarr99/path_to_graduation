@@ -546,7 +546,7 @@ function ShadowSlot({
               color: theme.muted,
             }}
           >
-            Gioca domani
+            Accesso sbloccato · limite raggiunto
           </p>
         ) : defeated ? null : (
           <p
@@ -806,7 +806,7 @@ export default function ShadowHallPage() {
               purchasePending={purchasePending}
               onEnter={() => {
                 if (purchaseRequestRef.current) return
-                if (blockedForSlot) {
+                if (blockedForSlot && !activeSessionForSlot) {
                   setBlockedRoomLabel(slot.label)
                   return
                 }

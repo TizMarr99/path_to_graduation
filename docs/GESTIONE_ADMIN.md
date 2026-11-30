@@ -90,3 +90,13 @@ Gli advisor Supabase sono stati consultati prima/dopo: restano i warning delle R
 - HTTP locale: route `/dev` e modulo React del pannello serviti correttamente.
 - Impronte dei dati dei giocatori confrontate prima/dopo migration e test SQL: progresso, archivi e contatori invariati; aggiunte soltanto le voci di saldo iniziale.
 - Verifica visiva/interattiva **non completata**: browser host non disponibile, poi Computer Use interrotto automaticamente perché non poteva determinare con sicurezza l'URL della finestra. Nessuna email inviata e nessun reset reale eseguito. Il frontend non è stato pubblicato da questo intervento.
+
+## Modificare una prova e farla rigiocare
+
+In `/dev` apri **Modifica contenuti di gioco**, scegli la stanza e la singola prova, poi cambia testi, domande, opzioni, risposte o riferimenti ai media nei gruppi pertinenti. Le liste di risposte accettano una voce per riga. Per sostituire un media scegli **Carica file** accanto al campo, seleziona un’immagine, un audio o un video fino a 20 MB e premi **Salva contenuti**. Puoi anche indicare un percorso o un URL. I file sono pubblicati in Supabase Storage e letti dal gioco tramite URL. **Ripristina originali** torna ai contenuti del repository.
+
+Le modifiche si applicano al prossimo ingresso nella sala e conservano ID, struttura dei giochi, timer e soglie. Gli esiti già registrati restano nello storico. Per far riprovare un gioco apri **Giocatori, progressi e crediti**, carica il profilo e scegli **Ricomincia gioco**. L’anteprima mostra la rimozione dei crediti ottenuti e l’eventuale restituzione delle spese. La riapertura di gioco o round propone anche il ripristino dei limiti giornalieri, che puoi deselezionare.
+
+Le modifiche ai contenuti richiedono la migration `20261130002244_editable_content_and_email_tracking.sql`. I JSON di `src/data/categories/` restano i contenuti di base. Le RPC `app_get_challenge_content` e `admin_save_challenge_content` leggono e aggiornano le modifiche per prova. Il salvataggio verifica il ruolo admin via codice sul server. `challengeContent.js` applica solo i campi editoriali ai dati di base, prima della normalizzazione. L’editor modifica i campi presenti, senza aggiungere round, opzioni o spazi media. Il caricamento sostituisce il file associato a uno spazio esistente.
+
+Git conserva i contenuti originali della prova. I file caricati da Dev restano nel bucket del relativo ambiente e le sostituzioni restano nel database, anche dopo un nuovo deploy collegato allo stesso Supabase. Le modifiche fatte nell’ambiente Test restano lì. **Ripristina originali** torna ai riferimenti del repository.

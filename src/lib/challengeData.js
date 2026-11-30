@@ -1,3 +1,4 @@
+import { applyChallengeContent } from './challengeContent.js'
 import rawCategories from '../data/categories/index.js'
 import { normalizeRoomSpeaker } from './roomSpeakers'
 
@@ -552,4 +553,20 @@ export function getCategoryById(categoryId) {
   }
 
   return categories.find((category) => category.id === categoryId) ?? null
+}
+
+export function getRawCategoryChallenges(categoryId) {
+  const room = rawCategories.find((entry) => entry.id === categoryId)
+  return room?.challenges ?? room?.questions ?? []
+}
+
+export function getCategoryWithContent(categoryId, content) {
+  const room = getCategoryById(categoryId)
+  if (!room || !Object.keys(content ?? {}).length) return room
+  return {
+    ...room,
+    challenges: getRawCategoryChallenges(categoryId).map((challenge) =>
+      normalizeChallenge(applyChallengeContent(challenge, content[challenge.id])),
+    ),
+  }
 }

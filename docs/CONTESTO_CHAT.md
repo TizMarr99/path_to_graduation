@@ -6,7 +6,8 @@ Copiare questo prompt e sostituire il compito finale:
 
 ```text
 Stiamo lavorando a La Mostra delle Ombre Illuminate, web game narrativo React/Vite
-per un regalo di laurea. Leggi AGENTS.md, README.md, docs/README.md e
+per un regalo di laurea personale, pensato per la ragazza dell’autore.
+Prevedi che l’admin possa correggere una domanda e far rigiocare una prova. Leggi AGENTS.md, README.md, docs/README.md e
 docs/STATO_PROGETTO.md, poi i documenti e i file pertinenti al compito.
 
 Controlla git status: possono esserci modifiche locali da preservare.
@@ -33,7 +34,7 @@ Un modello non può analizzare il repository dai soli nomi dei file. Fornire pri
 | Nuovo tipo di sfida | File precedenti + `challengeRegistry.js`, `challengeDraftState.js`, `answerNormalization.js`, `useChallengeSession.js` |
 | Salvataggi | `usePlayerState.js`, `playerStateSnapshot.js`, `supabaseGameApi.js`, migration e schema remoto anonimizzato se disponibile |
 | Vittoria/premi | JSON sala, `challengeRewards.js`, `PlayPage.jsx`, modale vittoria |
-| Email | Handler interessato, `emailApi.js`, sezione trigger di `PlayPage.jsx`; solo nomi delle variabili |
+| Email | Handler interessato, `emailApi.js`, `PrizeEmailNotice.jsx`; solo nomi delle variabili |
 | Hub/transizioni | `ShadowHallPage.jsx`, `BridgePage.jsx`, `roomTransitions.js`, JSON delle sale coinvolte |
 
 Prompt per analisi esterna:

@@ -4,7 +4,6 @@ export default function SeriesFilmVictoryModal({
   sessionCorrectCount,
   sessionWrongCount,
   totalChallenges,
-  emailDispatchError = '',
 }) {
   const guardian = category.characters?.guardian
   const inquisitor = category.characters?.inquisitor
@@ -351,32 +350,8 @@ export default function SeriesFilmVictoryModal({
               margin: 0,
             }}
           >
-            {'📧 Andrea ti ha inviato la mail con il Proiettore di Ombre.'}
+            {'📧 Il Proiettore di Ombre ti aspetta nella mail premio.'}
           </p>
-          </div>
-        ) : null}
-
-        {emailDispatchError ? (
-          <div
-            style={{
-              marginBottom: '24px',
-              padding: '14px 16px',
-              background: 'rgba(248, 113, 113, 0.08)',
-              border: '1px solid rgba(248, 113, 113, 0.22)',
-              borderRadius: '12px',
-            }}
-          >
-            <p
-              style={{
-                margin: 0,
-                fontSize: '0.78rem',
-                lineHeight: '1.6',
-                color: '#fee2e2',
-                textAlign: 'center',
-              }}
-            >
-              ⚠️ {emailDispatchError}
-            </p>
           </div>
         ) : null}
 

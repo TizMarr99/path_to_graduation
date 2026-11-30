@@ -5,6 +5,7 @@ import {
 } from '../lib/challengeDraftState'
 import { canSubmitVisualChallenge, reconcileVisualTimelineOrder } from '../lib/visualChallengeRules.js'
 import { evaluateChallenge } from '../lib/challengeRegistry'
+import { describePlayerAnswers } from '../lib/challengeReview.js'
 import { computeSubgameStats } from '../lib/challengeRewards'
 
 /**
@@ -41,14 +42,11 @@ function findChallengeById(challenges, challengeId) {
 }
 
 function resolveInitialChallengeId(challenges, preferredChallengeId, persistedChallengeId = '') {
-  if (persistedChallengeId && findChallengeById(challenges, persistedChallengeId)) {
-    return persistedChallengeId
-  }
-
   if (preferredChallengeId && findChallengeById(challenges, preferredChallengeId)) {
     return preferredChallengeId
   }
 
+  if (findChallengeById(challenges, persistedChallengeId)) return persistedChallengeId
   return challenges[0]?.id ?? ''
 }
 
@@ -383,12 +381,14 @@ export function useChallengeSession(category, preferredChallengeId = '', persist
     submittedIdsRef.current.add(currentChallenge.id)
 
     setIsSubmitting(true)
-    const nextFeedback = evaluateChallenge({
+    const evaluatedFeedback = evaluateChallenge({
       challenge: currentChallenge,
       draftAnswer,
       challengeState,
       category,
     })
+
+    const nextFeedback = { ...evaluatedFeedback, playerAnswers: describePlayerAnswers(currentChallenge, draftAnswer) }
 
     setChallengeResults((currentResults) => ({
       ...currentResults,
