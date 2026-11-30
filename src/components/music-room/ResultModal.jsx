@@ -154,14 +154,21 @@ function ResultModal({
             {showMetrics ? footerParts.join(' | ') : ''}
           </p>
 
-          <button
-            className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={!isHistoryMode && disabled}
-            onClick={isHistoryMode ? onClose : onContinue}
-            type="button"
-          >
-            {isHistoryMode ? 'Chiudi' : continueLabel}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {!isHistoryMode && onClose ? (
+              <button type="button" onClick={onClose} className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white">
+                Chiudi
+              </button>
+            ) : null}
+            <button
+              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={!isHistoryMode && disabled}
+              onClick={isHistoryMode ? onClose : onContinue}
+              type="button"
+            >
+              {isHistoryMode ? 'Chiudi' : continueLabel}
+            </button>
+          </div>
         </div>
       </div>
     </div>, document.body

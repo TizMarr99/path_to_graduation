@@ -472,7 +472,7 @@ export default function MusicRoomVictoryModal({ category, sessionCorrectCount, s
               textAlign: 'center',
             }}
           >
-            📧 Andrea ti ha inviato una mail con i dettagli del gettone e del premio reale.
+            📧 Le mail premio contengono i dettagli del gettone e del premio reale.
           </p>
         </div>
 

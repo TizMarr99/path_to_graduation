@@ -1,0 +1,80 @@
+const fields = {
+  selectedChoiceId: 'Scelta', selectedItemId: 'Scelta', textAnswer: 'Risposta',
+  titleAnswer: 'Titolo', authorAnswer: 'Autore', orderedItemIds: 'Ordine',
+  sequenceOrderIds: 'Sequenza', faceMorphAnswers: 'Nomi', speedrunAnswers: 'Personaggi',
+  speedrunSkippedIds: 'Personaggi saltati', imageOptionSelections: 'Abbinamenti',
+  columnOrders: 'Ordine delle colonne', columnBonusNames: 'Nomi bonus',
+  cardSelections: 'Carte', hitsterTrackOrderIds: 'Ordine dei brani',
+  hitsterTrackAnswers: 'Risposte bonus', memoryPaletteSelections: 'Colori',
+  multiRoundAnswers: 'Risposte ai round', visualTimelineOrderIds: 'Ordine degli stili',
+  visualTimelineSlots: 'Posizioni nella linea del tempo',
+  visualTimelineStyleAnswers: 'Nomi degli stili', visualTimelineDecadeAnswers: 'Decenni',
+  progressiveClueAnswers: 'Risposte agli indizi',
+}
+
+function collectLabels(value, labels) {
+  if (!value || typeof value !== 'object') return
+  if (value.id != null) {
+    const label = value.label || value.title || value.prompt || value.text || value.name
+    if (typeof label === 'string' && label) labels.set(String(value.id), label)
+  }
+  for (const child of Object.values(value)) collectLabels(child, labels)
+}
+
+export function describePlayerAnswers(challenge, draft) {
+  if (!draft) return []
+  const labels = new Map()
+  collectLabels(challenge, labels)
+  const answerLabels = { number: 'Numero', suit: 'Seme', title: 'Titolo', artist: 'Artista', titleAnswer: 'Titolo', artistAnswer: 'Artista', year: 'Anno' }
+
+  function describe(value, choices = labels) {
+    if (Array.isArray(value)) return value.map((entry) => describe(entry, choices)).filter(Boolean).join(' → ')
+    if (value && typeof value === 'object') {
+      return Object.entries(value).flatMap(([key, entry]) => {
+        const answer = describe(entry, choices)
+        return answer ? [`${labels.get(key) ?? answerLabels[key] ?? key} · ${answer}`] : []
+      }).join('\n')
+    }
+    if (typeof value === 'number') return choices.get(String(value)) ?? String(value)
+    return typeof value === 'string' ? choices.get(value) ?? value : ''
+  }
+
+  const typedAnswerFields = new Set(['textAnswer', 'titleAnswer', 'authorAnswer', 'faceMorphAnswers',
+    'columnBonusNames', 'hitsterTrackAnswers', 'speedrunAnswers',
+    'visualTimelineStyleAnswers', 'visualTimelineDecadeAnswers'])
+  const roundFields = {
+    memory_palette: 'memoryPaletteSelections',
+    multi_round_quiz: 'multiRoundAnswers',
+    progressive_clue_rounds: 'progressiveClueAnswers',
+  }
+  const roundField = roundFields[challenge.type] ?? Object.values(roundFields).find((key) => draft[key])
+  const literal = new Map()
+
+  return Object.entries(fields).flatMap(([key, label]) => {
+    let value = draft[key]
+    if (key === 'visualTimelineOrderIds' && draft.visualTimelineSlots) return []
+    if (key === 'visualTimelineSlots' && value) {
+      value = Object.fromEntries(Object.entries(value).map(([id, position]) => [id, position + 1]))
+    }
+    if (key === 'columnOrders' && Array.isArray(value) && challenge.columns) {
+      value = Object.fromEntries(challenge.columns.map((name, index) => [name, value[index]]))
+    }
+    let answer = describe(value, typedAnswerFields.has(key) ? literal : labels)
+    if (key === roundField && challenge.rounds?.length) {
+      const knownIds = new Set(challenge.rounds.map((round) => round.id))
+      const previousRounds = Object.keys(value ?? {}).filter((id) => !knownIds.has(id))
+      const lines = challenge.rounds.flatMap((round, index) => {
+        const choices = new Map()
+        if (round.mode !== 'free_text') collectLabels(round.choices ?? round.colors, choices)
+        const entry = describe(draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id], choices)
+        return entry ? [`${round.prompt || `Round ${index + 1}`} · ${entry}`] : []
+      })
+      for (const id of previousRounds) {
+        const entry = describe(value[id], literal)
+        if (entry) lines.push(`${id} · ${entry}`)
+      }
+      answer = lines.join('\n')
+    }
+    return answer ? [{ label, answer }] : []
+  })
+}

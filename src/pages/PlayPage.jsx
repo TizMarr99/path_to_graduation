@@ -1,6 +1,6 @@
 import ChallengeAssetGallery from '../components/challenges/common/ChallengeAssetGallery.jsx'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ChallengeCompleted from '../components/challenges/ChallengeCompleted.jsx'
 import ChallengeFeedback from '../components/challenges/ChallengeFeedback.jsx'
 import ChallengeHintPanel from '../components/challenges/ChallengeHintPanel.jsx'
@@ -23,17 +23,12 @@ import { useCharacterComments } from '../hooks/useCharacterComments'
 import { useChallengeSession } from '../hooks/useChallengeSession'
 import { useFearEffects } from '../hooks/useFearEffects'
 import { usePlayerState } from '../hooks/usePlayerState'
-import { getCategoryById } from '../lib/challengeData'
-import {
-  sendMusicPrizeMail1,
-  sendMusicPrizeMail2,
-  sendSerieFilmArtifactMail,
-  sendSerieFilmPrizeMail,
-} from '../lib/emailApi'
+import { getCategoryWithContent } from '../lib/challengeData'
+import { appGetChallengeContent } from '../lib/supabaseGameApi'
+import { getRoomCharacterBySpeaker } from '../lib/roomSpeakers'
 import { getRoomTransition } from '../lib/roomTransitions'
 import { challengeTypeLabels } from '../lib/challengeRegistry'
 import { getAttemptsRemaining, getLivesRemaining } from '../lib/playerStateSnapshot'
-import { getRoomCharacterBySpeaker } from '../lib/roomSpeakers'
 import {
   computeWeightedRoomScore,
   resolveChallengeCreditBaseReward,
@@ -163,13 +158,6 @@ function getCategoryChallengeSubgameId(category, challenge) {
   return resolveWeightedScoreGroupConfig(category, challenge)?.id ?? getChallengeSubgameId(challenge)
 }
 
-function getChallengeSubgameKey(category, challenge) {
-  if (!challenge?.zoneId) {
-    return ''
-  }
-
-  return `${challenge.zoneId}::${getCategoryChallengeSubgameId(category, challenge)}`
-}
 
 function getChallengeSubgameLabel(category, challenge) {
   const weightedGroup = resolveWeightedScoreGroupConfig(category, challenge)
@@ -360,9 +348,8 @@ function SubgameNavigator({ currentSubgameId, lockedSubgameIds = [], onSelect, r
   )
 }
 
-function PlayCategorySession({ category, preferredChallengeId }) {
+function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd, onReviewRoomEnd }) {
   const navigate = useNavigate()
-  const [emailDispatchError, setEmailDispatchError] = useState('')
   const [infoModalChallengeId, setInfoModalChallengeId] = useState('')
   const [isRoomMapVisible, setIsRoomMapVisible] = useState(false)
   const [hintModalChallengeId, setHintModalChallengeId] = useState('')
@@ -373,8 +360,6 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const prevTextAnswerRef = useRef('')
   const hesitationTimerRef = useRef(null)
   const {
-    accessCode,
-    clearActiveSession,
     applyChallengeFeedbackOutcome,
     isMusicEnabled,
     playerState,
@@ -382,6 +367,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     spendCredits,
     registerQuizAttempt,
     markRoomIntroSeen,
+    markSubgameIntrosSeen,
     markVictoryModalSeen,
     canAttemptQuiz,
     getCredits,
@@ -398,17 +384,17 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     ? playerState.activeSession
     : null
   const roomProgress = playerState.roomProgress[category.id] ?? null
-  const archivedSession = !persistedSession && roomProgress?.lastCompletedSession
+  const completedSession = !persistedSession ? roomProgress?.lastCompletedSession : null
+  const completedResults = completedSession?.challengeResults ?? {}
+  const archivedChallengeId = [preferredChallengeId, completedSession?.currentChallengeId]
+    .find((id) => completedResults[id]) ?? Object.keys(completedResults)[0] ?? ''
+  const archivedSession = completedSession
     ? {
-        ...roomProgress.lastCompletedSession,
+        ...completedSession,
         categoryId: category.id,
-        sessionCorrectCount: roomProgress.lastCompletedSession.correctCount ?? 0,
-        sessionWrongCount: roomProgress.lastCompletedSession.wrongCount ?? 0,
-        currentChallengeId:
-          preferredChallengeId ||
-          roomProgress.lastCompletedSession.currentChallengeId ||
-          category.challenges[0]?.id ||
-          '',
+        sessionCorrectCount: completedSession.correctCount ?? 0,
+        sessionWrongCount: completedSession.wrongCount ?? 0,
+        currentChallengeId: archivedChallengeId || category.challenges[0]?.id || '',
       }
     : null
   const {
@@ -426,6 +412,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     goToNextChallenge,
     hasFeedback,
     isComplete,
+    allChallengesResolved,
     isCurrentChallengeResolved,
     isHintVisible,
     isSubmitting,
@@ -440,10 +427,9 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     totalChallenges,
     updateChallengeState,
     updateDraftAnswer,
-  } = useChallengeSession(category, preferredChallengeId, persistedSession ?? archivedSession)
+  } = useChallengeSession(category, archivedSession ? archivedChallengeId : preferredChallengeId, persistedSession ?? archivedSession)
   const hasPersistedOutcomeRef = useRef(false)
   const isPersistingOutcomeRef = useRef(false)
-  const hasTriggeredPrizeEmailsRef = useRef(false)
   const immediateUnlockTargets = useMemo(
     () => roomUnlockTargets[category.id] ?? [],
     [category.id],
@@ -456,20 +442,6 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const archivedRoomReadOnly = Boolean(archivedSession)
   const pendingBridge = playerState.transitionState?.pendingBridge ?? null
   const victoryModalAlreadySeen = currentRoomProgress?.victoryModalSeen ?? false
-  const normalizePrizeEmailError = useCallback((error) => {
-    const rawMessage = error?.userMessage ?? error?.message ?? ''
-    const normalizedMessage = rawMessage.trim().toLowerCase()
-
-    if (!normalizedMessage) {
-      return 'Non sono riuscito a confermare l\'invio delle mail premio. Riprova piu tardi o controlla la configurazione email.'
-    }
-
-    if (normalizedMessage.includes('database non configurato') || normalizedMessage.includes('supabase')) {
-      return 'Le mail premio non sono disponibili in questa configurazione locale. Nel deploy funzioneranno solo con il database collegato.'
-    }
-
-    return rawMessage
-  }, [])
   const weightedResult = useMemo(() => {
     if (!hasWeightedScoring) return null
     const feedbackMap = new Map(Object.entries(challengeResults))
@@ -497,7 +469,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const displayProgressLabel = sessionSubgameSummary.totalSubgames
     ? `Sottogiochi completati ${sessionSubgameSummary.completedSubgames} di ${sessionSubgameSummary.totalSubgames}`
     : progressLabel
-  const earlyMusicVictory = isMusicRoom && sessionCorrectCount >= 8 && !isComplete && !victoryModalAlreadySeen
+  const earlyMusicVictory = isMusicRoom && sessionCorrectCount >= 8 && !isComplete && !hasFeedback && !victoryModalAlreadySeen
   const nonWeightedSubgamePass =
     sessionSubgameSummary.totalSubgames > 0 &&
     sessionSubgameSummary.completedSubgames === sessionSubgameSummary.totalSubgames &&
@@ -514,6 +486,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     ? playerState.unlockedCategoryIds.includes(roomTransition.targetCategoryId)
     : false
   const shouldTriggerBridgeTransition =
+    !reviewingRoomEnd &&
     isComplete &&
     Boolean(roomTransition) &&
     !roomTransitionTargetUnlocked &&
@@ -522,7 +495,6 @@ function PlayCategorySession({ category, preferredChallengeId }) {
       (pendingBridge.sourceCategoryId === category.id && !pendingBridge.bridgeCompletedAt))
   const currentZoneId = currentChallenge?.zoneId ?? ''
   const currentSubgameId = getCategoryChallengeSubgameId(category, currentChallenge)
-  const currentSubgameKey = getChallengeSubgameKey(category, currentChallenge)
   const zoneChallengeMap = useMemo(
     () =>
       category.challenges.reduce((accumulator, challenge) => {
@@ -559,15 +531,9 @@ function PlayCategorySession({ category, preferredChallengeId }) {
           existingSubgame = {
             id: subgameId,
             label: getChallengeSubgameLabel(category, challenge),
-            fallbackPrompt: challenge.prompt || challenge.infoText || 'La prova ti aspetta.',
-            introText: challenge.subgameIntroText || '',
             challengeIds: [],
           }
           accumulator[zoneId].push(existingSubgame)
-        }
-
-        if (!existingSubgame.introText && challenge.subgameIntroText) {
-          existingSubgame.introText = challenge.subgameIntroText
         }
 
         existingSubgame.challengeIds.push(challenge.id)
@@ -589,25 +555,12 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     () => currentZoneChallenges.filter((challenge) => getCategoryChallengeSubgameId(category, challenge) === currentSubgameId),
     [category, currentSubgameId, currentZoneChallenges],
   )
-  const currentSubgame = useMemo(
-    () => currentZoneSubgames.find((subgame) => subgame.id === currentSubgameId) ?? null,
-    [currentSubgameId, currentZoneSubgames],
-  )
-  const currentZoneHotspot = useMemo(
-    () => category.mapHotspots?.find((hotspot) => hotspot.id === currentZoneId) ?? null,
-    [category.mapHotspots, currentZoneId],
-  )
-  const [pendingIntroSubgameKey, setPendingIntroSubgameKey] = useState(
-    () => (persistedSession ? '' : getChallengeSubgameKey(category, currentChallenge)),
-  )
-  const currentSubgameResolvedCount = currentSubgameChallenges.filter(
-    (challenge) => resolvedChallengeIds.includes(challenge.id),
-  ).length
-  const isCurrentSubgameStarted = currentSubgameResolvedCount > 0
-  const isCurrentSubgameComplete =
-    currentSubgameChallenges.length > 0 && currentSubgameResolvedCount === currentSubgameChallenges.length
-  const canContinueCurrentSubgame = hasWeightedScoring && isCurrentSubgameStarted && !isCurrentSubgameComplete
-  const newSubgamesLocked = !canAttemptQuiz() && !isComplete
+  const resumableGroups = new Set(Object.values(zoneSubgameMap).flat().filter((game) =>
+    hasWeightedScoring && game.challengeIds.some((id) => challengeResults[id]) &&
+    game.challengeIds.some((id) => !challengeResults[id]),
+  ).map((game) => game.id))
+  const canContinueCurrentSubgame = resumableGroups.has(currentSubgameId)
+  const newSubgamesLocked = !archivedRoomReadOnly && !canAttemptQuiz() && !isComplete
 
   useEffect(() => {
     if (!shouldTriggerBridgeTransition || !roomTransition) {
@@ -628,107 +581,33 @@ function PlayCategorySession({ category, preferredChallengeId }) {
       return
     }
 
-    let isCancelled = false
     isPersistingOutcomeRef.current = true
-
-    async function persistOutcomeAndSendPrizeEmails() {
-      setEmailDispatchError('')
-
-      const result = await registerRoomOutcome({
-        categoryId: category.id,
-        challengeResults,
-        challengeStatesByChallengeId,
-        correctCount: sessionCorrectCount,
-        draftAnswersByChallengeId,
-        wrongCount: sessionWrongCount,
-        totalChallenges,
-        passedOverride: passedRoom,
-        outcomeSummary: roomOutcomeSummary,
-        unlockedCategoryIds: immediateUnlockTargets,
-      })
-
-      if (result?.ok === false) {
-        isPersistingOutcomeRef.current = false
-        return
-      }
-
-      if (isCancelled) {
-        isPersistingOutcomeRef.current = false
-        hasPersistedOutcomeRef.current = true
-        return
-      }
-
-      hasPersistedOutcomeRef.current = true
+    void registerRoomOutcome({
+      categoryId: category.id,
+      challengeResults,
+      challengeStatesByChallengeId,
+      correctCount: sessionCorrectCount,
+      currentChallengeId,
+      draftAnswersByChallengeId,
+      wrongCount: sessionWrongCount,
+      totalChallenges,
+      passedOverride: passedRoom,
+      outcomeSummary: roomOutcomeSummary,
+      unlockedCategoryIds: immediateUnlockTargets,
+    }).then((result) => {
+      hasPersistedOutcomeRef.current = result?.ok !== false
       isPersistingOutcomeRef.current = false
-
-      if (
-        category.id === 'musica' &&
-        sessionCorrectCount >= 8 &&
-        !hasTriggeredPrizeEmailsRef.current
-      ) {
-        hasTriggeredPrizeEmailsRef.current = true
-        void sendMusicPrizeMail1(accessCode).catch((error) => {
-          console.error('Music room artifact mail failed', error)
-        })
-        void sendMusicPrizeMail2(accessCode).catch((error) => {
-          console.error('Music room extra mail failed', error)
-        })
-      }
-
-      if (
-        category.id === 'serie-film' &&
-        isComplete &&
-        passedRoom &&
-        !hasTriggeredPrizeEmailsRef.current
-      ) {
-        hasTriggeredPrizeEmailsRef.current = true
-
-        const artifactMailResult = await sendSerieFilmArtifactMail(accessCode)
-          .then(() => ({ ok: true }))
-          .catch((error) => {
-            if (error?.statusCode === 409) {
-              return { ok: true, ignored: true }
-            }
-
-            console.error('Serie-film artifact mail failed', error)
-            return { ok: false, error }
-          })
-
-        const extraMailResult = await sendSerieFilmPrizeMail(accessCode)
-          .then(() => ({ ok: true }))
-          .catch((error) => {
-            if (error?.statusCode === 403 || error?.statusCode === 409) {
-              return { ok: true, ignored: true }
-            }
-
-            console.error('Serie-film extra prize mail failed', error)
-            return { ok: false, error }
-          })
-
-        const firstFailure = artifactMailResult.ok ? extraMailResult.error : artifactMailResult.error
-
-        if (!artifactMailResult.ok || !extraMailResult.ok) {
-          setEmailDispatchError(normalizePrizeEmailError(firstFailure))
-        }
-      }
-    }
-
-    void persistOutcomeAndSendPrizeEmails()
-
-    return () => {
-      isCancelled = true
-    }
+    })
   }, [
-    accessCode,
     category.id,
     challengeResults,
     challengeStatesByChallengeId,
     draftAnswersByChallengeId,
     earlyMusicVictory,
+    currentChallengeId,
     immediateUnlockTargets,
     archivedRoomReadOnly,
     isComplete,
-    normalizePrizeEmailError,
     passedRoom,
     registerRoomOutcome,
     roomOutcomeSummary,
@@ -744,18 +623,12 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     setInfoModalChallengeId('')
     dismissPanel()
     clearResultComment()
-    const nextChallenge = goToNextChallenge({ submittedFeedback })
-
-    if (nextChallenge && getChallengeSubgameKey(category, nextChallenge) !== currentSubgameKey) {
-      setPendingIntroSubgameKey(getChallengeSubgameKey(category, nextChallenge))
-    }
+    goToNextChallenge({ submittedFeedback })
   }
 
   function handleSubmit(event, { continueToNext = false } = {}) {
     event.preventDefault()
-    if (archivedRoomReadOnly) {
-      return
-    }
+    if (archivedRoomReadOnly || (!canAttemptQuiz() && !canContinueCurrentSubgame)) return
     if (challengeMediaRef.current) {
       const mediaElements = challengeMediaRef.current.querySelectorAll('audio, video')
       mediaElements.forEach((mediaElement) => {
@@ -875,6 +748,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   }, [draftAnswer?.textAnswer, showComment])
 
   function handleHintReveal() {
+    if (archivedRoomReadOnly || isCurrentChallengeResolved || (!canAttemptQuiz() && !canContinueCurrentSubgame)) return
     const cost = currentChallenge?.hintCost ?? 15
     if (!isHintVisible && !spendCredits(cost, { kind: 'hint', label: 'Acquisto indizio', categoryId: category.id, challengeId: currentChallengeId })) return
 
@@ -895,16 +769,28 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     setInfoModalChallengeId(currentChallengeId)
   }
 
-  const shouldShowRoomIntro = isImmersiveRoom && isRoomIntroPending(category.id)
+  const shouldShowRoomIntro = isImmersiveRoom && !archivedRoomReadOnly && isRoomIntroPending(category.id) && (canAttemptQuiz() || Boolean(persistedSession))
+  const currentIntroKey = JSON.stringify([currentZoneId, currentSubgameId])
+  const [legacyIntroKey] = useState(() => {
+    if (!persistedSession || roomProgress?.seenSubgameIntroKeys) return null
+    const saved = category.challenges.find((challenge) => challenge.id === persistedSession.currentChallengeId)
+    return saved?.zoneId ? JSON.stringify([saved.zoneId, getCategoryChallengeSubgameId(category, saved)]) : null
+  })
+  const guardian = getRoomCharacterBySpeaker(category.characters, 'guardian')
+  const hotspot = category.mapHotspots?.find((entry) => entry.id === currentZoneId)
+  const introText = currentSubgameChallenges.find((challenge) => challenge.subgameIntroText)?.subgameIntroText ||
+    hotspot?.introPrompt || hotspot?.description || currentChallenge?.prompt
+  const shouldShowSubgameIntro = Boolean(
+    isImmersiveRoom && guardian && introText && currentZoneId && currentSubgameId &&
+    !archivedRoomReadOnly && !hasFeedback && !newSubgamesLocked &&
+    !currentSubgameChallenges.some((challenge) => challengeResults[challenge.id]) &&
+    currentIntroKey !== legacyIntroKey &&
+    !roomProgress?.seenSubgameIntroKeys?.includes(currentIntroKey),
+  )
   const visualCheckpointRef = useRef('')
 
   useEffect(() => {
-    if (isComplete && !archivedRoomReadOnly) {
-      clearActiveSession()
-      return
-    }
-
-    if (!currentChallenge || shouldShowRoomIntro || archivedRoomReadOnly) {
+    if (isComplete || earlyMusicVictory || !currentChallenge || shouldShowRoomIntro || shouldShowSubgameIntro || archivedRoomReadOnly || (!persistedSession && newSubgamesLocked)) {
       return
     }
 
@@ -988,7 +874,6 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     category.id,
     challengeResults,
     challengeStatesByChallengeId,
-    clearActiveSession,
     currentChallenge,
     currentChallengeId,
     draftAnswersByChallengeId,
@@ -997,6 +882,10 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     sessionCorrectCount,
     sessionWrongCount,
     shouldShowRoomIntro,
+    shouldShowSubgameIntro,
+    newSubgamesLocked,
+    earlyMusicVictory,
+    persistedSession,
     syncActiveSessionSnapshot,
     archivedRoomReadOnly,
   ])
@@ -1007,32 +896,11 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     !hasFeedback &&
     !isCurrentChallengeResolved
 
-  const isChallengeIntroVisible =
-    isImmersiveRoom &&
-    pendingIntroSubgameKey === currentSubgameKey &&
-    Boolean(currentZoneId) &&
-    Boolean(currentSubgameId) &&
-    !challengeMapLocked &&
-    !archivedRoomReadOnly
-  const shouldPauseHesitationTimer =
-    isImmersiveRoom &&
-    isChallengeIntroVisible &&
-    !isCurrentChallengeResolved &&
-    (canAttemptQuiz() || canContinueCurrentSubgame) &&
-    !isComplete
-  const currentZoneIntroText =
-    currentSubgame?.introText ||
-    (currentSubgame?.challengeIds.length === 1 ? currentSubgame?.fallbackPrompt : '') ||
-    currentZoneHotspot?.introPrompt ||
-    currentZoneHotspot?.description ||
-    currentChallenge?.prompt ||
-    'La prova ti aspetta.'
-
   // Trigger hesitation after a time threshold if the user hasn't answered yet.
   useEffect(() => {
     const isSpeedrunChallenge = currentChallenge?.type === 'speedrun_characters'
 
-    if (!currentChallenge || hasFeedback || isComplete || shouldPauseHesitationTimer || isSpeedrunChallenge) {
+    if (!currentChallenge || hasFeedback || isComplete || isCurrentChallengeResolved || archivedRoomReadOnly || shouldShowSubgameIntro || isSpeedrunChallenge) {
       if (hesitationTimerRef.current) clearTimeout(hesitationTimerRef.current)
       return
     }
@@ -1045,7 +913,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     }, delay)
     hesitationTimerRef.current = id
     return () => clearTimeout(id)
-  }, [hesitationScopeKey, hasFeedback, isComplete, currentChallenge, shouldPauseHesitationTimer, showComment])
+  }, [hesitationScopeKey, hasFeedback, isComplete, currentChallenge, isCurrentChallengeResolved, archivedRoomReadOnly, shouldShowSubgameIntro, showComment])
 
   const ambientAudioSrc = category.ambientAudioSrc || '/audio/bg_music_room.mp3'
   const shouldPlayRoundMusic =
@@ -1053,7 +921,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     isMusicEnabled &&
     Boolean(currentChallenge?.roundMusicSrc) &&
     !shouldShowRoomIntro &&
-    !isChallengeIntroVisible &&
+    !shouldShowSubgameIntro &&
     !isRoomMapVisible &&
     !hasFeedback &&
     !isComplete &&
@@ -1080,12 +948,11 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   }
 
   // Show special victory modal when passing threshold reached
-  if (shouldShowRoomVictoryModal) {
+  if (shouldShowRoomVictoryModal && !reviewingRoomEnd) {
     if (category.id === 'serie-film' || category.id === 'cura-corpo') {
       return (
         <SeriesFilmVictoryModal
           category={category}
-          emailDispatchError={emailDispatchError}
           onClose={() => markVictoryModalSeen(category.id)}
           sessionCorrectCount={sessionCorrectCount}
           sessionWrongCount={sessionWrongCount}
@@ -1106,7 +973,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     )
   }
 
-  if (isComplete && !archivedRoomReadOnly) {
+  if (isComplete && !archivedRoomReadOnly && !reviewingRoomEnd) {
     if (shouldTriggerBridgeTransition) {
       return (
         <section className="space-y-6 rounded-[2rem] border border-amber-300/20 bg-slate-950/75 p-8 shadow-[0_0_90px_rgba(8,145,178,0.08)] backdrop-blur-xl sm:p-10">
@@ -1159,7 +1026,10 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const credits = getCredits()
   const attemptsRemaining = getAttemptsRemaining(playerState)
   const livesRemaining = getLivesRemaining(playerState)
-  const activeZoneIds = Object.keys(zoneChallengeMap)
+  const activeZoneIds = Object.entries(zoneChallengeMap).filter(([zoneId, ids]) =>
+    (!archivedRoomReadOnly && !newSubgamesLocked) ||
+    ids.some((id) => challengeResults[id]) || (zoneSubgameMap[zoneId] ?? []).some((game) => resumableGroups.has(game.id)),
+  ).map(([id]) => id)
   const feedbackChallenge =
     category.challenges.find((challenge) => challenge.id === feedback.attemptedChallengeId) ?? currentChallenge
   const feedbackCreditReward = resolveChallengeCreditBaseReward(feedbackChallenge)
@@ -1170,7 +1040,8 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const errorVisualIndex = sessionWrongCount > 0 && errorImageSources.length > 0
     ? (sessionWrongCount - 1) % errorImageSources.length
     : 0
-  const roomInteractionsDisabled = isSubmitting || hasFeedback || challengeMapLocked
+  const roomInteractionsDisabled = isSubmitting || hasFeedback || challengeMapLocked || shouldShowSubgameIntro
+  const canUseHint = !archivedRoomReadOnly && !isCurrentChallengeResolved && !roomInteractionsDisabled
   const hasInfo = Boolean(currentChallenge.infoText || currentChallenge.prompt)
   const infoDisabled = roomInteractionsDisabled || !hasInfo
   const infoDisabledReason = !hasInfo
@@ -1183,8 +1054,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
   const hasHint = Boolean(currentChallenge.hint)
   const canAffordHint = credits >= (currentChallenge.hintCost ?? 0)
   const hintDisabled =
-    roomInteractionsDisabled ||
-    archivedRoomReadOnly ||
+    !canUseHint ||
     !hasHint ||
     (!isHintVisible && !canAffordHint)
   const hintDisabledReason = !hasHint
@@ -1196,13 +1066,13 @@ function PlayCategorySession({ category, preferredChallengeId }) {
       : !isHintVisible && !canAffordHint
           ? 'Crediti insufficienti per usare l\'indizio.'
           : ''
-  const mapDisabled = isSubmitting || hasFeedback || newSubgamesLocked
+  const mapDisabled = isSubmitting || hasFeedback || !activeZoneIds.length
   const mapDisabledReason = newSubgamesLocked
     ? 'Puoi concludere il sottogioco in corso, ma non iniziarne altri oggi.'
     : ''
   const challengeInfoText = currentChallenge.infoText || currentChallenge.prompt || ''
   const canPurchaseHint =
-    !roomInteractionsDisabled &&
+    canUseHint &&
     hasHint &&
     !isHintVisible &&
     canAffordHint
@@ -1221,6 +1091,13 @@ function PlayCategorySession({ category, preferredChallengeId }) {
       </p>
     </div>
   ) : null
+  const canContinueRoomEnding = shouldShowRoomVictoryModal ||
+    (isComplete && roomTransition && !roomTransitionTargetUnlocked && !pendingBridge?.bridgeCompletedAt)
+  const roomEndAction = reviewingRoomEnd && canContinueRoomEnding ? (
+    <button type="button" onClick={() => onReviewRoomEnd(false)} className="mt-3 rounded-full border border-amber-200/40 px-4 py-2 text-sm text-amber-100">
+      Continua dalla fine della sala
+    </button>
+  ) : null
   const archivedBanner = archivedRoomReadOnly ? (
     <div className="rounded-[1.4rem] border border-cyan-300/25 bg-cyan-400/10 px-4 py-4">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-100/80">
@@ -1229,64 +1106,25 @@ function PlayCategorySession({ category, preferredChallengeId }) {
       <p className="mt-2 text-sm leading-6 text-cyan-50/90">
         Questa stanza è ora in sola consultazione. Puoi visitarla, ma le risposte non sono più modificabili.
       </p>
+      {roomEndAction}
     </div>
   ) : null
 
-  function handleSelectZone(zoneId) {
-    const zoneChallengeIds = zoneChallengeMap[zoneId] ?? []
-
-    if (!zoneChallengeIds.length) {
-      return
-    }
-
-    const nextChallengeId =
-      zoneChallengeIds.find((challengeId) => !resolvedChallengeIds.includes(challengeId)) ??
-      zoneChallengeIds[0]
-    const nextChallenge =
-      category.challenges.find((challenge) => challenge.id === nextChallengeId) ?? null
-
-    if (
-      newSubgamesLocked &&
-      nextChallenge &&
-      getCategoryChallengeSubgameId(category, nextChallenge) !== currentSubgameId
-    ) {
-      return
-    }
-
+  function selectFromMap(challengeIds) {
+    const availableIds = challengeIds.filter((id) => {
+      if (challengeResults[id]) return true
+      if (archivedRoomReadOnly) return false
+      if (!newSubgamesLocked) return true
+      const challenge = category.challenges.find((entry) => entry.id === id)
+      return resumableGroups.has(getCategoryChallengeSubgameId(category, challenge))
+    })
+    const targetId = availableIds.find((id) => !challengeResults[id]) ?? availableIds[0]
+    if (!targetId) return
     clearResultComment()
-    dismissFeedback()
     setInfoModalChallengeId('')
     setHintModalChallengeId('')
-    setPendingIntroSubgameKey(getChallengeSubgameKey(category, nextChallenge))
-    selectChallenge(nextChallengeId, { openResolvedFeedback: false })
+    selectChallenge(targetId, { openResolvedFeedback: false })
     setIsRoomMapVisible(false)
-  }
-
-  function handleSelectSubgame(subgameId) {
-    const targetSubgame = currentZoneSubgames.find((subgame) => subgame.id === subgameId)
-
-    if (!targetSubgame) {
-      return
-    }
-
-    if (newSubgamesLocked && subgameId !== currentSubgameId) {
-      return
-    }
-
-    const nextChallengeId =
-      targetSubgame.challengeIds.find((challengeId) => !resolvedChallengeIds.includes(challengeId)) ??
-      targetSubgame.challengeIds[0]
-    const nextChallenge =
-      category.challenges.find((challenge) => challenge.id === nextChallengeId) ?? null
-
-    clearResultComment()
-    dismissFeedback()
-    setInfoModalChallengeId('')
-    setHintModalChallengeId('')
-    if (getCategoryChallengeSubgameId(category, currentChallenge) !== subgameId) {
-      setPendingIntroSubgameKey(getChallengeSubgameKey(category, nextChallenge))
-    }
-    selectChallenge(nextChallengeId, { openResolvedFeedback: false })
   }
 
   const shouldShowDefaultFloatingPanel =
@@ -1312,13 +1150,12 @@ function PlayCategorySession({ category, preferredChallengeId }) {
     <SubgameNavigator
       currentSubgameId={currentSubgameId}
       lockedSubgameIds={
-        newSubgamesLocked
-          ? currentZoneSubgames
-            .map((subgame) => subgame.id)
-            .filter((subgameId) => subgameId !== currentSubgameId)
-          : []
+        currentZoneSubgames.filter((game) =>
+          (archivedRoomReadOnly || (newSubgamesLocked && !resumableGroups.has(game.id))) &&
+          !game.challengeIds.some((id) => challengeResults[id]),
+        ).map((game) => game.id)
       }
-      onSelect={handleSelectSubgame}
+      onSelect={(id) => selectFromMap(currentZoneSubgames.find((game) => game.id === id)?.challengeIds ?? [])}
       resolvedChallengeIds={resolvedChallengeIds}
       subgames={currentZoneSubgames}
     />
@@ -1348,61 +1185,54 @@ function PlayCategorySession({ category, preferredChallengeId }) {
             sessionCorrectCount={displaySessionCorrectCount}
             sessionWrongCount={displaySessionWrongCount}
           >
-            {isChallengeIntroVisible ? (
-              <div className="space-y-4">
-                <MusicChallengeIntro
-                  key={currentSubgameKey}
-                  character={getRoomCharacterBySpeaker(category.characters, 'guardian')}
-                  introText={currentZoneIntroText}
-                  onComplete={() => {
-                    setPendingIntroSubgameKey('')
+            <div className="space-y-4">
+              {subgameNavigator}
 
-                    if (isCurrentChallengeResolved) {
-                      selectChallenge(currentChallengeId)
-                    }
-                  }}
+              {/* Achille brief panel for onHintUsed (above quiz card) */}
+              {activePanel?.eventType === 'onHintUsed' ? (
+                <CharacterPanel
+                  autoDismissMs={0}
+                  character={activePanel.character}
+                  message={activePanel.text}
+                  mirror={false}
+                  onDismiss={dismissPanel}
+                  visible={!!activePanel}
                 />
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {currentChallengeLocked ? <DailyLimitOverlay /> : null}
+              ) : null}
 
-                {subgameNavigator}
-
-                {/* Achille brief panel for onHintUsed (above quiz card) */}
-                {activePanel?.eventType === 'onHintUsed' ? (
-                  <CharacterPanel
-                    autoDismissMs={0}
-                    character={activePanel.character}
-                    message={activePanel.text}
-                    mirror={false}
-                    onDismiss={dismissPanel}
-                    visible={!!activePanel}
-                  />
-                ) : null}
-
-                {/* Quiz card + optional Sal hesitation side panel */}
-                <div className={[
-                  'relative',
-                  isHesitationPanelVisible ? 'lg:pb-36' : '',
-                ].join(' ')}>
-                  <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-                    <div
-                      className="w-full lg:min-w-0 lg:flex-1"
-                      ref={challengeMediaRef}
-                    >
-                      <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6">
-                        <div className="mb-4">
-                          <span className="inline-flex items-center rounded-full border border-amber-300/20 bg-amber-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-amber-100">
-                            {challengeTypeLabels[currentChallenge.type] ?? currentChallenge.type}
-                          </span>
-                        </div>
+              {/* Quiz card + optional Sal hesitation side panel */}
+              <div className={[
+                'relative',
+                isHesitationPanelVisible ? 'lg:pb-36' : '',
+              ].join(' ')}>
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+                  <div
+                    className="relative w-full lg:min-w-0 lg:flex-1"
+                    ref={challengeMediaRef}
+                  >
+                    {currentChallengeLocked ? <DailyLimitOverlay /> : null}
+                    <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6">
+                      <div className="mb-4">
+                        <span className="inline-flex items-center rounded-full border border-amber-300/20 bg-amber-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-amber-100">
+                          {challengeTypeLabels[currentChallenge.type] ?? currentChallenge.type}
+                        </span>
+                      </div>
+                      {shouldShowSubgameIntro ? (
+                        <MusicChallengeIntro
+                          key={currentIntroKey}
+                          character={guardian}
+                          introText={introText}
+                          onComplete={() => markSubgameIntrosSeen(category.id, [legacyIntroKey, currentIntroKey].filter(Boolean))}
+                        />
+                      ) : (
                         <ChallengeRenderer
                           challenge={currentChallenge}
                           challengeState={challengeState}
                           credits={credits}
                           disabled={controlsDisabled}
                           isResolved={isCurrentChallengeResolved}
+                          savedDraft={draftAnswersByChallengeId[currentChallengeId]}
+                          savedFeedback={challengeResults[currentChallengeId]}
                           onReview={() => selectChallenge(currentChallengeId)}
                           draftAnswer={draftAnswer}
                           onAudioPlay={handleAudioPlay}
@@ -1419,19 +1249,32 @@ function PlayCategorySession({ category, preferredChallengeId }) {
                           onSubmit={handleSubmit}
                           showHeader={false}
                         />
-                      </div>
+                      )}
                     </div>
-
-                    {currentSubgameChallenges.length > 1 ? (
-                      <div className="w-full lg:w-24 lg:shrink-0">
-                        {zoneNavigatorSide}
-                      </div>
-                    ) : null}
                   </div>
 
-                  {isHesitationPanelVisible ? (
-                    <>
-                      <div className="mt-4 lg:hidden">
+                  {currentSubgameChallenges.length > 1 ? (
+                    <div className="w-full lg:w-24 lg:shrink-0">
+                      {zoneNavigatorSide}
+                    </div>
+                  ) : null}
+                </div>
+
+                {isHesitationPanelVisible ? (
+                  <>
+                    <div className="mt-4 lg:hidden">
+                      <CharacterPanel
+                        autoDismissMs={0}
+                        character={activePanel.character}
+                        message={activePanel.text}
+                        mirror
+                        onDismiss={dismissPanel}
+                        visible={!!activePanel}
+                      />
+                    </div>
+
+                    <div className="pointer-events-none absolute bottom-0 left-0 hidden w-72 lg:block">
+                      <div className="pointer-events-auto">
                         <CharacterPanel
                           autoDismissMs={0}
                           character={activePanel.character}
@@ -1441,24 +1284,11 @@ function PlayCategorySession({ category, preferredChallengeId }) {
                           visible={!!activePanel}
                         />
                       </div>
-
-                      <div className="pointer-events-none absolute bottom-0 left-0 hidden w-72 lg:block">
-                        <div className="pointer-events-auto">
-                          <CharacterPanel
-                            autoDismissMs={0}
-                            character={activePanel.character}
-                            message={activePanel.text}
-                            mirror
-                            onDismiss={dismissPanel}
-                            visible={!!activePanel}
-                          />
-                        </div>
-                      </div>
-                    </>
-                  ) : null}
-                </div>
+                    </div>
+                  </>
+                ) : null}
               </div>
-            )}
+            </div>
           </RoomPlayLayout>
 
           <RoomMapModal
@@ -1469,7 +1299,7 @@ function PlayCategorySession({ category, preferredChallengeId }) {
             interactionDisabled={mapDisabled}
             isOpen={isRoomMapOpen}
             onClose={() => setIsRoomMapVisible(false)}
-            onSelectZone={handleSelectZone}
+            onSelectZone={(id) => selectFromMap(zoneChallengeMap[id] ?? [])}
             resolvedChallengeIds={resolvedChallengeIds}
           />
 
@@ -1481,12 +1311,12 @@ function PlayCategorySession({ category, preferredChallengeId }) {
             characterComment={feedbackMode === 'fresh' ? resultComment : null}
             creditReward={feedbackCreditReward}
             errorImageSrc={
-              errorImageSources.length > 0 && hasFeedback && !feedback.isCorrect
+              errorImageSources.length > 0 && hasFeedback && feedbackMode === 'fresh' && !feedback.isCorrect
                 ? (errorImageSources[errorVisualIndex] ?? null)
                 : null
             }
             errorOpacity={
-              errorImageSources.length > 0 && hasFeedback && !feedback.isCorrect
+              errorImageSources.length > 0 && hasFeedback && feedbackMode === 'fresh' && !feedback.isCorrect
                 ? (ERROR_OPACITIES[errorVisualIndex % ERROR_OPACITIES.length] ?? 0.38)
                 : 0
             }
@@ -1494,6 +1324,9 @@ function PlayCategorySession({ category, preferredChallengeId }) {
             isOpen={hasFeedback}
             mode={feedbackMode}
             onClose={() => {
+              if (feedbackMode === 'fresh' && (allChallengesResolved || (isMusicRoom && sessionCorrectCount >= 8 && !victoryModalAlreadySeen))) {
+                onReviewRoomEnd(true)
+              }
               stopWrongAnswerEffect()
               setIsRoomMapVisible(false)
               setHintModalChallengeId('')
@@ -1559,6 +1392,8 @@ function PlayCategorySession({ category, preferredChallengeId }) {
                 credits={credits}
                 disabled={controlsDisabled}
                 isResolved={isCurrentChallengeResolved}
+                savedDraft={draftAnswersByChallengeId[currentChallengeId]}
+                savedFeedback={challengeResults[currentChallengeId]}
                 onReview={() => selectChallenge(currentChallengeId)}
                 draftAnswer={draftAnswer}
                 onAudioPlay={handleAudioPlay}
@@ -1632,9 +1467,23 @@ function PlayPage() {
   const { categoryId } = useParams()
   const [searchParams] = useSearchParams()
   const { loadRoomArchive, playerState } = usePlayerState()
-  const category = getCategoryById(categoryId)
+  const [contentLoad, setContentLoad] = useState(null)
+  const [contentRetry, setContentRetry] = useState(0)
+  useEffect(() => {
+    let cancelled = false
+    appGetChallengeContent(categoryId).then((content) => {
+      if (!cancelled) setContentLoad({ categoryId, content, contentRetry })
+    }).catch((error) => {
+      if (!cancelled) setContentLoad({ categoryId, error, contentRetry })
+    })
+    return () => { cancelled = true }
+  }, [categoryId, contentRetry])
+
+  const contentReady = contentLoad?.categoryId === categoryId && contentLoad?.contentRetry === contentRetry
+  const overrides = contentReady ? contentLoad.content : null
+  const category = useMemo(() => getCategoryWithContent(categoryId, overrides), [categoryId, overrides])
   const preferredChallengeId = searchParams.get('challenge') ?? ''
-  const archiveLoadRequestRef = useRef('')
+  const [reviewingRoomEndFor, setReviewingRoomEndFor] = useState(null)
   const [archiveLoadError, setArchiveLoadError] = useState({
     categoryId: '',
     message: '',
@@ -1659,16 +1508,11 @@ function PlayPage() {
       }
     }
 
-    if (
-      archiveLoadRequestRef.current === categoryKey ||
-      archiveLoadError.categoryId === categoryKey
-    ) {
+    if (archiveLoadError.categoryId === categoryKey) {
       return () => {
         isCancelled = true
       }
     }
-
-    archiveLoadRequestRef.current = categoryKey
 
     loadRoomArchive(categoryKey).then((result) => {
       if (isCancelled) {
@@ -1693,6 +1537,14 @@ function PlayPage() {
 
   if (!category) {
     return <NotFoundState categoryId={categoryId ?? 'sconosciuta'} />
+  }
+
+  if (!playerState.unlockedCategoryIds.includes(category.id)) {
+    return <Navigate replace to="/shadows" />
+  }
+
+  if (playerState.activeSession && !hasActiveSession && !needsArchiveLoad && !roomProgress?.lastCompletedSession) {
+    return <Navigate replace to="/shadows" />
   }
 
   if (needsArchiveLoad) {
@@ -1735,18 +1587,23 @@ function PlayPage() {
     )
   }
 
-  const sessionKey = [
-    category.id,
-    playerState.activeSession?.categoryId === category.id
-      ? 'active'
-      : roomProgress?.lastCompletedSession?.completedAt ?? 'new',
-  ].join(':')
+  if (!contentReady) return <p role="status" className="p-4 text-slate-200">Caricamento della prova…</p>
+  if (contentLoad.error && contentLoad.error.code !== 'PGRST202') {
+    return <div role="alert" className="space-y-3 p-4 text-slate-100">
+      <p>{contentLoad.error.userMessage ?? 'Impossibile caricare la prova.'}</p>
+      <button className="rounded-lg border border-slate-500 px-4 py-2" type="button" onClick={() => setContentRetry((value) => value + 1)}>Riprova</button>
+    </div>
+  }
+
+  const sessionKey = [category.id, roomProgress?.lastCompletedSession?.completedAt ?? 'live'].join(':')
 
   return (
     <PlayCategorySession
       key={sessionKey}
       category={category}
       preferredChallengeId={preferredChallengeId}
+      reviewingRoomEnd={reviewingRoomEndFor === category.id}
+      onReviewRoomEnd={(review) => setReviewingRoomEndFor(review ? category.id : null)}
     />
   )
 }

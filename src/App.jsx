@@ -5,6 +5,7 @@ import PlayerSyncNotice from './components/PlayerSyncNotice.jsx'
 import { usePlayerState } from './hooks/usePlayerState'
 import BridgePage from './pages/BridgePage.jsx'
 import DevPage from './pages/DevPage.jsx'
+import PrizeEmailNotice from './components/PrizeEmailNotice.jsx'
 import HomePage from './pages/HomePage.jsx'
 import PlayPage from './pages/PlayPage.jsx'
 import ShadowHallPage from './pages/ShadowHallPage.jsx'
@@ -94,6 +95,7 @@ function App() {
         <GlobalMusicToggle />
       </div>
       <PlayerSyncNotice />
+      <PrizeEmailNotice />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route

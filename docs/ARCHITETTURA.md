@@ -17,7 +17,7 @@ flowchart TD
   STATE --> SNAP[playerStateSnapshot]
   SNAP --> RPC[supabaseGameApi]
   RPC --> DB[(Supabase)]
-  PLAY --> EMAIL[emailApi]
+  STATE --> EMAIL[PrizeEmailNotice]
   EMAIL --> API[api/mail]
   API --> DB
   API --> RESEND[Resend]
@@ -51,7 +51,7 @@ La protezione attende l'idratazione prima di controllare la sessione. I controll
 | `src/lib/answerNormalization.js` | Matching delle risposte e valutazione condivisa |
 | `src/lib/challengeDraftState.js` | Inizializzazione input e stato runtime |
 | `src/hooks/useChallengeSession.js` | Sfida corrente, risposte, risultati, avanzamento e ripresa |
-| `src/pages/PlayPage.jsx` | Regia: zone/sottogiochi, indizi, esiti, premi, email |
+| `src/pages/PlayPage.jsx` | Regia: zone/sottogiochi, indizi, esiti, premi e consultazione |
 | `src/hooks/usePlayerState.js` | Login, bootstrap, crediti, limiti, sblocchi, persistenza, archivi, admin |
 | `src/lib/playerStateSnapshot.js` | Default, normalizzazione e payload di progresso/giornalieri/archivi |
 | `src/lib/playerSaveQueue.js` | Salvataggi serializzati, ricevute idempotenti, revisioni e isolamento tra login |
@@ -64,7 +64,7 @@ La protezione attende l'idratazione prima di controllare la sessione. I controll
 | `src/components/music-room/` | Layout, mappa, modali, personaggi; nome storico usato anche per altre sale |
 | `src/components/home/` | Ingresso VIP e narrazione introduttiva |
 | `useBackgroundAudio`, `useFearEffects`, `useCharacterComments` | Audio, paure e commenti narrativi |
-| `src/lib/emailApi.js`, `api/mail/` | Fetch client, controlli server, HTML email, Resend e tracking |
+| `PrizeEmailNotice.jsx`, `src/lib/emailApi.js`, `api/mail/` | Fetch client, controlli server, HTML email, Resend e tracking |
 | `public/` | Asset serviti tramite percorsi dalla radice |
 
 ## Stato e salvataggi

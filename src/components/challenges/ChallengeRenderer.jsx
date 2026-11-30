@@ -1,3 +1,5 @@
+import ChallengeAssetGallery from './common/ChallengeAssetGallery.jsx'
+import { describePlayerAnswers } from '../../lib/challengeReview.js'
 import { renderChallengeOrFallback } from '../../lib/challengeRegistry'
 import { getRoomSpeakerLabel } from '../../lib/roomSpeakers'
 
@@ -18,7 +20,30 @@ function ChallengeRenderer({
   onRoundFeedbackClose,
   isResolved = false,
   onReview,
+  savedDraft,
+  savedFeedback,
 }) {
+  if (isResolved) {
+    const answers = savedFeedback?.playerAnswers ?? describePlayerAnswers(challenge, savedDraft)
+    return (
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-white">{challenge.title}</h2>
+        <p className="whitespace-pre-wrap text-slate-300">{challenge.prompt}</p>
+        <ChallengeAssetGallery assets={challenge.assets} />
+        <h3 className="font-semibold text-white">Le tue risposte</h3>
+        {answers.length ? <dl className="grid gap-3 sm:grid-cols-2">
+          {answers.map(({ label, answer }) => <div key={label} className="rounded-xl bg-white/5 p-3">
+            <dt className="text-sm font-semibold text-cyan-100">{label}</dt>
+            <dd className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-200">{answer}</dd>
+          </div>)}
+        </dl> : <p className="text-sm text-slate-400">Risposte non disponibili in questo salvataggio.</p>}
+        <button type="button" onClick={onReview} className="rounded-full border border-cyan-300/40 px-4 py-2 text-sm text-cyan-100">
+          Rivedi risultato
+        </button>
+      </section>
+    )
+  }
+
   return (
     <div className="space-y-5">
       {showHeader ? (

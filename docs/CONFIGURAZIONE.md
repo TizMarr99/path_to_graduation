@@ -33,8 +33,8 @@ Il workflow GitHub Actions **Verifiche progetto** esegue `npm ci`, lint, build e
 | `VITE_SUPABASE_ANON_KEY` | Client: alternativa alla publishable key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Solo server: accesso privilegiato per handler email |
 | `RESEND_API_KEY` | Solo server: invio email |
-| `RESEND_FROM_EMAIL` | Mittente; fallback differenti tra handler |
-| `RESEND_FROM_NAME` | Nome mittente nei due handler musica |
+| `RESEND_FROM_EMAIL` | Mittente obbligatorio su dominio verificato con Resend |
+| `RESEND_FROM_NAME` | Nome mittente facoltativo |
 | `TEST_EMAIL` | Opzionale: sostituisce il destinatario per prove |
 | `VITE_API_BASE_URL` | Opzionale: base API; vuota per same origin |
 | `VITE_BASE_URL` | Base pubblica per immagini nei template email |
@@ -77,7 +77,7 @@ La migration `supabase/migrations/20260514000000_player_room_archives.sql` crea 
 
 ## Email
 
-Client: `src/lib/emailApi.js`. Trigger UI: `src/pages/PlayPage.jsx`. Corpo POST: `{ "accessCode": "CODICE_DI_TEST" }`.
+Client: `src/lib/emailApi.js`. Trigger: `src/components/PrizeEmailNotice.jsx`, dopo il salvataggio del premio. Corpo POST: `{ "accessCode": "CODICE_DI_TEST" }`.
 
 | Endpoint | Contenuto |
 | --- | --- |
@@ -88,7 +88,7 @@ Client: `src/lib/emailApi.js`. Trigger UI: `src/pages/PlayPage.jsx`. Corpo POST:
 
 Gli handler verificano snapshot e condizioni premio, controllano il tracking, scelgono `TEST_EMAIL` oppure `access_codes.email`, inviano con Resend e aggiornano `email_state`. Template HTML inline nei quattro file. Un invio già registrato può produrre 409. Non ci sono handler dedicati a cura-corpo.
 
-Il controllo lettura → invio → aggiornamento non garantisce da solo l'assenza di duplicati con richieste concorrenti o con errore di salvataggio dopo l'invio. Per garanzie più forti valutare deduplicazione atomica e idempotenza del provider.
+I quattro invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130005149_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
 
 ## Diagnosi
 
@@ -99,3 +99,8 @@ Il controllo lettura → invio → aggiornamento non garantisce da solo l'assenz
 - Immagini email: base URL pubblica e asset raggiungibili anche fuori dall'app.
 
 Durante questa analisi non sono stati eseguiti invii email, reset o modifiche remote.
+
+
+## Upload dei media da Dev
+
+La migration dei contenuti crea il bucket pubblico `challenge-media` con un limite di 20 MB a file. `POST /api/admin/challenge-media` usa le stesse variabili server Supabase già previste per le email e autorizza solo codici admin. Il browser trasferisce il file direttamente a Storage tramite URL firmato. La prova usa il nuovo URL dopo **Salva contenuti**.

@@ -332,6 +332,7 @@ export function PlayerStateProvider({ children }) {
     challengeResults = {},
     challengeStatesByChallengeId = {},
     correctCount,
+    currentChallengeId,
     draftAnswersByChallengeId = {},
     wrongCount,
     totalChallenges,
@@ -374,7 +375,7 @@ export function PlayerStateProvider({ children }) {
                   challengeResults,
                   challengeStatesByChallengeId,
                   completedAt: Date.now(),
-                  currentChallengeId: Object.keys(challengeResults)[0] ?? '',
+                  currentChallengeId: currentChallengeId || Object.keys(challengeResults)[0] || '',
                   correctCount,
                   draftAnswersByChallengeId,
                   totalChallenges,
@@ -532,6 +533,7 @@ export function PlayerStateProvider({ children }) {
     challengeResults = {},
     challengeStatesByChallengeId = {},
     correctCount,
+    currentChallengeId,
     draftAnswersByChallengeId = {},
     wrongCount,
     totalChallenges,
@@ -544,6 +546,7 @@ export function PlayerStateProvider({ children }) {
       challengeResults,
       challengeStatesByChallengeId,
       correctCount,
+      currentChallengeId,
       draftAnswersByChallengeId,
       wrongCount,
       totalChallenges,
@@ -719,6 +722,22 @@ export function PlayerStateProvider({ children }) {
     }
 
     markRoomStarted(categoryId, '', true)
+  }
+
+  function markSubgameIntrosSeen(categoryId, keys) {
+    updatePlayerState((currentState) => {
+      const room = currentState.roomProgress[categoryId] ?? createDefaultRoomProgress(categoryId)
+      return {
+        ...currentState,
+        roomProgress: {
+          ...currentState.roomProgress,
+          [categoryId]: {
+            ...room,
+            seenSubgameIntroKeys: [...new Set([...(room.seenSubgameIntroKeys ?? []), ...keys])],
+          },
+        },
+      }
+    }, { persist: 'immediate' })
   }
 
   function queuePendingBridge({ sourceCategoryId, targetCategoryId }) {
@@ -981,6 +1000,7 @@ export function PlayerStateProvider({ children }) {
     registerQuizAttempt,
     registerWrongAnswer,
     markRoomIntroSeen,
+    markSubgameIntrosSeen,
     setMusicEnabled,
     toggleMusicEnabled,
     queuePendingBridge,

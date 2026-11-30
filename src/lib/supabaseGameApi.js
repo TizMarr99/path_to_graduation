@@ -1,3 +1,4 @@
+import { challengeMediaBucket, challengeMediaExtensions, maxChallengeMediaBytes } from './challengeMedia.js'
 import { isSupabaseConfigured, supabase } from './supabaseClient'
 
 function createConfigurationError() {
@@ -164,4 +165,39 @@ export async function appDeletePlayerState(accessCodeId) {
   }
 
   return { ok: true }
+}
+
+export function appGetChallengeContent(categoryId) {
+  return callRpc('app_get_challenge_content', { p_category_id: categoryId }, 'Impossibile caricare i contenuti aggiornati.')
+}
+
+export function adminSaveChallengeContent(accessCode, categoryId, challengeId, content) {
+  return callRpc('admin_save_challenge_content', {
+    p_admin_code: accessCode,
+    p_category_id: categoryId,
+    p_challenge_id: challengeId,
+    p_content: content,
+  }, 'Impossibile salvare le modifiche al gioco.')
+}
+
+export async function adminUploadChallengeMedia(accessCode, categoryId, challengeId, file) {
+  if (!supabase) throw createConfigurationError()
+  if (!Object.hasOwn(challengeMediaExtensions, file.type) || !file.size || file.size > maxChallengeMediaBytes) {
+    throw new Error('Carica un’immagine, un audio o un video fino a 20 MB.')
+  }
+  const response = await fetch('/api/admin/challenge-media', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accessCode, categoryId, challengeId, type: file.type, size: file.size }),
+  })
+  const authorization = await response.json().catch(() => null)
+  if (!response.ok || !authorization?.token) {
+    throw new Error(authorization?.message ?? 'Impossibile preparare il caricamento.')
+  }
+  const storage = supabase.storage.from(challengeMediaBucket)
+  const { error } = await storage.uploadToSignedUrl(authorization.path, authorization.token, file, {
+    contentType: file.type,
+  })
+  if (error) throw new Error('Caricamento non riuscito. Riprova.')
+  return storage.getPublicUrl(authorization.path).data.publicUrl
 }

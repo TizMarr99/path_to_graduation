@@ -1,7 +1,6 @@
+import { prizeEmailSender, recordPrizeEmail } from '../../server/prizeEmail.js';
 import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -43,7 +42,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { accessCode } = req.body;
+    const { accessCode } = req.body ?? {};
 
     if (!accessCode) {
       return res.status(400).json({
@@ -53,7 +52,7 @@ export default async function handler(req, res) {
     }
 
     // Validate Resend configuration
-    if (!process.env.RESEND_API_KEY) {
+    if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL?.trim()) {
       return res.status(500).json({
         error: 'Resend not configured',
         userMessage: 'Servizio email non configurato.'
@@ -267,16 +266,14 @@ export default async function handler(req, res) {
 </html>
     `.trim();
 
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'andrea@mostra-ombre.org';
-    const fromName = process.env.RESEND_FROM_NAME || 'Andrea Sachs';
 
     // Send email via Resend
-    const { data: emailData, error: emailError } = await resend.emails.send({
-      from: `${fromName} <${fromEmail}>`,
+    const { data: emailData, error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: prizeEmailSender(),
       to: playerEmail,
       subject: 'Un regalo speciale per te - Path to Graduation',
       html: emailHtml,
-    });
+    }, { idempotencyKey: `music_prize_2/${snapshot.access_code_id}` });
 
     if (emailError) {
       return res.status(500).json({
@@ -287,39 +284,13 @@ export default async function handler(req, res) {
     }
 
     // Update email_state in player_progress
-    const now = new Date().toISOString();
-    const nextEmailState = {
-      ...emailState,
-      music_prize_2: {
-        ...mail2State,
-        sent_at: now,
-        email_id: emailData?.id ?? null,
-        recipient: playerEmail,
-      },
-    };
+    const sentAt = await recordPrizeEmail(supabase, snapshot.access_code_id, 'music_prize_2', emailData?.id, playerEmail);
 
-    const { error: saveError } = await supabase
-      .from('player_progress')
-      .update({ email_state: nextEmailState })
-      .eq('access_code_id', snapshot.access_code_id);
-
-    if (saveError) {
-      // Email was sent but tracking update failed - log this
-      console.error('Email sent but tracking update failed:', saveError);
-      return res.status(200).json({
-        success: true,
-        emailId: emailData?.id,
-        warning: 'Email inviata ma impossibile aggiornare il tracking.',
-        sentAt: now
-      });
-    }
-
-    // Success
     return res.status(200).json({
       success: true,
       emailId: emailData?.id,
       userMessage: 'Email inviata con successo!',
-      sentAt: now
+      sentAt
     });
 
   } catch (error) {

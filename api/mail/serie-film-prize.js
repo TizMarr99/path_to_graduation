@@ -1,7 +1,6 @@
+import { prizeEmailSender, recordPrizeEmail } from '../../server/prizeEmail.js';
 import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -157,7 +156,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { accessCode } = req.body;
+    const { accessCode } = req.body ?? {};
 
     if (!accessCode) {
       return res.status(400).json({
@@ -166,7 +165,7 @@ export default async function handler(req, res) {
       });
     }
 
-    if (!process.env.RESEND_API_KEY) {
+    if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL?.trim()) {
       return res.status(500).json({
         error: 'Resend not configured',
         userMessage: 'Servizio email non configurato.',
@@ -374,12 +373,12 @@ export default async function handler(req, res) {
     </body>
   </html>`;
 
-    const { data: emailData, error: emailError } = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL || 'La Mostra <noreply@la-mostra-delle-ombre.vercel.app>',
+    const { data: emailData, error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: prizeEmailSender(),
       to: [playerEmail],
       subject: 'Riepilogo premi reali - Sala Serie & Film',
       html: emailHtml,
-    });
+    }, { idempotencyKey: `serie_film_prize/${snapshot.access_code_id}` });
 
     if (emailError) {
       return res.status(500).json({
@@ -389,30 +388,18 @@ export default async function handler(req, res) {
       });
     }
 
-    const nowIso = new Date().toISOString();
-    const updatedEmailState = {
-      ...emailState,
-      serie_film_prize: {
-        sent_at: nowIso,
-        email_id: emailData?.id ?? null,
-      },
-    };
-
-    await supabase
-      .from('player_progress')
-      .update({ email_state: updatedEmailState })
-      .eq('access_code_id', snapshot.access_code_id);
+    const sentAt = await recordPrizeEmail(supabase, snapshot.access_code_id, 'serie_film_prize', emailData?.id, playerEmail);
 
     return res.status(200).json({
       success: true,
       emailId: emailData?.id,
       userMessage: 'Email riepilogo premi Serie & Film inviata!',
-      sentAt: nowIso,
+      sentAt,
     });
   } catch (error) {
     return res.status(500).json({
       error: 'Internal server error',
-      userMessage: 'Si è verificato un errore interno.',
+      userMessage: 'Impossibile confermare la mail premio. Riprova.',
       details: error.message,
     });
   }

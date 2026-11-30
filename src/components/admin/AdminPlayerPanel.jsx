@@ -160,7 +160,7 @@ function AdminPlayerPanel() {
         <h2 className="text-xl font-semibold text-white">Prepara un intervento</h2>
         <p className="mt-2 text-xs text-slate-400">Profilo {loadedCode} · ultimo salvataggio {date(state.lastPlayedAt)}</p>
         <fieldset disabled={busy} className="mt-5 space-y-5 disabled:opacity-60">
-          <Field label="Operazione"><select className={inputClass} value={settings.operation} onChange={(event) => updateSettings({ operation: event.target.value, resetDaily: false, access: 'keep' })}>
+          <Field label="Operazione"><select className={inputClass} value={settings.operation} onChange={(event) => updateSettings({ operation: event.target.value, resetDaily: ['game', 'round'].includes(event.target.value), access: 'keep' })}>
             {Object.entries(adminOperationLabels).filter(([key]) => !['movement', 'restore'].includes(key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             {['movement', 'restore'].includes(settings.operation) ? <option value={settings.operation}>{adminOperationLabels[settings.operation]} · dallo storico</option> : null}
           </select></Field>

@@ -468,6 +468,7 @@ export interface ChallengeRuntimeState {
 }
 
 export interface ChallengeFeedback {
+  playerAnswers?: { label: string; answer: string }[]
   /** Extra credits paid once with the result; excluded from score and pass thresholds. */
   bonusCredits?: number
   isCorrect: boolean
