@@ -238,6 +238,7 @@ function normalizeChallenge(rawChallenge) {
       items: rawChallenge.items ?? [],
       correctOrder: normalizeOrder(rawChallenge.correctOrder, itemIds),
       initialOrder: normalizeOrder(rawChallenge.initialOrder, itemIds),
+      minimumCorrectPlacements: rawChallenge.minimumCorrectPlacements ?? itemIds.length,
     }
   }
 

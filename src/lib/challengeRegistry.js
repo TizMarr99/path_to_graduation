@@ -445,6 +445,14 @@ export const challengeTypeRegistry = {
   ordering: {
     render: renderOrderingChallenge,
     evaluate: ({ challenge, draftAnswer, category }) => {
+      if (challenge.quizSubType === 'art_timeline') {
+        const score = challenge.correctOrder.filter((id, index) => draftAnswer.orderedItemIds[index] === id).length
+        const items = new Map(challenge.items.map((item) => [item.id, item]))
+        return buildFeedback(challenge, score >= challenge.minimumCorrectPlacements, category, {
+          scoreEarned: score, maxScore: challenge.items.length,
+          solutionLines: challenge.correctOrder.map((id) => `${items.get(id)?.label} · ${items.get(id)?.year}`),
+        })
+      }
       const isCorrect = matchesExactOrder(
         draftAnswer.orderedItemIds,
         challenge.correctOrder,
@@ -631,6 +639,10 @@ export const challengeTypeRegistry = {
       )
       const isCorrect = result.matchedCount >= challenge.minimumCorrectPairs
       const presentation = {}
+      if (challenge.quizSubType === 'museum_matching') {
+        const options = new Map(challenge.options.map((option) => [option.id, option.label]))
+        presentation.solutionLines = challenge.items.map((item) => `${item.label}: scelto ${options.get(draftAnswer.imageOptionSelections?.[item.id]) ?? '—'}; corretto ${options.get(item.correctOptionId) ?? '—'}`)
+      }
       if (challenge.quizSubType === 'photo_supports') {
         const itemsById = new Map(challenge.items.map((item) => [item.id, item]))
         const visibleItems = draftAnswer.imageOptionItemOrderIds?.length
@@ -832,8 +844,10 @@ export function evaluateChallenge(args) {
     return buildFeedback(challenge, isCorrect, category, {
       scoreEarned: matchedCount, maxScore: rounds.length,
       metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length },
-      solutionLines: results.map((r, i) => `Round ${i + 1}: ${r.solution}`),
-      message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
+      solutionLines: results.map((r, i) => challenge.quizSubType === 'greek_roman'
+        ? `${rounds[i].title}: ${draftAnswer.multiRoundAnswers?.[rounds[i].id] || '—'} → ${r.solution} (${r.isCorrect ? 'corretta' : 'errata'})`
+        : `Round ${i + 1}: ${r.solution}`),
+      message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive && challenge.quizSubType !== 'mito_indizi' ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
     })
   }
   const entry = challengeTypeRegistry[args.challenge.type]

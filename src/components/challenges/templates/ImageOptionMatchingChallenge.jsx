@@ -46,6 +46,22 @@ function ImageOptionMatchingChallenge({
     : challenge.items
   const [activeSourceId, setActiveSourceId] = useState('')
 
+  if (challenge.quizSubType === 'museum_matching') {
+    const selected = challenge.items.find((item) => item.id === activeSourceId)
+    const complete = challenge.items.every((item) => selections[item.id])
+    return <form className="space-y-5" onSubmit={onSubmit}>
+      <p className="text-slate-200">Seleziona un’opera, poi il museo. Puoi cambiare le assegnazioni prima di confermare.</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{challenge.items.map((item) => <button key={item.id} type="button" disabled={disabled} aria-pressed={selected?.id === item.id} onClick={() => setActiveSourceId(item.id)} className={`rounded-xl border p-3 text-left ${selected?.id === item.id ? 'border-cyan-300 bg-cyan-400/10' : 'border-slate-700'}`}>
+        {item.assets[0] ? <img src={item.assets[0].src} alt="" className="h-28 w-full object-contain" /> : null}
+        <strong className="block text-white">{item.label}</strong><span className="text-sm text-slate-300">{challenge.options.find((option) => option.id === selections[item.id])?.label ?? 'Da collocare'}</span>
+      </button>)}</div>
+      <p className="text-slate-200">{selected ? `Opera selezionata: ${selected.label}` : 'Seleziona un’opera'}</p>
+      <div className="grid grid-cols-2 gap-3">{challenge.options.map((option) => <button key={option.id} type="button" disabled={disabled || !selected} onClick={() => onDraftAnswerChange({ imageOptionSelections: { ...selections, [selected.id]: option.id } })} className="rounded-xl border border-cyan-300/40 p-4 text-left text-white disabled:opacity-50">{option.label}</button>)}</div>
+      <p className="text-slate-300">{challenge.items.filter((item) => selections[item.id]).length} / {challenge.items.length} opere collocate</p>
+      <ChallengeSubmitButton disabled={disabled || !complete} label="Conferma collocazioni" />
+    </form>
+  }
+
   function getNextUnassignedSourceId(nextSelections = selections) {
     const assignedOptionIds = new Set(Object.values(nextSelections))
     const candidates = isPhotoSupports ? sourceEntries : challenge.options

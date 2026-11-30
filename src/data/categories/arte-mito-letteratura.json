@@ -5,7 +5,7 @@
   "ghost": "La Custode della Galleria",
   "description": "Una galleria provvisoria tra immagini e miti.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Dodici prove segnaposto attraversano cinque zone. I giochi definitivi arriveranno in seguito.",
+  "introLead": "Dodici giochi attraversano cinque zone. Domande e immagini sono provvisorie.",
   "backgroundImage": "/arte-mito/prototipo/mappa.svg",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/prototipo/mappa.svg",
@@ -20,8 +20,8 @@
     {
       "id": "lo-sguardo",
       "label": "Lo sguardo",
-      "description": "Zona provvisoria",
-      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 5,
       "y": 35,
@@ -31,8 +31,8 @@
     {
       "id": "la-galleria",
       "label": "La galleria",
-      "description": "Zona provvisoria",
-      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 24,
       "y": 35,
@@ -42,8 +42,8 @@
     {
       "id": "gli-dei",
       "label": "Gli dèi",
-      "description": "Zona provvisoria",
-      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 43,
       "y": 35,
@@ -53,8 +53,8 @@
     {
       "id": "le-storie",
       "label": "Le storie",
-      "description": "Zona provvisoria",
-      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 62,
       "y": 35,
@@ -64,8 +64,8 @@
     {
       "id": "gli-enigmi",
       "label": "Gli enigmi",
-      "description": "Zona provvisoria",
-      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 81,
       "y": 35,
@@ -82,7 +82,7 @@
         "label": "Dupe o originale",
         "weight": 1,
         "challengeIds": [
-          "am-dupe-provvisorio"
+          "am-dupe"
         ]
       },
       {
@@ -90,7 +90,7 @@
         "label": "Dal ritaglio all’opera",
         "weight": 1,
         "challengeIds": [
-          "am-ritaglio-provvisorio"
+          "am-ritaglio"
         ]
       },
       {
@@ -98,7 +98,7 @@
         "label": "Cosa manca nel quadro?",
         "weight": 1,
         "challengeIds": [
-          "am-dettaglio-provvisorio"
+          "am-dettaglio"
         ]
       },
       {
@@ -106,7 +106,7 @@
         "label": "Opera e museo",
         "weight": 1,
         "challengeIds": [
-          "am-musei-provvisorio"
+          "am-musei"
         ]
       },
       {
@@ -114,7 +114,7 @@
         "label": "Timeline delle opere",
         "weight": 1,
         "challengeIds": [
-          "am-timeline-provvisorio"
+          "am-timeline"
         ]
       },
       {
@@ -122,7 +122,7 @@
         "label": "Artisti e movimenti",
         "weight": 1,
         "challengeIds": [
-          "am-artisti-provvisorio"
+          "am-artisti"
         ]
       },
       {
@@ -130,7 +130,7 @@
         "label": "Nomi greci e romani",
         "weight": 1,
         "challengeIds": [
-          "am-divinita-provvisorio"
+          "am-divinita"
         ]
       },
       {
@@ -138,7 +138,7 @@
         "label": "Il pezzo mancante del mito",
         "weight": 1,
         "challengeIds": [
-          "am-pezzo-mito-provvisorio"
+          "am-pezzo-mito"
         ]
       },
       {
@@ -146,7 +146,7 @@
         "label": "Indovina il mito",
         "weight": 1,
         "challengeIds": [
-          "am-indovina-mito-provvisorio"
+          "am-indovina-mito"
         ]
       },
       {
@@ -154,7 +154,7 @@
         "label": "Miti nei dipinti",
         "weight": 1,
         "challengeIds": [
-          "am-miti-dipinti-provvisorio"
+          "am-miti-dipinti"
         ]
       },
       {
@@ -162,7 +162,7 @@
         "label": "Arte e miti in emoji",
         "weight": 1,
         "challengeIds": [
-          "am-emoji-provvisorio"
+          "am-emoji"
         ]
       },
       {
@@ -170,7 +170,7 @@
         "label": "Cultura generale",
         "weight": 1,
         "challengeIds": [
-          "am-cultura-provvisorio"
+          "am-cultura"
         ]
       }
     ]
@@ -334,292 +334,1459 @@
   },
   "challenges": [
     {
-      "id": "am-dupe-provvisorio",
+      "id": "am-dupe",
       "zoneId": "lo-sguardo",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Dupe o originale — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "dupe_original",
+      "visualMode": "dupe",
+      "difficulty": "medium",
+      "title": "Dupe o originale",
+      "prompt": "Osserva le due versioni e scegli l’originale. Nella copia è stato sostituito un dettaglio.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "sole",
+          "prompt": "Quale delle due versioni è l’originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-intero.svg",
+              "caption": "A",
+              "alt": "Versione A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-dupe.svg",
+              "caption": "B",
+              "alt": "Versione B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "a",
+          "solutionLabel": "A è l’originale",
+          "explanation": "Nella copia: disco solare sostituito da una stella",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-intero.svg",
+              "caption": "Originale",
+              "alt": "Versione originale"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "luna",
+          "prompt": "Quale delle due versioni è l’originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-dupe.svg",
+              "caption": "A",
+              "alt": "Versione A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-intero.svg",
+              "caption": "B",
+              "alt": "Versione B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "b",
+          "solutionLabel": "B è l’originale",
+          "explanation": "Nella copia: disco lunare sostituito da una stella",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-intero.svg",
+              "caption": "Originale",
+              "alt": "Versione originale"
+            }
+          ]
+        },
+        {
+          "id": "vaso",
+          "prompt": "Quale delle due versioni è l’originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-intero.svg",
+              "caption": "A",
+              "alt": "Versione A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-dupe.svg",
+              "caption": "B",
+              "alt": "Versione B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "a",
+          "solutionLabel": "A è l’originale",
+          "explanation": "Nella copia: fiore sostituito da una foglia",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-intero.svg",
+              "caption": "Originale",
+              "alt": "Versione originale"
+            }
+          ]
+        },
+        {
+          "id": "nave",
+          "prompt": "Quale delle due versioni è l’originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-dupe.svg",
+              "caption": "A",
+              "alt": "Versione A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-intero.svg",
+              "caption": "B",
+              "alt": "Versione B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "b",
+          "solutionLabel": "B è l’originale",
+          "explanation": "Nella copia: bandiera sostituita da un sole",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-intero.svg",
+              "caption": "Originale",
+              "alt": "Versione originale"
+            }
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Confronta le due versioni: puoi ingrandirle entrambe. Scegli l’originale e conferma; servono tre risposte corrette su quattro."
     },
     {
-      "id": "am-ritaglio-provvisorio",
+      "id": "am-ritaglio",
       "zoneId": "lo-sguardo",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Dal ritaglio all’opera — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-ritaglio",
+      "difficulty": "medium",
+      "title": "Dal ritaglio all’opera",
+      "prompt": "Osserva il ritaglio e scrivi il titolo dell’opera.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "sole",
+          "mode": "free_text",
+          "prompt": "Qual è il titolo dell’opera?",
+          "acceptedAnswers": [
+            "sole sul tempio",
+            "il sole sul tempio"
+          ],
+          "solutionLabel": "Sole sul tempio",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-ritaglio.svg",
+              "alt": "Ritaglio di un’opera provvisoria"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-intero.svg",
+              "alt": "Sole sul tempio"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "luna",
+          "mode": "free_text",
+          "prompt": "Qual è il titolo dell’opera?",
+          "acceptedAnswers": [
+            "luna sul mare",
+            "la luna sul mare"
+          ],
+          "solutionLabel": "Luna sul mare",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-ritaglio.svg",
+              "alt": "Ritaglio di un’opera provvisoria"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-intero.svg",
+              "alt": "Luna sul mare"
+            }
+          ]
+        },
+        {
+          "id": "vaso",
+          "mode": "free_text",
+          "prompt": "Qual è il titolo dell’opera?",
+          "acceptedAnswers": [
+            "vaso nel giardino",
+            "il vaso nel giardino"
+          ],
+          "solutionLabel": "Vaso nel giardino",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-ritaglio.svg",
+              "alt": "Ritaglio di un’opera provvisoria"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-intero.svg",
+              "alt": "Vaso nel giardino"
+            }
+          ]
+        },
+        {
+          "id": "nave",
+          "mode": "free_text",
+          "prompt": "Qual è il titolo dell’opera?",
+          "acceptedAnswers": [
+            "nave nel porto",
+            "la nave nel porto"
+          ],
+          "solutionLabel": "Nave nel porto",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-ritaglio.svg",
+              "alt": "Ritaglio di un’opera provvisoria"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-intero.svg",
+              "alt": "Nave nel porto"
+            }
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Osserva il ritaglio e scrivi il titolo dell’opera."
     },
     {
-      "id": "am-dettaglio-provvisorio",
+      "id": "am-dettaglio",
       "zoneId": "lo-sguardo",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Cosa manca nel quadro? — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dettaglio",
+      "difficulty": "medium",
+      "title": "Cosa manca nel quadro?",
+      "prompt": "Scegli cosa si trova nella zona coperta.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "sole",
+          "mode": "multiple_choice",
+          "prompt": "Cosa si trova nella zona coperta?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-coperto.svg",
+              "alt": "Opera con una zona coperta"
+            }
+          ],
+          "choices": [
+            {
+              "id": "0",
+              "text": "un disco solare"
+            },
+            {
+              "id": "1",
+              "text": "un disco lunare"
+            },
+            {
+              "id": "2",
+              "text": "un fiore"
+            },
+            {
+              "id": "3",
+              "text": "una bandiera"
+            }
+          ],
+          "correctChoiceId": "0",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/sole-intero.svg",
+              "alt": "Opera con la zona scoperta"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "luna",
+          "mode": "multiple_choice",
+          "prompt": "Cosa si trova nella zona coperta?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-coperto.svg",
+              "alt": "Opera con una zona coperta"
+            }
+          ],
+          "choices": [
+            {
+              "id": "0",
+              "text": "un disco lunare"
+            },
+            {
+              "id": "1",
+              "text": "un disco solare"
+            },
+            {
+              "id": "2",
+              "text": "un fiore"
+            },
+            {
+              "id": "3",
+              "text": "una bandiera"
+            }
+          ],
+          "correctChoiceId": "0",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/luna-intero.svg",
+              "alt": "Opera con la zona scoperta"
+            }
+          ]
+        },
+        {
+          "id": "vaso",
+          "mode": "multiple_choice",
+          "prompt": "Cosa si trova nella zona coperta?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-coperto.svg",
+              "alt": "Opera con una zona coperta"
+            }
+          ],
+          "choices": [
+            {
+              "id": "0",
+              "text": "un fiore"
+            },
+            {
+              "id": "1",
+              "text": "un disco solare"
+            },
+            {
+              "id": "2",
+              "text": "un disco lunare"
+            },
+            {
+              "id": "3",
+              "text": "una bandiera"
+            }
+          ],
+          "correctChoiceId": "0",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/vaso-intero.svg",
+              "alt": "Opera con la zona scoperta"
+            }
+          ]
+        },
+        {
+          "id": "nave",
+          "mode": "multiple_choice",
+          "prompt": "Cosa si trova nella zona coperta?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-coperto.svg",
+              "alt": "Opera con una zona coperta"
+            }
+          ],
+          "choices": [
+            {
+              "id": "0",
+              "text": "una bandiera"
+            },
+            {
+              "id": "1",
+              "text": "un disco solare"
+            },
+            {
+              "id": "2",
+              "text": "un disco lunare"
+            },
+            {
+              "id": "3",
+              "text": "un fiore"
+            }
+          ],
+          "correctChoiceId": "0",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/nave-intero.svg",
+              "alt": "Opera con la zona scoperta"
+            }
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Scegli cosa si trova nella zona coperta."
     },
     {
-      "id": "am-musei-provvisorio",
+      "difficulty": "medium",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "id": "am-musei",
       "zoneId": "la-galleria",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Opera e museo — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "image_option_matching",
+      "quizSubType": "museum_matching",
+      "title": "Opera e museo",
+      "prompt": "Colloca ogni opera in un museo. Tutti i musei possono contenere più opere o nessuna.",
+      "items": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "opera-1",
+          "label": "Alba sul tempio",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-01.svg",
+              "alt": "Alba sul tempio"
+            }
+          ],
+          "correctOptionId": "m0"
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "opera-2",
+          "label": "Viaggio sul mare",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-02.svg",
+              "alt": "Viaggio sul mare"
+            }
+          ],
+          "correctOptionId": "m0"
+        },
+        {
+          "id": "opera-3",
+          "label": "Giardino e vaso",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-03.svg",
+              "alt": "Giardino e vaso"
+            }
+          ],
+          "correctOptionId": "m0"
+        },
+        {
+          "id": "opera-4",
+          "label": "Nave nel porto",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-04.svg",
+              "alt": "Nave nel porto"
+            }
+          ],
+          "correctOptionId": "m2"
+        },
+        {
+          "id": "opera-5",
+          "label": "Danza delle stelle",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-05.svg",
+              "alt": "Danza delle stelle"
+            }
+          ],
+          "correctOptionId": "m2"
+        },
+        {
+          "id": "opera-6",
+          "label": "Porta del labirinto",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-06.svg",
+              "alt": "Porta del labirinto"
+            }
+          ],
+          "correctOptionId": "m3"
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 1
+      "options": [
+        {
+          "id": "m0",
+          "label": "Museo del Sole"
+        },
+        {
+          "id": "m1",
+          "label": "Museo della Luna"
+        },
+        {
+          "id": "m2",
+          "label": "Museo del Mare"
+        },
+        {
+          "id": "m3",
+          "label": "Museo del Labirinto"
+        }
+      ],
+      "minimumCorrectPairs": 4,
+      "subgameIntroText": "Seleziona un’opera e poi un museo. Puoi cambiare ogni assegnazione prima della conferma; servono quattro collocazioni corrette."
     },
     {
-      "id": "am-timeline-provvisorio",
+      "difficulty": "medium",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "id": "am-timeline",
       "zoneId": "la-galleria",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Timeline delle opere — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "ordering",
+      "quizSubType": "art_timeline",
+      "title": "Timeline delle opere",
+      "prompt": "Ordina le opere dalla più antica alla più recente.",
+      "items": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "opera-1",
+          "label": "Alba sul tempio",
+          "imageSrc": "/arte-mito/prototipo/opera-01.svg",
+          "year": 1450
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "opera-2",
+          "label": "Viaggio sul mare",
+          "imageSrc": "/arte-mito/prototipo/opera-02.svg",
+          "year": 1510
+        },
+        {
+          "id": "opera-3",
+          "label": "Giardino e vaso",
+          "imageSrc": "/arte-mito/prototipo/opera-03.svg",
+          "year": 1600
+        },
+        {
+          "id": "opera-4",
+          "label": "Nave nel porto",
+          "imageSrc": "/arte-mito/prototipo/opera-04.svg",
+          "year": 1720
+        },
+        {
+          "id": "opera-5",
+          "label": "Danza delle stelle",
+          "imageSrc": "/arte-mito/prototipo/opera-05.svg",
+          "year": 1850
+        },
+        {
+          "id": "opera-6",
+          "label": "Porta del labirinto",
+          "imageSrc": "/arte-mito/prototipo/opera-06.svg",
+          "year": 1920
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 1
+      "initialOrder": [
+        "opera-4",
+        "opera-1",
+        "opera-6",
+        "opera-2",
+        "opera-5",
+        "opera-3"
+      ],
+      "correctOrder": [
+        "opera-1",
+        "opera-2",
+        "opera-3",
+        "opera-4",
+        "opera-5",
+        "opera-6"
+      ],
+      "minimumCorrectPlacements": 4,
+      "subgameIntroText": "Sposta le carte con Su e Giù. Servono quattro posizioni corrette su sei; le date sono provvisorie."
     },
     {
-      "id": "am-artisti-provvisorio",
+      "id": "am-artisti",
       "zoneId": "la-galleria",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Artisti e movimenti — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-artisti",
+      "difficulty": "medium",
+      "title": "Artisti e movimenti",
+      "prompt": "Riconosci artisti e movimenti. I nomi e le attribuzioni di questa prova sono fittizi.",
+      "minimumCorrectRounds": 4,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "round-1",
+          "mode": "multiple_choice",
+          "prompt": "Quale artista ha realizzato questa opera provvisoria?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Arianna Verdi"
+            },
+            {
+              "id": "1",
+              "text": "Luca Rossi"
+            },
+            {
+              "id": "2",
+              "text": "Nora Blu"
+            },
+            {
+              "id": "3",
+              "text": "Elio Neri"
+            }
+          ],
+          "correctChoiceId": "0",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-01.svg",
+              "alt": "Opera illustrata provvisoria"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "round-2",
+          "mode": "multiple_choice",
+          "prompt": "Quale artista ha realizzato questa opera provvisoria?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Arianna Verdi"
+            },
+            {
+              "id": "1",
+              "text": "Luca Rossi"
+            },
+            {
+              "id": "2",
+              "text": "Nora Blu"
+            },
+            {
+              "id": "3",
+              "text": "Elio Neri"
+            }
+          ],
+          "correctChoiceId": "1",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-02.svg",
+              "alt": "Opera illustrata provvisoria"
+            }
+          ]
+        },
+        {
+          "id": "round-3",
+          "mode": "multiple_choice",
+          "prompt": "A quale movimento appartiene questa opera provvisoria?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Scuola del Sole"
+            },
+            {
+              "id": "1",
+              "text": "Scuola della Luna"
+            },
+            {
+              "id": "2",
+              "text": "Scuola del Mare"
+            },
+            {
+              "id": "3",
+              "text": "Scuola del Vento"
+            }
+          ],
+          "correctChoiceId": "0",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-03.svg",
+              "alt": "Opera illustrata provvisoria"
+            }
+          ]
+        },
+        {
+          "id": "round-4",
+          "mode": "multiple_choice",
+          "prompt": "A quale movimento appartiene questa opera provvisoria?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Scuola del Sole"
+            },
+            {
+              "id": "1",
+              "text": "Scuola della Luna"
+            },
+            {
+              "id": "2",
+              "text": "Scuola del Mare"
+            },
+            {
+              "id": "3",
+              "text": "Scuola del Vento"
+            }
+          ],
+          "correctChoiceId": "1",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-04.svg",
+              "alt": "Opera illustrata provvisoria"
+            }
+          ]
+        },
+        {
+          "id": "round-5",
+          "mode": "multiple_choice",
+          "prompt": "A quale movimento appartiene Arianna Verdi?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Scuola del Sole"
+            },
+            {
+              "id": "1",
+              "text": "Scuola della Luna"
+            },
+            {
+              "id": "2",
+              "text": "Scuola del Mare"
+            },
+            {
+              "id": "3",
+              "text": "Scuola del Vento"
+            }
+          ],
+          "correctChoiceId": "0"
+        },
+        {
+          "id": "round-6",
+          "mode": "multiple_choice",
+          "prompt": "A quale movimento appartiene Luca Rossi?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Scuola del Sole"
+            },
+            {
+              "id": "1",
+              "text": "Scuola della Luna"
+            },
+            {
+              "id": "2",
+              "text": "Scuola del Mare"
+            },
+            {
+              "id": "3",
+              "text": "Scuola del Vento"
+            }
+          ],
+          "correctChoiceId": "1"
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Sei attribuzioni provvisorie: scegli e conferma una risposta per round."
     },
     {
-      "id": "am-divinita-provvisorio",
+      "id": "am-divinita",
       "zoneId": "gli-dei",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Nomi greci e romani — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "greek_roman",
+      "simultaneousRounds": true,
+      "difficulty": "medium",
+      "title": "Nomi greci e romani",
+      "prompt": "Scrivi il nome romano di ciascuna divinità greca.",
+      "minimumCorrectRounds": 4,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "zeus",
+          "title": "Zeus",
+          "mode": "free_text",
+          "solutionLabel": "Giove",
+          "acceptedAnswers": [
+            "giove",
+            "jupiter"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-01.svg",
+              "alt": "Immagine di Zeus"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "era",
+          "title": "Era",
+          "mode": "free_text",
+          "solutionLabel": "Giunone",
+          "acceptedAnswers": [
+            "giunone",
+            "juno"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-02.svg",
+              "alt": "Immagine di Era"
+            }
+          ]
+        },
+        {
+          "id": "atena",
+          "title": "Atena",
+          "mode": "free_text",
+          "solutionLabel": "Minerva",
+          "acceptedAnswers": [
+            "minerva"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-03.svg",
+              "alt": "Immagine di Atena"
+            }
+          ]
+        },
+        {
+          "id": "apollo",
+          "title": "Apollo",
+          "mode": "free_text",
+          "solutionLabel": "Apollo",
+          "acceptedAnswers": [
+            "apollo",
+            "apolline"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-04.svg",
+              "alt": "Immagine di Apollo"
+            }
+          ]
+        },
+        {
+          "id": "artemide",
+          "title": "Artemide",
+          "mode": "free_text",
+          "solutionLabel": "Diana",
+          "acceptedAnswers": [
+            "diana"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-05.svg",
+              "alt": "Immagine di Artemide"
+            }
+          ]
+        },
+        {
+          "id": "afrodite",
+          "title": "Afrodite",
+          "mode": "free_text",
+          "solutionLabel": "Venere",
+          "acceptedAnswers": [
+            "venere"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/divinita-06.svg",
+              "alt": "Immagine di Afrodite"
+            }
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Compila tutte le schede e conferma quando sei pronta. Servono quattro risposte corrette su sei."
     },
     {
-      "id": "am-pezzo-mito-provvisorio",
+      "id": "am-pezzo-mito",
       "zoneId": "gli-dei",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Il pezzo mancante del mito — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-pezzo-mito",
+      "difficulty": "medium",
+      "title": "Il pezzo mancante del mito",
+      "prompt": "Completa la sequenza di eventi.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "perseo",
+          "mode": "multiple_choice",
+          "prompt": "Perseo deve affrontare Medusa. … Poi riesce ad avvicinarsi senza guardarla direttamente.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Usa il riflesso dello scudo"
+            },
+            {
+              "id": "1",
+              "text": "Chiede ad Ade una barca"
+            },
+            {
+              "id": "2",
+              "text": "Chiude gli occhi per sempre"
+            },
+            {
+              "id": "3",
+              "text": "Si trasforma in aquila"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Perseo deve affrontare Medusa. Usa il riflesso dello scudo Poi riesce ad avvicinarsi senza guardarla direttamente."
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "teseo",
+          "mode": "multiple_choice",
+          "prompt": "Teseo entra nel labirinto. … Dopo aver sconfitto il Minotauro, ritrova la via d’uscita.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Segue il filo ricevuto da Arianna"
+            },
+            {
+              "id": "1",
+              "text": "Spezza il tridente di Poseidone"
+            },
+            {
+              "id": "2",
+              "text": "Costruisce ali di cera"
+            },
+            {
+              "id": "3",
+              "text": "Beve dal fiume Lete"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Teseo entra nel labirinto. Segue il filo ricevuto da Arianna Dopo aver sconfitto il Minotauro, ritrova la via d’uscita."
+        },
+        {
+          "id": "icarus",
+          "mode": "multiple_choice",
+          "prompt": "Dedalo fabbrica ali per sé e per Icaro. … Icaro precipita in mare.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Icaro vola troppo vicino al sole"
+            },
+            {
+              "id": "1",
+              "text": "Icaro trova il vello d’oro"
+            },
+            {
+              "id": "2",
+              "text": "Dedalo sconfigge la Sfinge"
+            },
+            {
+              "id": "3",
+              "text": "Icaro apre un vaso"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Dedalo fabbrica ali per sé e per Icaro. Icaro vola troppo vicino al sole Icaro precipita in mare."
+        },
+        {
+          "id": "orpheus",
+          "mode": "multiple_choice",
+          "prompt": "Orfeo convince Ade a lasciar partire Euridice. … Euridice torna nel regno dei morti.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Orfeo si volta prima di uscire"
+            },
+            {
+              "id": "1",
+              "text": "Orfeo combatte il Minotauro"
+            },
+            {
+              "id": "2",
+              "text": "Euridice trova il filo"
+            },
+            {
+              "id": "3",
+              "text": "Ade restituisce il fuoco"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Orfeo convince Ade a lasciar partire Euridice. Orfeo si volta prima di uscire Euridice torna nel regno dei morti."
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Completa la sequenza di eventi."
     },
     {
-      "id": "am-indovina-mito-provvisorio",
+      "id": "am-indovina-mito",
       "zoneId": "le-storie",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Indovina il mito — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "progressive_clue_rounds",
+      "quizSubType": "mito_indizi",
+      "difficulty": "medium",
+      "title": "Indovina il mito",
+      "prompt": "Indovina il mito: puoi rispondere subito o scoprire fino a tre indizi.",
+      "minimumCorrectRounds": 3,
+      "initialVisibleClues": 1,
+      "scoring": {
+        "maxPointsPerRound": 1,
+        "revealPenalty": 0,
+        "minPointsPerRound": 1,
+        "passingScore": 3
+      },
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "teseo",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Teseo e il Minotauro",
+          "clues": [
+            "Un giovane entra in un edificio da cui è difficile uscire.",
+            "Una principessa gli offre un filo.",
+            "Nel labirinto vive il Minotauro."
+          ],
+          "acceptedAnswers": [
+            "teseo e il minotauro",
+            "teseo",
+            "il minotauro",
+            "minotauro"
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "icarus",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Il volo di Icaro",
+          "clues": [
+            "Un padre prepara una via di fuga.",
+            "La cera tiene insieme delle ali.",
+            "Un giovane vola troppo vicino al sole."
+          ],
+          "acceptedAnswers": [
+            "il volo di icaro",
+            "volo di icaro",
+            "icaro"
+          ]
+        },
+        {
+          "id": "persefone",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Il mito di Persefone",
+          "clues": [
+            "Una giovane trascorre parte dell’anno lontano dalla madre.",
+            "Nel regno dei morti mangia semi di melagrana.",
+            "Il suo ritorno è legato alla primavera."
+          ],
+          "acceptedAnswers": [
+            "persefone",
+            "mito di persefone",
+            "il mito di persefone"
+          ]
+        },
+        {
+          "id": "orpheus",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Orfeo ed Euridice",
+          "clues": [
+            "Un musicista scende nel regno dei morti.",
+            "Gli viene concesso di riportare indietro la persona amata.",
+            "Si volta troppo presto verso Euridice."
+          ],
+          "acceptedAnswers": [
+            "orfeo ed euridice",
+            "orfeo e euridice",
+            "orfeo",
+            "euridice"
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Puoi rispondere con uno, due o tre indizi: ogni risposta corretta vale un punto."
     },
     {
-      "id": "am-miti-dipinti-provvisorio",
+      "id": "am-miti-dipinti",
       "zoneId": "le-storie",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Miti nei dipinti — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-miti-dipinti",
+      "difficulty": "medium",
+      "title": "Miti nei dipinti",
+      "prompt": "Riconosci la figura oppure il mito rappresentato.",
+      "minimumCorrectRounds": 2,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "icarus",
+          "mode": "free_text",
+          "prompt": "Quale figura mitologica o quale mito riconosci?",
+          "acceptedAnswers": [
+            "icaro",
+            "il volo di icaro",
+            "volo di icaro"
+          ],
+          "solutionLabel": "Icaro — Il volo di Icaro",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/scena-icarus.svg",
+              "alt": "Scena mitologica illustrata"
+            }
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "teseo",
+          "mode": "free_text",
+          "prompt": "Quale figura mitologica o quale mito riconosci?",
+          "acceptedAnswers": [
+            "teseo",
+            "minotauro",
+            "teseo e il minotauro",
+            "il minotauro"
+          ],
+          "solutionLabel": "Teseo — Teseo e il Minotauro",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/scena-teseo.svg",
+              "alt": "Scena mitologica illustrata"
+            }
+          ]
+        },
+        {
+          "id": "persefone",
+          "mode": "free_text",
+          "prompt": "Quale figura mitologica o quale mito riconosci?",
+          "acceptedAnswers": [
+            "persefone",
+            "mito di persefone",
+            "il mito di persefone"
+          ],
+          "solutionLabel": "Persefone — Il mito di Persefone",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/scena-persefone.svg",
+              "alt": "Scena mitologica illustrata"
+            }
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Riconosci la figura oppure il mito rappresentato."
     },
     {
-      "id": "am-emoji-provvisorio",
+      "id": "am-emoji",
       "zoneId": "gli-enigmi",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Arte e miti in emoji — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
+      "type": "multi_round_quiz",
+      "quizSubType": "am-emoji",
+      "difficulty": "medium",
+      "title": "Arte e miti in emoji",
+      "prompt": "Leggi tutte le emoji e scrivi la soluzione richiesta.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
         {
-          "id": "continua",
-          "text": "Continua l’allestimento"
+          "id": "notte",
+          "mode": "free_text",
+          "prompt": "Indovina l’opera: 🌃 ⭐ 🌀",
+          "solutionLabel": "La notte stellata",
+          "acceptedAnswers": [
+            "la notte stellata",
+            "notte stellata"
+          ]
         },
         {
-          "id": "altra",
-          "text": "Altra risposta"
+          "id": "urlo",
+          "mode": "free_text",
+          "prompt": "Indovina l’opera: 😱 🌉 🌅",
+          "solutionLabel": "L’urlo",
+          "acceptedAnswers": [
+            "l urlo",
+            "urlo",
+            "il grido"
+          ]
+        },
+        {
+          "id": "icarus",
+          "mode": "free_text",
+          "prompt": "Indovina il mito: 🪶 ☀️ 🌊",
+          "solutionLabel": "Il volo di Icaro",
+          "acceptedAnswers": [
+            "icaro",
+            "il volo di icaro",
+            "volo di icaro"
+          ]
+        },
+        {
+          "id": "persefone",
+          "mode": "free_text",
+          "prompt": "Indovina il mito: 👧 🍎 🌸 💀",
+          "solutionLabel": "Persefone",
+          "acceptedAnswers": [
+            "persefone",
+            "il mito di persefone",
+            "mito di persefone"
+          ]
         }
       ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "subgameIntroText": "Leggi tutte le emoji e scrivi la soluzione richiesta."
     },
     {
-      "id": "am-cultura-provvisorio",
-      "zoneId": "gli-enigmi",
-      "type": "multiple_choice",
-      "difficulty": "easy",
-      "title": "Cultura generale — provvisorio",
-      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
-      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
-      "choices": [
-        {
-          "id": "continua",
-          "text": "Continua l’allestimento"
-        },
-        {
-          "id": "altra",
-          "text": "Altra risposta"
-        }
-      ],
-      "correctChoiceId": "continua",
-      "explanation": "Prova segnaposto completata.",
+      "difficulty": "medium",
       "creditReward": 0,
       "contentStatus": "ready",
-      "contentVersion": 1
+      "contentVersion": 2,
+      "id": "am-cultura",
+      "zoneId": "gli-enigmi",
+      "type": "multi_round_quiz",
+      "quizSubType": "general_culture",
+      "visualMode": "general",
+      "title": "Cultura generale",
+      "prompt": "Otto domande fra arte e mitologia.",
+      "minimumCorrectRounds": 6,
+      "rounds": [
+        {
+          "id": "immagine-1",
+          "mode": "multiple_choice",
+          "prompt": "Quale delle quattro opere è di un altro autore?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Notte stellata",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-01.svg"
+            },
+            {
+              "id": "1",
+              "text": "Girasoli",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-02.svg"
+            },
+            {
+              "id": "2",
+              "text": "Camera ad Arles",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-03.svg"
+            },
+            {
+              "id": "3",
+              "text": "Gioconda",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-04.svg"
+            }
+          ],
+          "correctChoiceId": "3"
+        },
+        {
+          "id": "immagine-5",
+          "mode": "multiple_choice",
+          "prompt": "Quale di queste opere assurde è inventata?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Fontana",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-05.svg"
+            },
+            {
+              "id": "1",
+              "text": "Comedian",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-06.svg"
+            },
+            {
+              "id": "2",
+              "text": "My Bed",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-07.svg"
+            },
+            {
+              "id": "3",
+              "text": "Il pesce che legge il giornale",
+              "imageSrc": "/arte-mito/prototipo/cultura-opzione-08.svg"
+            }
+          ],
+          "correctChoiceId": "3"
+        },
+        {
+          "id": "autore",
+          "mode": "free_text",
+          "prompt": "Chi è l’autrice di questa opera provvisoria?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-01.svg",
+              "alt": "Illustrazione provvisoria di un’opera"
+            }
+          ],
+          "solutionLabel": "Arianna Verdi",
+          "acceptedAnswers": [
+            "arianna verdi",
+            "verdi"
+          ]
+        },
+        {
+          "id": "titolo",
+          "mode": "free_text",
+          "prompt": "Qual è il titolo di questa opera provvisoria?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/cultura-opera-senza-titolo.svg",
+              "alt": "Illustrazione provvisoria di un’opera"
+            }
+          ],
+          "solutionLabel": "Viaggio sul mare",
+          "acceptedAnswers": [
+            "Viaggio sul mare",
+            "il viaggio sul mare"
+          ]
+        },
+        {
+          "id": "persefone",
+          "mode": "multiple_choice",
+          "prompt": "Il mito di Persefone e Demetra cerca di spiegare quale fenomeno?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "L’alternanza delle stagioni"
+            },
+            {
+              "id": "1",
+              "text": "Le maree"
+            },
+            {
+              "id": "2",
+              "text": "I terremoti"
+            },
+            {
+              "id": "3",
+              "text": "Le fasi lunari"
+            }
+          ],
+          "correctChoiceId": "0"
+        },
+        {
+          "id": "prometeo",
+          "mode": "multiple_choice",
+          "prompt": "Il mito di Prometeo cerca di spiegare quale origine?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Il fuoco presso gli esseri umani"
+            },
+            {
+              "id": "1",
+              "text": "La nascita della luna"
+            },
+            {
+              "id": "2",
+              "text": "Le maree"
+            },
+            {
+              "id": "3",
+              "text": "L’origine del vino"
+            }
+          ],
+          "correctChoiceId": "0"
+        },
+        {
+          "id": "arte",
+          "mode": "free_text",
+          "prompt": "Come si chiama la tecnica di dipingere su intonaco fresco?",
+          "solutionLabel": "Affresco",
+          "acceptedAnswers": [
+            "affresco",
+            "l affresco"
+          ]
+        },
+        {
+          "id": "mitologia",
+          "mode": "multiple_choice",
+          "prompt": "Chi è il messaggero degli dèi nella mitologia greca?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Ermes"
+            },
+            {
+              "id": "1",
+              "text": "Ares"
+            },
+            {
+              "id": "2",
+              "text": "Ade"
+            },
+            {
+              "id": "3",
+              "text": "Efesto"
+            }
+          ],
+          "correctChoiceId": "0"
+        }
+      ],
+      "subgameIntroText": "Otto domande: conferma ciascuna risposta. Per superare la prova ne servono sei corrette."
     }
   ],
   "finalGift": ""

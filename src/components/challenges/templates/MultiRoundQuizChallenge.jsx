@@ -9,7 +9,7 @@ export default function MultiRoundQuizChallenge(props) {
   const completedCount = challenge.rounds.filter((round) => answerFor(round).trim()).length
   function renderAnswer(round, index) {
     return <label className="round-answer-label block">
-      {challenge.quizSubType === 'photo_filters' ? 'Effetto' : challenge.quizSubType === 'iconic_outfits' ? 'Personaggio' : 'Prodotto'} {index + 1}
+      {challenge.quizSubType === 'greek_roman' ? `${round.title}: nome romano` : `${challenge.quizSubType === 'photo_filters' ? 'Effetto' : challenge.quizSubType === 'iconic_outfits' ? 'Personaggio' : 'Prodotto'} ${index + 1}`}
       <input className="round-text-input mt-2"
         autoComplete="off" value={answerFor(round)} disabled={disabled}
         onChange={(event) => onDraftAnswerChange({ multiRoundAnswers: { ...answers, [round.id]: event.target.value } })} />
