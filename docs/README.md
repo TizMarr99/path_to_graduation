@@ -6,6 +6,7 @@ Riferimento: **24 ottobre 2026**, codice del workspace incluse modifiche non com
 
 | Esigenza | Documento |
 | --- | --- |
+| Preparare i giochi Arte e Mitologia | [Passaggio di consegne e media provvisori](PASSAGGIO_ARTE_MITO.md) |
 | Comprendere moduli, route, stato e scoring | [Architettura](ARCHITETTURA.md) |
 | Sapere cosa è pronto e cosa manca | [Stato e backlog](STATO_PROGETTO.md) |
 | Gestire reset, accessi, crediti e ripristini admin | [Pannello amministrativo e registro economico](GESTIONE_ADMIN.md) |

@@ -1,5 +1,11 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte e Mitologia — prototipo, 30 novembre 2026
+
+**Implementato localmente:** catalogo e porta `arte-mito-letteratura`, accesso gratuito provvisorio dopo una conclusione di cura-corpo, cinque zone e dodici prove a scelta guidata, soglia 8/12 e ricompensa narrativa provvisoria. Le prove usano il normale stato di sessione e i limiti giornalieri. I giochi definitivi non sono implementati. Media schematici locali e indicazioni per la sostituzione in [passaggio di consegne](PASSAGGIO_ARTE_MITO.md). I risultati provvisori non devono essere interpretati come risultati dei giochi definitivi: servirà una migrazione del riepilogo di stanza e delle sessioni.
+
+**Verificato localmente:** build e lint; suite Node; Chromium a 390×844 con RPC e profilo simulati, sblocco, dodici risposte attraverso cinque zone, ricaricamento dopo tre risultati e ripresa tramite mappa, conclusione e salvataggio simulato. Limiti giornalieri aumentati solo nel profilo sintetico. Nessuna prova del backend reale o invio email.
+
 ## Manutenzione del gioco personale — 30 novembre 2026
 
 Le stanze sbloccate mantengono l’accesso quando finiscono tentativi o vite. La mappa indica il limite e lascia consultare i giochi risolti nella sessione. L’introduzione della sala resta al primo ingresso. Anche il messaggio dell’aiutante compare al primo ingresso nel relativo gruppo. Dopo «Inizia la prova» il gioco registra la visita e apre direttamente la prova ai rientri successivi. Nei salvataggi precedenti il gruppo in corso e quelli con risultati sono considerati già visitati. Il risultato offre **Chiudi** per rivedere le risposte in sola lettura e **Continua** per avanzare. Nei salvataggi precedenti si mostrano le scelte disponibili.
@@ -146,7 +152,7 @@ Queste funzioni richiedono comunque verifica interattiva e servizi configurati. 
 | --- | --- | --- |
 | Alta | Schema base Supabase, RPC principali, grant e policy non versionati integralmente | Un database di test vuoto può essere inizializzato e supporta login, salvataggio, admin e archivi |
 | Alta | `.env.example` non elencava la service role richiesta dagli handler e conteneva un valore dall'aspetto di chiave Resend | Esempio con soli placeholder e tutte le variabili; sistemato nella documentazione/configurazione di questo intervento. Se quel valore era una credenziale reale, resta da revocarlo presso il provider |
-| Media | Sale `arte-mito-letteratura` e `crittografia-logica` presenti come slot dell'hub, senza JSON caricati | Contenuti, sfide, asset, sblocco e verifica di navigazione aggiunti |
+| Media | `crittografia-logica` resta uno slot; `arte-mito-letteratura` dispone soltanto del prototipo descritto sopra | Completare giochi definitivi, contenuti e migrazione |
 | Media | Corridoio/finale previsto nel design senza route dedicata attuale | Definire e implementare finale, utilizzo artefatti ed esito complessivo |
 | Media | Nessun endpoint email specifico per cura-corpo | Decidere se serve e, in caso positivo, implementare premio, trigger, template e tracking |
 | Media | Nessuno script test o suite di test di gioco identificata | Copertura mirata per scoring, serializzazione/ripresa e transizioni critiche |

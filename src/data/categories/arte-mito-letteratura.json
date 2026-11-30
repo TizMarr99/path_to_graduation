@@ -1,0 +1,626 @@
+{
+  "id": "arte-mito-letteratura",
+  "kind": "room",
+  "title": "Sala dell’Arte e della Mitologia — prototipo",
+  "ghost": "La Custode della Galleria",
+  "description": "Una galleria provvisoria tra immagini e miti.",
+  "introHeadline": "Una galleria ancora in allestimento",
+  "introLead": "Dodici prove segnaposto attraversano cinque zone. I giochi definitivi arriveranno in seguito.",
+  "backgroundImage": "/arte-mito/prototipo/mappa.svg",
+  "ambientAudioSrc": "",
+  "mapImage": "/arte-mito/prototipo/mappa.svg",
+  "wrongAnswerImageSrcs": [],
+  "fear": null,
+  "rewardArtifact": {
+    "type": "hint",
+    "label": "Frammento della Galleria (provvisorio)",
+    "description": "Ricompensa narrativa provvisoria."
+  },
+  "mapHotspots": [
+    {
+      "id": "lo-sguardo",
+      "label": "Lo sguardo",
+      "description": "Zona provvisoria",
+      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "icon": "sparkle",
+      "x": 5,
+      "y": 35,
+      "width": 17,
+      "height": 35
+    },
+    {
+      "id": "la-galleria",
+      "label": "La galleria",
+      "description": "Zona provvisoria",
+      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "icon": "sparkle",
+      "x": 24,
+      "y": 35,
+      "width": 17,
+      "height": 35
+    },
+    {
+      "id": "gli-dei",
+      "label": "Gli dèi",
+      "description": "Zona provvisoria",
+      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "icon": "sparkle",
+      "x": 43,
+      "y": 35,
+      "width": 17,
+      "height": 35
+    },
+    {
+      "id": "le-storie",
+      "label": "Le storie",
+      "description": "Zona provvisoria",
+      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "icon": "sparkle",
+      "x": 62,
+      "y": 35,
+      "width": 17,
+      "height": 35
+    },
+    {
+      "id": "gli-enigmi",
+      "label": "Gli enigmi",
+      "description": "Zona provvisoria",
+      "introPrompt": "Prove segnaposto in attesa dei giochi definitivi.",
+      "icon": "sparkle",
+      "x": 81,
+      "y": 35,
+      "width": 17,
+      "height": 35
+    }
+  ],
+  "weightedScoring": {
+    "passingThreshold": 0.6666666666666666,
+    "groupPassingThreshold": 1,
+    "scoreGroups": [
+      {
+        "id": "am-dupe",
+        "label": "Dupe o originale",
+        "weight": 1,
+        "challengeIds": [
+          "am-dupe-provvisorio"
+        ]
+      },
+      {
+        "id": "am-ritaglio",
+        "label": "Dal ritaglio all’opera",
+        "weight": 1,
+        "challengeIds": [
+          "am-ritaglio-provvisorio"
+        ]
+      },
+      {
+        "id": "am-dettaglio",
+        "label": "Cosa manca nel quadro?",
+        "weight": 1,
+        "challengeIds": [
+          "am-dettaglio-provvisorio"
+        ]
+      },
+      {
+        "id": "am-musei",
+        "label": "Opera e museo",
+        "weight": 1,
+        "challengeIds": [
+          "am-musei-provvisorio"
+        ]
+      },
+      {
+        "id": "am-timeline",
+        "label": "Timeline delle opere",
+        "weight": 1,
+        "challengeIds": [
+          "am-timeline-provvisorio"
+        ]
+      },
+      {
+        "id": "am-artisti",
+        "label": "Artisti e movimenti",
+        "weight": 1,
+        "challengeIds": [
+          "am-artisti-provvisorio"
+        ]
+      },
+      {
+        "id": "am-divinita",
+        "label": "Nomi greci e romani",
+        "weight": 1,
+        "challengeIds": [
+          "am-divinita-provvisorio"
+        ]
+      },
+      {
+        "id": "am-pezzo-mito",
+        "label": "Il pezzo mancante del mito",
+        "weight": 1,
+        "challengeIds": [
+          "am-pezzo-mito-provvisorio"
+        ]
+      },
+      {
+        "id": "am-indovina-mito",
+        "label": "Indovina il mito",
+        "weight": 1,
+        "challengeIds": [
+          "am-indovina-mito-provvisorio"
+        ]
+      },
+      {
+        "id": "am-miti-dipinti",
+        "label": "Miti nei dipinti",
+        "weight": 1,
+        "challengeIds": [
+          "am-miti-dipinti-provvisorio"
+        ]
+      },
+      {
+        "id": "am-emoji",
+        "label": "Arte e miti in emoji",
+        "weight": 1,
+        "challengeIds": [
+          "am-emoji-provvisorio"
+        ]
+      },
+      {
+        "id": "am-cultura",
+        "label": "Cultura generale",
+        "weight": 1,
+        "challengeIds": [
+          "am-cultura-provvisorio"
+        ]
+      }
+    ]
+  },
+  "subPrizes": [],
+  "unlockCost": 0,
+  "buyAccessCost": 0,
+  "characters": {
+    "guardian": {
+      "id": "andrea-sachs",
+      "name": "Andrea Sachs",
+      "role": "La Curatrice",
+      "imageSrc": "/images/andrea_sachs.png",
+      "fallbackImageSrc": "/images/andrea_sachs.png",
+      "tone": "gold"
+    },
+    "inquisitor": {
+      "id": "amanda-priestly",
+      "name": "Miranda Priestly",
+      "role": "La Critica",
+      "imageSrc": "/images/amanda-priestly.png",
+      "fallbackImageSrc": "/images/amanda-priestly.png",
+      "tone": "silver"
+    }
+  },
+  "introNarrative": {
+    "guardian": {
+      "name": "Andrea Sachs",
+      "message": "Benvenuta nella galleria in allestimento. Le dodici prove sono provvisorie: ogni risposta indicata apre la tappa successiva."
+    },
+    "inquisitor": {
+      "name": "Miranda Priestly",
+      "message": "Un prototipo, dunque. Attraversalo pure: i veri enigmi arriveranno in seguito."
+    }
+  },
+  "characterComments": {
+    "onCorrect": [
+      {
+        "speaker": "guardian",
+        "text": "Sì! Goditela un secondo. Io sto già facendo finta di non vedere la sua faccia."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Visto? Quella risposta la sapevi tu. Il suo sopracciglio può farsene una ragione."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Questa me la segno. Nei giorni storti fa comodo ricordarsi di essere capaci."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Brava. E puoi dirlo anche ad alta voce: qui dentro i complimenti scarseggiano, mica le ragioni per farteli."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Ti passerei un cinque sotto la scrivania. Facciamo sopra: ci ha già viste."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Eccola, la soddisfazione di saper rispondere mentre qualcuno spera che tu sbagli. Tienitela stretta."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Hai portato a casa la prova. Ora sciogli le spalle: non dobbiamo posare per la foto del tesserino."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Ci siamo. Se Miranda tace, non aspettare l'applauso: è il momento di sorridere e andare avanti."
+      }
+    ],
+    "onWrong": [
+      {
+        "speaker": "inquisitor",
+        "text": "No. Ma apprezzo la disinvoltura con cui hai consegnato questa risposta. Io avrei chiesto una busta anonima."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Interessante. Avevi a disposizione gli occhi e hai deciso di fare senza."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Questa risposta non passa la selezione. Nemmeno per lo stage non retribuito."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "La sicurezza era impeccabile. Peccato fosse l'unica cosa giusta."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Vorrei chiederti come ci sei arrivata, ma temo che la spiegazione richieda una sedia."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Ho bocciato copertine per molto meno. E almeno quelle erano a fuoco."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Hai scelto. È il solo merito che riesco ad attribuire a questa risposta."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Se volevi stupirmi, ci sei riuscita. Dovrò essere più precisa quando esprimo un desiderio."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Andrea, ricordami di togliere «occhio per i dettagli» dal suo curriculum."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Ti lascio leggere la soluzione. In silenzio, possibilmente: questa risposta ha già detto abbastanza."
+      }
+    ],
+    "onHintUsed": [
+      {
+        "speaker": "guardian",
+        "text": "Tieni, un appiglio. Parti da quello che ti permette di escludere: spesso è più facile togliere una risposta che trovarla subito."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Chiedere una mano va benissimo. Ho imparato più facendo domande che fingendo di sapere tutto al primo giorno."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Leggiamolo con calma. Qual è la cosa che questo indizio ti fa notare e prima ti era sfuggita? Parti da lì."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Ci sono. Se hai due idee in testa, cerca cosa le distingue. Somigliarsi è facile; tradirsi su un particolare, ancora di più."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Non cercare una risposta solo perché suona elegante. Quella giusta deve spiegare l'indizio. Anche vestita in jeans."
+      }
+    ],
+    "onHesitation": [
+      {
+        "speaker": "inquisitor",
+        "text": "Stai aspettando l'ispirazione? Avvisami se arriva. Le farò firmare il ritardo."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Prenditi pure il tuo tempo. La prossima collezione è soltanto fra sei mesi."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Il dubbio ti dona. Peccato che qui chiediamo una risposta."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Devo chiamare qualcuno o questa immobilità fa parte del tuo processo creativo?"
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Andrea, il caffè. A quanto pare avremo il tempo di berlo."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Fissare una domanda non la mette in soggezione. Ho già provato. Funziona soltanto con le persone."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "id": "am-dupe-provvisorio",
+      "zoneId": "lo-sguardo",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Dupe o originale — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-ritaglio-provvisorio",
+      "zoneId": "lo-sguardo",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Dal ritaglio all’opera — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-dettaglio-provvisorio",
+      "zoneId": "lo-sguardo",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Cosa manca nel quadro? — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-musei-provvisorio",
+      "zoneId": "la-galleria",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Opera e museo — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-timeline-provvisorio",
+      "zoneId": "la-galleria",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Timeline delle opere — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-artisti-provvisorio",
+      "zoneId": "la-galleria",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Artisti e movimenti — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-divinita-provvisorio",
+      "zoneId": "gli-dei",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Nomi greci e romani — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-pezzo-mito-provvisorio",
+      "zoneId": "gli-dei",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Il pezzo mancante del mito — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-indovina-mito-provvisorio",
+      "zoneId": "le-storie",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Indovina il mito — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-miti-dipinti-provvisorio",
+      "zoneId": "le-storie",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Miti nei dipinti — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-emoji-provvisorio",
+      "zoneId": "gli-enigmi",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Arte e miti in emoji — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    },
+    {
+      "id": "am-cultura-provvisorio",
+      "zoneId": "gli-enigmi",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "title": "Cultura generale — provvisorio",
+      "prompt": "Prova segnaposto: seleziona «Continua l’allestimento» per attraversare questa tappa. Il gioco definitivo non è ancora disponibile.",
+      "subgameIntroText": "Questa è una prova provvisoria, non il gioco definitivo. Seleziona la risposta indicata per proseguire.",
+      "choices": [
+        {
+          "id": "continua",
+          "text": "Continua l’allestimento"
+        },
+        {
+          "id": "altra",
+          "text": "Altra risposta"
+        }
+      ],
+      "correctChoiceId": "continua",
+      "explanation": "Prova segnaposto completata.",
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 1
+    }
+  ],
+  "finalGift": ""
+}

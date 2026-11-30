@@ -949,6 +949,16 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
 
   // Show special victory modal when passing threshold reached
   if (shouldShowRoomVictoryModal && !reviewingRoomEnd) {
+    if (category.id === 'arte-mito-letteratura') {
+      return (
+        <section className="mx-auto my-8 max-w-2xl space-y-5 rounded-3xl border border-amber-300/40 bg-slate-950 p-8 text-white">
+          <p className="text-sm uppercase tracking-widest text-amber-200">Allestimento provvisorio</p>
+          <h2 className="text-3xl font-semibold">Percorso segnaposto completato</h2>
+          <p>Hai raggiunto la soglia provvisoria di 8 prove su 12. I giochi definitivi e il premio finale sono ancora da realizzare.</p>
+          <button className="rounded-full bg-amber-300 px-6 py-3 font-semibold text-slate-950" type="button" onClick={() => markVictoryModalSeen(category.id)}>Continua</button>
+        </section>
+      )
+    }
     if (category.id === 'serie-film' || category.id === 'cura-corpo') {
       return (
         <SeriesFilmVictoryModal

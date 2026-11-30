@@ -77,6 +77,7 @@ function RoomPlayLayout({
               ❤️ {livesRemaining}
             </span>
             <button
+              aria-label="Apri mappa della sala"
               className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 py-1.5 text-sm font-semibold text-cyan-50 transition hover:border-cyan-200/55 hover:bg-cyan-400/18 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={mapDisabled}
               onClick={onMapClick}
