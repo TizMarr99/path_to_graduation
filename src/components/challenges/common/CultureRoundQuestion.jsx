@@ -6,6 +6,7 @@ export default function CultureRoundQuestion({ challenge, round, choices, value,
   const hasImage = round.assets?.some((asset) => asset.kind === 'image')
   const colors = !open && choices.length > 0 && choices.every((choice) => choice.colorHex)
   const hasAnswer = Boolean(value.trim())
+  const artRoom = challenge.id === 'am-cultura'
   return <div className={`culture-question ${hasImage ? 'has-image' : ''}`}>
     {hasImage ? <section className="culture-evidence" aria-label="Foto da osservare">
       <p className="round-eyebrow">Osserva da vicino</p>
@@ -15,13 +16,13 @@ export default function CultureRoundQuestion({ challenge, round, choices, value,
       <p className="round-eyebrow">{open ? 'Riconosci e scrivi' : colors ? 'Scegli il campione' : 'Scegli una risposta'}</p>
       <h4>{round.prompt}</h4>
       {round.questionNote ? <p className="culture-instruction">{round.questionNote}</p> : null}
-      <p className="culture-instruction">{open ? 'Scrivi il nome che riconosci nella foto.' : 'Seleziona una sola opzione, poi conferma.'}</p>
+      <p className="culture-instruction">{open ? (artRoom ? 'Scrivi la tua risposta, poi conferma.' : 'Scrivi il nome che riconosci nella foto.') : 'Seleziona una sola opzione, poi conferma.'}</p>
       {open ? <label className="round-answer-label block">La tua risposta
         <input className="round-text-input mt-2" autoComplete="off" placeholder="Scrivi la tua risposta…" disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />
       </label> : <fieldset className={`culture-options ${colors ? 'has-colors' : ''}`} disabled={disabled}>
         <legend className="sr-only">{round.prompt}</legend>
         {choices.map((choice, i) => <label key={choice.id} className={`culture-option ${value === choice.id ? 'is-selected' : ''}`}>
-          {choice.imageSrc ? <img src={choice.imageSrc} alt={choice.text} className="h-28 w-full rounded object-contain" /> : null}
+          {choice.imageSrc ? <img src={choice.imageSrc} alt={artRoom ? "" : choice.text} className="h-28 w-full rounded object-contain" /> : null}
           {colors ? <span className="culture-color" aria-hidden="true" style={{ backgroundColor: choice.colorHex }} /> : null}
           <span className="culture-choice-text"><input type="radio" name={`${challenge.id}-${round.id}`} value={choice.id} checked={value === choice.id} onChange={() => onChange(choice.id)} />
             <span>{colors ? `Campione ${String.fromCharCode(65 + i)}` : choice.text}</span></span>

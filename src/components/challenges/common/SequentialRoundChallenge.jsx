@@ -34,6 +34,15 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const value = locked ? locked.answer : answers[round.id] ?? (palette ? [] : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
   const result = locked ? evaluateVisualRound(challenge, round, locked.answer, locked.visibleCount) : null
+  const artRoom = challenge.id.startsWith('am-')
+  const completePassage = challenge.quizSubType === 'am-completa-testo' && round.prompt.includes('____')
+  const [beforeBlank, afterBlank] = completePassage ? round.prompt.split('____') : []
+  const finalScore = artRoom && locked && index === rounds.length - 1
+    ? rounds.filter((entry) => {
+        const confirmed = draftAnswer.lockedRounds[entry.id]
+        return confirmed && evaluateVisualRound(challenge, entry, confirmed.answer, confirmed.visibleCount).isCorrect
+      }).length
+    : null
   const choices = palette ? round.colors.map((color) => ({ id: color.id, colorHex: color.hex })) : round.choices ?? []
   const ids = draftAnswer.roundChoiceOrders?.[round.id] ?? choices.map((c) => c.id)
   const orderedChoices = ids.map((id) => choices.find((c) => c.id === id)).filter(Boolean)
@@ -57,7 +66,9 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     value={value} disabled={disabled} onChange={change} /> : (
     <div className="space-y-5">
       {!progressive && round.title ? <h4 className="text-lg font-semibold text-white">{round.title}</h4> : null}
-      {!progressive ? <p className="text-lg text-white">{round.prompt || 'Quale brand riconosci?'}</p> : null}
+      {!progressive ? <p className="whitespace-pre-line text-lg text-white">
+        {completePassage ? <>{beforeBlank}<span aria-label="parole mancanti">____</span>{afterBlank}</> : round.prompt || 'Quale brand riconosci?'}
+      </p> : null}
       {round.questionNote ? <p className="text-sm text-slate-300">{round.questionNote}</p> : null}
       {!dupe ? <ChallengeAssetGallery key={`${round.id}-answer`} assets={round.displaySeconds ? round.answerAssets : round.assets} /> : null}
       {progressive ? <ProgressiveClueBoard challenge={challenge} round={round} visible={visible} value={value} disabled={disabled}
@@ -100,7 +111,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
       message: `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
-    }} showMetrics={false} disabled={disabled}
+    }} showMetrics={false} focusSolution={artRoom} disabled={disabled}
       characterComment={roundFeedback?.characterComment}
       spiderImageSrc={roundFeedback?.spiderImageSrc}
       flyingInsectImageSrcs={roundFeedback?.flyingInsectImageSrcs}
@@ -111,6 +122,12 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
         if (index < rounds.length - 1) onDraftAnswerChange({ roundCursor: index + 1 })
         else onSubmit(event, { continueToNext: true })
       }}>
+      {completePassage ? <blockquote className="mt-4 whitespace-pre-line text-slate-100">
+        {beforeBlank}<mark className="rounded bg-amber-200 px-1 text-slate-950">{result.solution}</mark>{afterBlank}
+      </blockquote> : null}
+      {finalScore !== null ? <p className="mt-4 font-semibold text-slate-100">
+        {finalScore >= challenge.minimumCorrectRounds ? 'Prova superata' : 'Prova non superata'} · {finalScore}/{rounds.length} risposte corrette
+      </p> : null}
       <div className="mt-4"><ChallengeAssetGallery key={`${round.id}-solution`} assets={round.solutionAssets} /></div>
     </ResultModal> : round.displaySeconds ? <TimedObservation key={round.id} round={round} challengeState={challengeState}
       onChallengeStateChange={onChallengeStateChange} disabled={disabled}>{question}</TimedObservation> : question}

@@ -1,11 +1,11 @@
 {
   "id": "arte-mito-letteratura",
   "kind": "room",
-  "title": "Sala dell’Arte e della Mitologia — prototipo",
+  "title": "Sala dell’Arte, della Mitologia e della Letteratura — prototipo",
   "ghost": "La Custode della Galleria",
-  "description": "Una galleria provvisoria tra immagini e miti.",
+  "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Dodici giochi attraversano cinque zone. Domande e immagini sono provvisorie.",
+  "introLead": "Quindici giochi in sei zone. Domande, immagini e testi sono provvisori.",
   "backgroundImage": "/arte-mito/prototipo/mappa.svg",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/prototipo/mappa.svg",
@@ -23,10 +23,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 5,
-      "y": 35,
-      "width": 17,
-      "height": 35
+      "x": 9,
+      "y": 33,
+      "width": 26,
+      "height": 18
     },
     {
       "id": "la-galleria",
@@ -34,10 +34,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 24,
-      "y": 35,
-      "width": 17,
-      "height": 35
+      "x": 37,
+      "y": 33,
+      "width": 26,
+      "height": 18
     },
     {
       "id": "gli-dei",
@@ -45,10 +45,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 43,
-      "y": 35,
-      "width": 17,
-      "height": 35
+      "x": 65,
+      "y": 33,
+      "width": 26,
+      "height": 18
     },
     {
       "id": "le-storie",
@@ -56,10 +56,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 62,
-      "y": 35,
-      "width": 17,
-      "height": 35
+      "x": 9,
+      "y": 54,
+      "width": 26,
+      "height": 18
     },
     {
       "id": "gli-enigmi",
@@ -67,10 +67,21 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 81,
-      "y": 35,
-      "width": 17,
-      "height": 35
+      "x": 37,
+      "y": 54,
+      "width": 26,
+      "height": 18
+    },
+    {
+      "id": "la-biblioteca",
+      "label": "La biblioteca",
+      "description": "Dante, opere e autori, passi da completare",
+      "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
+      "icon": "sparkle",
+      "x": 65,
+      "y": 54,
+      "width": 26,
+      "height": 18
     }
   ],
   "weightedScoring": {
@@ -172,6 +183,30 @@
         "challengeIds": [
           "am-cultura"
         ]
+      },
+      {
+        "id": "am-dante",
+        "label": "Il taccuino di Dante",
+        "weight": 1,
+        "challengeIds": [
+          "am-dante"
+        ]
+      },
+      {
+        "id": "am-opere-autori",
+        "label": "Opere e autori",
+        "weight": 1,
+        "challengeIds": [
+          "am-opere-autori"
+        ]
+      },
+      {
+        "id": "am-completa-testo",
+        "label": "Completa il passo",
+        "weight": 1,
+        "challengeIds": [
+          "am-completa-testo"
+        ]
       }
     ]
   },
@@ -199,11 +234,11 @@
   "introNarrative": {
     "guardian": {
       "name": "Andrea Sachs",
-      "message": "Benvenuta nella galleria in allestimento. Le dodici prove sono provvisorie: ogni risposta indicata apre la tappa successiva."
+      "message": "Benvenuta nella galleria. Esplora sei zone e affronta quindici prove tra arte, mitologia e letteratura."
     },
     "inquisitor": {
       "name": "Miranda Priestly",
-      "message": "Un prototipo, dunque. Attraversalo pure: i veri enigmi arriveranno in seguito."
+      "message": "Per superare la sala servono dieci prove. Nella biblioteca ogni parola può essere un indizio."
     }
   },
   "characterComments": {
@@ -1610,8 +1645,8 @@
       "quizSubType": "general_culture",
       "visualMode": "general",
       "title": "Cultura generale",
-      "prompt": "Otto domande fra arte e mitologia.",
-      "minimumCorrectRounds": 6,
+      "prompt": "Dieci domande fra arte, mitologia e letteratura.",
+      "minimumCorrectRounds": 7,
       "rounds": [
         {
           "id": "immagine-1",
@@ -1784,9 +1819,372 @@
             }
           ],
           "correctChoiceId": "0"
+        },
+        {
+          "id": "letteratura-aperta",
+          "title": "Letteratura",
+          "prompt": "Come si chiama chi racconta la vicenda in un’opera narrativa?",
+          "mode": "free_text",
+          "questionNote": "",
+          "acceptedAnswers": [
+            "narratore",
+            "il narratore",
+            "narratrice",
+            "la narratrice"
+          ],
+          "solutionLabel": "narratore",
+          "explanation": ""
+        },
+        {
+          "id": "letteratura-chiusa",
+          "title": "Letteratura",
+          "prompt": "La storia è raccontata da chi dice «Io aprii la porta». In che persona racconta?",
+          "mode": "multiple_choice",
+          "questionNote": "",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Prima persona"
+            },
+            {
+              "id": "1",
+              "text": "Seconda persona"
+            },
+            {
+              "id": "2",
+              "text": "Terza persona"
+            },
+            {
+              "id": "3",
+              "text": "Forma impersonale"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Il pronome e il verbo sono alla prima persona."
         }
       ],
-      "subgameIntroText": "Otto domande: conferma ciascuna risposta. Per superare la prova ne servono sei corrette."
+      "subgameIntroText": "Dieci domande: conferma ciascuna risposta. Per superare la prova ne servono sette corrette."
+    },
+    {
+      "id": "am-dante",
+      "zoneId": "la-biblioteca",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante",
+      "difficulty": "medium",
+      "title": "Il taccuino di Dante",
+      "prompt": "Completa sei pagine di prova del taccuino. Per le domande Vero o falso usa la nota riportata nella pagina.",
+      "minimumCorrectRounds": 4,
+      "rounds": [
+        {
+          "id": "inferno-incontro",
+          "title": "Incontro nell’Inferno",
+          "prompt": "Chi custodisce il ponte nella scena di prova?",
+          "mode": "multiple_choice",
+          "questionNote": "Un viaggiatore con mappe arrotolate misura la distanza tra le due sponde.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Il Cartografo"
+            },
+            {
+              "id": "1",
+              "text": "La Tessitrice"
+            },
+            {
+              "id": "2",
+              "text": "Il Traghettatore"
+            },
+            {
+              "id": "3",
+              "text": "La Custode delle Ore"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Nel taccuino fittizio il Cartografo misura il ponte. Riferimento previsto nel gioco finale: personaggio, cantica e canto."
+        },
+        {
+          "id": "inferno-struttura",
+          "title": "Struttura dell’Inferno",
+          "prompt": "Nello schema di prova il secondo cerchio è diviso in due gironi.",
+          "mode": "multiple_choice",
+          "questionNote": "Schema fittizio: I cerchio → due gironi. II cerchio → un girone.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Vero"
+            },
+            {
+              "id": "1",
+              "text": "Falso"
+            }
+          ],
+          "correctChoiceId": "1",
+          "explanation": "Nello schema fittizio è il primo cerchio ad avere due gironi."
+        },
+        {
+          "id": "purgatorio-incontro",
+          "title": "Incontro nel Purgatorio",
+          "prompt": "Chi sta preparando la tela?",
+          "mode": "multiple_choice",
+          "questionNote": "Sulla terrazza una figura tende i fili di un piccolo telaio.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Il Cartografo"
+            },
+            {
+              "id": "1",
+              "text": "Il Custode delle Porte"
+            },
+            {
+              "id": "2",
+              "text": "La Tessitrice"
+            },
+            {
+              "id": "3",
+              "text": "La Cantastorie"
+            }
+          ],
+          "correctChoiceId": "2",
+          "explanation": "La Tessitrice prepara la tela nella scena di prova."
+        },
+        {
+          "id": "purgatorio-episodio",
+          "title": "Episodio nel Purgatorio",
+          "prompt": "Che cosa accade subito dopo il gesto della Tessitrice?",
+          "mode": "multiple_choice",
+          "questionNote": "La Tessitrice tira l’ultimo filo, legato al battaglio sopra la terrazza.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Suona una campana"
+            },
+            {
+              "id": "1",
+              "text": "Si apre una finestra"
+            },
+            {
+              "id": "2",
+              "text": "Cade una lanterna"
+            },
+            {
+              "id": "3",
+              "text": "Parte una barca"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Nella scena di prova il telaio è collegato alla campana."
+        },
+        {
+          "id": "paradiso-struttura",
+          "title": "Struttura del Paradiso",
+          "prompt": "Nello schema di prova il Cielo delle Vele precede il Cielo dei Fari.",
+          "mode": "multiple_choice",
+          "questionNote": "Schema fittizio: Cielo delle Vele → Cielo dei Fari → Cielo delle Campane.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Vero"
+            },
+            {
+              "id": "1",
+              "text": "Falso"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Il Cielo delle Vele è la prima tappa dello schema fittizio."
+        },
+        {
+          "id": "paradiso-episodio",
+          "title": "Episodio nel Paradiso",
+          "prompt": "Che cosa fa la Custode delle Ore quando arriva il viaggiatore?",
+          "mode": "multiple_choice",
+          "questionNote": "La Custode gli mostra una clessidra. La sabbia è tutta nella parte inferiore.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Riapre il ponte"
+            },
+            {
+              "id": "1",
+              "text": "Spegne il faro"
+            },
+            {
+              "id": "2",
+              "text": "Ricuce una vela"
+            },
+            {
+              "id": "3",
+              "text": "Capovolge la clessidra"
+            }
+          ],
+          "correctChoiceId": "3",
+          "explanation": "Nella scena di prova la Custode capovolge la clessidra per farla ripartire."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Completa sei pagine di prova del taccuino. Per le domande Vero o falso usa la nota riportata nella pagina."
+    },
+    {
+      "id": "am-opere-autori",
+      "zoneId": "la-biblioteca",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-opere-autori",
+      "difficulty": "medium",
+      "title": "Opere e autori",
+      "prompt": "Riconosci una poesia da un estratto oppure scrivi l’autore a partire dal titolo dell’opera.",
+      "minimumCorrectRounds": 4,
+      "rounds": [
+        {
+          "id": "estratto-1",
+          "title": "Estratto → titolo",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "questionNote": "«Nel giardino trasparente / ogni foglia riflette la luce.»",
+          "acceptedAnswers": [
+            "Il giardino di vetro",
+            "giardino di vetro"
+          ],
+          "solutionLabel": "Il giardino di vetro",
+          "explanation": "Poesia e attribuzione fittizie. Autrice: Clara Sarti."
+        },
+        {
+          "id": "autore-1",
+          "title": "Titolo → autore",
+          "prompt": "Chi ha scritto quest’opera?",
+          "mode": "free_text",
+          "questionNote": "Il giardino di vetro",
+          "acceptedAnswers": [
+            "Clara Sarti",
+            "Sarti"
+          ],
+          "solutionLabel": "Clara Sarti",
+          "explanation": "Poesia del catalogo fittizio."
+        },
+        {
+          "id": "estratto-2",
+          "title": "Estratto → titolo",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "questionNote": "«Una campana sottile / piegata da un foglio non suona.»",
+          "acceptedAnswers": [
+            "La campana di carta",
+            "campana di carta"
+          ],
+          "solutionLabel": "La campana di carta",
+          "explanation": "Poesia e attribuzione fittizie. Autore: Elio Conti."
+        },
+        {
+          "id": "autore-2",
+          "title": "Titolo → autore",
+          "prompt": "Chi ha scritto quest’opera?",
+          "mode": "free_text",
+          "questionNote": "La campana di carta",
+          "acceptedAnswers": [
+            "Elio Conti",
+            "Conti"
+          ],
+          "solutionLabel": "Elio Conti",
+          "explanation": "Poesia del catalogo fittizio."
+        },
+        {
+          "id": "estratto-3",
+          "title": "Estratto → titolo",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "questionNote": "«D’inverno il faro veglia / sopra una costa di neve.»",
+          "acceptedAnswers": [
+            "Il faro d’inverno",
+            "faro d’inverno"
+          ],
+          "solutionLabel": "Il faro d’inverno",
+          "explanation": "Poesia e attribuzione fittizie. Nora Valli ha scritto anche Il registro dei porti."
+        },
+        {
+          "id": "autore-3",
+          "title": "Titolo → autore",
+          "prompt": "Chi ha scritto quest’opera?",
+          "mode": "free_text",
+          "questionNote": "Il registro dei porti",
+          "acceptedAnswers": [
+            "Nora Valli",
+            "Valli"
+          ],
+          "solutionLabel": "Nora Valli",
+          "explanation": "Racconto del catalogo fittizio, attribuito alla stessa autrice del terzo estratto."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Riconosci una poesia da un estratto oppure scrivi l’autore a partire dal titolo dell’opera."
+    },
+    {
+      "id": "am-completa-testo",
+      "zoneId": "la-biblioteca",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-completa-testo",
+      "difficulty": "medium",
+      "title": "Completa il passo",
+      "prompt": "Scrivi le parole mancanti nei quattro passi fittizi.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "parola-1",
+          "title": "Una parola",
+          "prompt": "La ____ cadeva lenta dal cielo grigio.",
+          "mode": "free_text",
+          "questionNote": "Precipitazione in fiocchi.",
+          "acceptedAnswers": [
+            "neve"
+          ],
+          "solutionLabel": "neve",
+          "explanation": "Nora Valli, Il faro d’inverno (testo fittizio)."
+        },
+        {
+          "id": "parole-2",
+          "title": "Due parole",
+          "prompt": "Sul molo rimase ____ fino al mattino.",
+          "mode": "free_text",
+          "questionNote": "L’articolo e il nome della lampada portatile.",
+          "acceptedAnswers": [
+            "la lanterna"
+          ],
+          "solutionLabel": "la lanterna",
+          "explanation": "Nora Valli, Il registro dei porti (testo fittizio)."
+        },
+        {
+          "id": "parole-3",
+          "title": "Due parole",
+          "prompt": "Sul tavolo c’era un foglio ____ già piegato.",
+          "mode": "free_text",
+          "questionNote": "Completa con il materiale del foglio.",
+          "acceptedAnswers": [
+            "di carta"
+          ],
+          "solutionLabel": "di carta",
+          "explanation": "Elio Conti, La campana di carta (testo fittizio)."
+        },
+        {
+          "id": "frase-4",
+          "title": "Una breve frase",
+          "prompt": "Quando il custode abbassò la leva, ____.",
+          "mode": "free_text",
+          "questionNote": "Il passaggio mobile si chiude. Usa il passato remoto.",
+          "acceptedAnswers": [
+            "il ponte si chiuse",
+            "si chiuse il ponte"
+          ],
+          "solutionLabel": "il ponte si chiuse",
+          "explanation": "Pagina di prosa del catalogo fittizio."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Scrivi le parole mancanti nei quattro passi fittizi."
     }
   ],
   "finalGift": ""

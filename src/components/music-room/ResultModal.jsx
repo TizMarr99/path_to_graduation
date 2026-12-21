@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import SpiderErrorOverlay from './SpiderErrorOverlay.jsx'
 import FlyingInsectsErrorOverlay from './FlyingInsectsErrorOverlay.jsx'
@@ -13,6 +14,7 @@ function formatMetricValue(value) {
 function ResultModal({
   children,
   showMetrics = true,
+  focusSolution = false,
   continueLabel = 'Continua',
   isOpen,
   feedback,
@@ -29,6 +31,7 @@ function ResultModal({
   flyingInsectImageSrcs,
   fearEffectKey,
 }) {
+  const focusHeading = useCallback((heading) => heading?.focus({ preventScroll: true }), [])
   if (!isOpen || !feedback) {
     return null
   }
@@ -121,7 +124,13 @@ function ResultModal({
           </div>
         ) : null}
 
-        <h2 className="text-2xl font-semibold tracking-tight text-white">{feedback.title}</h2>
+        <h2
+          className="text-2xl font-semibold tracking-tight text-white"
+          tabIndex={focusSolution ? -1 : undefined}
+          ref={focusSolution ? focusHeading : undefined}
+        >
+          {feedback.title}
+        </h2>
 
         {hasSolutionContent ? (
           <div

@@ -3,16 +3,16 @@ import test from 'node:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
-test('la sala provvisoria conserva gruppi distinti e soglia otto su dodici', async () => {
+test('la sala provvisoria conserva gruppi distinti e soglia dieci su quindici', async () => {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { getCategoryById } = await server.ssrLoadModule('/src/lib/challengeData.js')
     const { computeWeightedRoomScore } = await server.ssrLoadModule('/src/lib/challengeRewards.js')
     const { evaluateChallenge } = await server.ssrLoadModule('/src/lib/challengeRegistry.js')
     const room = getCategoryById('arte-mito-letteratura')
-    assert.equal(room.mapHotspots.length, 5)
-    assert.equal(room.challenges.length, 12)
-    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 12)
+    assert.equal(room.mapHotspots.length, 6)
+    assert.equal(room.challenges.length, 15)
+    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 15)
     assert.ok(room.challenges.every((challenge) => challenge.creditReward === 0))
     const dupe = room.challenges.find((challenge) => challenge.id === 'am-dupe')
     assert.equal(dupe.rounds.length, 4)
@@ -22,7 +22,7 @@ test('la sala provvisoria conserva gruppi distinti e soglia otto su dodici', asy
       ['am-ritaglio', 4, 3], ['am-dettaglio', 4, 3], ['am-artisti', 6, 4],
       ['am-divinita', 6, 4], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 4, 3],
       ['am-miti-dipinti', 3, 2], ['am-emoji', 4, 3],
-      ['am-cultura', 8, 6],
+      ['am-cultura', 10, 7], ['am-dante', 6, 4], ['am-opere-autori', 6, 4], ['am-completa-testo', 4, 3],
     ]) {
       const challenge = room.challenges.find((entry) => entry.id === id)
       assert.equal(challenge.rounds.length, count, id)
@@ -46,10 +46,31 @@ test('la sala provvisoria conserva gruppi distinti e soglia otto su dodici', asy
     assert.equal(evaluate(timeline, { orderedItemIds: fourCorrect }).isCorrect, true)
     ;[fourCorrect[2], fourCorrect[3]] = [fourCorrect[3], fourCorrect[2]]
     assert.equal(evaluate(timeline, { orderedItemIds: fourCorrect }).isCorrect, false)
-    for (const count of [7, 8, 12]) {
+    for (const count of [9, 10, 15]) {
       const feedback = new Map(room.challenges.slice(0, count).map((challenge) => [challenge.id, { isCorrect: true }]))
-      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 8)
+      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 10)
     }
+    const library = room.challenges.filter((challenge) => challenge.zoneId === 'la-biblioteca')
+    assert.deepEqual(library.map((challenge) => challenge.id), ['am-dante', 'am-opere-autori', 'am-completa-testo'])
+    for (const challenge of [...library, room.challenges.find(({ id }) => id === 'am-cultura')]) {
+      for (const score of [challenge.minimumCorrectRounds - 1, challenge.minimumCorrectRounds]) {
+        const lockedRounds = Object.fromEntries(challenge.rounds.map((round, index) => {
+          const answer = round.mode === 'free_text' ? round.acceptedAnswers[0].toUpperCase() + '!' : round.correctChoiceId
+          return [round.id, { answer: index < score ? answer : 'risposta estranea' }]
+        }))
+        assert.equal(evaluate(challenge, { lockedRounds }).scoreEarned, score)
+        assert.equal(evaluate(challenge, { lockedRounds }).isCorrect, score === challenge.minimumCorrectRounds)
+      }
+    }
+    const { evaluateVisualRound } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
+    const passage = library.at(-1)
+    const round = passage.rounds.find(({ id }) => id === 'parole-2')
+    assert.equal(evaluateVisualRound(passage, round, 'la lanternà!').isCorrect, true)
+    assert.equal(evaluateVisualRound(passage, round, 'lanterna').isCorrect, false)
+    const titles = library[1].rounds.filter(({ id }) => id.startsWith('autore-'))
+    assert.equal(titles.length, 3)
+    assert.ok(titles.every(({ questionNote, assets, mode }) => questionNote && !questionNote.includes('«') && mode === 'free_text' && assets.length === 0))
+
     for (const scene of ['sole', 'luna', 'vaso', 'nave']) {
       for (const variant of ['intero', 'dupe', 'ritaglio', 'coperto']) {
         assert.ok(existsSync(`public/arte-mito/prototipo/${scene}-${variant}.svg`))

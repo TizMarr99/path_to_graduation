@@ -436,6 +436,10 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   )
   const roomTransition = getRoomTransition(category.id)
   const isMusicRoom = category.id === 'musica'
+  const isArtRoom = category.id === 'arte-mito-letteratura'
+  const artPassingCount = isArtRoom
+    ? Math.ceil(category.weightedScoring.passingThreshold * category.challenges.length)
+    : 0
   const isImmersiveRoom = Boolean(category.mapHotspots?.length)
   const hasWeightedScoring = Boolean(category.weightedScoring)
   const currentRoomProgress = roomProgress
@@ -790,7 +794,9 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   const visualCheckpointRef = useRef('')
 
   useEffect(() => {
-    if (isComplete || earlyMusicVictory || !currentChallenge || shouldShowRoomIntro || shouldShowSubgameIntro || archivedRoomReadOnly || (!persistedSession && newSubgamesLocked)) {
+    // A round game can finish and open the next introduction in the same render.
+    const deferSubgameIntro = shouldShowSubgameIntro && (!isArtRoom || !persistedSession)
+    if (isComplete || earlyMusicVictory || !currentChallenge || shouldShowRoomIntro || deferSubgameIntro || archivedRoomReadOnly || (!persistedSession && newSubgamesLocked)) {
       return
     }
 
@@ -849,7 +855,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     )
 
     // Locking, observing and revealing are irreversible: use the provider's immediate save path.
-    const checkpoint = category.id === 'cura-corpo' ? JSON.stringify([
+    const checkpoint = (category.id === 'cura-corpo' || isArtRoom) ? JSON.stringify([
       currentChallengeId, challengeResults, compactChallengeStatesByChallengeId,
       Object.entries(compactDraftAnswersByChallengeId).map(([id, draft]) => [id,
         draft.lockedRounds, draft.roundCursor, draft.roundChoiceOrders,
@@ -878,6 +884,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     currentChallengeId,
     draftAnswersByChallengeId,
     isComplete,
+    isArtRoom,
     resolvedChallengeIds,
     sessionCorrectCount,
     sessionWrongCount,
@@ -949,12 +956,12 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
 
   // Show special victory modal when passing threshold reached
   if (shouldShowRoomVictoryModal && !reviewingRoomEnd) {
-    if (category.id === 'arte-mito-letteratura') {
+    if (isArtRoom) {
       return (
         <section className="mx-auto my-8 max-w-2xl space-y-5 rounded-3xl border border-amber-300/40 bg-slate-950 p-8 text-white">
           <p className="text-sm uppercase tracking-widest text-amber-200">Allestimento provvisorio</p>
-          <h2 className="text-3xl font-semibold">Percorso segnaposto completato</h2>
-          <p>Hai raggiunto la soglia provvisoria di 8 prove su 12. I giochi definitivi e il premio finale sono ancora da realizzare.</p>
+          <h2 className="text-3xl font-semibold">Sala dell’Arte, della Mitologia e della Letteratura completata</h2>
+          <p>Hai superato {sessionCorrectCount} prove su {totalChallenges}. La soglia della sala è di {artPassingCount} prove.</p>
           <button className="rounded-full bg-amber-300 px-6 py-3 font-semibold text-slate-950" type="button" onClick={() => markVictoryModalSeen(category.id)}>Continua</button>
         </section>
       )
@@ -1111,8 +1118,14 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   const archivedBanner = archivedRoomReadOnly ? (
     <div className="rounded-[1.4rem] border border-cyan-300/25 bg-cyan-400/10 px-4 py-4">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-100/80">
-        Sala completata
+        {isArtRoom && !passedRoom ? 'Soglia della sala non raggiunta' : 'Sala completata'}
       </p>
+      {isArtRoom ? (
+        <p className="mt-2 text-sm leading-6 text-cyan-50/90">
+          Hai chiuso {totalChallenges} prove, con {sessionCorrectCount} corrette e {sessionWrongCount} errate.
+          Per superare la sala servono {artPassingCount} prove corrette.
+        </p>
+      ) : null}
       <p className="mt-2 text-sm leading-6 text-cyan-50/90">
         Questa stanza è ora in sola consultazione. Puoi visitarla, ma le risposte non sono più modificabili.
       </p>
@@ -1314,6 +1327,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
           />
 
           <ResultModal
+            focusSolution={isArtRoom}
             spiderImageSrc={isFearActive ? category.fear?.spiderImageSrc : null}
             flyingInsectImageSrcs={isFearActive ? category.fear?.flyingInsectImageSrcs : null}
             fearEffectKey={fearEffectKey}

@@ -1,4 +1,10 @@
-import { matchesAcceptedAnswer } from './answerNormalization.js'
+import { matchesAcceptedAnswer, normalizeAnswer } from './answerNormalization.js'
+
+function matchesPassageAnswer(answer, aliases) {
+  const normalizeWords = (value) => normalizeAnswer(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const words = normalizeWords(answer)
+  return Boolean(words) && aliases.some((alias) => normalizeWords(alias) === words)
+}
 
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
   if (challenge.type === 'memory_palette') {
@@ -13,7 +19,8 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
     for (const alias of round.acceptedAnswers ?? []) aliases.push(`${brand} ${alias}`, `${alias} ${brand}`)
   }
   const open = challenge.type === 'progressive_clue_rounds' || round.mode === 'free_text'
-  const isCorrect = open ? matchesAcceptedAnswer(answer ?? '', aliases) : answer === round.correctChoiceId
+  const matches = challenge.quizSubType === 'am-completa-testo' ? matchesPassageAnswer : matchesAcceptedAnswer
+  const isCorrect = open ? matches(answer ?? '', aliases) : answer === round.correctChoiceId
   return {
     isCorrect,
     solution: round.solutionLabel || (open ? aliases[0] : round.choices?.find((c) => c.id === round.correctChoiceId)?.text),

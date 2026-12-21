@@ -838,16 +838,17 @@ export function evaluateChallenge(args) {
     })
     const matchedCount = results.filter((r) => r.isCorrect).length
     const descriptiveScore = results.reduce((sum, r) => sum + (r.descriptivePoints ?? 0), 0)
-    const progressive = challenge.type === 'progressive_clue_rounds'
+    const mythClues = challenge.quizSubType === 'mito_indizi'
+    const progressive = challenge.type === 'progressive_clue_rounds' && !mythClues
     const isCorrect = matchedCount >= challenge.minimumCorrectRounds
     const narrativeMessage = isCorrect ? challenge.successMessage : challenge.failureMessage
     return buildFeedback(challenge, isCorrect, category, {
       scoreEarned: matchedCount, maxScore: rounds.length,
-      metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length },
+      metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), ...(mythClues ? {} : { descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length }) },
       solutionLines: results.map((r, i) => challenge.quizSubType === 'greek_roman'
         ? `${rounds[i].title}: ${draftAnswer.multiRoundAnswers?.[rounds[i].id] || '—'} → ${r.solution} (${r.isCorrect ? 'corretta' : 'errata'})`
         : `Round ${i + 1}: ${r.solution}`),
-      message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive && challenge.quizSubType !== 'mito_indizi' ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
+      message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
     })
   }
   const entry = challengeTypeRegistry[args.challenge.type]
