@@ -1,20 +1,20 @@
 # Arte, Mitologia e Letteratura — prototipo
 
-La stanza contiene 18 sottogiochi giocabili in 7 zone. Il Taccuino di Dante riunisce Episodi e Personaggi in un solo gruppo di punteggio. Il totale è di 17 prove a pari peso, con soglia 12/17. Dati e media sono provvisori.
+La stanza contiene 19 giochi giocabili in 7 zone, tutti a punteggio indipendente e di pari peso, con soglia 14/19. Dante comprende Geografia e contrappasso, Dai versi al personaggio ed Episodi, in quest'ordine. Gli enigmi, con Cultura generale, chiude il percorso. Dati e media sono ancora in revisione; le domande di Dante si basano sul testo della Commedia.
 
 ## Identificativi
 
-La porta dell'hub usa già `arte-mito-letteratura`: mantenerlo. Gli ID in tabella identificano le prove. Il gruppo di punteggio `am-dante` comprende anche `am-dante-personaggi`.
+La porta dell'hub usa già `arte-mito-letteratura`: mantenerlo. Gli ID in tabella identificano le prove e i rispettivi gruppi di punteggio.
 
 | Zona | Prove e ID |
 | --- | --- |
 | `lo-sguardo` | `am-dupe` — Dupe o originale; `am-ritaglio` — Dal ritaglio all’opera; `am-dettaglio` — Cosa manca nel quadro? |
 | `la-galleria` | `am-musei` — Opera e museo; `am-timeline` — Timeline delle opere; `am-artisti` — Artisti e movimenti, `am-cartellino` — Il cartellino sabotato |
-| `gli-dei` | `am-divinita` — Un dio, due nomi, `am-simboli-dei` — Gli dèi hanno perso i loro oggetti, `am-pezzo-mito` — Il pezzo mancante del mito |
-| `le-storie` | `am-indovina-mito` — Indovina il mito; `am-miti-dipinti` — Miti nei dipinti |
-| `gli-enigmi` | `am-emoji` — Arte e miti in emoji, `am-cultura` — Cultura generale |
+| `gli-dei` | `am-divinita` — Un dio, due nomi, `am-simboli-dei` — Gli dèi hanno perso i loro oggetti |
+| `le-storie` | `am-pezzo-mito` — Il pezzo mancante del mito; `am-indovina-mito` — Indovina il mito; `am-miti-dipinti` — Miti nei dipinti |
 | `la-biblioteca` | `am-opere-autori` — Opere e autori, `am-completa-testo` — Completa il passo |
-| `il-viaggio-di-dante` | `am-dante` — Episodi, `am-dante-personaggi` — Personaggi. Struttura della Commedia in progettazione. |
+| `il-viaggio-di-dante` | `am-dante-geografia` — Geografia e contrappasso; `am-dante-personaggi` — Dai versi al personaggio; `am-dante` — Episodi |
+| `gli-enigmi` | `am-emoji` — Arte e miti in emoji, `am-cultura` — Cultura generale |
 
 ## Media locali
 
@@ -31,40 +31,46 @@ Il titolo del file identifica la corrispondenza tra intero, variante, ritaglio e
 
 ## Integrazione e compatibilità
 
-- `src/data/categories/arte-mito-letteratura.json` e `index.js` definiscono categoria, zone, personaggi, mappa e diciassette gruppi di peso 1, soglia 12/17. Le prove usano i giochi e le soglie configurate nel catalogo; assegnano zero crediti. `PlayPage.jsx` e `ChallengeCompleted.jsx` distinguono conclusione e premio provvisori.
+- `src/data/categories/arte-mito-letteratura.json` e `index.js` definiscono categoria, zone, personaggi, mappa e diciannove gruppi di peso 1, soglia 14/19. Le prove usano i giochi e le soglie configurate nel catalogo; assegnano zero crediti. `PlayPage.jsx` e `ChallengeCompleted.jsx` distinguono conclusione e premio provvisori.
 - `src/pages/ShadowHallPage.jsx` rivela la porta dopo una conclusione registrata di cura-corpo, anche precedente. Lo sblocco usa la conferma esistente a costo provvisorio zero. Non viene introdotto un nuovo bridge, per non alterare le sessioni già concluse delle altre sale.
 - Riusare normalizzazione delle risposte aperte, registro, valutatori e template esistenti; consultare `src/lib/challengeData.js`, `src/lib/challengeRewards.js`, `src/hooks/useChallengeSession.js` e la guida. Aggiornare contratti, normalizzazione, draft, valutazione e renderer se serve un tipo nuovo. Confermare che ripresa, premi e invio siano idempotenti.
 - Giochi a round: modifica fino a Conferma, esito e Continua; invio unico: correzione solo dopo l'invio completo. Alias per ogni risposta aperta. Soglie per gioco 3/4, 4/6, 2/3 e 7/10, secondo il catalogo.
-- Dupe: 4 A/B con zoom su entrambe. Ritaglio: 4 aperte con alias titolo. Dettaglio: 4 con 4 opzioni. Musei: 6 opere, 4 musei, assegnazioni libere multiple o vuote, distribuzione provvisoria 3–0–2–1, invio unico. Timeline: 6 date distinte, riordino anche touch, un punto per posizione. Artisti: 6 round in tre coppie opera→artista, opera→movimento, artista→movimento. Pezzo mito: 4 scelte multiple a quattro opzioni. Indovina mito: 4 aperte con fino a 3 indizi senza penalità. Dipinti: 3, alias figura o mito. Emoji: 4, due opere e due miti, tutte visibili insieme e consegna esplicita. Cultura ha 10 domande. Alle due selezioni visive, alle due aperte da quadro, alle due sul fenomeno spiegato da un mito e alle due autonome di arte e mitologia si aggiungono una risposta aperta e una scelta multipla di letteratura.
+- Dupe: 3 A/B con zoom su entrambe. Ritaglio: 3 aperte con alias titolo. Dettaglio: 3 con 4 opzioni. Per tutti soglia 2/3. Musei: 6 opere, 4 musei, assegnazioni libere multiple o vuote, distribuzione provvisoria 3–0–2–1, invio unico. Timeline: 6 date distinte, riordino anche touch, un punto per posizione. Artisti: 6 round in tre coppie opera→artista, opera→movimento, artista→movimento. Pezzo mito: 4 scelte multiple a quattro opzioni. Indovina mito: 3 aperte con fino a 3 indizi senza penalità, soglia 2/3. Dipinti: 3, alias figura o mito. Emoji: 4 round sequenziali, due opere e due miti, con consegna esplicita. Cultura ha 10 domande. Alle due selezioni visive, alle due aperte da quadro, alle due sul fenomeno spiegato da un mito e alle due autonome di arte e mitologia si aggiungono una risposta aperta e una scelta multipla di letteratura.
 - Nessun servizio remoto o email va configurato per il collaudo; usare RPC e dati sintetici. Verificare ingresso, attraversamento, conclusione, refresh/ripresa e mobile, oltre a build, lint e suite Node.
 
 ## La biblioteca
 
 | Gioco | Interazione | Soglia |
 | --- | --- | --- |
-| Opere e autori | Sei risposte aperte. Tre estratti chiedono il titolo della poesia. Tre titoli di poesia o prosa chiedono l’autore e mostrano soltanto il nome dell’opera. Il feedback mostra titolo e autore. | 4/6 |
+| Opere e autori | Quattro risposte aperte. Due estratti chiedono il titolo della poesia. Due titoli di poesia o prosa chiedono l’autore e mostrano soltanto il nome dell’opera. Il feedback mostra titolo e autore. | 3/4 |
 | Completa il passo | Quattro risposte aperte. Nel testo del round, `____` indica la parte da completare. Dopo la conferma il gioco inserisce `solutionLabel` nel testo, evidenzia le parole e mostra la fonte in `explanation`. | 3/4 |
 | Cultura generale | Dieci round. Le due domande di letteratura sono una aperta e una con quattro opzioni. | 7/10 |
 
-In Completa il passo, `acceptedAnswers` contiene le varianti ammesse. Il confronto ignora maiuscole, accenti, punteggiatura e spazi ripetuti. Mantiene l’ordine delle parole, compresi articoli e preposizioni. Le prove letterarie sono testuali. I titoli, le attribuzioni, gli estratti e gli schemi del taccuino sono esempi fittizi.
+In Completa il passo, `acceptedAnswers` contiene le varianti ammesse. Il confronto ignora maiuscole, accenti, punteggiatura e spazi ripetuti. Mantiene l’ordine delle parole, compresi articoli e preposizioni. Le prove letterarie sono testuali. I titoli, le attribuzioni e gli estratti della Biblioteca sono esempi fittizi.
 
-Se Opere e autori confluirà in Cultura generale, una domanda sul titolo e una sull’autore possono occupare i due posti letterari già previsti.
+Opere e autori resta un gioco unico nella Biblioteca; Cultura generale ed Emoji chiudono il percorso insieme.
 
 ## Divinità e cartellini
 
 | Prova | Interazione | Soglia |
 | --- | --- | --- |
 | Un dio, due nomi | Quattro ritratti privi di didascalia. Ogni round ha un campo per il nome greco e uno per il romano. La coppia vale un punto se entrambi i campi sono corretti. Il feedback dettaglia l’esito di ciascun campo. | 3/4 |
-| Gli dèi hanno perso i loro oggetti | Tre divinità con nome in chiaro. In ogni round si scelgono due simboli fra cinque carte illustrate. Si può deselezionare una carta prima di sostituirla. La coppia corretta vale un punto in qualsiasi ordine. | 2/3 |
-| Il cartellino sabotato | Quattro opere con una nota d’inventario e tre campi selezionabili. Si indica l’unico errore fra titolo, autore e museo. La conferma mostra il campo corretto. | 3/4 |
+| Gli dèi hanno perso i loro oggetti | Tre divinità con nome in chiaro. In ogni round quattro opzioni, ognuna composta da due simboli illustrati. Alcuni simboli ricorrono in più coppie; si sceglie una sola opzione. | 2/3 |
+| Il cartellino sabotato | Tre opere nella stessa schermata. Ogni cartellino ha un solo errore; complessivamente un titolo, un autore e un museo. Si seleziona il campo alterato per ogni opera e si conferma tutto insieme. | 3/3 |
 
-Le due prove di iconografia usano sette divinità distinte. Nel catalogo gli alias dei due nomi sono in `answerFields`. Gli ID dei due simboli corretti sono in `correctChoiceIds`. Illustrazioni, abbinamenti e cartellini servono a collaudare la meccanica prima della selezione editoriale.
+Le due prove di iconografia usano sette divinità distinte. Nel catalogo gli alias dei due nomi sono in `answerFields`. Nei simboli, `correctChoiceId` identifica la coppia esatta; `choices[].assets` include entrambe le immagini. Il cartellino usa `simultaneousRounds`, con una sola selezione per opera e una sola conferma finale. Illustrazioni, abbinamenti e cartellini servono a collaudare la meccanica prima della selezione editoriale.
 
 ## Il viaggio di Dante
 
-Episodi e Personaggi sono due sottogiochi navigabili con tre round ciascuno, uno per cantica. Ognuno richiede 2/3 e la stanza assegna al taccuino una sola prova superata quando entrambi raggiungono la propria soglia. Il gruppo usa un unico tentativo e perde al massimo una vita, alla conclusione di entrambi.
+| Gioco | Interazione | Soglia |
+| --- | --- | --- |
+| Geografia e contrappasso | Quattro round a scelta multipla. Due round associano coppie di personaggi a cerchi, cornici e cieli, due associano ciascun personaggio alla propria pena infernale. | 3/4 |
+| Dai versi al personaggio | Tre estratti autentici, uno per cantica; risposta aperta con il nome del personaggio che parla. | 2/3 |
+| Episodi | Tre round di riordino, uno per cantica. Quattro elementi per round, tutti appartenenti alla stessa scena. Un punto soltanto per la sequenza integralmente corretta. | 2/3 |
 
-**Struttura della Commedia** è indicato nella zona come terzo sottogioco in progettazione. I sei round giocabili sono quelli di Episodi e Personaggi. Vero/Falso, intruso e prova a tempo restano opzioni per la fase editoriale.
+I tre giochi hanno ognuno un punteggio e un tentativo indipendenti. Episodi chiude la zona; la successione dei dettagli si basa sulla conoscenza del testo, con passaggi senza marcatori temporali o legami causali espliciti. Le sequenze sono tratte da [Inferno XXII, vv. 55–96](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXII), [Purgatorio XXII, vv. 142–153](https://it.wikisource.org/wiki/Divina_Commedia/Purgatorio/Canto_XXII) e [Paradiso XXVI, vv. 115–142](https://it.wikisource.org/wiki/Divina_Commedia/Paradiso/Canto_XXVI). Gli estratti sono da [Inferno X](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_X), [Purgatorio XI](https://it.wikisource.org/wiki/Divina_Commedia/Purgatorio/Canto_XI) e [Paradiso XVII](https://it.wikisource.org/wiki/Divina_Commedia/Paradiso/Canto_XVII). I riferimenti ai canti delle altre domande sono riportati nelle soluzioni.
+
+La modalità `ordering` dei round di `multi_round_quiz` usa le voci in `choices` in ordine iniziale mescolato e `correctOrder` per la soluzione. Il draft salva l'ordine degli ID in `multiRoundAnswers[roundId]` e al momento della conferma in `lockedRounds[roundId].answer`. Il riordino riusa `ReorderableList` e conserva le risposte durante la ripresa. Gli ID delle precedenti prove di Dante rimangono validi; i nuovi quesiti hanno ID di round distinti dalle domande fittizie precedenti.
 
 ## Inventario schematico e collaudo
 
@@ -74,7 +80,7 @@ Episodi e Personaggi sono due sottogiochi navigabili con tre round ciascuno, uno
 | `museo-01.svg` … `museo-04.svg` | Quattro destinazioni per Opera e museo |
 | `artista-01.svg` … `artista-06.svg` | Sei ritratti schematici per Artisti e movimenti |
 | `ritratto-divinita-01.svg` … `ritratto-divinita-04.svg` | Quattro ritratti con attributi illustrati e senza nomi |
-| `simbolo-*.svg` | Carte illustrate per le tre selezioni doppie |
+| `simbolo-*.svg` | Carte illustrate per le tre domande con coppie di simboli |
 | `scena-icarus.svg`, `scena-teseo.svg`, `scena-persefone.svg` | Scene provvisorie per Miti nei dipinti |
 | `mappa.svg` | Sfondo e mappa della galleria provvisoria |
 

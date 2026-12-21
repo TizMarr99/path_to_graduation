@@ -1,5 +1,7 @@
 # Passare il progetto a una nuova chat
 
+Per la prossima fase di Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi`, partire dal [piano editoriale e prompt dedicato](CONTENUTI_ARTE_MITO.md). La configurazione delle 19 prove è stata concordata; il prossimo lavoro è la selezione delle domande e dei media, iniziando da Lo sguardo.
+
 ## Coding agent con accesso al repository
 
 Copiare questo prompt e sostituire il compito finale:
@@ -13,7 +15,7 @@ docs/STATO_PROGETTO.md, poi i documenti e i file pertinenti al compito.
 Controlla git status: possono esserci modifiche locali da preservare.
 I contenuti attuali sono in src/data/categories/, non nel vecchio categories.json.
 Il progresso usa Supabase; localStorage conserva codice e preferenze.
-Le sale caricate sono musica, serie-film e cura-corpo. Non confondere il design
+Le sale caricate sono musica, serie-film, cura-corpo e arte-mito-letteratura. Non confondere il design
 storico con funzioni già implementate. Il backend completo non è versionato.
 
 Prima di modificare, identifica il flusso coinvolto e i contratti da mantenere.

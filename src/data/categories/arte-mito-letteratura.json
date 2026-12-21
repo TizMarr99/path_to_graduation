@@ -5,7 +5,7 @@
   "ghost": "La Custode della Galleria",
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Sette zone, diciassette prove a punteggio. Domande, immagini e testi sono provvisori.",
+  "introLead": "Sette zone, diciannove prove a punteggio. Domande, immagini e testi sono in revisione.",
   "backgroundImage": "/arte-mito/prototipo/mappa.svg",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/prototipo/mappa.svg",
@@ -62,10 +62,10 @@
       "height": 17
     },
     {
-      "id": "gli-enigmi",
-      "label": "Gli enigmi",
-      "description": "Giochi con contenuti provvisori",
-      "introPrompt": "Esplora le prove di questa zona.",
+      "id": "la-biblioteca",
+      "label": "La biblioteca",
+      "description": "Dante, opere e autori, passi da completare",
+      "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
       "icon": "sparkle",
       "x": 16,
       "y": 55,
@@ -73,10 +73,10 @@
       "height": 17
     },
     {
-      "id": "la-biblioteca",
-      "label": "La biblioteca",
-      "description": "Dante, opere e autori, passi da completare",
-      "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
+      "id": "il-viaggio-di-dante",
+      "label": "Il viaggio di Dante",
+      "description": "Geografia e contrappasso, versi e ricostruzione degli episodi",
+      "introPrompt": "Apri il taccuino e attraversa le tre cantiche.",
       "icon": "sparkle",
       "x": 39,
       "y": 55,
@@ -84,10 +84,10 @@
       "height": 17
     },
     {
-      "id": "il-viaggio-di-dante",
-      "label": "Il viaggio di Dante",
-      "description": "Episodi, personaggi e struttura della Commedia",
-      "introPrompt": "Apri il taccuino e attraversa le tre cantiche.",
+      "id": "gli-enigmi",
+      "label": "Gli enigmi",
+      "description": "Giochi con contenuti provvisori",
+      "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
       "x": 62,
       "y": 55,
@@ -96,7 +96,7 @@
     }
   ],
   "weightedScoring": {
-    "passingThreshold": 0.6666666666666666,
+    "passingThreshold": 0.7368421052631579,
     "groupPassingThreshold": 1,
     "scoreGroups": [
       {
@@ -196,12 +196,27 @@
         ]
       },
       {
-        "id": "am-dante",
-        "label": "Il taccuino di Dante",
+        "id": "am-dante-geografia",
+        "label": "Geografia e contrappasso",
         "weight": 1,
         "challengeIds": [
-          "am-dante",
+          "am-dante-geografia"
+        ]
+      },
+      {
+        "id": "am-dante-personaggi",
+        "label": "Dai versi al personaggio",
+        "weight": 1,
+        "challengeIds": [
           "am-dante-personaggi"
+        ]
+      },
+      {
+        "id": "am-dante",
+        "label": "Episodi",
+        "weight": 1,
+        "challengeIds": [
+          "am-dante"
         ]
       },
       {
@@ -266,7 +281,7 @@
     },
     "inquisitor": {
       "name": "Miranda Priestly",
-      "message": "Per superare la sala servono dodici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
+      "message": "Per superare la sala servono quattordici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
     }
   },
   "characterComments": {
@@ -405,7 +420,7 @@
       "difficulty": "medium",
       "title": "Dupe o originale",
       "prompt": "Osserva le due versioni e scegli l’originale. Nella copia è stato sostituito un dettaglio.",
-      "minimumCorrectRounds": 3,
+      "minimumCorrectRounds": 2,
       "rounds": [
         {
           "id": "sole",
@@ -526,52 +541,12 @@
               "alt": "Versione originale"
             }
           ]
-        },
-        {
-          "id": "nave",
-          "prompt": "Quale delle due versioni è l’originale?",
-          "mode": "multiple_choice",
-          "assets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-dupe.svg",
-              "caption": "A",
-              "alt": "Versione A"
-            },
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-intero.svg",
-              "caption": "B",
-              "alt": "Versione B"
-            }
-          ],
-          "choices": [
-            {
-              "id": "a",
-              "text": "A"
-            },
-            {
-              "id": "b",
-              "text": "B"
-            }
-          ],
-          "correctChoiceId": "b",
-          "solutionLabel": "B è l’originale",
-          "explanation": "Nella copia: bandiera sostituita da un sole",
-          "solutionAssets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-intero.svg",
-              "caption": "Originale",
-              "alt": "Versione originale"
-            }
-          ]
         }
       ],
       "creditReward": 0,
       "contentStatus": "ready",
       "contentVersion": 2,
-      "subgameIntroText": "Confronta le due versioni: puoi ingrandirle entrambe. Scegli l’originale e conferma; servono tre risposte corrette su quattro."
+      "subgameIntroText": "Confronta le due versioni: puoi ingrandirle entrambe. Scegli l’originale e conferma; servono due risposte corrette su tre."
     },
     {
       "id": "am-ritaglio",
@@ -581,7 +556,7 @@
       "difficulty": "medium",
       "title": "Dal ritaglio all’opera",
       "prompt": "Osserva il ritaglio e scrivi il titolo dell’opera.",
-      "minimumCorrectRounds": 3,
+      "minimumCorrectRounds": 2,
       "rounds": [
         {
           "id": "sole",
@@ -654,30 +629,6 @@
               "alt": "Vaso nel giardino"
             }
           ]
-        },
-        {
-          "id": "nave",
-          "mode": "free_text",
-          "prompt": "Qual è il titolo dell’opera?",
-          "acceptedAnswers": [
-            "nave nel porto",
-            "la nave nel porto"
-          ],
-          "solutionLabel": "Nave nel porto",
-          "assets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-ritaglio.svg",
-              "alt": "Ritaglio di un’opera provvisoria"
-            }
-          ],
-          "solutionAssets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-intero.svg",
-              "alt": "Nave nel porto"
-            }
-          ]
         }
       ],
       "creditReward": 0,
@@ -693,7 +644,7 @@
       "difficulty": "medium",
       "title": "Cosa manca nel quadro?",
       "prompt": "Scegli cosa si trova nella zona coperta.",
-      "minimumCorrectRounds": 3,
+      "minimumCorrectRounds": 2,
       "rounds": [
         {
           "id": "sole",
@@ -805,44 +756,6 @@
             {
               "kind": "image",
               "src": "/arte-mito/prototipo/vaso-intero.svg",
-              "alt": "Opera con la zona scoperta"
-            }
-          ]
-        },
-        {
-          "id": "nave",
-          "mode": "multiple_choice",
-          "prompt": "Cosa si trova nella zona coperta?",
-          "assets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-coperto.svg",
-              "alt": "Opera con una zona coperta"
-            }
-          ],
-          "choices": [
-            {
-              "id": "0",
-              "text": "una bandiera"
-            },
-            {
-              "id": "1",
-              "text": "un disco solare"
-            },
-            {
-              "id": "2",
-              "text": "un disco lunare"
-            },
-            {
-              "id": "3",
-              "text": "un fiore"
-            }
-          ],
-          "correctChoiceId": "0",
-          "solutionAssets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/nave-intero.svg",
               "alt": "Opera con la zona scoperta"
             }
           ]
@@ -1221,13 +1134,13 @@
       "type": "multi_round_quiz",
       "quizSubType": "am-cartellino",
       "title": "Il cartellino sabotato",
-      "prompt": "Controlla opera e nota d’inventario. Seleziona l’unico campo alterato sul cartellino.",
+      "prompt": "Esamina tre opere: ogni cartellino contiene un solo errore. In tutto sono sbagliati esattamente un titolo, un autore e un museo.",
       "difficulty": "medium",
       "minimumCorrectRounds": 3,
       "rounds": [
         {
           "id": "cartellino-1",
-          "prompt": "Quale campo del cartellino è stato alterato?",
+          "prompt": "Quale campo è stato alterato?",
           "mode": "multiple_choice",
           "choices": [
             {
@@ -1256,7 +1169,7 @@
         },
         {
           "id": "cartellino-2",
-          "prompt": "Quale campo del cartellino è stato alterato?",
+          "prompt": "Quale campo è stato alterato?",
           "mode": "multiple_choice",
           "choices": [
             {
@@ -1285,7 +1198,7 @@
         },
         {
           "id": "cartellino-3",
-          "prompt": "Quale campo del cartellino è stato alterato?",
+          "prompt": "Quale campo è stato alterato?",
           "mode": "multiple_choice",
           "choices": [
             {
@@ -1311,41 +1224,13 @@
           ],
           "questionNote": "Nota d’inventario: il dipinto appartiene alla collezione costiera.",
           "solutionLabel": "Museo corretto: Museo del Mare"
-        },
-        {
-          "id": "cartellino-4",
-          "prompt": "Quale campo del cartellino è stato alterato?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Titolo · Porta del labirinto"
-            },
-            {
-              "id": "1",
-              "text": "Autore · Elio Neri"
-            },
-            {
-              "id": "2",
-              "text": "Museo · Museo del Labirinto"
-            }
-          ],
-          "correctChoiceId": "1",
-          "assets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/opera-06.svg",
-              "alt": "Opera con cartellino da verificare"
-            }
-          ],
-          "questionNote": "Nota d’inventario: l’autrice ha firmato «N. Blu».",
-          "solutionLabel": "Autrice corretta: Nora Blu"
         }
       ],
       "creditReward": 0,
       "contentStatus": "ready",
       "contentVersion": 2,
-      "subgameIntroText": "Controlla opera e nota d’inventario. Seleziona l’unico campo alterato sul cartellino."
+      "subgameIntroText": "Seleziona il campo alterato in ciascuno dei tre cartellini. Hai un errore per opera e uno per tipo. Puoi cambiare tutte le risposte prima dell’unica conferma finale.",
+      "simultaneousRounds": true
     },
     {
       "id": "am-divinita",
@@ -1492,130 +1377,262 @@
       "type": "multi_round_quiz",
       "quizSubType": "am-simboli-dei",
       "title": "Gli dèi hanno perso i loro oggetti",
-      "prompt": "Per ogni divinità scegli due simboli. Puoi cambiare le scelte prima di confermare.",
+      "prompt": "Per ogni divinità scegli la coppia di simboli corretta.",
       "difficulty": "medium",
       "minimumCorrectRounds": 2,
       "rounds": [
         {
           "id": "apollo",
           "title": "Apollo",
-          "mode": "multiple_select",
-          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "mode": "multiple_choice",
+          "prompt": "Quale coppia di simboli appartiene a questa divinità?",
           "choices": [
             {
-              "id": "martello",
-              "text": "Martello",
-              "imageSrc": "/arte-mito/prototipo/simbolo-martello.svg"
+              "id": "lira+martello",
+              "text": "Lira e Martello",
+              "assets": [
+                {
+                  "id": "lira",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-lira.svg",
+                  "alt": "Lira"
+                },
+                {
+                  "id": "martello",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-martello.svg",
+                  "alt": "Martello"
+                }
+              ]
             },
             {
-              "id": "alloro",
-              "text": "Alloro",
-              "imageSrc": "/arte-mito/prototipo/simbolo-alloro.svg"
+              "id": "alloro+scudo",
+              "text": "Scudo e Alloro",
+              "assets": [
+                {
+                  "id": "scudo",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-scudo.svg",
+                  "alt": "Scudo"
+                },
+                {
+                  "id": "alloro",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-alloro.svg",
+                  "alt": "Alloro"
+                }
+              ]
             },
             {
-              "id": "scudo",
-              "text": "Scudo",
-              "imageSrc": "/arte-mito/prototipo/simbolo-scudo.svg"
+              "id": "alloro+lira",
+              "text": "Lira e Alloro",
+              "assets": [
+                {
+                  "id": "lira",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-lira.svg",
+                  "alt": "Lira"
+                },
+                {
+                  "id": "alloro",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-alloro.svg",
+                  "alt": "Alloro"
+                }
+              ]
             },
             {
-              "id": "lira",
-              "text": "Lira",
-              "imageSrc": "/arte-mito/prototipo/simbolo-lira.svg"
-            },
-            {
-              "id": "spiga",
-              "text": "Spiga di grano",
-              "imageSrc": "/arte-mito/prototipo/simbolo-spiga.svg"
+              "id": "martello+spiga",
+              "text": "Martello e Spiga di grano",
+              "assets": [
+                {
+                  "id": "martello",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-martello.svg",
+                  "alt": "Martello"
+                },
+                {
+                  "id": "spiga",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-spiga.svg",
+                  "alt": "Spiga di grano"
+                }
+              ]
             }
           ],
-          "correctChoiceIds": [
-            "lira",
-            "alloro"
-          ]
+          "correctChoiceId": "alloro+lira"
         },
         {
           "id": "artemide",
           "title": "Artemide",
-          "mode": "multiple_select",
-          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "mode": "multiple_choice",
+          "prompt": "Quale coppia di simboli appartiene a questa divinità?",
           "choices": [
             {
-              "id": "falce",
-              "text": "Falce",
-              "imageSrc": "/arte-mito/prototipo/simbolo-falce.svg"
+              "id": "arco+falce",
+              "text": "Arco da caccia e Falce",
+              "assets": [
+                {
+                  "id": "arco",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-arco.svg",
+                  "alt": "Arco da caccia"
+                },
+                {
+                  "id": "falce",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-falce.svg",
+                  "alt": "Falce"
+                }
+              ]
             },
             {
-              "id": "cerva",
-              "text": "Cerva",
-              "imageSrc": "/arte-mito/prototipo/simbolo-cerva.svg"
+              "id": "cerva+sandali",
+              "text": "Sandali alati e Cerva",
+              "assets": [
+                {
+                  "id": "sandali",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-sandali.svg",
+                  "alt": "Sandali alati"
+                },
+                {
+                  "id": "cerva",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-cerva.svg",
+                  "alt": "Cerva"
+                }
+              ]
             },
             {
-              "id": "sandali",
-              "text": "Sandali alati",
-              "imageSrc": "/arte-mito/prototipo/simbolo-sandali.svg"
+              "id": "arco+cerva",
+              "text": "Arco da caccia e Cerva",
+              "assets": [
+                {
+                  "id": "arco",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-arco.svg",
+                  "alt": "Arco da caccia"
+                },
+                {
+                  "id": "cerva",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-cerva.svg",
+                  "alt": "Cerva"
+                }
+              ]
             },
             {
-              "id": "arco",
-              "text": "Arco da caccia",
-              "imageSrc": "/arte-mito/prototipo/simbolo-arco.svg"
-            },
-            {
-              "id": "scudo",
-              "text": "Scudo",
-              "imageSrc": "/arte-mito/prototipo/simbolo-scudo.svg"
+              "id": "falce+scudo",
+              "text": "Falce e Scudo",
+              "assets": [
+                {
+                  "id": "falce",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-falce.svg",
+                  "alt": "Falce"
+                },
+                {
+                  "id": "scudo",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-scudo.svg",
+                  "alt": "Scudo"
+                }
+              ]
             }
           ],
-          "correctChoiceIds": [
-            "arco",
-            "cerva"
-          ]
+          "correctChoiceId": "arco+cerva"
         },
         {
           "id": "dioniso",
           "title": "Dioniso",
-          "mode": "multiple_select",
-          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "mode": "multiple_choice",
+          "prompt": "Quale coppia di simboli appartiene a questa divinità?",
           "choices": [
             {
-              "id": "tirso",
-              "text": "Tirso",
-              "imageSrc": "/arte-mito/prototipo/simbolo-tirso.svg"
+              "id": "spiga+tirso",
+              "text": "Tirso e Spiga di grano",
+              "assets": [
+                {
+                  "id": "tirso",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-tirso.svg",
+                  "alt": "Tirso"
+                },
+                {
+                  "id": "spiga",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-spiga.svg",
+                  "alt": "Spiga di grano"
+                }
+              ]
             },
             {
-              "id": "spiga",
-              "text": "Spiga di grano",
-              "imageSrc": "/arte-mito/prototipo/simbolo-spiga.svg"
+              "id": "martello+uva",
+              "text": "Martello e Grappolo d’uva",
+              "assets": [
+                {
+                  "id": "martello",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-martello.svg",
+                  "alt": "Martello"
+                },
+                {
+                  "id": "uva",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-uva.svg",
+                  "alt": "Grappolo d’uva"
+                }
+              ]
             },
             {
-              "id": "martello",
-              "text": "Martello",
-              "imageSrc": "/arte-mito/prototipo/simbolo-martello.svg"
+              "id": "tirso+uva",
+              "text": "Tirso e Grappolo d’uva",
+              "assets": [
+                {
+                  "id": "tirso",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-tirso.svg",
+                  "alt": "Tirso"
+                },
+                {
+                  "id": "uva",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-uva.svg",
+                  "alt": "Grappolo d’uva"
+                }
+              ]
             },
             {
-              "id": "uva",
-              "text": "Grappolo d’uva",
-              "imageSrc": "/arte-mito/prototipo/simbolo-uva.svg"
-            },
-            {
-              "id": "sandali",
-              "text": "Sandali alati",
-              "imageSrc": "/arte-mito/prototipo/simbolo-sandali.svg"
+              "id": "sandali+spiga",
+              "text": "Spiga di grano e Sandali alati",
+              "assets": [
+                {
+                  "id": "spiga",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-spiga.svg",
+                  "alt": "Spiga di grano"
+                },
+                {
+                  "id": "sandali",
+                  "kind": "image",
+                  "src": "/arte-mito/prototipo/simbolo-sandali.svg",
+                  "alt": "Sandali alati"
+                }
+              ]
             }
           ],
-          "correctChoiceIds": [
-            "tirso",
-            "uva"
-          ]
+          "correctChoiceId": "tirso+uva"
         }
       ],
       "creditReward": 0,
       "contentStatus": "ready",
       "contentVersion": 2,
-      "subgameIntroText": "Per ogni divinità scegli due simboli. Puoi cambiare le scelte prima di confermare."
+      "subgameIntroText": "Ogni opzione contiene due simboli. Alcuni simboli compaiono in più coppie: seleziona quella in cui entrambi appartengono alla divinità."
     },
     {
       "id": "am-pezzo-mito",
-      "zoneId": "gli-dei",
+      "zoneId": "le-storie",
       "type": "multi_round_quiz",
       "quizSubType": "am-pezzo-mito",
       "difficulty": "medium",
@@ -1737,13 +1754,13 @@
       "difficulty": "medium",
       "title": "Indovina il mito",
       "prompt": "Indovina il mito: puoi rispondere subito o scoprire fino a tre indizi.",
-      "minimumCorrectRounds": 3,
+      "minimumCorrectRounds": 2,
       "initialVisibleClues": 1,
       "scoring": {
         "maxPointsPerRound": 1,
         "revealPenalty": 0,
         "minPointsPerRound": 1,
-        "passingScore": 3
+        "passingScore": 2
       },
       "rounds": [
         {
@@ -1790,22 +1807,6 @@
             "persefone",
             "mito di persefone",
             "il mito di persefone"
-          ]
-        },
-        {
-          "id": "orpheus",
-          "title": "Indizi sul mito",
-          "solutionLabel": "Orfeo ed Euridice",
-          "clues": [
-            "Un musicista scende nel regno dei morti.",
-            "Gli viene concesso di riportare indietro la persona amata.",
-            "Si volta troppo presto verso Euridice."
-          ],
-          "acceptedAnswers": [
-            "orfeo ed euridice",
-            "orfeo e euridice",
-            "orfeo",
-            "euridice"
           ]
         }
       ],
@@ -1884,6 +1885,426 @@
       "contentStatus": "ready",
       "contentVersion": 2,
       "subgameIntroText": "Riconosci la figura oppure il mito rappresentato."
+    },
+    {
+      "id": "am-opere-autori",
+      "zoneId": "la-biblioteca",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-opere-autori",
+      "difficulty": "medium",
+      "title": "Opere e autori",
+      "prompt": "Riconosci una poesia da un estratto oppure scrivi l’autore a partire dal titolo dell’opera.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "estratto-1",
+          "title": "Estratto → titolo",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "questionNote": "«Nel giardino trasparente / ogni foglia riflette la luce.»",
+          "acceptedAnswers": [
+            "Il giardino di vetro",
+            "giardino di vetro"
+          ],
+          "solutionLabel": "Il giardino di vetro",
+          "explanation": "Poesia e attribuzione fittizie. Autrice: Clara Sarti."
+        },
+        {
+          "id": "autore-1",
+          "title": "Titolo → autore",
+          "prompt": "Chi ha scritto quest’opera?",
+          "mode": "free_text",
+          "questionNote": "Il giardino di vetro",
+          "acceptedAnswers": [
+            "Clara Sarti",
+            "Sarti"
+          ],
+          "solutionLabel": "Clara Sarti",
+          "explanation": "Poesia del catalogo fittizio."
+        },
+        {
+          "id": "estratto-2",
+          "title": "Estratto → titolo",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "questionNote": "«Una campana sottile / piegata da un foglio non suona.»",
+          "acceptedAnswers": [
+            "La campana di carta",
+            "campana di carta"
+          ],
+          "solutionLabel": "La campana di carta",
+          "explanation": "Poesia e attribuzione fittizie. Autore: Elio Conti."
+        },
+        {
+          "id": "autore-2",
+          "title": "Titolo → autore",
+          "prompt": "Chi ha scritto quest’opera?",
+          "mode": "free_text",
+          "questionNote": "La campana di carta",
+          "acceptedAnswers": [
+            "Elio Conti",
+            "Conti"
+          ],
+          "solutionLabel": "Elio Conti",
+          "explanation": "Poesia del catalogo fittizio."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Due poesie da riconoscere dagli estratti, due autori da riconoscere dai titoli. Servono tre risposte corrette su quattro."
+    },
+    {
+      "id": "am-completa-testo",
+      "zoneId": "la-biblioteca",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-completa-testo",
+      "difficulty": "medium",
+      "title": "Completa il passo",
+      "prompt": "Scrivi le parole mancanti nei quattro passi fittizi.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "parola-1",
+          "title": "Una parola",
+          "prompt": "La ____ cadeva lenta dal cielo grigio.",
+          "mode": "free_text",
+          "questionNote": "Precipitazione in fiocchi.",
+          "acceptedAnswers": [
+            "neve"
+          ],
+          "solutionLabel": "neve",
+          "explanation": "Nora Valli, Il faro d’inverno (testo fittizio)."
+        },
+        {
+          "id": "parole-2",
+          "title": "Due parole",
+          "prompt": "Sul molo rimase ____ fino al mattino.",
+          "mode": "free_text",
+          "questionNote": "L’articolo e il nome della lampada portatile.",
+          "acceptedAnswers": [
+            "la lanterna"
+          ],
+          "solutionLabel": "la lanterna",
+          "explanation": "Nora Valli, Il registro dei porti (testo fittizio)."
+        },
+        {
+          "id": "parole-3",
+          "title": "Due parole",
+          "prompt": "Sul tavolo c’era un foglio ____ già piegato.",
+          "mode": "free_text",
+          "questionNote": "Completa con il materiale del foglio.",
+          "acceptedAnswers": [
+            "di carta"
+          ],
+          "solutionLabel": "di carta",
+          "explanation": "Elio Conti, La campana di carta (testo fittizio)."
+        },
+        {
+          "id": "frase-4",
+          "title": "Una breve frase",
+          "prompt": "Quando il custode abbassò la leva, ____.",
+          "mode": "free_text",
+          "questionNote": "Il passaggio mobile si chiude. Usa il passato remoto.",
+          "acceptedAnswers": [
+            "il ponte si chiuse",
+            "si chiuse il ponte"
+          ],
+          "solutionLabel": "il ponte si chiuse",
+          "explanation": "Pagina di prosa del catalogo fittizio."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Scrivi le parole mancanti nei quattro passi fittizi."
+    },
+    {
+      "id": "am-dante-geografia",
+      "zoneId": "il-viaggio-di-dante",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante-geografia",
+      "difficulty": "medium",
+      "title": "Geografia e contrappasso",
+      "prompt": "Due round per collocare i personaggi nell’aldilà e due per riconoscere la pena infernale.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "geografia-cerchio-cornice",
+          "title": "Geografia · Inferno e Purgatorio",
+          "mode": "multiple_choice",
+          "prompt": "Dove incontra Dante Farinata degli Uberti e Sapìa senese?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Farinata: VI cerchio · Sapìa: II cornice"
+            },
+            {
+              "id": "b",
+              "text": "Farinata: VI cerchio · Sapìa: III cornice"
+            },
+            {
+              "id": "c",
+              "text": "Farinata: VII cerchio · Sapìa: II cornice"
+            },
+            {
+              "id": "d",
+              "text": "Farinata: V cerchio · Sapìa: I cornice"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Farinata è fra gli eretici (Inferno X); Sapìa è fra gli invidiosi (Purgatorio XIII)."
+        },
+        {
+          "id": "geografia-cieli",
+          "title": "Geografia · Paradiso",
+          "mode": "multiple_choice",
+          "prompt": "In quali cieli appaiono Piccarda Donati e Cunizza da Romano?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Piccarda: Mercurio · Cunizza: Venere"
+            },
+            {
+              "id": "b",
+              "text": "Piccarda: Luna · Cunizza: Mercurio"
+            },
+            {
+              "id": "c",
+              "text": "Piccarda: Luna · Cunizza: Venere"
+            },
+            {
+              "id": "d",
+              "text": "Piccarda: Venere · Cunizza: Luna"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Piccarda appare nel cielo della Luna (Paradiso III); Cunizza in quello di Venere (Paradiso IX)."
+        },
+        {
+          "id": "contrappasso-bertran",
+          "title": "Contrappasso · Inferno",
+          "mode": "multiple_choice",
+          "prompt": "Quale pena è riservata a Bertran de Born?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "È immerso nella pece bollente."
+            },
+            {
+              "id": "b",
+              "text": "Porta in mano il proprio capo reciso."
+            },
+            {
+              "id": "c",
+              "text": "Cammina sotto una cappa di piombo."
+            },
+            {
+              "id": "d",
+              "text": "Ha il volto rivolto all’indietro."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Avendo fomentato la discordia tra padre e figlio, porta separata la testa dal corpo (Inferno XXVIII, vv. 118–142)."
+        },
+        {
+          "id": "contrappasso-tiresia",
+          "title": "Contrappasso · Inferno",
+          "mode": "multiple_choice",
+          "prompt": "Quale pena condivide Tiresia con gli altri indovini?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "È inseguito da cagne nere."
+            },
+            {
+              "id": "b",
+              "text": "È conficcato a testa in giù nella roccia."
+            },
+            {
+              "id": "c",
+              "text": "È avvolto in una fiamma."
+            },
+            {
+              "id": "d",
+              "text": "Ha il volto girato verso le spalle ed è costretto a camminare all’indietro."
+            }
+          ],
+          "correctChoiceId": "d",
+          "explanation": "Chi aveva preteso di vedere il futuro è privato della vista davanti a sé (Inferno XX, vv. 10–45)."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Scegli le collocazioni per le prime due domande; nelle successive due riconosci il contrappasso. Servono tre risposte corrette su quattro."
+    },
+    {
+      "id": "am-dante-personaggi",
+      "zoneId": "il-viaggio-di-dante",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante-personaggi",
+      "title": "Dai versi al personaggio",
+      "prompt": "Leggi un estratto autentico per cantica. Scrivi il nome del personaggio che pronuncia quei versi.",
+      "difficulty": "medium",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "versi-inferno-cavalcante",
+          "title": "Inferno",
+          "mode": "free_text",
+          "prompt": "Chi pronuncia questi versi?\n\n«Se per questo cieco\ncarcere vai per altezza d’ingegno,\nmio figlio ov’è? e perché non è teco?»",
+          "acceptedAnswers": [
+            "Cavalcante de’ Cavalcanti",
+            "Cavalcante",
+            "Cavalcante Cavalcanti",
+            "Cavalcante dei Cavalcanti",
+            "Cavalcante de Cavalcanti"
+          ],
+          "solutionLabel": "Cavalcante de’ Cavalcanti",
+          "explanation": "Inferno X, vv. 58–60. Chiede a Dante perché il figlio Guido non lo accompagni."
+        },
+        {
+          "id": "versi-purgatorio-oderisi",
+          "title": "Purgatorio",
+          "mode": "free_text",
+          "prompt": "Chi pronuncia questi versi?\n\n«Oh vana gloria de l’umane posse!\ncom’ poco verde in su la cima dura,\nse non è giunta da l’etati grosse!»",
+          "acceptedAnswers": [
+            "Oderisi da Gubbio",
+            "Oderisi",
+            "Oderisi di Gubbio",
+            "Oderisi d’Agobbio"
+          ],
+          "solutionLabel": "Oderisi da Gubbio",
+          "explanation": "Purgatorio XI, vv. 91–93. Il miniatore riflette sulla caducità della fama."
+        },
+        {
+          "id": "versi-paradiso-cacciaguida",
+          "title": "Paradiso",
+          "mode": "free_text",
+          "prompt": "Chi pronuncia questi versi?\n\n«Tu proverai sì come sa di sale\nlo pane altrui, e come è duro calle\nlo scendere e ’l salir per l’altrui scale.»",
+          "acceptedAnswers": [
+            "Cacciaguida",
+            "Cacciaguida degli Elisei",
+            "Cacciaguida Alighieri"
+          ],
+          "solutionLabel": "Cacciaguida",
+          "explanation": "Paradiso XVII, vv. 58–60. L’antenato preannuncia a Dante le difficoltà dell’esilio."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Riconosci chi parla nei tre estratti della Commedia. Servono due risposte corrette su tre."
+    },
+    {
+      "id": "am-dante",
+      "zoneId": "il-viaggio-di-dante",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante",
+      "difficulty": "hard",
+      "title": "Episodi",
+      "prompt": "Ricostruisci l’ordine esatto dei dettagli di un episodio per cantica, come si susseguono nel poema.",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "sequenza-inferno-malebranche",
+          "title": "Inferno · I Malebranche",
+          "prompt": "Mentre Virgilio interroga il dannato navarrese, diversi diavoli lo tormentano o minacciano. In quale ordine intervengono questi quattro?",
+          "mode": "ordering",
+          "choices": [
+            {
+              "id": "farfarello",
+              "text": "Farfarello strabuzza gli occhi, pronto a colpire."
+            },
+            {
+              "id": "libicocco",
+              "text": "Libicocco strappa parte del braccio del dannato con l’uncino."
+            },
+            {
+              "id": "ciriatto",
+              "text": "Ciriatto ferisce il dannato con una zanna."
+            },
+            {
+              "id": "draghignazzo",
+              "text": "Draghignazzo tenta di afferrarlo alle gambe."
+            }
+          ],
+          "correctOrder": [
+            "ciriatto",
+            "libicocco",
+            "draghignazzo",
+            "farfarello"
+          ],
+          "explanation": "Inferno XXII, vv. 55–96. I quattro interventi si susseguono in mezzo al dialogo tra Virgilio e il navarrese."
+        },
+        {
+          "id": "sequenza-purgatorio-albero",
+          "title": "Purgatorio · La voce fra i rami",
+          "prompt": "Nella cornice dei golosi, una voce dall’albero propone esempi di temperanza. In quale ordine menziona questi quattro esempi?",
+          "mode": "ordering",
+          "choices": [
+            {
+              "id": "daniele",
+              "text": "Daniele disprezza le vivande e acquista sapienza."
+            },
+            {
+              "id": "maria",
+              "text": "Maria si preoccupa della dignità delle nozze."
+            },
+            {
+              "id": "battista",
+              "text": "Giovanni Battista si nutre di miele e locuste nel deserto."
+            },
+            {
+              "id": "romane",
+              "text": "Le donne dell’antica Roma si accontentano di bere acqua."
+            }
+          ],
+          "correctOrder": [
+            "maria",
+            "romane",
+            "daniele",
+            "battista"
+          ],
+          "explanation": "Purgatorio XXII, vv. 142–153. Fra Daniele e Giovanni Battista la voce ricorda anche i cibi semplici dell’età dell’oro."
+        },
+        {
+          "id": "sequenza-paradiso-adamo",
+          "title": "Paradiso · Le risposte di Adamo",
+          "prompt": "Adamo comprende quattro dubbi di Dante senza che vengano formulati. In quale ordine dà le risposte?",
+          "mode": "ordering",
+          "choices": [
+            {
+              "id": "eden",
+              "text": "Il tempo trascorso da Adamo nel Paradiso terrestre."
+            },
+            {
+              "id": "eta",
+              "text": "Gli anni vissuti sulla Terra e il tempo trascorso nel Limbo."
+            },
+            {
+              "id": "lingua",
+              "text": "L’origine e la scomparsa della lingua che parlava."
+            },
+            {
+              "id": "colpa",
+              "text": "Il motivo per cui fu cacciato dall’Eden."
+            }
+          ],
+          "correctOrder": [
+            "colpa",
+            "eta",
+            "lingua",
+            "eden"
+          ],
+          "explanation": "Paradiso XXVI, vv. 115–142. Adamo chiarisce la trasgressione, quindi la propria cronologia, la lingua e infine la durata della permanenza nell’Eden."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Riordina i quattro passaggi di ciascuna scena nell’ordine in cui Dante li racconta. Occorre ricordare il testo: ogni sequenza è corretta solo se tutte le posizioni coincidono. Servono due sequenze esatte su tre."
     },
     {
       "id": "am-emoji",
@@ -2174,359 +2595,6 @@
         }
       ],
       "subgameIntroText": "Dieci domande: conferma ciascuna risposta. Per superare la prova ne servono sette corrette."
-    },
-    {
-      "id": "am-opere-autori",
-      "zoneId": "la-biblioteca",
-      "type": "multi_round_quiz",
-      "quizSubType": "am-opere-autori",
-      "difficulty": "medium",
-      "title": "Opere e autori",
-      "prompt": "Riconosci una poesia da un estratto oppure scrivi l’autore a partire dal titolo dell’opera.",
-      "minimumCorrectRounds": 4,
-      "rounds": [
-        {
-          "id": "estratto-1",
-          "title": "Estratto → titolo",
-          "prompt": "Qual è il titolo della poesia?",
-          "mode": "free_text",
-          "questionNote": "«Nel giardino trasparente / ogni foglia riflette la luce.»",
-          "acceptedAnswers": [
-            "Il giardino di vetro",
-            "giardino di vetro"
-          ],
-          "solutionLabel": "Il giardino di vetro",
-          "explanation": "Poesia e attribuzione fittizie. Autrice: Clara Sarti."
-        },
-        {
-          "id": "autore-1",
-          "title": "Titolo → autore",
-          "prompt": "Chi ha scritto quest’opera?",
-          "mode": "free_text",
-          "questionNote": "Il giardino di vetro",
-          "acceptedAnswers": [
-            "Clara Sarti",
-            "Sarti"
-          ],
-          "solutionLabel": "Clara Sarti",
-          "explanation": "Poesia del catalogo fittizio."
-        },
-        {
-          "id": "estratto-2",
-          "title": "Estratto → titolo",
-          "prompt": "Qual è il titolo della poesia?",
-          "mode": "free_text",
-          "questionNote": "«Una campana sottile / piegata da un foglio non suona.»",
-          "acceptedAnswers": [
-            "La campana di carta",
-            "campana di carta"
-          ],
-          "solutionLabel": "La campana di carta",
-          "explanation": "Poesia e attribuzione fittizie. Autore: Elio Conti."
-        },
-        {
-          "id": "autore-2",
-          "title": "Titolo → autore",
-          "prompt": "Chi ha scritto quest’opera?",
-          "mode": "free_text",
-          "questionNote": "La campana di carta",
-          "acceptedAnswers": [
-            "Elio Conti",
-            "Conti"
-          ],
-          "solutionLabel": "Elio Conti",
-          "explanation": "Poesia del catalogo fittizio."
-        },
-        {
-          "id": "estratto-3",
-          "title": "Estratto → titolo",
-          "prompt": "Qual è il titolo della poesia?",
-          "mode": "free_text",
-          "questionNote": "«D’inverno il faro veglia / sopra una costa di neve.»",
-          "acceptedAnswers": [
-            "Il faro d’inverno",
-            "faro d’inverno"
-          ],
-          "solutionLabel": "Il faro d’inverno",
-          "explanation": "Poesia e attribuzione fittizie. Nora Valli ha scritto anche Il registro dei porti."
-        },
-        {
-          "id": "autore-3",
-          "title": "Titolo → autore",
-          "prompt": "Chi ha scritto quest’opera?",
-          "mode": "free_text",
-          "questionNote": "Il registro dei porti",
-          "acceptedAnswers": [
-            "Nora Valli",
-            "Valli"
-          ],
-          "solutionLabel": "Nora Valli",
-          "explanation": "Racconto del catalogo fittizio, attribuito alla stessa autrice del terzo estratto."
-        }
-      ],
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 2,
-      "subgameIntroText": "Riconosci una poesia da un estratto oppure scrivi l’autore a partire dal titolo dell’opera."
-    },
-    {
-      "id": "am-completa-testo",
-      "zoneId": "la-biblioteca",
-      "type": "multi_round_quiz",
-      "quizSubType": "am-completa-testo",
-      "difficulty": "medium",
-      "title": "Completa il passo",
-      "prompt": "Scrivi le parole mancanti nei quattro passi fittizi.",
-      "minimumCorrectRounds": 3,
-      "rounds": [
-        {
-          "id": "parola-1",
-          "title": "Una parola",
-          "prompt": "La ____ cadeva lenta dal cielo grigio.",
-          "mode": "free_text",
-          "questionNote": "Precipitazione in fiocchi.",
-          "acceptedAnswers": [
-            "neve"
-          ],
-          "solutionLabel": "neve",
-          "explanation": "Nora Valli, Il faro d’inverno (testo fittizio)."
-        },
-        {
-          "id": "parole-2",
-          "title": "Due parole",
-          "prompt": "Sul molo rimase ____ fino al mattino.",
-          "mode": "free_text",
-          "questionNote": "L’articolo e il nome della lampada portatile.",
-          "acceptedAnswers": [
-            "la lanterna"
-          ],
-          "solutionLabel": "la lanterna",
-          "explanation": "Nora Valli, Il registro dei porti (testo fittizio)."
-        },
-        {
-          "id": "parole-3",
-          "title": "Due parole",
-          "prompt": "Sul tavolo c’era un foglio ____ già piegato.",
-          "mode": "free_text",
-          "questionNote": "Completa con il materiale del foglio.",
-          "acceptedAnswers": [
-            "di carta"
-          ],
-          "solutionLabel": "di carta",
-          "explanation": "Elio Conti, La campana di carta (testo fittizio)."
-        },
-        {
-          "id": "frase-4",
-          "title": "Una breve frase",
-          "prompt": "Quando il custode abbassò la leva, ____.",
-          "mode": "free_text",
-          "questionNote": "Il passaggio mobile si chiude. Usa il passato remoto.",
-          "acceptedAnswers": [
-            "il ponte si chiuse",
-            "si chiuse il ponte"
-          ],
-          "solutionLabel": "il ponte si chiuse",
-          "explanation": "Pagina di prosa del catalogo fittizio."
-        }
-      ],
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 2,
-      "subgameIntroText": "Scrivi le parole mancanti nei quattro passi fittizi."
-    },
-    {
-      "id": "am-dante",
-      "zoneId": "il-viaggio-di-dante",
-      "type": "multi_round_quiz",
-      "quizSubType": "am-dante",
-      "difficulty": "medium",
-      "title": "Episodi",
-      "prompt": "Ricostruisci un episodio di prova per cantica.",
-      "minimumCorrectRounds": 2,
-      "rounds": [
-        {
-          "id": "episodio-inferno",
-          "prompt": "Il Cartografo srotola una mappa. Che cosa fa dopo?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Segna il ponte"
-            },
-            {
-              "id": "1",
-              "text": "Sposta una stella"
-            },
-            {
-              "id": "2",
-              "text": "Solleva il telaio"
-            },
-            {
-              "id": "3",
-              "text": "Chiude un libro"
-            }
-          ],
-          "correctChoiceId": "0",
-          "title": "Inferno",
-          "questionNote": "Ha appena misurato il ponte e annota la sua posizione.",
-          "explanation": "Episodio fittizio di prova."
-        },
-        {
-          "id": "episodio-purgatorio",
-          "title": "Episodio nel Purgatorio",
-          "prompt": "Che cosa accade subito dopo il gesto della Tessitrice?",
-          "mode": "multiple_choice",
-          "questionNote": "La Tessitrice tira l’ultimo filo, legato al battaglio sopra la terrazza.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Suona una campana"
-            },
-            {
-              "id": "1",
-              "text": "Si apre una finestra"
-            },
-            {
-              "id": "2",
-              "text": "Cade una lanterna"
-            },
-            {
-              "id": "3",
-              "text": "Parte una barca"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Nella scena di prova il telaio è collegato alla campana."
-        },
-        {
-          "id": "episodio-paradiso",
-          "title": "Episodio nel Paradiso",
-          "prompt": "Che cosa fa la Custode delle Ore quando arriva il viaggiatore?",
-          "mode": "multiple_choice",
-          "questionNote": "La Custode gli mostra una clessidra. La sabbia è tutta nella parte inferiore.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Riapre il ponte"
-            },
-            {
-              "id": "1",
-              "text": "Spegne il faro"
-            },
-            {
-              "id": "2",
-              "text": "Ricuce una vela"
-            },
-            {
-              "id": "3",
-              "text": "Capovolge la clessidra"
-            }
-          ],
-          "correctChoiceId": "3",
-          "explanation": "Nella scena di prova la Custode capovolge la clessidra per farla ripartire."
-        }
-      ],
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 2,
-      "subgameIntroText": "Prima tappa del taccuino. Scegli come prosegue ogni episodio."
-    },
-    {
-      "id": "am-dante-personaggi",
-      "zoneId": "il-viaggio-di-dante",
-      "type": "multi_round_quiz",
-      "quizSubType": "am-dante-personaggi",
-      "title": "Personaggi",
-      "prompt": "Riconosci un personaggio di prova per cantica.",
-      "difficulty": "medium",
-      "minimumCorrectRounds": 2,
-      "rounds": [
-        {
-          "id": "personaggio-inferno",
-          "prompt": "Chi misura la distanza tra le sponde?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "0",
-              "text": "La Tessitrice"
-            },
-            {
-              "id": "1",
-              "text": "Il Cartografo"
-            },
-            {
-              "id": "2",
-              "text": "La Custode delle Ore"
-            },
-            {
-              "id": "3",
-              "text": "Il Traghettatore"
-            }
-          ],
-          "correctChoiceId": "1",
-          "title": "Inferno",
-          "questionNote": "La figura traccia la mappa del ponte.",
-          "explanation": "Personaggio fittizio di prova."
-        },
-        {
-          "id": "personaggio-purgatorio",
-          "prompt": "Chi sta preparando la tela?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Il Cartografo"
-            },
-            {
-              "id": "1",
-              "text": "La Custode delle Ore"
-            },
-            {
-              "id": "2",
-              "text": "La Tessitrice"
-            },
-            {
-              "id": "3",
-              "text": "La Cantastorie"
-            }
-          ],
-          "correctChoiceId": "2",
-          "title": "Purgatorio",
-          "questionNote": "La figura tende i fili di un telaio.",
-          "explanation": "Personaggio fittizio di prova."
-        },
-        {
-          "id": "personaggio-paradiso",
-          "prompt": "Chi veglia sulla clessidra di questa scena?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "0",
-              "text": "La Tessitrice"
-            },
-            {
-              "id": "1",
-              "text": "La Cantastorie"
-            },
-            {
-              "id": "2",
-              "text": "Il Cartografo"
-            },
-            {
-              "id": "3",
-              "text": "La Custode delle Ore"
-            }
-          ],
-          "correctChoiceId": "3",
-          "title": "Paradiso",
-          "questionNote": "La figura conta i granelli che scorrono.",
-          "explanation": "Personaggio fittizio di prova."
-        }
-      ],
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 2,
-      "subgameIntroText": "Riconosci un personaggio di prova per cantica."
     }
   ],
   "finalGift": ""

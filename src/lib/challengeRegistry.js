@@ -847,7 +847,7 @@ export function evaluateChallenge(args) {
       metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), ...(mythClues ? {} : { descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length }) },
       solutionLines: results.map((r, i) => challenge.quizSubType === 'greek_roman'
         ? `${rounds[i].title}: ${draftAnswer.multiRoundAnswers?.[rounds[i].id] || '—'} → ${r.solution} (${r.isCorrect ? 'corretta' : 'errata'})`
-        : `Round ${i + 1}: ${r.solution}`),
+        : `${challenge.quizSubType === 'am-cartellino' ? 'Opera' : 'Round'} ${i + 1}: ${r.solution}`),
       message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
     })
   }

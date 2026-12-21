@@ -7,6 +7,13 @@ function matchesPassageAnswer(answer, aliases) {
 }
 
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
+  if (round.mode === 'ordering') {
+    const expected = round.correctOrder
+    return {
+      isCorrect: Array.isArray(answer) && answer.length === expected.length && expected.every((id, index) => answer[index] === id),
+      solution: expected.map((id) => round.choices.find((choice) => choice.id === id)?.text).join(' → '),
+    }
+  }
   if (challenge.type === 'memory_palette') {
     return {
       isCorrect: Array.isArray(answer) && answer.length === round.correctColorIds.length &&
@@ -40,7 +47,11 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
   }
   const open = challenge.type === 'progressive_clue_rounds' || round.mode === 'free_text'
   const matches = challenge.quizSubType === 'am-completa-testo' ? matchesPassageAnswer : matchesAcceptedAnswer
-  const isCorrect = open ? matches(answer ?? '', aliases) : answer === round.correctChoiceId
+  // An earlier prototype stored the two symbols separately. Confirmed answers
+  // remain valid after switching to selection of a single illustrated pair.
+  const choiceAnswer = challenge.quizSubType === 'am-simboli-dei' && Array.isArray(answer)
+    ? [...answer].sort().join('+') : answer
+  const isCorrect = open ? matches(answer ?? '', aliases) : choiceAnswer === round.correctChoiceId
   return {
     isCorrect,
     solution: round.solutionLabel || (open ? aliases[0] : round.choices?.find((c) => c.id === round.correctChoiceId)?.text),
@@ -81,8 +92,24 @@ export function observationPhase(deadline, now) {
   return now < deadline ? 'viewing' : 'answering'
 }
 
+export function cartellinoAnswers(challenge, draft = {}) {
+  return challenge.rounds.map((round) => {
+    const answer = draft.multiRoundAnswers?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer
+    return round.choices.some((choice) => choice.id === answer) ? answer : ''
+  })
+}
+
+export function canSubmitCartellino(challenge, draft) {
+  const answers = cartellinoAnswers(challenge, draft)
+  return answers.every(Boolean) &&
+    new Set(answers).size === challenge.rounds.length
+}
+
 export function canSubmitVisualChallenge(challenge, state = {}, now = Date.now(), draft = {}) {
   if (challenge.contentStatus && challenge.contentStatus !== 'ready') return false
+  if (challenge.quizSubType === 'am-cartellino' && challenge.simultaneousRounds) {
+    return canSubmitCartellino(challenge, draft)
+  }
   if (challenge.contentVersion === 2) {
     if (challenge.type === 'visual_timeline') {
       const slots = draft.visualTimelineSlots ?? {}

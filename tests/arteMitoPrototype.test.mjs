@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { existsSync, readFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('la sala provvisoria conserva gruppi distinti e soglia dodici su diciassette', async () => {
+test('la sala provvisoria conserva gruppi distinti e soglia quattordici su diciannove', async () => {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { getCategoryById } = await server.ssrLoadModule('/src/lib/challengeData.js')
@@ -11,18 +13,20 @@ test('la sala provvisoria conserva gruppi distinti e soglia dodici su diciassett
     const { evaluateChallenge } = await server.ssrLoadModule('/src/lib/challengeRegistry.js')
     const room = getCategoryById('arte-mito-letteratura')
     assert.equal(room.mapHotspots.length, 7)
-    assert.equal(room.challenges.length, 18)
-    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 18)
+    assert.equal(room.mapHotspots.at(-1).id, 'gli-enigmi')
+    assert.equal(room.challenges.at(-1).id, 'am-cultura')
+    assert.equal(room.challenges.length, 19)
+    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 19)
     assert.ok(room.challenges.every((challenge) => challenge.creditReward === 0))
     const dupe = room.challenges.find((challenge) => challenge.id === 'am-dupe')
-    assert.equal(dupe.rounds.length, 4)
-    assert.deepEqual(dupe.rounds.map((round) => round.correctChoiceId), ['a', 'b', 'a', 'b'])
-    assert.equal(dupe.minimumCorrectRounds, 3)
+    assert.equal(dupe.rounds.length, 3)
+    assert.deepEqual(dupe.rounds.map((round) => round.correctChoiceId), ['a', 'b', 'a'])
+    assert.equal(dupe.minimumCorrectRounds, 2)
     for (const [id, count, threshold] of [
-      ['am-ritaglio', 4, 3], ['am-dettaglio', 4, 3], ['am-artisti', 6, 4],
-      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 4, 3], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 4, 3],
+      ['am-ritaglio', 3, 2], ['am-dettaglio', 3, 2], ['am-artisti', 6, 4],
+      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 3, 3], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 3, 2],
       ['am-miti-dipinti', 3, 2], ['am-emoji', 4, 3],
-      ['am-cultura', 10, 7], ['am-dante', 3, 2], ['am-dante-personaggi', 3, 2], ['am-opere-autori', 6, 4], ['am-completa-testo', 4, 3],
+      ['am-cultura', 10, 7], ['am-dante', 3, 2], ['am-dante-personaggi', 3, 2], ['am-dante-geografia', 4, 3], ['am-opere-autori', 4, 3], ['am-completa-testo', 4, 3],
     ]) {
       const challenge = room.challenges.find((entry) => entry.id === id)
       assert.equal(challenge.rounds.length, count, id)
@@ -47,12 +51,14 @@ test('la sala provvisoria conserva gruppi distinti e soglia dodici su diciassett
     ;[fourCorrect[2], fourCorrect[3]] = [fourCorrect[3], fourCorrect[2]]
     assert.equal(evaluate(timeline, { orderedItemIds: fourCorrect }).isCorrect, false)
     const groups = room.weightedScoring.scoreGroups
-    assert.equal(groups.length, 17)
-    assert.deepEqual(groups.find(({ id }) => id === 'am-dante').challengeIds, ['am-dante', 'am-dante-personaggi'])
-    for (const count of [11, 12, 17]) {
+    assert.equal(groups.length, 19)
+    assert.deepEqual(groups.find(({ id }) => id === 'am-dante').challengeIds, ['am-dante'])
+    assert.deepEqual(groups.find(({ id }) => id === 'am-dante-personaggi').challengeIds, ['am-dante-personaggi'])
+    assert.deepEqual(groups.find(({ id }) => id === 'am-dante-geografia').challengeIds, ['am-dante-geografia'])
+    for (const count of [13, 14, 19]) {
       const feedback = new Map(groups.slice(0, count).flatMap(({ challengeIds }) =>
         challengeIds.map((id) => [id, { isCorrect: true }])))
-      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 12)
+      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 14)
     }
     const library = room.challenges.filter((challenge) => challenge.zoneId === 'la-biblioteca')
     assert.deepEqual(library.map((challenge) => challenge.id), ['am-opere-autori', 'am-completa-testo'])
@@ -66,13 +72,15 @@ test('la sala provvisoria conserva gruppi distinti e soglia dodici su diciassett
         assert.equal(evaluate(challenge, { lockedRounds }).isCorrect, score === challenge.minimumCorrectRounds)
       }
     }
-    const { evaluateVisualRound } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
+    const { evaluateVisualRound, canSubmitCartellino } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
     const passage = library.at(-1)
     const round = passage.rounds.find(({ id }) => id === 'parole-2')
     assert.equal(evaluateVisualRound(passage, round, 'la lanternà!').isCorrect, true)
     assert.equal(evaluateVisualRound(passage, round, 'lanterna').isCorrect, false)
     const titles = library[0].rounds.filter(({ id }) => id.startsWith('autore-'))
-    assert.equal(titles.length, 3)
+    assert.equal(titles.length, 2)
+    assert.equal(library[0].rounds.filter(({ id }) => id.startsWith('estratto-')).length, 2)
+    assert.deepEqual(room.challenges.filter(({ zoneId }) => zoneId === 'le-storie').map(({ id }) => id), ['am-pezzo-mito', 'am-indovina-mito', 'am-miti-dipinti'])
     assert.ok(titles.every(({ questionNote, assets, mode }) => questionNote && !questionNote.includes('«') && mode === 'free_text' && assets.length === 0))
 
     const divinities = room.challenges.find(({ id }) => id === 'am-divinita')
@@ -86,12 +94,112 @@ test('la sala provvisoria conserva gruppi distinti e soglia dodici su diciassett
       assert.equal(evaluateVisualRound(divinities, round, [names[1], names[0]]).isCorrect, false)
     }
     for (const round of symbols.rounds) {
-      const [a, b] = round.correctChoiceIds
+      assert.equal(round.mode, 'multiple_choice')
+      assert.equal(round.choices.length, 4)
+      const correctPair = round.choices.find(({ id }) => id === round.correctChoiceId)
+      const [a, b] = correctPair.assets.map(({ id }) => id)
+      assert.equal(evaluateVisualRound(symbols, round, round.correctChoiceId).isCorrect, true)
       assert.equal(evaluateVisualRound(symbols, round, [b, a]).isCorrect, true)
       for (const wrong of [[a], [a, a], [a, b, b]]) {
         assert.equal(evaluateVisualRound(symbols, round, wrong).isCorrect, false)
       }
-      round.choices.forEach(({ imageSrc }) => assert.ok(existsSync(`public${imageSrc}`)))
+      assert.ok(round.choices.filter(({ id }) => id !== round.correctChoiceId).some(({ assets }) => assets.some(({ id }) => id === a)))
+      for (const choice of round.choices) {
+        assert.equal(choice.assets.length, 2)
+        choice.assets.forEach(({ src }) => assert.ok(existsSync(`public${src}`)))
+        assert.equal(evaluateVisualRound(symbols, round, choice.id).isCorrect, choice.id === round.correctChoiceId)
+      }
+    }
+
+    const cartellino = room.challenges.find(({ id }) => id === 'am-cartellino')
+    assert.equal(cartellino.simultaneousRounds, true)
+    const matchingCards = Object.fromEntries(cartellino.rounds.map(({ id, correctChoiceId }) => [id, correctChoiceId]))
+    const cardDraft = { multiRoundAnswers: matchingCards }
+    assert.equal(canSubmitCartellino(cartellino, cardDraft), true)
+    assert.equal(evaluate(cartellino, cardDraft).isCorrect, true)
+    assert.equal(canSubmitCartellino(cartellino, { multiRoundAnswers: {} }), false)
+    assert.equal(canSubmitCartellino(cartellino, { multiRoundAnswers: { ...matchingCards, 'cartellino-3': '1' } }), false)
+    assert.equal(canSubmitCartellino(cartellino, { multiRoundAnswers: { ...matchingCards, 'cartellino-3': 'none' } }), false)
+    const swapped = { multiRoundAnswers: { ...matchingCards, 'cartellino-1': '1', 'cartellino-2': '0' } }
+    assert.equal(canSubmitCartellino(cartellino, swapped), true)
+    assert.equal(evaluate(cartellino, swapped).isCorrect, false)
+
+    const { default: MultiRoundQuizChallenge } = await server.ssrLoadModule('/src/components/challenges/templates/MultiRoundQuizChallenge.jsx')
+    const htmlFor = (challenge, draftAnswer) => renderToStaticMarkup(createElement(MultiRoundQuizChallenge, {
+      challenge, draftAnswer, challengeState: {}, onDraftAnswerChange() {}, onSubmit() {},
+    }))
+    const cardsHtml = htmlFor(cartellino, {})
+    assert.equal((cardsHtml.match(/<article\b/g) ?? []).length, 3)
+    assert.equal((cardsHtml.match(/type="submit"/g) ?? []).length, 1)
+    assert.equal((cardsHtml.match(/type="radio"/g) ?? []).length, 9)
+    const symbolsHtml = htmlFor(symbols, { roundChoiceOrders: { [symbols.rounds[0].id]: ['martello', 'alloro'] } })
+    assert.equal((symbolsHtml.match(/type="radio"/g) ?? []).length, 4)
+    assert.equal((symbolsHtml.match(/<img\b/g) ?? []).length, 8)
+
+    const dante = room.challenges.filter(({ zoneId }) => zoneId === 'il-viaggio-di-dante')
+    assert.deepEqual(dante.map(({ id }) => id), ['am-dante-geografia', 'am-dante-personaggi', 'am-dante'])
+    const [geography, people, episodes] = dante
+    assert.deepEqual(geography.rounds.map(({ id }) => id.split('-')[0]), ['geografia', 'geografia', 'contrappasso', 'contrappasso'])
+    assert.ok(people.rounds.every((round) => round.mode === 'free_text' && round.prompt.includes('«') && round.acceptedAnswers.length > 0))
+    const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
+    const episodeDraft = createInitialDraftAnswerForChallenge(episodes)
+    for (const round of episodes.rounds) {
+      assert.equal(round.mode, 'ordering')
+      assert.equal(round.choices.length, 4)
+      assert.equal(round.correctOrder.length, 4)
+      assert.deepEqual(new Set(round.correctOrder), new Set(round.choices.map(({ id }) => id)))
+      assert.notDeepEqual(episodeDraft.roundChoiceOrders[round.id], round.correctOrder)
+      assert.equal(evaluateVisualRound(episodes, round, round.correctOrder).isCorrect, true)
+      assert.equal(evaluateVisualRound(episodes, round, [...round.correctOrder].reverse()).isCorrect, false)
+      assert.equal(evaluateVisualRound(episodes, round, Array(4).fill(round.correctOrder[0])).isCorrect, false)
+    }
+    const episodeLocks = Object.fromEntries(episodes.rounds.map(({ id, correctOrder }) => [id, { answer: correctOrder }]))
+    assert.equal(evaluate(episodes, { lockedRounds: episodeLocks }).isCorrect, true)
+    episodeLocks[episodes.rounds[0].id].answer = [...episodes.rounds[0].correctOrder].reverse()
+    assert.equal(evaluate(episodes, { lockedRounds: episodeLocks }).scoreEarned, 2)
+    episodeLocks[episodes.rounds[1].id].answer = []
+    assert.equal(evaluate(episodes, { lockedRounds: episodeLocks }).isCorrect, false)
+    const firstEpisode = episodes.rounds[0]
+    const episodeMarkup = htmlFor(episodes, episodeDraft)
+    assert.equal((episodeMarkup.match(/>Su<\/button>/g) ?? []).length, 4)
+    const resumedMarkup = htmlFor(episodes, { ...episodeDraft, multiRoundAnswers: { [firstEpisode.id]: firstEpisode.correctOrder } })
+    const orderedLabels = firstEpisode.correctOrder.map((id) => firstEpisode.choices.find((choice) => choice.id === id).text)
+    assert.ok(orderedLabels.slice(1).every((label, index) => resumedMarkup.indexOf(label) > resumedMarkup.indexOf(orderedLabels[index])))
+
+    // Short navigation smoke: an aggregate submission, two zone boundaries and room completion.
+    const { useChallengeSession } = await server.ssrLoadModule('/src/hooks/useChallengeSession.js')
+    for (const [id, nextId] of [['am-cartellino', 'am-divinita'], ['am-simboli-dei', 'am-pezzo-mito'], ['am-dante', 'am-emoji'], ['am-cultura', null]]) {
+      const current = room.challenges.find((entry) => entry.id === id)
+      const draft = createInitialDraftAnswerForChallenge(current)
+      for (const round of current.rounds) {
+        const answer = round.correctOrder ?? (round.mode === 'free_text' ? round.acceptedAnswers[0] : round.correctChoiceId)
+        if (current.simultaneousRounds) draft.multiRoundAnswers[round.id] = answer
+        else draft.lockedRounds[round.id] = { answer, visibleCount: 1 }
+      }
+      draft.roundCursor = current.rounds.length - 1
+      const prior = nextId === null ? room.challenges.filter(({ id: other }) => other !== id) : []
+      const persisted = {
+        currentChallengeId: id,
+        challengeResults: Object.fromEntries(prior.map(({ id }) => [id, { attemptedChallengeId: id, isCorrect: true }])),
+        draftAnswersByChallengeId: { [id]: draft },
+      }
+      let advanced = false
+      let session
+      function SessionHarness() {
+        session = useChallengeSession(room, '', persisted)
+        if (!advanced) {
+          advanced = true
+          const feedback = session.submitChallenge()
+          assert.ok(feedback?.isCorrect, id)
+          assert.equal(session.goToNextChallenge({ submittedFeedback: feedback })?.id ?? null, nextId)
+        }
+        return null
+      }
+      renderToStaticMarkup(createElement(SessionHarness))
+      assert.equal(session.currentChallengeId, nextId ?? id)
+      assert.equal(session.isComplete, nextId === null)
+      assert.equal(session.hasFeedback, false)
+      assert.equal(session.resolvedChallengeCount, prior.length + 1)
     }
 
     for (const scene of ['sole', 'luna', 'vaso', 'nave']) {

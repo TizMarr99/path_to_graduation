@@ -2,9 +2,17 @@
 
 ## Arte, Mitologia e Letteratura — prototipo
 
-La sala `arte-mito-letteratura` ha 7 zone, 18 sottogiochi giocabili e 17 prove a punteggio, con soglia 12/17. La zona di Dante raccoglie Episodi e Personaggi, tre round ciascuno e punteggio di stanza condiviso. Il terzo sottogioco, Struttura della Commedia, resta in progettazione. La Galleria include Il cartellino sabotato. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con selezione di due simboli. Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
+La sala `arte-mito-letteratura` ha 7 zone, 19 giochi giocabili e 19 prove a punteggio, con soglia 14/19. Opere e autori ha quattro round (due titoli e due autori), Il pezzo mancante del mito appartiene alle Storie. Lo Sguardo e Indovina il mito hanno tre round e soglia 2/3. La Galleria include Il cartellino sabotato in una schermata unica con tre opere e tre errori distinti. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con coppie illustrate di simboli. Dante comprende Geografia e contrappasso (4 round), Dai versi al personaggio (3 round) ed Episodi (3 sequenze da riordinare), con punteggi indipendenti. Gli enigmi è l'ultima zona; Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
 
-**Verificato localmente.** Chromium desktop e mobile con tredici risultati iniziali simulati, cinque sottogiochi completati fino alla soglia 12/17, ripresa dei round dopo refresh e un unico archivio. Build, lint e 40 test Node superati.
+**Verifica della revisione precedente.** Chromium desktop e mobile con tredici risultati iniziali simulati, cinque sottogiochi completati fino alla soglia 12/17, ripresa dei round dopo refresh e un unico archivio. Build, lint e 40 test Node superati. Il collaudo browser delle meccaniche riviste resta da eseguire.
+
+**Verifica della revisione intermedia.** Build, lint e 40 test Node superati. Le asserzioni di Arte e Mitologia coprivano i conteggi ridotti, la scelta delle coppie, la conferma unica dei cartellini e la soglia 12/18. Resta il warning sulla dimensione del bundle.
+
+**Verifica della revisione precedente.** Build, lint e tutti i 40 test Node superati. Controllati il cartellino a tre opere con selezioni distinte, l'ordine dei tre giochi di Dante, le sequenze esatte/errate, la resa del riordino ripreso e la soglia 13/19. Il collaudo di navigazione nel browser e la Preview restano da eseguire. Resta il warning sul bundle.
+
+**Configurazione dei giochi confermata.** Diciannove prove, 79 round ed elementi, soglia 14/19. Build, lint e 40 test Node superati. Una verifica breve con sessioni React simulate ha attraversato Cartellino → Un dio, due nomi, Simboli → Il pezzo mancante del mito, Episodi → Arte e miti in emoji e Cultura generale → conclusione della stanza. Verificati conferma unica, ripresa del riordino e soglia di vittoria. Nessuna sessione browser estesa e nessun servizio remoto. La fase seguente è la selezione delle domande e dei media.
+
+**Prossima chat.** L'[inventario editoriale](CONTENUTI_ARTE_MITO.md) contiene i 19 giochi, i media da recuperare, l'ordine di lavoro e il prompt di ripresa. La prima zona da definire è Lo sguardo. Restano da concordare i contenuti e, nella fase successiva, lo stile, l'economia, la narrazione e i premi.
 
 ## Manutenzione del gioco personale — 30 novembre 2026
 

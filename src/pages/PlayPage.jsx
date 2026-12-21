@@ -160,14 +160,10 @@ function getCategoryChallengeSubgameId(category, challenge) {
 
 
 function getChallengeNavigationId(category, challenge) {
-  // Dante has separate introductions and entries under one scored group.
-  return challenge?.zoneId === 'il-viaggio-di-dante'
-    ? challenge.id
-    : getCategoryChallengeSubgameId(category, challenge)
+  return getCategoryChallengeSubgameId(category, challenge)
 }
 
 function getChallengeSubgameLabel(category, challenge) {
-  if (challenge.zoneId === 'il-viaggio-di-dante') return challenge.title
   const weightedGroup = resolveWeightedScoreGroupConfig(category, challenge)
   if (weightedGroup?.label) {
     return weightedGroup.label
@@ -1222,11 +1218,6 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
           >
             <div className="space-y-4">
               {subgameNavigator}
-              {currentZoneId === 'il-viaggio-di-dante' ? (
-                <p className="rounded-xl border border-slate-700 px-4 py-3 text-sm text-slate-300">
-                  Struttura della Commedia · sottogioco in progettazione
-                </p>
-              ) : null}
 
               {/* Achille brief panel for onHintUsed (above quiz card) */}
               {activePanel?.eventType === 'onHintUsed' ? (

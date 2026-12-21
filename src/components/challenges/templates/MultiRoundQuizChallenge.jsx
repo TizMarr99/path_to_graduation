@@ -1,9 +1,11 @@
 ﻿import SequentialRoundChallenge from '../common/SequentialRoundChallenge.jsx'
 import ChallengeAssetGallery from '../common/ChallengeAssetGallery.jsx'
+import CartellinoChallenge from './CartellinoChallenge.jsx'
 
 export default function MultiRoundQuizChallenge(props) {
   const { challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled } = props
   if (!challenge.simultaneousRounds) return <SequentialRoundChallenge {...props} />
+  if (challenge.quizSubType === 'am-cartellino') return <CartellinoChallenge {...props} />
   const answers = draftAnswer.multiRoundAnswers ?? {}
   const answerFor = (round) => answers[round.id] ?? draftAnswer.lockedRounds?.[round.id]?.answer ?? ''
   const completedCount = challenge.rounds.filter((round) => answerFor(round).trim()).length

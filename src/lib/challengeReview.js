@@ -66,7 +66,9 @@ export function describePlayerAnswers(challenge, draft) {
       const lines = challenge.rounds.flatMap((round, index) => {
         const choices = new Map()
         if (round.mode !== 'free_text') collectLabels(round.choices ?? round.colors, choices)
-        const response = draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id]
+        const response = challenge.simultaneousRounds
+          ? value?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer
+          : draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id]
         const entry = round.mode === 'text_fields' && Array.isArray(response)
           ? round.answerFields.map((field, i) => `${field.label}: ${response[i] || '—'}`).join(' · ')
           : describe(response, choices)

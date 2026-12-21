@@ -72,6 +72,7 @@ export interface ChoiceItem {
   description?: string
   colorHex?: string
   imageSrc?: string
+  assets?: ChallengeAsset[]
 }
 
 export interface OrderedItem {
@@ -336,7 +337,7 @@ export interface MemoryPaletteChallenge extends ChallengeBase<'memory_palette'> 
   minimumCorrectRounds: number
 }
 
-export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select'
+export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select' | 'ordering'
 
 export interface RoundAnswerField {
   id: string
@@ -362,6 +363,7 @@ export interface MultiRoundQuizRound {
   choices?: ChoiceItem[]
   correctChoiceId?: string
   correctChoiceIds?: string[]
+  correctOrder?: string[]
   answerFields?: RoundAnswerField[]
   acceptedAnswers?: string[]
   notes?: string[]
@@ -839,6 +841,7 @@ export interface RawMultiRoundQuizRound {
   choices?: ChoiceItem[]
   correctChoiceId?: string
   correctChoiceIds?: string[]
+  correctOrder?: string[]
   answerFields?: RoundAnswerField[]
   acceptedAnswers?: string[]
   notes?: string[]

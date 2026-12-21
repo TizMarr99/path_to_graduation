@@ -4,8 +4,9 @@ import ChallengeAssetGallery from './ChallengeAssetGallery.jsx'
 import ProgressiveClueBoard from './ProgressiveClueBoard.jsx'
 import DupeRoundChoices from './DupeRoundChoices.jsx'
 import CultureRoundQuestion from './CultureRoundQuestion.jsx'
+import ReorderableList from './ReorderableList.jsx'
 import './round-games.css'
-import { evaluateVisualRound } from '../../../lib/visualChallengeRules.js'
+import { evaluateVisualRound, reconcileVisualTimelineOrder } from '../../../lib/visualChallengeRules.js'
 
 const buttonClass = 'rounded-full border border-cyan-300/40 px-5 py-3 text-cyan-100 disabled:opacity-50'
 
@@ -33,8 +34,11 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const locked = draftAnswer.lockedRounds?.[round.id]
   const multipleSelect = round.mode === 'multiple_select'
   const textFields = round.mode === 'text_fields'
+  const ordering = round.mode === 'ordering'
   const answer = locked ? locked.answer : answers[round.id]
-  const value = palette || multipleSelect || textFields
+  const value = ordering
+    ? reconcileVisualTimelineOrder(Array.isArray(answer) ? answer : draftAnswer.roundChoiceOrders?.[round.id] ?? [], round.choices.map((choice) => choice.id))
+    : palette || multipleSelect || textFields
     ? (Array.isArray(answer) ? answer : [])
     : (typeof answer === 'string' ? answer : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
@@ -50,10 +54,12 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     : null
   const choices = palette ? round.colors.map((color) => ({ id: color.id, colorHex: color.hex })) : round.choices ?? []
   const ids = draftAnswer.roundChoiceOrders?.[round.id] ?? choices.map((c) => c.id)
-  const orderedChoices = ids.map((id) => choices.find((c) => c.id === id)).filter(Boolean)
+  const orderedChoices = [...new Set([...ids, ...choices.map((choice) => choice.id)])]
+    .map((id) => choices.find((choice) => choice.id === id)).filter(Boolean)
   const selectionLimit = multipleSelect ? round.correctChoiceIds.length : 0
   const hasAnswer = textFields
     ? round.answerFields.every((_, i) => Boolean(value[i]?.trim()))
+    : ordering ? value.length === choices.length
     : Array.isArray(value)
       ? value.length === (palette ? round.correctColorIds.length : selectionLimit)
       : Boolean(value.trim())
@@ -69,6 +75,13 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     } else {
       change(palette ? [choiceId] : choiceId)
     }
+  }
+
+  function moveChoice(sourceIndex, targetIndex) {
+    const nextOrder = [...value]
+    const [moved] = nextOrder.splice(sourceIndex, 1)
+    nextOrder.splice(targetIndex, 0, moved)
+    change(nextOrder)
   }
 
   function confirm(event) {
@@ -100,8 +113,11 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
               onChange={(event) => change(round.answerFields.map((_, i) => i === index ? event.target.value : value[i] ?? ''))} />
           </label>)}
         </div>
+      ) : ordering ? (
+        <ReorderableList items={value.map((id) => ({ id, label: choices.find((choice) => choice.id === id).text }))}
+          disabled={disabled} onMove={moveChoice} />
       ) : palette || round.mode !== 'free_text' ? (
-        <fieldset disabled={disabled} className={multipleSelect ? 'round-options sm:grid-cols-2' : 'round-options'}
+        <fieldset disabled={disabled} className={multipleSelect || choices.some((choice) => choice.assets?.length) ? 'round-options sm:grid-cols-2' : 'round-options'}
           aria-label={multipleSelect ? `Scegli ${selectionLimit} simboli` : 'Scegli la risposta'}>
           {orderedChoices.map((choice, i) => {
             const selected = palette || multipleSelect ? value.includes(choice.id) : value === choice.id
@@ -110,6 +126,9 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
                 disabled={multipleSelect && !selected && value.length >= selectionLimit}
                 onChange={() => selectChoice(choice.id)} />
               {choice.imageSrc ? <img src={choice.imageSrc} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-slate-950/60 object-contain" /> : null}
+              {choice.assets?.length ? <span className="flex shrink-0 gap-1">
+                {choice.assets.map((asset) => <img key={asset.id} src={asset.src} alt="" className="h-14 w-14 rounded-lg bg-slate-950/60 object-contain" />)}
+              </span> : null}
               {choice.colorHex ? <span className="h-16 flex-1 rounded border border-white/25" style={{ backgroundColor: choice.colorHex }} /> : null}
               <span className="text-white">{choice.colorHex ? String.fromCharCode(65 + i) : choice.text}</span>
             </label>
