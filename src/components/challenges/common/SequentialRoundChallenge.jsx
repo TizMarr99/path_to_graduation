@@ -31,7 +31,12 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const field = palette ? 'memoryPaletteSelections' : progressive ? 'progressiveClueAnswers' : 'multiRoundAnswers'
   const answers = draftAnswer[field] ?? {}
   const locked = draftAnswer.lockedRounds?.[round.id]
-  const value = locked ? locked.answer : answers[round.id] ?? (palette ? [] : '')
+  const multipleSelect = round.mode === 'multiple_select'
+  const textFields = round.mode === 'text_fields'
+  const answer = locked ? locked.answer : answers[round.id]
+  const value = palette || multipleSelect || textFields
+    ? (Array.isArray(answer) ? answer : [])
+    : (typeof answer === 'string' ? answer : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
   const result = locked ? evaluateVisualRound(challenge, round, locked.answer, locked.visibleCount) : null
   const artRoom = challenge.id.startsWith('am-')
@@ -46,11 +51,24 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const choices = palette ? round.colors.map((color) => ({ id: color.id, colorHex: color.hex })) : round.choices ?? []
   const ids = draftAnswer.roundChoiceOrders?.[round.id] ?? choices.map((c) => c.id)
   const orderedChoices = ids.map((id) => choices.find((c) => c.id === id)).filter(Boolean)
-  const hasAnswer = palette ? value.length === round.correctColorIds.length : Boolean(value.trim())
+  const selectionLimit = multipleSelect ? round.correctChoiceIds.length : 0
+  const hasAnswer = textFields
+    ? round.answerFields.every((_, i) => Boolean(value[i]?.trim()))
+    : Array.isArray(value)
+      ? value.length === (palette ? round.correctColorIds.length : selectionLimit)
+      : Boolean(value.trim())
 
   function change(value) {
     if (disabled || locked) return
     onDraftAnswerChange({ [field]: { ...answers, [round.id]: value } })
+  }
+
+  function selectChoice(choiceId) {
+    if (multipleSelect) {
+      change(value.includes(choiceId) ? value.filter((id) => id !== choiceId) : [...value, choiceId])
+    } else {
+      change(palette ? [choiceId] : choiceId)
+    }
   }
 
   function confirm(event) {
@@ -74,13 +92,24 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       {progressive ? <ProgressiveClueBoard challenge={challenge} round={round} visible={visible} value={value} disabled={disabled}
         onChange={change} onReveal={() => onChallengeStateChange({ progressiveClueVisibleCounts: {
           ...challengeState.progressiveClueVisibleCounts, [round.id]: visible + 1,
-        } })} /> : dupe ? <DupeRoundChoices challenge={challenge} round={round} value={value} disabled={disabled} onChange={change} /> : palette || round.mode !== 'free_text' ? (
-        <fieldset disabled={disabled} className="round-options" aria-label="Scegli la risposta">
+        } })} /> : dupe ? <DupeRoundChoices challenge={challenge} round={round} value={value} disabled={disabled} onChange={change} /> : textFields ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {round.answerFields.map((entry, index) => <label key={entry.id} className="round-answer-label block">
+            {entry.label}
+            <input className="round-text-input mt-2" autoComplete="off" disabled={disabled} value={value[index] ?? ''}
+              onChange={(event) => change(round.answerFields.map((_, i) => i === index ? event.target.value : value[i] ?? ''))} />
+          </label>)}
+        </div>
+      ) : palette || round.mode !== 'free_text' ? (
+        <fieldset disabled={disabled} className={multipleSelect ? 'round-options sm:grid-cols-2' : 'round-options'}
+          aria-label={multipleSelect ? `Scegli ${selectionLimit} simboli` : 'Scegli la risposta'}>
           {orderedChoices.map((choice, i) => {
-            const selected = palette ? value.includes(choice.id) : value === choice.id
+            const selected = palette || multipleSelect ? value.includes(choice.id) : value === choice.id
             return <label key={choice.id} className={`round-option ${selected ? 'is-selected' : ''}`}>
-              <input type="radio" name={`${challenge.id}-${round.id}`} checked={selected}
-                onChange={() => change(palette ? [choice.id] : choice.id)} />
+              <input type={multipleSelect ? 'checkbox' : 'radio'} name={`${challenge.id}-${round.id}`} checked={selected}
+                disabled={multipleSelect && !selected && value.length >= selectionLimit}
+                onChange={() => selectChoice(choice.id)} />
+              {choice.imageSrc ? <img src={choice.imageSrc} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-slate-950/60 object-contain" /> : null}
               {choice.colorHex ? <span className="h-16 flex-1 rounded border border-white/25" style={{ backgroundColor: choice.colorHex }} /> : null}
               <span className="text-white">{choice.colorHex ? String.fromCharCode(65 + i) : choice.text}</span>
             </label>
@@ -111,6 +140,8 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
       message: `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
+      solutionLines: result.fieldResults?.map(({ label, expected, isCorrect }) =>
+        `${label}: ${expected} (${isCorrect ? 'corretto' : 'errato'})`),
     }} showMetrics={false} focusSolution={artRoom} disabled={disabled}
       characterComment={roundFeedback?.characterComment}
       spiderImageSrc={roundFeedback?.spiderImageSrc}

@@ -5,7 +5,7 @@
   "ghost": "La Custode della Galleria",
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Quindici giochi in sei zone. Domande, immagini e testi sono provvisori.",
+  "introLead": "Sette zone, diciassette prove a punteggio. Domande, immagini e testi sono provvisori.",
   "backgroundImage": "/arte-mito/prototipo/mappa.svg",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/prototipo/mappa.svg",
@@ -23,10 +23,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 9,
-      "y": 33,
-      "width": 26,
-      "height": 18
+      "x": 7,
+      "y": 32,
+      "width": 20,
+      "height": 17
     },
     {
       "id": "la-galleria",
@@ -34,10 +34,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 37,
-      "y": 33,
-      "width": 26,
-      "height": 18
+      "x": 29,
+      "y": 32,
+      "width": 20,
+      "height": 17
     },
     {
       "id": "gli-dei",
@@ -45,10 +45,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 65,
-      "y": 33,
-      "width": 26,
-      "height": 18
+      "x": 51,
+      "y": 32,
+      "width": 20,
+      "height": 17
     },
     {
       "id": "le-storie",
@@ -56,10 +56,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 9,
-      "y": 54,
-      "width": 26,
-      "height": 18
+      "x": 73,
+      "y": 32,
+      "width": 20,
+      "height": 17
     },
     {
       "id": "gli-enigmi",
@@ -67,10 +67,10 @@
       "description": "Giochi con contenuti provvisori",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 37,
-      "y": 54,
-      "width": 26,
-      "height": 18
+      "x": 16,
+      "y": 55,
+      "width": 20,
+      "height": 17
     },
     {
       "id": "la-biblioteca",
@@ -78,10 +78,21 @@
       "description": "Dante, opere e autori, passi da completare",
       "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
       "icon": "sparkle",
-      "x": 65,
-      "y": 54,
-      "width": 26,
-      "height": 18
+      "x": 39,
+      "y": 55,
+      "width": 20,
+      "height": 17
+    },
+    {
+      "id": "il-viaggio-di-dante",
+      "label": "Il viaggio di Dante",
+      "description": "Episodi, personaggi e struttura della Commedia",
+      "introPrompt": "Apri il taccuino e attraversa le tre cantiche.",
+      "icon": "sparkle",
+      "x": 62,
+      "y": 55,
+      "width": 20,
+      "height": 17
     }
   ],
   "weightedScoring": {
@@ -138,7 +149,7 @@
       },
       {
         "id": "am-divinita",
-        "label": "Nomi greci e romani",
+        "label": "Un dio, due nomi",
         "weight": 1,
         "challengeIds": [
           "am-divinita"
@@ -189,7 +200,8 @@
         "label": "Il taccuino di Dante",
         "weight": 1,
         "challengeIds": [
-          "am-dante"
+          "am-dante",
+          "am-dante-personaggi"
         ]
       },
       {
@@ -206,6 +218,22 @@
         "weight": 1,
         "challengeIds": [
           "am-completa-testo"
+        ]
+      },
+      {
+        "id": "am-cartellino",
+        "label": "Il cartellino sabotato",
+        "weight": 1,
+        "challengeIds": [
+          "am-cartellino"
+        ]
+      },
+      {
+        "id": "am-simboli-dei",
+        "label": "Gli dèi hanno perso i loro oggetti",
+        "weight": 1,
+        "challengeIds": [
+          "am-simboli-dei"
         ]
       }
     ]
@@ -234,11 +262,11 @@
   "introNarrative": {
     "guardian": {
       "name": "Andrea Sachs",
-      "message": "Benvenuta nella galleria. Esplora sei zone e affronta quindici prove tra arte, mitologia e letteratura."
+      "message": "Benvenuta nella sala. Esplora sette zone e affronta le prove di arte, mitologia e letteratura."
     },
     "inquisitor": {
       "name": "Miranda Priestly",
-      "message": "Per superare la sala servono dieci prove. Nella biblioteca ogni parola può essere un indizio."
+      "message": "Per superare la sala servono dodici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
     }
   },
   "characterComments": {
@@ -855,7 +883,7 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/prototipo/opera-02.svg",
+              "src": "/arte-mito/prototipo/cultura-opera-senza-titolo.svg",
               "alt": "Viaggio sul mare"
             }
           ],
@@ -1188,112 +1216,267 @@
       "subgameIntroText": "Sei attribuzioni provvisorie: scegli e conferma una risposta per round."
     },
     {
+      "id": "am-cartellino",
+      "zoneId": "la-galleria",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-cartellino",
+      "title": "Il cartellino sabotato",
+      "prompt": "Controlla opera e nota d’inventario. Seleziona l’unico campo alterato sul cartellino.",
+      "difficulty": "medium",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "cartellino-1",
+          "prompt": "Quale campo del cartellino è stato alterato?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Titolo · Barca in alta montagna"
+            },
+            {
+              "id": "1",
+              "text": "Autore · Arianna Verdi"
+            },
+            {
+              "id": "2",
+              "text": "Museo · Museo del Mare"
+            }
+          ],
+          "correctChoiceId": "0",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-02.svg",
+              "alt": "Opera con cartellino da verificare"
+            }
+          ],
+          "questionNote": "Nota d’inventario: il titolo trascritto sul retro descrive una traversata.",
+          "solutionLabel": "Titolo corretto: Viaggio sul mare"
+        },
+        {
+          "id": "cartellino-2",
+          "prompt": "Quale campo del cartellino è stato alterato?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Titolo · Giardino e vaso"
+            },
+            {
+              "id": "1",
+              "text": "Autore · Nora Blu"
+            },
+            {
+              "id": "2",
+              "text": "Museo · Museo del Sole"
+            }
+          ],
+          "correctChoiceId": "1",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-03.svg",
+              "alt": "Opera con cartellino da verificare"
+            }
+          ],
+          "questionNote": "Nota d’inventario: sul retro del quadro si legge «A. Verdi».",
+          "solutionLabel": "Autrice corretta: Arianna Verdi"
+        },
+        {
+          "id": "cartellino-3",
+          "prompt": "Quale campo del cartellino è stato alterato?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Titolo · Nave nel porto"
+            },
+            {
+              "id": "1",
+              "text": "Autore · Luca Rossi"
+            },
+            {
+              "id": "2",
+              "text": "Museo · Museo del Labirinto"
+            }
+          ],
+          "correctChoiceId": "2",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-04.svg",
+              "alt": "Opera con cartellino da verificare"
+            }
+          ],
+          "questionNote": "Nota d’inventario: il dipinto appartiene alla collezione costiera.",
+          "solutionLabel": "Museo corretto: Museo del Mare"
+        },
+        {
+          "id": "cartellino-4",
+          "prompt": "Quale campo del cartellino è stato alterato?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Titolo · Porta del labirinto"
+            },
+            {
+              "id": "1",
+              "text": "Autore · Elio Neri"
+            },
+            {
+              "id": "2",
+              "text": "Museo · Museo del Labirinto"
+            }
+          ],
+          "correctChoiceId": "1",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/prototipo/opera-06.svg",
+              "alt": "Opera con cartellino da verificare"
+            }
+          ],
+          "questionNote": "Nota d’inventario: l’autrice ha firmato «N. Blu».",
+          "solutionLabel": "Autrice corretta: Nora Blu"
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Controlla opera e nota d’inventario. Seleziona l’unico campo alterato sul cartellino."
+    },
+    {
       "id": "am-divinita",
       "zoneId": "gli-dei",
       "type": "multi_round_quiz",
-      "quizSubType": "greek_roman",
-      "simultaneousRounds": true,
+      "quizSubType": "am-divinita",
+      "simultaneousRounds": false,
       "difficulty": "medium",
-      "title": "Nomi greci e romani",
-      "prompt": "Scrivi il nome romano di ciascuna divinità greca.",
-      "minimumCorrectRounds": 4,
+      "title": "Un dio, due nomi",
+      "prompt": "Osserva l’immagine e scrivi il nome greco e quello romano della divinità.",
+      "minimumCorrectRounds": 3,
       "rounds": [
         {
-          "id": "zeus",
-          "title": "Zeus",
-          "mode": "free_text",
-          "solutionLabel": "Giove",
-          "acceptedAnswers": [
-            "giove",
-            "jupiter"
-          ],
+          "id": "ritratto-fulmine",
+          "title": "Ritratto 1",
+          "mode": "text_fields",
+          "prompt": "Scrivi entrambi i nomi della divinità.",
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-01.svg",
-              "alt": "Immagine di Zeus"
+              "src": "/arte-mito/prototipo/ritratto-divinita-01.svg",
+              "alt": "Una figura barbuta impugna un fulmine."
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Zeus"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Giove",
+                "Jupiter",
+                "Iuppiter"
+              ]
             }
           ]
         },
         {
-          "id": "era",
-          "title": "Era",
-          "mode": "free_text",
-          "solutionLabel": "Giunone",
-          "acceptedAnswers": [
-            "giunone",
-            "juno"
-          ],
+          "id": "ritratto-tridente",
+          "title": "Ritratto 2",
+          "mode": "text_fields",
+          "prompt": "Scrivi entrambi i nomi della divinità.",
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-02.svg",
-              "alt": "Immagine di Era"
+              "src": "/arte-mito/prototipo/ritratto-divinita-02.svg",
+              "alt": "Una figura barbuta impugna un tridente accanto a onde."
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Poseidone"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Nettuno",
+                "Neptune",
+                "Neptunus"
+              ]
             }
           ]
         },
         {
-          "id": "atena",
-          "title": "Atena",
-          "mode": "free_text",
-          "solutionLabel": "Minerva",
-          "acceptedAnswers": [
-            "minerva"
-          ],
+          "id": "ritratto-civetta",
+          "title": "Ritratto 3",
+          "mode": "text_fields",
+          "prompt": "Scrivi entrambi i nomi della divinità.",
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-03.svg",
-              "alt": "Immagine di Atena"
+              "src": "/arte-mito/prototipo/ritratto-divinita-03.svg",
+              "alt": "Una figura con elmo è accompagnata da una civetta."
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Atena",
+                "Athena"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Minerva"
+              ]
             }
           ]
         },
         {
-          "id": "apollo",
-          "title": "Apollo",
-          "mode": "free_text",
-          "solutionLabel": "Apollo",
-          "acceptedAnswers": [
-            "apollo",
-            "apolline"
-          ],
+          "id": "ritratto-conchiglia",
+          "title": "Ritratto 4",
+          "mode": "text_fields",
+          "prompt": "Scrivi entrambi i nomi della divinità.",
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-04.svg",
-              "alt": "Immagine di Apollo"
+              "src": "/arte-mito/prototipo/ritratto-divinita-04.svg",
+              "alt": "Una figura emerge da una conchiglia."
             }
-          ]
-        },
-        {
-          "id": "artemide",
-          "title": "Artemide",
-          "mode": "free_text",
-          "solutionLabel": "Diana",
-          "acceptedAnswers": [
-            "diana"
           ],
-          "assets": [
+          "answerFields": [
             {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-05.svg",
-              "alt": "Immagine di Artemide"
-            }
-          ]
-        },
-        {
-          "id": "afrodite",
-          "title": "Afrodite",
-          "mode": "free_text",
-          "solutionLabel": "Venere",
-          "acceptedAnswers": [
-            "venere"
-          ],
-          "assets": [
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Afrodite"
+              ]
+            },
             {
-              "kind": "image",
-              "src": "/arte-mito/prototipo/divinita-06.svg",
-              "alt": "Immagine di Afrodite"
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Venere",
+                "Venus"
+              ]
             }
           ]
         }
@@ -1301,7 +1484,134 @@
       "creditReward": 0,
       "contentStatus": "ready",
       "contentVersion": 2,
-      "subgameIntroText": "Compila tutte le schede e conferma quando sei pronta. Servono quattro risposte corrette su sei."
+      "subgameIntroText": "Riconosci quattro divinità. Scrivi entrambi i nomi per completare ogni coppia."
+    },
+    {
+      "id": "am-simboli-dei",
+      "zoneId": "gli-dei",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-simboli-dei",
+      "title": "Gli dèi hanno perso i loro oggetti",
+      "prompt": "Per ogni divinità scegli due simboli. Puoi cambiare le scelte prima di confermare.",
+      "difficulty": "medium",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "apollo",
+          "title": "Apollo",
+          "mode": "multiple_select",
+          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "choices": [
+            {
+              "id": "martello",
+              "text": "Martello",
+              "imageSrc": "/arte-mito/prototipo/simbolo-martello.svg"
+            },
+            {
+              "id": "alloro",
+              "text": "Alloro",
+              "imageSrc": "/arte-mito/prototipo/simbolo-alloro.svg"
+            },
+            {
+              "id": "scudo",
+              "text": "Scudo",
+              "imageSrc": "/arte-mito/prototipo/simbolo-scudo.svg"
+            },
+            {
+              "id": "lira",
+              "text": "Lira",
+              "imageSrc": "/arte-mito/prototipo/simbolo-lira.svg"
+            },
+            {
+              "id": "spiga",
+              "text": "Spiga di grano",
+              "imageSrc": "/arte-mito/prototipo/simbolo-spiga.svg"
+            }
+          ],
+          "correctChoiceIds": [
+            "lira",
+            "alloro"
+          ]
+        },
+        {
+          "id": "artemide",
+          "title": "Artemide",
+          "mode": "multiple_select",
+          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "choices": [
+            {
+              "id": "falce",
+              "text": "Falce",
+              "imageSrc": "/arte-mito/prototipo/simbolo-falce.svg"
+            },
+            {
+              "id": "cerva",
+              "text": "Cerva",
+              "imageSrc": "/arte-mito/prototipo/simbolo-cerva.svg"
+            },
+            {
+              "id": "sandali",
+              "text": "Sandali alati",
+              "imageSrc": "/arte-mito/prototipo/simbolo-sandali.svg"
+            },
+            {
+              "id": "arco",
+              "text": "Arco da caccia",
+              "imageSrc": "/arte-mito/prototipo/simbolo-arco.svg"
+            },
+            {
+              "id": "scudo",
+              "text": "Scudo",
+              "imageSrc": "/arte-mito/prototipo/simbolo-scudo.svg"
+            }
+          ],
+          "correctChoiceIds": [
+            "arco",
+            "cerva"
+          ]
+        },
+        {
+          "id": "dioniso",
+          "title": "Dioniso",
+          "mode": "multiple_select",
+          "prompt": "Quali due simboli appartengono a questa divinità?",
+          "choices": [
+            {
+              "id": "tirso",
+              "text": "Tirso",
+              "imageSrc": "/arte-mito/prototipo/simbolo-tirso.svg"
+            },
+            {
+              "id": "spiga",
+              "text": "Spiga di grano",
+              "imageSrc": "/arte-mito/prototipo/simbolo-spiga.svg"
+            },
+            {
+              "id": "martello",
+              "text": "Martello",
+              "imageSrc": "/arte-mito/prototipo/simbolo-martello.svg"
+            },
+            {
+              "id": "uva",
+              "text": "Grappolo d’uva",
+              "imageSrc": "/arte-mito/prototipo/simbolo-uva.svg"
+            },
+            {
+              "id": "sandali",
+              "text": "Sandali alati",
+              "imageSrc": "/arte-mito/prototipo/simbolo-sandali.svg"
+            }
+          ],
+          "correctChoiceIds": [
+            "tirso",
+            "uva"
+          ]
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Per ogni divinità scegli due simboli. Puoi cambiare le scelte prima di confermare."
     },
     {
       "id": "am-pezzo-mito",
@@ -1866,168 +2176,6 @@
       "subgameIntroText": "Dieci domande: conferma ciascuna risposta. Per superare la prova ne servono sette corrette."
     },
     {
-      "id": "am-dante",
-      "zoneId": "la-biblioteca",
-      "type": "multi_round_quiz",
-      "quizSubType": "am-dante",
-      "difficulty": "medium",
-      "title": "Il taccuino di Dante",
-      "prompt": "Completa sei pagine di prova del taccuino. Per le domande Vero o falso usa la nota riportata nella pagina.",
-      "minimumCorrectRounds": 4,
-      "rounds": [
-        {
-          "id": "inferno-incontro",
-          "title": "Incontro nell’Inferno",
-          "prompt": "Chi custodisce il ponte nella scena di prova?",
-          "mode": "multiple_choice",
-          "questionNote": "Un viaggiatore con mappe arrotolate misura la distanza tra le due sponde.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Il Cartografo"
-            },
-            {
-              "id": "1",
-              "text": "La Tessitrice"
-            },
-            {
-              "id": "2",
-              "text": "Il Traghettatore"
-            },
-            {
-              "id": "3",
-              "text": "La Custode delle Ore"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Nel taccuino fittizio il Cartografo misura il ponte. Riferimento previsto nel gioco finale: personaggio, cantica e canto."
-        },
-        {
-          "id": "inferno-struttura",
-          "title": "Struttura dell’Inferno",
-          "prompt": "Nello schema di prova il secondo cerchio è diviso in due gironi.",
-          "mode": "multiple_choice",
-          "questionNote": "Schema fittizio: I cerchio → due gironi. II cerchio → un girone.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Vero"
-            },
-            {
-              "id": "1",
-              "text": "Falso"
-            }
-          ],
-          "correctChoiceId": "1",
-          "explanation": "Nello schema fittizio è il primo cerchio ad avere due gironi."
-        },
-        {
-          "id": "purgatorio-incontro",
-          "title": "Incontro nel Purgatorio",
-          "prompt": "Chi sta preparando la tela?",
-          "mode": "multiple_choice",
-          "questionNote": "Sulla terrazza una figura tende i fili di un piccolo telaio.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Il Cartografo"
-            },
-            {
-              "id": "1",
-              "text": "Il Custode delle Porte"
-            },
-            {
-              "id": "2",
-              "text": "La Tessitrice"
-            },
-            {
-              "id": "3",
-              "text": "La Cantastorie"
-            }
-          ],
-          "correctChoiceId": "2",
-          "explanation": "La Tessitrice prepara la tela nella scena di prova."
-        },
-        {
-          "id": "purgatorio-episodio",
-          "title": "Episodio nel Purgatorio",
-          "prompt": "Che cosa accade subito dopo il gesto della Tessitrice?",
-          "mode": "multiple_choice",
-          "questionNote": "La Tessitrice tira l’ultimo filo, legato al battaglio sopra la terrazza.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Suona una campana"
-            },
-            {
-              "id": "1",
-              "text": "Si apre una finestra"
-            },
-            {
-              "id": "2",
-              "text": "Cade una lanterna"
-            },
-            {
-              "id": "3",
-              "text": "Parte una barca"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Nella scena di prova il telaio è collegato alla campana."
-        },
-        {
-          "id": "paradiso-struttura",
-          "title": "Struttura del Paradiso",
-          "prompt": "Nello schema di prova il Cielo delle Vele precede il Cielo dei Fari.",
-          "mode": "multiple_choice",
-          "questionNote": "Schema fittizio: Cielo delle Vele → Cielo dei Fari → Cielo delle Campane.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Vero"
-            },
-            {
-              "id": "1",
-              "text": "Falso"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Il Cielo delle Vele è la prima tappa dello schema fittizio."
-        },
-        {
-          "id": "paradiso-episodio",
-          "title": "Episodio nel Paradiso",
-          "prompt": "Che cosa fa la Custode delle Ore quando arriva il viaggiatore?",
-          "mode": "multiple_choice",
-          "questionNote": "La Custode gli mostra una clessidra. La sabbia è tutta nella parte inferiore.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Riapre il ponte"
-            },
-            {
-              "id": "1",
-              "text": "Spegne il faro"
-            },
-            {
-              "id": "2",
-              "text": "Ricuce una vela"
-            },
-            {
-              "id": "3",
-              "text": "Capovolge la clessidra"
-            }
-          ],
-          "correctChoiceId": "3",
-          "explanation": "Nella scena di prova la Custode capovolge la clessidra per farla ripartire."
-        }
-      ],
-      "creditReward": 0,
-      "contentStatus": "ready",
-      "contentVersion": 2,
-      "subgameIntroText": "Completa sei pagine di prova del taccuino. Per le domande Vero o falso usa la nota riportata nella pagina."
-    },
-    {
       "id": "am-opere-autori",
       "zoneId": "la-biblioteca",
       "type": "multi_round_quiz",
@@ -2185,6 +2333,200 @@
       "contentStatus": "ready",
       "contentVersion": 2,
       "subgameIntroText": "Scrivi le parole mancanti nei quattro passi fittizi."
+    },
+    {
+      "id": "am-dante",
+      "zoneId": "il-viaggio-di-dante",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante",
+      "difficulty": "medium",
+      "title": "Episodi",
+      "prompt": "Ricostruisci un episodio di prova per cantica.",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "episodio-inferno",
+          "prompt": "Il Cartografo srotola una mappa. Che cosa fa dopo?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Segna il ponte"
+            },
+            {
+              "id": "1",
+              "text": "Sposta una stella"
+            },
+            {
+              "id": "2",
+              "text": "Solleva il telaio"
+            },
+            {
+              "id": "3",
+              "text": "Chiude un libro"
+            }
+          ],
+          "correctChoiceId": "0",
+          "title": "Inferno",
+          "questionNote": "Ha appena misurato il ponte e annota la sua posizione.",
+          "explanation": "Episodio fittizio di prova."
+        },
+        {
+          "id": "episodio-purgatorio",
+          "title": "Episodio nel Purgatorio",
+          "prompt": "Che cosa accade subito dopo il gesto della Tessitrice?",
+          "mode": "multiple_choice",
+          "questionNote": "La Tessitrice tira l’ultimo filo, legato al battaglio sopra la terrazza.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Suona una campana"
+            },
+            {
+              "id": "1",
+              "text": "Si apre una finestra"
+            },
+            {
+              "id": "2",
+              "text": "Cade una lanterna"
+            },
+            {
+              "id": "3",
+              "text": "Parte una barca"
+            }
+          ],
+          "correctChoiceId": "0",
+          "explanation": "Nella scena di prova il telaio è collegato alla campana."
+        },
+        {
+          "id": "episodio-paradiso",
+          "title": "Episodio nel Paradiso",
+          "prompt": "Che cosa fa la Custode delle Ore quando arriva il viaggiatore?",
+          "mode": "multiple_choice",
+          "questionNote": "La Custode gli mostra una clessidra. La sabbia è tutta nella parte inferiore.",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Riapre il ponte"
+            },
+            {
+              "id": "1",
+              "text": "Spegne il faro"
+            },
+            {
+              "id": "2",
+              "text": "Ricuce una vela"
+            },
+            {
+              "id": "3",
+              "text": "Capovolge la clessidra"
+            }
+          ],
+          "correctChoiceId": "3",
+          "explanation": "Nella scena di prova la Custode capovolge la clessidra per farla ripartire."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Prima tappa del taccuino. Scegli come prosegue ogni episodio."
+    },
+    {
+      "id": "am-dante-personaggi",
+      "zoneId": "il-viaggio-di-dante",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-dante-personaggi",
+      "title": "Personaggi",
+      "prompt": "Riconosci un personaggio di prova per cantica.",
+      "difficulty": "medium",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "personaggio-inferno",
+          "prompt": "Chi misura la distanza tra le sponde?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "La Tessitrice"
+            },
+            {
+              "id": "1",
+              "text": "Il Cartografo"
+            },
+            {
+              "id": "2",
+              "text": "La Custode delle Ore"
+            },
+            {
+              "id": "3",
+              "text": "Il Traghettatore"
+            }
+          ],
+          "correctChoiceId": "1",
+          "title": "Inferno",
+          "questionNote": "La figura traccia la mappa del ponte.",
+          "explanation": "Personaggio fittizio di prova."
+        },
+        {
+          "id": "personaggio-purgatorio",
+          "prompt": "Chi sta preparando la tela?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Il Cartografo"
+            },
+            {
+              "id": "1",
+              "text": "La Custode delle Ore"
+            },
+            {
+              "id": "2",
+              "text": "La Tessitrice"
+            },
+            {
+              "id": "3",
+              "text": "La Cantastorie"
+            }
+          ],
+          "correctChoiceId": "2",
+          "title": "Purgatorio",
+          "questionNote": "La figura tende i fili di un telaio.",
+          "explanation": "Personaggio fittizio di prova."
+        },
+        {
+          "id": "personaggio-paradiso",
+          "prompt": "Chi veglia sulla clessidra di questa scena?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "0",
+              "text": "La Tessitrice"
+            },
+            {
+              "id": "1",
+              "text": "La Cantastorie"
+            },
+            {
+              "id": "2",
+              "text": "Il Cartografo"
+            },
+            {
+              "id": "3",
+              "text": "La Custode delle Ore"
+            }
+          ],
+          "correctChoiceId": "3",
+          "title": "Paradiso",
+          "questionNote": "La figura conta i granelli che scorrono.",
+          "explanation": "Personaggio fittizio di prova."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Riconosci un personaggio di prova per cantica."
     }
   ],
   "finalGift": ""

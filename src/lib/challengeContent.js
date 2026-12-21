@@ -2,16 +2,16 @@ const textFields = new Set([
   'title', 'prompt', 'introText', 'subgameIntroText', 'infoText', 'hint', 'explanation',
   'successMessage', 'failureMessage', 'placeholder', 'titlePlaceholder', 'authorPlaceholder',
   'label', 'text', 'name', 'description', 'artist', 'alt', 'caption', 'solutionText',
-  'solutionLabel', 'questionNote', 'src', 'icon', 'roundMusicSrc', 'hex', 'colorHex',
+  'solutionLabel', 'questionNote', 'src', 'imageSrc', 'icon', 'roundMusicSrc', 'hex', 'colorHex',
   'correctChoiceId', 'correctOptionId', 'intruderId', 'correctSuit', 'correctNumber',
 ])
 const listFields = new Set([
   'acceptedAnswers', 'acceptedTitleAnswers', 'acceptedAuthorAnswers', 'acceptedStyleAnswers',
   'artistAcceptedAnswers', 'titleAcceptedAnswers', 'recognizedBrands', 'clues',
-  'correctColorIds', 'correctOrder', 'numberOptions', 'suitOptions', 'answerSlots',
+  'correctColorIds', 'correctChoiceIds', 'correctOrder', 'numberOptions', 'suitOptions', 'answerSlots',
 ])
 const groupFields = new Set([
-  'rounds', 'stages', 'tracks', 'characters', 'items', 'choices', 'options', 'colors',
+  'rounds', 'answerFields', 'stages', 'tracks', 'characters', 'items', 'choices', 'options', 'colors',
   'assets', 'answerAssets', 'solutionAssets', 'singerGroups', 'charactersGroups', 'rows', 'cells',
 ])
 
@@ -46,7 +46,7 @@ function acceptsValue(baseValue, value) {
 export function editableChallengeFields(challenge) {
   const fields = []
   visitContent(challenge, [], '', (node, key, path, group) => {
-    const isMedia = key === 'src' || key === 'roundMusicSrc' ||
+    const isMedia = key === 'src' || key === 'imageSrc' || key === 'roundMusicSrc' ||
       (typeof key === 'number' && ['assets', 'answerAssets', 'solutionAssets'].includes(JSON.parse(path).at(-2)))
     fields.push({ path, group, label: isMedia ? 'src' : key, value: node[key], isMedia })
   })

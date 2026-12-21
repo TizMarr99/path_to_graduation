@@ -2,9 +2,9 @@
 
 ## Arte, Mitologia e Letteratura — prototipo
 
-La sala `arte-mito-letteratura` contiene 15 giochi in 6 zone, con soglia 10/15 e pari peso. La Biblioteca include Il taccuino di Dante, Opere e autori e Completa il passo. Cultura generale contiene 10 domande, con soglia 7/10. I contenuti sono provvisori. Il formato definitivo dei round sulla struttura della Commedia resta aperto. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
+La sala `arte-mito-letteratura` ha 7 zone, 18 sottogiochi giocabili e 17 prove a punteggio, con soglia 12/17. La zona di Dante raccoglie Episodi e Personaggi, tre round ciascuno e punteggio di stanza condiviso. Il terzo sottogioco, Struttura della Commedia, resta in progettazione. La Galleria include Il cartellino sabotato. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con selezione di due simboli. Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
 
-**Verificato localmente:** Cultura generale e Biblioteca in Chromium desktop e mobile con undici risultati iniziali simulati. Ripresa del round confermato, soglia 10/15, archivio in sola consultazione e saldo invariato. Build, lint e 40 test Node superati.
+**Verificato localmente.** Chromium desktop e mobile con tredici risultati iniziali simulati, cinque sottogiochi completati fino alla soglia 12/17, ripresa dei round dopo refresh e un unico archivio. Build, lint e 40 test Node superati.
 
 ## Manutenzione del gioco personale — 30 novembre 2026
 

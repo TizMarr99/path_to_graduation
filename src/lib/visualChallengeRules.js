@@ -14,6 +14,26 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
       solution: round.colors.filter((c) => round.correctColorIds.includes(c.id)).map((c) => c.name).join(', '),
     }
   }
+  if (round.mode === 'text_fields') {
+    const fieldResults = round.answerFields.map((field, index) => {
+      const typed = Array.isArray(answer) ? answer[index] ?? '' : ''
+      return { label: field.label, expected: field.acceptedAnswers[0], isCorrect: matchesAcceptedAnswer(typed, field.acceptedAnswers) }
+    })
+    return {
+      isCorrect: fieldResults.length > 0 && fieldResults.every((field) => field.isCorrect),
+      solution: fieldResults.map((field) => field.expected).join(' · '),
+      fieldResults,
+    }
+  }
+  if (round.mode === 'multiple_select') {
+    const expected = new Set(round.correctChoiceIds)
+    const ids = Array.isArray(answer) ? answer : []
+    const selection = new Set(ids)
+    return {
+      isCorrect: expected.size > 0 && ids.length === expected.size && selection.size === expected.size && [...selection].every((id) => expected.has(id)),
+      solution: round.choices.filter((choice) => expected.has(choice.id)).map((choice) => choice.text).join(' · '),
+    }
+  }
   const aliases = [...(round.acceptedAnswers ?? [])]
   for (const brand of round.recognizedBrands ?? []) {
     for (const alias of round.acceptedAnswers ?? []) aliases.push(`${brand} ${alias}`, `${alias} ${brand}`)

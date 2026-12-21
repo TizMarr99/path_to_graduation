@@ -439,6 +439,8 @@ function normalizeChallenge(rawChallenge) {
         choices: round.choices ?? [],
         correctChoiceId: round.correctChoiceId ?? '',
         acceptedAnswers: round.acceptedAnswers ?? [],
+        ...(round.answerFields ? { answerFields: round.answerFields } : {}),
+        ...(round.correctChoiceIds ? { correctChoiceIds: round.correctChoiceIds } : {}),
         notes: round.notes ?? [],
         explanation: round.explanation ?? '',
         questionNote: round.questionNote ?? '',

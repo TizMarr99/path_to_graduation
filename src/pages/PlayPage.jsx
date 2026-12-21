@@ -159,7 +159,15 @@ function getCategoryChallengeSubgameId(category, challenge) {
 }
 
 
+function getChallengeNavigationId(category, challenge) {
+  // Dante has separate introductions and entries under one scored group.
+  return challenge?.zoneId === 'il-viaggio-di-dante'
+    ? challenge.id
+    : getCategoryChallengeSubgameId(category, challenge)
+}
+
 function getChallengeSubgameLabel(category, challenge) {
+  if (challenge.zoneId === 'il-viaggio-di-dante') return challenge.title
   const weightedGroup = resolveWeightedScoreGroupConfig(category, challenge)
   if (weightedGroup?.label) {
     return weightedGroup.label
@@ -437,9 +445,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   const roomTransition = getRoomTransition(category.id)
   const isMusicRoom = category.id === 'musica'
   const isArtRoom = category.id === 'arte-mito-letteratura'
-  const artPassingCount = isArtRoom
-    ? Math.ceil(category.weightedScoring.passingThreshold * category.challenges.length)
-    : 0
+  const artGroupCount = isArtRoom ? category.weightedScoring.scoreGroups.length : 0
+  const artPassingCount = isArtRoom ? Math.ceil(category.weightedScoring.passingThreshold * artGroupCount) : 0
   const isImmersiveRoom = Boolean(category.mapHotspots?.length)
   const hasWeightedScoring = Boolean(category.weightedScoring)
   const currentRoomProgress = roomProgress
@@ -498,7 +505,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     (!pendingBridge ||
       (pendingBridge.sourceCategoryId === category.id && !pendingBridge.bridgeCompletedAt))
   const currentZoneId = currentChallenge?.zoneId ?? ''
-  const currentSubgameId = getCategoryChallengeSubgameId(category, currentChallenge)
+  const currentScoreGroupId = getCategoryChallengeSubgameId(category, currentChallenge)
+  const currentSubgameId = getChallengeNavigationId(category, currentChallenge)
   const zoneChallengeMap = useMemo(
     () =>
       category.challenges.reduce((accumulator, challenge) => {
@@ -523,7 +531,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
         }
 
         const zoneId = challenge.zoneId
-        const subgameId = getCategoryChallengeSubgameId(category, challenge)
+        const subgameId = getChallengeNavigationId(category, challenge)
 
         if (!accumulator[zoneId]) {
           accumulator[zoneId] = []
@@ -535,6 +543,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
           existingSubgame = {
             id: subgameId,
             label: getChallengeSubgameLabel(category, challenge),
+            scoreGroupId: getCategoryChallengeSubgameId(category, challenge),
             challengeIds: [],
           }
           accumulator[zoneId].push(existingSubgame)
@@ -556,14 +565,17 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     [currentZoneId, zoneSubgameMap],
   )
   const currentSubgameChallenges = useMemo(
-    () => currentZoneChallenges.filter((challenge) => getCategoryChallengeSubgameId(category, challenge) === currentSubgameId),
+    () => currentZoneChallenges.filter((challenge) => getChallengeNavigationId(category, challenge) === currentSubgameId),
     [category, currentSubgameId, currentZoneChallenges],
   )
-  const resumableGroups = new Set(Object.values(zoneSubgameMap).flat().filter((game) =>
-    hasWeightedScoring && game.challengeIds.some((id) => challengeResults[id]) &&
-    game.challengeIds.some((id) => !challengeResults[id]),
-  ).map((game) => game.id))
-  const canContinueCurrentSubgame = resumableGroups.has(currentSubgameId)
+  const resumableGroups = new Set(Object.entries(weightedResult?.groupResults ?? {})
+    .filter(([id, result]) => {
+      const challenges = category.challenges.filter((challenge) => getCategoryChallengeSubgameId(category, challenge) === id)
+      const resolvedCount = challenges.filter((challenge) => challengeResults[challenge.id]).length
+      return resolvedCount > 0 && resolvedCount < result.total
+    })
+    .map(([id]) => id))
+  const canContinueCurrentSubgame = resumableGroups.has(currentScoreGroupId)
   const newSubgamesLocked = !archivedRoomReadOnly && !canAttemptQuiz() && !isComplete
 
   useEffect(() => {
@@ -778,7 +790,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   const [legacyIntroKey] = useState(() => {
     if (!persistedSession || roomProgress?.seenSubgameIntroKeys) return null
     const saved = category.challenges.find((challenge) => challenge.id === persistedSession.currentChallengeId)
-    return saved?.zoneId ? JSON.stringify([saved.zoneId, getCategoryChallengeSubgameId(category, saved)]) : null
+    return saved?.zoneId ? JSON.stringify([saved.zoneId, getChallengeNavigationId(category, saved)]) : null
   })
   const guardian = getRoomCharacterBySpeaker(category.characters, 'guardian')
   const hotspot = category.mapHotspots?.find((entry) => entry.id === currentZoneId)
@@ -961,7 +973,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
         <section className="mx-auto my-8 max-w-2xl space-y-5 rounded-3xl border border-amber-300/40 bg-slate-950 p-8 text-white">
           <p className="text-sm uppercase tracking-widest text-amber-200">Allestimento provvisorio</p>
           <h2 className="text-3xl font-semibold">Sala dell’Arte, della Mitologia e della Letteratura completata</h2>
-          <p>Hai superato {sessionCorrectCount} prove su {totalChallenges}. La soglia della sala è di {artPassingCount} prove.</p>
+          <p>Hai superato {displaySessionCorrectCount} prove su {artGroupCount}. La soglia della sala è di {artPassingCount} prove.</p>
           <button className="rounded-full bg-amber-300 px-6 py-3 font-semibold text-slate-950" type="button" onClick={() => markVictoryModalSeen(category.id)}>Continua</button>
         </section>
       )
@@ -1045,7 +1057,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   const livesRemaining = getLivesRemaining(playerState)
   const activeZoneIds = Object.entries(zoneChallengeMap).filter(([zoneId, ids]) =>
     (!archivedRoomReadOnly && !newSubgamesLocked) ||
-    ids.some((id) => challengeResults[id]) || (zoneSubgameMap[zoneId] ?? []).some((game) => resumableGroups.has(game.id)),
+    ids.some((id) => challengeResults[id]) || (zoneSubgameMap[zoneId] ?? []).some((game) => resumableGroups.has(game.scoreGroupId)),
   ).map(([id]) => id)
   const feedbackChallenge =
     category.challenges.find((challenge) => challenge.id === feedback.attemptedChallengeId) ?? currentChallenge
@@ -1122,7 +1134,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       </p>
       {isArtRoom ? (
         <p className="mt-2 text-sm leading-6 text-cyan-50/90">
-          Hai chiuso {totalChallenges} prove, con {sessionCorrectCount} corrette e {sessionWrongCount} errate.
+          Hai chiuso {artGroupCount} prove, con {displaySessionCorrectCount} corrette e {displaySessionWrongCount} errate.
           Per superare la sala servono {artPassingCount} prove corrette.
         </p>
       ) : null}
@@ -1174,7 +1186,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       currentSubgameId={currentSubgameId}
       lockedSubgameIds={
         currentZoneSubgames.filter((game) =>
-          (archivedRoomReadOnly || (newSubgamesLocked && !resumableGroups.has(game.id))) &&
+          (archivedRoomReadOnly || (newSubgamesLocked && !resumableGroups.has(game.scoreGroupId))) &&
           !game.challengeIds.some((id) => challengeResults[id]),
         ).map((game) => game.id)
       }
@@ -1210,6 +1222,11 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
           >
             <div className="space-y-4">
               {subgameNavigator}
+              {currentZoneId === 'il-viaggio-di-dante' ? (
+                <p className="rounded-xl border border-slate-700 px-4 py-3 text-sm text-slate-300">
+                  Struttura della Commedia · sottogioco in progettazione
+                </p>
+              ) : null}
 
               {/* Achille brief panel for onHintUsed (above quiz card) */}
               {activePanel?.eventType === 'onHintUsed' ? (

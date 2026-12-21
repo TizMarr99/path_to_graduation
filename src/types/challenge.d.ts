@@ -336,7 +336,13 @@ export interface MemoryPaletteChallenge extends ChallengeBase<'memory_palette'> 
   minimumCorrectRounds: number
 }
 
-export type MultiRoundMode = 'multiple_choice' | 'free_text'
+export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select'
+
+export interface RoundAnswerField {
+  id: string
+  label: string
+  acceptedAnswers: string[]
+}
 export type MultiRoundVisualMode = 'detail' | 'intruder' | 'dupe' | 'emoji' | 'notes' | 'general'
 
 export interface MultiRoundQuizRound {
@@ -355,6 +361,8 @@ export interface MultiRoundQuizRound {
   assets: ChallengeAsset[]
   choices?: ChoiceItem[]
   correctChoiceId?: string
+  correctChoiceIds?: string[]
+  answerFields?: RoundAnswerField[]
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string
@@ -449,7 +457,7 @@ export interface ChallengeDraftAnswer {
   columnBonusNames: Record<string, string>
   cardSelections: Record<string, { number: string; suit: string }>
   memoryPaletteSelections: Record<string, string[]>
-  multiRoundAnswers: Record<string, string>
+  multiRoundAnswers: Record<string, string | string[]>
   visualTimelineOrderIds: string[]
   visualTimelineStyleAnswers: Record<string, string>
   progressiveClueAnswers: Record<string, string>
@@ -830,6 +838,8 @@ export interface RawMultiRoundQuizRound {
   assets?: Array<string | ChallengeAsset>
   choices?: ChoiceItem[]
   correctChoiceId?: string
+  correctChoiceIds?: string[]
+  answerFields?: RoundAnswerField[]
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string
