@@ -337,7 +337,7 @@ export interface MemoryPaletteChallenge extends ChallengeBase<'memory_palette'> 
   minimumCorrectRounds: number
 }
 
-export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select' | 'ordering'
+export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select' | 'ordering' | 'classification'
 
 export interface RoundAnswerField {
   id: string
@@ -365,6 +365,7 @@ export interface MultiRoundQuizRound {
   correctChoiceIds?: string[]
   correctOrder?: string[]
   answerFields?: RoundAnswerField[]
+  minimumCorrectFields?: number
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string
@@ -843,6 +844,7 @@ export interface RawMultiRoundQuizRound {
   correctChoiceIds?: string[]
   correctOrder?: string[]
   answerFields?: RoundAnswerField[]
+  minimumCorrectFields?: number
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string

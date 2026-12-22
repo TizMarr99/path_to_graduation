@@ -5,7 +5,7 @@
   "ghost": "La Custode della Galleria",
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Sette zone, diciannove prove a punteggio. Domande, immagini e testi sono in revisione.",
+  "introLead": "Sette zone, venti prove a punteggio. Domande, immagini e testi sono in revisione.",
   "backgroundImage": "/arte-mito/prototipo/mappa.svg",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/prototipo/mappa.svg",
@@ -96,7 +96,7 @@
     }
   ],
   "weightedScoring": {
-    "passingThreshold": 0.7368421052631579,
+    "passingThreshold": 0.75,
     "groupPassingThreshold": 1,
     "scoreGroups": [
       {
@@ -177,6 +177,14 @@
         "weight": 1,
         "challengeIds": [
           "am-miti-dipinti"
+        ]
+      },
+      {
+        "id": "am-omero",
+        "label": "Le cronache di Omero",
+        "weight": 1,
+        "challengeIds": [
+          "am-omero"
         ]
       },
       {
@@ -281,7 +289,7 @@
     },
     "inquisitor": {
       "name": "Miranda Priestly",
-      "message": "Per superare la sala servono quattordici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
+      "message": "Per superare la sala servono quindici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
     }
   },
   "characterComments": {
@@ -1885,6 +1893,167 @@
       "contentStatus": "ready",
       "contentVersion": 2,
       "subgameIntroText": "Riconosci la figura oppure il mito rappresentato."
+    },
+    {
+      "id": "am-omero",
+      "zoneId": "le-storie",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-omero",
+      "difficulty": "medium",
+      "title": "Le cronache di Omero",
+      "prompt": "Attraversa l’Iliade e l’Odissea: schieramenti, rivalità, battaglie e viaggi.",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "schieramenti",
+          "title": "Iliade · Achei contro Troiani",
+          "mode": "classification",
+          "prompt": "A quale schieramento appartiene ciascuno dei sei personaggi? Servono almeno cinque collocazioni corrette.",
+          "choices": [
+            {
+              "id": "achei",
+              "text": "Achei"
+            },
+            {
+              "id": "troiani",
+              "text": "Troiani"
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "achille",
+              "label": "Achille",
+              "acceptedAnswers": [
+                "achei"
+              ]
+            },
+            {
+              "id": "enea",
+              "label": "Enea",
+              "acceptedAnswers": [
+                "troiani"
+              ]
+            },
+            {
+              "id": "paride",
+              "label": "Paride",
+              "acceptedAnswers": [
+                "troiani"
+              ]
+            },
+            {
+              "id": "menelao",
+              "label": "Menelao",
+              "acceptedAnswers": [
+                "achei"
+              ]
+            },
+            {
+              "id": "ettore",
+              "label": "Ettore",
+              "acceptedAnswers": [
+                "troiani"
+              ]
+            },
+            {
+              "id": "ulisse",
+              "label": "Ulisse",
+              "acceptedAnswers": [
+                "achei"
+              ]
+            }
+          ],
+          "minimumCorrectFields": 5,
+          "explanation": "Achille, Menelao e Ulisse combattono con gli Achei; Ettore, Paride ed Enea dalla parte troiana."
+        },
+        {
+          "id": "intrighi",
+          "title": "Iliade · L’ira di Achille",
+          "mode": "multiple_choice",
+          "prompt": "Quale decisione di Agamennone provoca il ritiro di Achille dalla guerra?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Restituire Elena ai Troiani."
+            },
+            {
+              "id": "b",
+              "text": "Sottrarre Briseide ad Achille."
+            },
+            {
+              "id": "c",
+              "text": "Affidare il comando dell’esercito a Ulisse."
+            },
+            {
+              "id": "d",
+              "text": "Rifiutare una tregua proposta da Ettore."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Agamennone pretende Briseide come compensazione per la restituzione di Criseide, suscitando l’ira di Achille. Iliade, libro I."
+        },
+        {
+          "id": "guerra",
+          "title": "Iliade · La morte di Patroclo",
+          "mode": "multiple_choice",
+          "prompt": "Patroclo entra in battaglia indossando l’armatura di Achille. Quale divinità interviene contro di lui prima che Ettore lo uccida?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ares"
+            },
+            {
+              "id": "b",
+              "text": "Apollo"
+            },
+            {
+              "id": "c",
+              "text": "Zeus"
+            },
+            {
+              "id": "d",
+              "text": "Poseidone"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Apollo colpisce e disarma Patroclo; Euforbo lo ferisce ed Ettore lo uccide. Iliade, libro XVI."
+        },
+        {
+          "id": "viaggio",
+          "title": "Odissea · Il viaggio di Ulisse",
+          "mode": "ordering",
+          "prompt": "Riordina questi quattro incontri nella successione del viaggio verso Itaca.",
+          "choices": [
+            {
+              "id": "calipso",
+              "text": "Calipso"
+            },
+            {
+              "id": "polifemo",
+              "text": "Polifemo"
+            },
+            {
+              "id": "sirene",
+              "text": "Le Sirene"
+            },
+            {
+              "id": "circe",
+              "text": "Circe"
+            }
+          ],
+          "correctOrder": [
+            "polifemo",
+            "circe",
+            "sirene",
+            "calipso"
+          ],
+          "explanation": "Ulisse incontra Polifemo, poi Circe, le Sirene e infine Calipso. Odissea, libri IX, X e XII."
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "Classifica gli eroi, riconosci gli avvenimenti dell’Iliade e riordina quattro incontri dell’Odissea. Servono tre round corretti su quattro."
     },
     {
       "id": "am-opere-autori",

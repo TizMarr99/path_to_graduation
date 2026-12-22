@@ -69,8 +69,8 @@ export function describePlayerAnswers(challenge, draft) {
         const response = challenge.simultaneousRounds
           ? value?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer
           : draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id]
-        const entry = round.mode === 'text_fields' && Array.isArray(response)
-          ? round.answerFields.map((field, i) => `${field.label}: ${response[i] || '—'}`).join(' · ')
+        const entry = ['text_fields', 'classification'].includes(round.mode) && Array.isArray(response)
+          ? round.answerFields.map((field, i) => `${field.label}: ${(round.mode === 'classification' ? choices.get(response[i]) : response[i]) || '—'}`).join(' · ')
           : describe(response, choices)
         return entry ? [`${round.prompt || `Round ${index + 1}`} · ${entry}`] : []
       })

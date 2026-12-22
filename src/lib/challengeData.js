@@ -443,6 +443,7 @@ function normalizeChallenge(rawChallenge) {
         correctChoiceId: round.correctChoiceId ?? '',
         acceptedAnswers: round.acceptedAnswers ?? [],
         ...(round.answerFields ? { answerFields: round.answerFields } : {}),
+        ...(round.minimumCorrectFields !== undefined ? { minimumCorrectFields: round.minimumCorrectFields } : {}),
         ...(round.correctChoiceIds ? { correctChoiceIds: round.correctChoiceIds } : {}),
         ...(round.correctOrder ? { correctOrder: round.correctOrder } : {}),
         notes: round.notes ?? [],

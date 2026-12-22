@@ -1,6 +1,6 @@
 # Arte, Mitologia e Letteratura — prototipo
 
-La stanza contiene 19 giochi giocabili in 7 zone, tutti a punteggio indipendente e di pari peso, con soglia 14/19. Dante comprende Geografia e contrappasso, Dai versi al personaggio ed Episodi, in quest'ordine. Gli enigmi, con Cultura generale, chiude il percorso. Dati e media sono ancora in revisione; le domande di Dante si basano sul testo della Commedia.
+La stanza contiene 20 giochi giocabili in 7 zone, tutti a punteggio indipendente e di pari peso, con soglia 15/20. Le storie include Le cronache di Omero. Dante comprende Geografia e contrappasso, Dai versi al personaggio ed Episodi, in quest'ordine. Gli enigmi, con Cultura generale, chiude il percorso. Dati e media sono ancora in revisione; le domande di Dante si basano sul testo della Commedia.
 
 ## Identificativi
 
@@ -11,7 +11,7 @@ La porta dell'hub usa già `arte-mito-letteratura`: mantenerlo. Gli ID in tabell
 | `lo-sguardo` | `am-dupe` — Dupe o originale; `am-ritaglio` — Dal ritaglio all’opera; `am-dettaglio` — Cosa manca nel quadro? |
 | `la-galleria` | `am-musei` — Opera e museo; `am-timeline` — Timeline delle opere; `am-artisti` — Artisti e movimenti, `am-cartellino` — Il cartellino sabotato |
 | `gli-dei` | `am-divinita` — Un dio, due nomi, `am-simboli-dei` — Gli dèi hanno perso i loro oggetti |
-| `le-storie` | `am-pezzo-mito` — Il pezzo mancante del mito; `am-indovina-mito` — Indovina il mito; `am-miti-dipinti` — Miti nei dipinti |
+| `le-storie` | `am-pezzo-mito` — Il pezzo mancante del mito; `am-indovina-mito` — Indovina il mito; `am-miti-dipinti` — Miti nei dipinti; `am-omero` — Le cronache di Omero |
 | `la-biblioteca` | `am-opere-autori` — Opere e autori, `am-completa-testo` — Completa il passo |
 | `il-viaggio-di-dante` | `am-dante-geografia` — Geografia e contrappasso; `am-dante-personaggi` — Dai versi al personaggio; `am-dante` — Episodi |
 | `gli-enigmi` | `am-emoji` — Arte e miti in emoji, `am-cultura` — Cultura generale |
@@ -31,7 +31,7 @@ Il titolo del file identifica la corrispondenza tra intero, variante, ritaglio e
 
 ## Integrazione e compatibilità
 
-- `src/data/categories/arte-mito-letteratura.json` e `index.js` definiscono categoria, zone, personaggi, mappa e diciannove gruppi di peso 1, soglia 14/19. Le prove usano i giochi e le soglie configurate nel catalogo; assegnano zero crediti. `PlayPage.jsx` e `ChallengeCompleted.jsx` distinguono conclusione e premio provvisori.
+- `src/data/categories/arte-mito-letteratura.json` e `index.js` definiscono categoria, zone, personaggi, mappa e venti gruppi di peso 1, soglia 15/20. Le prove usano i giochi e le soglie configurate nel catalogo; assegnano zero crediti. `PlayPage.jsx` e `ChallengeCompleted.jsx` distinguono conclusione e premio provvisori.
 - `src/pages/ShadowHallPage.jsx` rivela la porta dopo una conclusione registrata di cura-corpo, anche precedente. Lo sblocco usa la conferma esistente a costo provvisorio zero. Non viene introdotto un nuovo bridge, per non alterare le sessioni già concluse delle altre sale.
 - Riusare normalizzazione delle risposte aperte, registro, valutatori e template esistenti; consultare `src/lib/challengeData.js`, `src/lib/challengeRewards.js`, `src/hooks/useChallengeSession.js` e la guida. Aggiornare contratti, normalizzazione, draft, valutazione e renderer se serve un tipo nuovo. Confermare che ripresa, premi e invio siano idempotenti.
 - Giochi a round: modifica fino a Conferma, esito e Continua; invio unico: correzione solo dopo l'invio completo. Alias per ogni risposta aperta. Soglie per gioco 3/4, 4/6, 2/3 e 7/10, secondo il catalogo.
@@ -59,6 +59,12 @@ Opere e autori resta un gioco unico nella Biblioteca; Cultura generale ed Emoji 
 | Il cartellino sabotato | Tre opere nella stessa schermata. Ogni cartellino ha un solo errore; complessivamente un titolo, un autore e un museo. Si seleziona il campo alterato per ogni opera e si conferma tutto insieme. | 3/3 |
 
 Le due prove di iconografia usano sette divinità distinte. Nel catalogo gli alias dei due nomi sono in `answerFields`. Nei simboli, `correctChoiceId` identifica la coppia esatta; `choices[].assets` include entrambe le immagini. Il cartellino usa `simultaneousRounds`, con una sola selezione per opera e una sola conferma finale. Illustrazioni, abbinamenti e cartellini servono a collaudare la meccanica prima della selezione editoriale.
+
+## Le cronache di Omero
+
+La prova `am-omero` chiude Le storie e ha quattro round, con soglia 3/4. Il primo classifica sei personaggi fra Achei e Troiani (5/6); i due successivi riguardano l'ira di Achille e l'intervento divino contro Patroclo; l'ultimo riordina quattro incontri di Ulisse. Il round `classification` usa `answerFields` per i personaggi e `choices` per gli schieramenti; ciascun campo contiene gli ID ammessi in `acceptedAnswers`, con `minimumCorrectFields` a 5. Tutti i campi devono essere selezionati prima della conferma e la sequenza di ID viene salvata in `multiRoundAnswers` e `lockedRounds` come gli altri round. Il riordino riprende la modalità già usata da Dante.
+
+Fonti per i contenuti: [Iliade I](https://www.theoi.com/Text/HomerIliad1.html), [Iliade XVI](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg001.pope1720watson1857-eng2/book%3A16/), [Odissea X](https://www.theoi.com/Text/HomerOdyssey10.html) e [Odissea XII](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0012.tlg002.pope1726watson1858-eng2/book%3A12/).
 
 ## Il viaggio di Dante
 

@@ -34,11 +34,12 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const locked = draftAnswer.lockedRounds?.[round.id]
   const multipleSelect = round.mode === 'multiple_select'
   const textFields = round.mode === 'text_fields'
+  const classification = round.mode === 'classification'
   const ordering = round.mode === 'ordering'
   const answer = locked ? locked.answer : answers[round.id]
   const value = ordering
     ? reconcileVisualTimelineOrder(Array.isArray(answer) ? answer : draftAnswer.roundChoiceOrders?.[round.id] ?? [], round.choices.map((choice) => choice.id))
-    : palette || multipleSelect || textFields
+    : palette || multipleSelect || textFields || classification
     ? (Array.isArray(answer) ? answer : [])
     : (typeof answer === 'string' ? answer : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
@@ -57,7 +58,9 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const orderedChoices = [...new Set([...ids, ...choices.map((choice) => choice.id)])]
     .map((id) => choices.find((choice) => choice.id === id)).filter(Boolean)
   const selectionLimit = multipleSelect ? round.correctChoiceIds.length : 0
-  const hasAnswer = textFields
+  const hasAnswer = classification
+    ? round.answerFields.every((_, i) => choices.some((choice) => choice.id === value[i]))
+    : textFields
     ? round.answerFields.every((_, i) => Boolean(value[i]?.trim()))
     : ordering ? value.length === choices.length
     : Array.isArray(value)
@@ -112,6 +115,19 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
             <input className="round-text-input mt-2" autoComplete="off" disabled={disabled} value={value[index] ?? ''}
               onChange={(event) => change(round.answerFields.map((_, i) => i === index ? event.target.value : value[i] ?? ''))} />
           </label>)}
+        </div>
+      ) : classification ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {round.answerFields.map((entry, index) => <fieldset key={entry.id} disabled={disabled} className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+            <legend className="px-2 font-semibold text-white">{entry.label}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {choices.map((choice) => <label key={choice.id} className={`round-option !rounded-lg !p-2 ${value[index] === choice.id ? 'is-selected' : ''}`}>
+                <input type="radio" name={`${challenge.id}-${round.id}-${entry.id}`} checked={value[index] === choice.id}
+                  onChange={() => change(round.answerFields.map((_, i) => i === index ? choice.id : value[i] ?? ''))} />
+                <span className="text-sm">{choice.text}</span>
+              </label>)}
+            </div>
+          </fieldset>)}
         </div>
       ) : ordering ? (
         <ReorderableList items={value.map((id) => ({ id, label: choices.find((choice) => choice.id === id).text }))}

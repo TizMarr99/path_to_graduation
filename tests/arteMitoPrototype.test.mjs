@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('la sala provvisoria conserva gruppi distinti e soglia quattordici su diciannove', async () => {
+test('la sala provvisoria conserva gruppi distinti e soglia quindici su venti', async () => {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { getCategoryById } = await server.ssrLoadModule('/src/lib/challengeData.js')
@@ -15,8 +15,8 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
     assert.equal(room.mapHotspots.length, 7)
     assert.equal(room.mapHotspots.at(-1).id, 'gli-enigmi')
     assert.equal(room.challenges.at(-1).id, 'am-cultura')
-    assert.equal(room.challenges.length, 19)
-    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 19)
+    assert.equal(room.challenges.length, 20)
+    assert.equal(new Set(room.challenges.map((challenge) => challenge.id)).size, 20)
     assert.ok(room.challenges.every((challenge) => challenge.creditReward === 0))
     const dupe = room.challenges.find((challenge) => challenge.id === 'am-dupe')
     assert.equal(dupe.rounds.length, 3)
@@ -24,7 +24,7 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
     assert.equal(dupe.minimumCorrectRounds, 2)
     for (const [id, count, threshold] of [
       ['am-ritaglio', 3, 2], ['am-dettaglio', 3, 2], ['am-artisti', 6, 4],
-      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 3, 3], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 3, 2],
+      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 3, 3], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 3, 2], ['am-omero', 4, 3],
       ['am-miti-dipinti', 3, 2], ['am-emoji', 4, 3],
       ['am-cultura', 10, 7], ['am-dante', 3, 2], ['am-dante-personaggi', 3, 2], ['am-dante-geografia', 4, 3], ['am-opere-autori', 4, 3], ['am-completa-testo', 4, 3],
     ]) {
@@ -51,14 +51,14 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
     ;[fourCorrect[2], fourCorrect[3]] = [fourCorrect[3], fourCorrect[2]]
     assert.equal(evaluate(timeline, { orderedItemIds: fourCorrect }).isCorrect, false)
     const groups = room.weightedScoring.scoreGroups
-    assert.equal(groups.length, 19)
+    assert.equal(groups.length, 20)
     assert.deepEqual(groups.find(({ id }) => id === 'am-dante').challengeIds, ['am-dante'])
     assert.deepEqual(groups.find(({ id }) => id === 'am-dante-personaggi').challengeIds, ['am-dante-personaggi'])
     assert.deepEqual(groups.find(({ id }) => id === 'am-dante-geografia').challengeIds, ['am-dante-geografia'])
-    for (const count of [13, 14, 19]) {
+    for (const count of [14, 15, 20]) {
       const feedback = new Map(groups.slice(0, count).flatMap(({ challengeIds }) =>
         challengeIds.map((id) => [id, { isCorrect: true }])))
-      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 14)
+      assert.equal(computeWeightedRoomScore(room, feedback).isPassing, count >= 15)
     }
     const library = room.challenges.filter((challenge) => challenge.zoneId === 'la-biblioteca')
     assert.deepEqual(library.map((challenge) => challenge.id), ['am-opere-autori', 'am-completa-testo'])
@@ -80,7 +80,7 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
     const titles = library[0].rounds.filter(({ id }) => id.startsWith('autore-'))
     assert.equal(titles.length, 2)
     assert.equal(library[0].rounds.filter(({ id }) => id.startsWith('estratto-')).length, 2)
-    assert.deepEqual(room.challenges.filter(({ zoneId }) => zoneId === 'le-storie').map(({ id }) => id), ['am-pezzo-mito', 'am-indovina-mito', 'am-miti-dipinti'])
+    assert.deepEqual(room.challenges.filter(({ zoneId }) => zoneId === 'le-storie').map(({ id }) => id), ['am-pezzo-mito', 'am-indovina-mito', 'am-miti-dipinti', 'am-omero'])
     assert.ok(titles.every(({ questionNote, assets, mode }) => questionNote && !questionNote.includes('«') && mode === 'free_text' && assets.length === 0))
 
     const divinities = room.challenges.find(({ id }) => id === 'am-divinita')
@@ -136,6 +136,27 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
     assert.equal((symbolsHtml.match(/type="radio"/g) ?? []).length, 4)
     assert.equal((symbolsHtml.match(/<img\b/g) ?? []).length, 8)
 
+    const homer = room.challenges.find(({ id }) => id === 'am-omero')
+    const factions = homer.rounds[0]
+    const correctFactions = factions.answerFields.map(({ acceptedAnswers }) => acceptedAnswers[0])
+    const oneWrong = [...correctFactions]
+    oneWrong[0] = 'troiani'
+    assert.equal(evaluateVisualRound(homer, factions, correctFactions).isCorrect, true)
+    assert.equal(evaluateVisualRound(homer, factions, oneWrong).isCorrect, true)
+    assert.equal(evaluateVisualRound(homer, factions, correctFactions.slice(0, 5)).isCorrect, false)
+    const twoWrong = [...oneWrong]
+    twoWrong[1] = 'achei'
+    assert.equal(evaluateVisualRound(homer, factions, twoWrong).isCorrect, false)
+    assert.equal((htmlFor(homer, {}).match(/type="radio"/g) ?? []).length, 12)
+    const resumedFactions = htmlFor(homer, { multiRoundAnswers: { [factions.id]: oneWrong } })
+    assert.equal((resumedFactions.match(/checked=""/g) ?? []).length, 6)
+    const homerLocks = Object.fromEntries(homer.rounds.map((round) => [round.id, { answer: round.mode === 'classification' ? correctFactions : round.correctOrder ?? round.correctChoiceId }]))
+    assert.equal(evaluate(homer, { lockedRounds: homerLocks }).scoreEarned, 4)
+    homerLocks[factions.id].answer = twoWrong
+    assert.equal(evaluate(homer, { lockedRounds: homerLocks }).isCorrect, true)
+    homerLocks[homer.rounds[1].id].answer = 'a'
+    assert.equal(evaluate(homer, { lockedRounds: homerLocks }).isCorrect, false)
+
     const dante = room.challenges.filter(({ zoneId }) => zoneId === 'il-viaggio-di-dante')
     assert.deepEqual(dante.map(({ id }) => id), ['am-dante-geografia', 'am-dante-personaggi', 'am-dante'])
     const [geography, people, episodes] = dante
@@ -168,11 +189,12 @@ test('la sala provvisoria conserva gruppi distinti e soglia quattordici su dicia
 
     // Short navigation smoke: an aggregate submission, two zone boundaries and room completion.
     const { useChallengeSession } = await server.ssrLoadModule('/src/hooks/useChallengeSession.js')
-    for (const [id, nextId] of [['am-cartellino', 'am-divinita'], ['am-simboli-dei', 'am-pezzo-mito'], ['am-dante', 'am-emoji'], ['am-cultura', null]]) {
+    for (const [id, nextId] of [['am-cartellino', 'am-divinita'], ['am-simboli-dei', 'am-pezzo-mito'], ['am-omero', 'am-opere-autori'], ['am-dante', 'am-emoji'], ['am-cultura', null]]) {
       const current = room.challenges.find((entry) => entry.id === id)
       const draft = createInitialDraftAnswerForChallenge(current)
       for (const round of current.rounds) {
-        const answer = round.correctOrder ?? (round.mode === 'free_text' ? round.acceptedAnswers[0] : round.correctChoiceId)
+        const answer = round.mode === 'classification' ? round.answerFields.map(({ acceptedAnswers }) => acceptedAnswers[0])
+          : round.correctOrder ?? (round.mode === 'free_text' ? round.acceptedAnswers[0] : round.correctChoiceId)
         if (current.simultaneousRounds) draft.multiRoundAnswers[round.id] = answer
         else draft.lockedRounds[round.id] = { answer, visibleCount: 1 }
       }

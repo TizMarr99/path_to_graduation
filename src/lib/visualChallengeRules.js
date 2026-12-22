@@ -21,6 +21,21 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
       solution: round.colors.filter((c) => round.correctColorIds.includes(c.id)).map((c) => c.name).join(', '),
     }
   }
+  if (round.mode === 'classification') {
+    const categories = new Map(round.choices.map(({ id, text }) => [id, text]))
+    const selections = Array.isArray(answer) ? answer : []
+    const fieldResults = round.answerFields.map((field, index) => ({
+      label: field.label,
+      expected: field.acceptedAnswers.map((id) => categories.get(id)).join(' / '),
+      isCorrect: field.acceptedAnswers.includes(selections[index]) && categories.has(selections[index]),
+    }))
+    const complete = selections.length === fieldResults.length && selections.every((id) => categories.has(id))
+    return {
+      isCorrect: complete && fieldResults.filter((field) => field.isCorrect).length >= (round.minimumCorrectFields ?? fieldResults.length),
+      solution: fieldResults.map(({ label, expected }) => `${label}: ${expected}`).join(' · '),
+      fieldResults,
+    }
+  }
   if (round.mode === 'text_fields') {
     const fieldResults = round.answerFields.map((field, index) => {
       const typed = Array.isArray(answer) ? answer[index] ?? '' : ''
