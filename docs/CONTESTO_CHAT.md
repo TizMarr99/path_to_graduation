@@ -1,6 +1,6 @@
 # Passare il progetto a una nuova chat
 
-Per la prossima fase di Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi`, partire dal [piano editoriale e prompt dedicato](CONTENUTI_ARTE_MITO.md). La configurazione delle 20 prove è stata concordata. Lo sguardo e Le cronache di Omero hanno domande approvate; il prossimo lavoro editoriale riparte dalla Galleria.
+Per Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi` seguire la [fase 0 e il prompt di ripresa](CONTENUTI_ARTE_MITO.md). Le approvazioni precedenti sono riaperte. Ripartire dalla fase 1, Lo sguardo, poi passare ai form della stessa zona.
 
 ## Coding agent con accesso al repository
 

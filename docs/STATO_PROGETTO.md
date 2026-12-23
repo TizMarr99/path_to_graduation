@@ -14,7 +14,7 @@ La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punt
 
 **Omero.** Venti prove, 83 round ed elementi, soglia 15/20. Build, lint e 40 test Node superati. Verificate classificazione 5/6, ripresa delle selezioni, soglia 3/4, passaggio da Omero alla Biblioteca e soglia della sala. Resta il collaudo visivo nel browser.
 
-**Prossima chat.** L'[inventario editoriale](CONTENUTI_ARTE_MITO.md) contiene i 20 giochi, i media da recuperare, l'ordine di lavoro e il prompt di ripresa. Le nove domande dello Sguardo e i quattro round di Omero sono stati approvati. Si riparte dalla Galleria. Restano da concordare i contenuti e, nella fase successiva, lo stile, l'economia, la narrazione e i premi.
+**Fase 0 editoriale conclusa.** Il [piano aggiornato e prompt di ripresa](CONTENUTI_ARTE_MITO.md) prevede 20 giochi, soglia 15/20 e 87 elementi di lavoro con la Biblioteca divisa in due terne. Il prototipo sopra resta a 83. Riaperta la selezione di tutte le zone. Ripartire dalla fase 1, Lo sguardo, poi preparare i form della fase 2 per la stessa zona.
 
 ## Manutenzione del gioco personale — 30 novembre 2026
 

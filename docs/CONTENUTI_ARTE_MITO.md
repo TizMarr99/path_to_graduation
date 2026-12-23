@@ -1,6 +1,83 @@
-# Arte, Mitologia e Letteratura — prossima fase editoriale
+# Arte, Mitologia e Letteratura — fase 0 conclusa
 
-Branch `codex/arte-mito-giochi`. La struttura editoriale concordata prevede 7 zone, 20 prove indipendenti e 85 round ed elementi (83 nel prototipo attuale, prima della revisione della Biblioteca). La soglia è 15/20; le ricompense e i costi saranno definiti nella fase di rifinitura.
+Branch `codex/arte-mito-giochi`. **Ripartire dalla fase 1, zona 1, Lo sguardo.** Questa sezione sostituisce le precedenti approvazioni. L'inventario storico più sotto conserva le domande candidate, compresi i contenuti da rivedere o scartare. Il [prototipo](PASSAGGIO_ARTE_MITO.md) resta a 83 elementi. Nessuna modifica al gioco in questa fase.
+
+## Struttura di riferimento
+
+Sette zone, 20 giochi di pari peso, vittoria a **15/20**. Il conteggio di lavoro è **87 elementi** (11 + 21 + 8 + 15 + 6 + 10 + 16). Assume la divisione dei sei round della Biblioteca in due terne. Le soglie delle due terne sono proposte da confermare. Si contano le tre opere del Cartellino separatamente e Omero come quattro round.
+
+| Zona | Gioco | Soglia | Indicazioni per la revisione |
+| --- | --- | ---: | --- |
+| Lo sguardo | Dupe o originale | 4/5 | Due posti in più rispetto a D1–D3. Una modifica plausibile per dipinto, confronto A/B. |
+| Lo sguardo | Dal ritaglio all’opera | 2/3 | Titolo aperto, opera intera nel feedback. |
+| Lo sguardo | Cosa manca nel quadro? | 2/3 | Dettaglio coperto, scelta multipla. |
+| La galleria | Opera e museo | 4/6 | Sei opere e quattro destinazioni, anche ripetute o vuote. |
+| La galleria | Timeline delle opere | 4/6 | Posizioni esatte come nel prototipo. L'alternativa di cinque opere in ordine relativo resta da valutare. |
+| La galleria | Dentro l’opera | 4/6 | Sostituisce Artisti e movimenti. Un'opera → artista, un'opera → movimento e quattro letture visive sotto riportate. |
+| La galleria | Il cartellino sabotato | 3/3 | Un titolo, un autore e un museo errati, su tre cartellini distinti. |
+| Gli dèi | Un dio, due nomi | 3/4 | Richiedere entrambi i nomi. Evitare l'ulivo nel ritratto di Atena. |
+| Gli dèi | Legami divini | 3/4 | Recuperato come gioco autonomo al posto dei simboli. Quattro parentele a scelta multipla. |
+| Le storie | Il pezzo mancante del mito | 3/4 | Valutare la mela d'oro di Eris in sostituzione di una sequenza. |
+| Le storie | Indovina il mito | 3/4 | Aggiungere un mito. Primo indizio gratuito, secondo e terzo acquistabili, senza penalità di punteggio. |
+| Le storie | Miti nei dipinti | 2/3 | Figura o mito identificabile. Verificare la sovrapposizione fra Narciso ed Eco. |
+| Le storie | Le cronache di Omero | 3/4 | Schieramenti 5/6, due domande sull'Iliade e ordine esatto di quattro incontri dell'Odissea. |
+| La biblioteca | Indovina la poesia | 2/3 | Proposta di divisione, partire da B1–B3. |
+| La biblioteca | Completa il verso | 2/3 | Partire da B4–B6. B5 è prosa, da sostituire se si mantengono solo versi. |
+| Il viaggio di Dante | Geografia e contrappasso | 3/4 | Due collocazioni e due pene. |
+| Il viaggio di Dante | Dai versi al personaggio | 2/3 | Un personaggio per cantica. |
+| Il viaggio di Dante | Episodi | 2/3 | Tre sequenze esatte di quattro passaggi, una per cantica. |
+| Gli enigmi | Arte e miti in emoji | 3/4 | Due opere e due miti. |
+| Gli enigmi | Cultura generale | 9/12 | Quattro domande per materia. Selezione di fase 0 qui sotto. |
+
+### Candidati da non perdere
+
+- **Legami divini.** Genitori di Perseo (Zeus e Danae), parentela tra Arianna e Minotauro (stessa madre, Pasifae), madre di Enea (Afrodite), altro legame tra Antigone ed Edipo (fratelli per parte di madre). Valutare difficoltà e varietà rispetto alle vecchie L1–L3.
+- **Il pezzo mancante del mito.** Eris esclusa dalle nozze di Peleo e Teti → evento mancante → contesa fra Era, Atena e Afrodite → Paride giudice. Eris getta una mela d'oro destinata alla più bella.
+- **Biblioteca.** Ritirato il gioco autonomo Di chi è quest'opera?. Le due domande sui titoli in Cultura generale partono da scene di romanzi. Evitare di anticiparne le soluzioni.
+
+### Dentro l’opera e arte in Cultura generale
+
+Privilegiare opere emblematiche del percorso liceale, innovazioni, simboli e lettura visiva. Per le interpretazioni usare la scelta multipla. Niente aiuti a pagamento per un semplice zoom. Prezzi da definire in seguito.
+
+| Gioco | Quesito e soluzione di riferimento | Media iniziale | Indizio acquistabile |
+| --- | --- | --- | --- |
+| Dentro l’opera | Verso quale punto convergono le linee prospettiche dell'Ultima Cena di Leonardo? Testa di Cristo. | Nessuno | Dipinto completo, costoso |
+| Dentro l’opera | Perché Picasso accosta vista frontale e profilo? Rappresenta simultaneamente punti di vista diversi. | Ritratto da scegliere | Nessuno |
+| Dentro l’opera | Perché Monet dipinge più volte la cattedrale di Rouen? Studia gli effetti della luce e dell'atmosfera sulla percezione. | Una versione | Tre versioni affiancate |
+| Dentro l’opera | Quale rapporto mette in discussione la pipa di Magritte? Quello tra oggetto e rappresentazione. | Il tradimento delle immagini | Nessuno |
+| CG arte 1 | Quale solido si può inscrivere nella rotonda del Pantheon di Roma? Sfera. | Esterno | Sezione interna |
+| CG arte 2 | Quale struttura esterna di Notre-Dame ha permesso di alleggerire le pareti e aprire grandi vetrate? Archi rampanti. | Facciata | Vista laterale |
+| CG arte 3 | Quale problema risolse Brunelleschi a Firenze? Costruire la cupola senza una centina lignea completa. | Cupola esterna | Schema costruttivo |
+| CG arte 4 | Chi raffigura David durante lo scontro? Bernini. In alternativa abbinare prima, durante e dopo a Michelangelo, Bernini e Donatello. | Da decidere fra immagini nel feedback e tre sculture affiancate per l'abbinamento | Nessuno |
+
+### Cultura generale — mitologia e letteratura
+
+| Round | Domanda | Soluzione | Modalità e aiuti |
+| --- | --- | --- | --- |
+| CG mito 1 | Quale formazione celeste ebbe origine da un episodio che coinvolse Era ed Eracle neonato? | Via Lattea | Aperta. Indizio sull'allattamento. Possibile Tintoretto nel feedback. |
+| CG mito 2 | Quale dono permise ad Atena di prevalere su Poseidone nella contesa per Atene? | Ulivo, olivo | Aperta. Possibile indizio sul simbolo della pace. |
+| CG mito 3 | Chi ha dato il nome al supplizio di chi non può ottenere ciò che ha a portata di mano? | Tantalo | Aperta. Possibile indizio su acqua e frutti irraggiungibili. |
+| CG mito 4 | Quale fenomeno naturale viene spiegato dalla condanna della ninfa innamorata di Narciso? | Eco | Aperta. Controllare che gli altri giochi non svelino la risposta e viceversa. |
+| CG lett. 1 | In quale romanzo un'osservazione della moglie sul naso del protagonista scatena una crisi d'identità? | Uno, nessuno e centomila | Aperta. Indizio acquistabile «Vitangelo Moscarda». |
+| CG lett. 2 | In quale romanzo il naufragio di un'imbarcazione carica di lupini segna l'inizio della rovina di una famiglia? | I Malavoglia | Aperta. Indizio acquistabile «La Provvidenza», nome della barca. |
+| CG lett. 3 | Quale nome portava fra Cristoforo prima di prendere i voti? | Lodovico | Scelta multipla, senza aiuti. |
+| CG lett. 4 | Quale gesto del padre morente tormenterà Zeno, lasciandolo nel dubbio sul suo significato? | Uno schiaffo | Scelta multipla, senza aiuti. |
+
+Prima riserva letteraria **Il fu Mattia Pascal**. In quale romanzo il protagonista approfitta della notizia della propria morte per costruirsi una nuova identità? Indizio acquistabile «Adriano Meis». Preferiti quattro autori distinti.
+
+## Come proseguire
+
+1. **Fase 1, una zona alla volta.** Ripartire da Lo sguardo. Valutare con imparzialità ogni domanda, soluzione e media previsto rispetto a tutta la sala, comprese le zone successive. Segnalare cosa tenere, rivedere, spostare o sostituire e perché. Distinguere ripetizioni, anticipazioni e difficoltà. Si possono prendere opere da zone successive, annotando i posti liberati.
+2. **Fase 2, stessa zona.** Preparare un form interattivo a crocette per ciascun gioco con giudizio, scelta e alternative anche per i candidati validi. Coprire i posti vacanti e proporre un secondo giro per quelli che restano dopo le scelte. Registrare le decisioni prima di passare alla zona successiva.
+3. **In seguito.** Definire i distrattori, verificare fonti, varianti e diritti, raccogliere i media, definire prezzi e aiuti, integrare nel catalogo mantenendo gli ID e collaudare. Nessuna implementazione durante la revisione editoriale.
+
+Francesca ha studiato arte al liceo, è appassionata d'arte e di epica greca. Puntare a difficoltà intermedia, senza banalità o dettagli specialistici. Segnalare i casi al limite prima di alzare la difficoltà. Le risposte aperte richiedono un nome, titolo, oggetto, termine preciso o completamento fisso, con alias prevedibili. Nessun testo libero da interpretare.
+
+---
+
+## Archivio precedente — 85 elementi, approvazioni riaperte
+
+Il materiale seguente serve alla revisione. Le vecchie soglie, le diciture «approvate», le opzioni e le assegnazioni delle opere sono storiche. In caso di conflitto prevale la fase 0 sopra.
 
 ## Ordine di lavoro
 
@@ -293,10 +370,6 @@ Nei primi due round mostrare quattro riproduzioni senza didascalia. Nei due succ
 | CG9 | In quale opera dieci giovani si rifugiano dalla peste e si raccontano novelle? | Risposta aperta | Decameron, Il Decameron, Decamerone, Il Decamerone |
 | CG10 | Chi scrisse l'Orlando furioso? | Torquato Tasso; Ludovico Ariosto; Matteo Maria Boiardo; Niccolò Machiavelli | Ludovico Ariosto |
 
-## Stato della selezione editoriale
-
-Tutte le sette zone e le domande dei venti giochi sono approvate. Il totale editoriale è 85 round ed elementi, con soglia di vittoria della sala 15/20. Su richiesta dell'autore, l'inventario unico dei media è rinviato alla prossima fase. Restano da integrare i contenuti approvati nel catalogo e completare la preparazione dei media, la rifinitura visiva e il collaudo.
-
 ## Prompt per riprendere nella prossima chat
 
-> Continuiamo sul branch `codex/arte-mito-giochi` del progetto La Mostra delle Ombre Illuminate. Leggi `AGENTS.md`, `README.md`, `docs/README.md`, `docs/STATO_PROGETTO.md`, `docs/PASSAGGIO_ARTE_MITO.md` e questo documento. Tutte le sette zone di Arte, Mitologia e Letteratura sono approvate editorialmente, per 20 prove, 85 round ed elementi, soglia 15/20. Le domande definitive sono registrate qui. Legami divini, la Biblioteca rivista e le domande riviste di Dante saranno recepiti nel catalogo alla fase di inserimento. Francesca è la ragazza dell'autore e la destinataria del gioco. Alla prossima richiesta dell'autore, ripartiamo dall'inventario unico dei media per tutti i giochi approvati, preparando fonti, diritti e trasformazioni necessarie. Il design, l'economia, la narrazione e le rifiniture sono la fase successiva. Mantieni gli ID esistenti e la configurazione concordata, salvo nuove decisioni esplicite.
+> Riprendiamo Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi`. Leggi AGENTS.md, README.md, docs/README.md, docs/STATO_PROGETTO.md, docs/PASSAGGIO_ARTE_MITO.md e docs/CONTENUTI_ARTE_MITO.md. La fase 0 in testa all’ultimo file prevale sulle approvazioni storiche. Procedi con la fase 1 solo per Lo sguardo. Valuta D1–D3, R1–R3 e M1–M3 rispetto a tutta la sala, considerando anche due posti aggiuntivi per Dupe. Motiva giudizi e possibili spostamenti, senza distrattori, recupero dei file o implementazione. In fase 2 faremo i form a crocette gioco per gioco.
