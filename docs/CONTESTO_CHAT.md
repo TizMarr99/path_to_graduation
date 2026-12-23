@@ -1,6 +1,6 @@
 # Passare il progetto a una nuova chat
 
-Per Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi` seguire la [fase 0 e il prompt di ripresa](CONTENUTI_ARTE_MITO.md). Le approvazioni precedenti sono riaperte. Ripartire dalla fase 1, Lo sguardo, poi passare ai form della stessa zona.
+Per Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi` la fase 1 editoriale è conclusa. Sei zone consolidate, inclusi Gli enigmi. Il viaggio di Dante resta in sospeso. Usare il [prompt per la fase 2](CONTENUTI_ARTE_MITO.md#prompt-per-la-nuova-chat) per preparare un solo form di riepilogo, con le decisioni aperte della Galleria e Dante facoltativo.
 
 ## Coding agent con accesso al repository
 

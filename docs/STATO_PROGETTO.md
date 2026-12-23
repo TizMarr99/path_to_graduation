@@ -14,7 +14,7 @@ La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punt
 
 **Omero.** Venti prove, 83 round ed elementi, soglia 15/20. Build, lint e 40 test Node superati. Verificate classificazione 5/6, ripresa delle selezioni, soglia 3/4, passaggio da Omero alla Biblioteca e soglia della sala. Resta il collaudo visivo nel browser.
 
-**Fase 0 editoriale conclusa.** Il [piano aggiornato e prompt di ripresa](CONTENUTI_ARTE_MITO.md) prevede 20 giochi, soglia 15/20 e 87 elementi di lavoro con la Biblioteca divisa in due terne. Il prototipo sopra resta a 83. Riaperta la selezione di tutte le zone. Ripartire dalla fase 1, Lo sguardo, poi preparare i form della fase 2 per la stessa zona.
+**Fase 1 editoriale conclusa.** Il [piano per la fase 2](CONTENUTI_ARTE_MITO.md#passaggio-alla-fase-2) prevede 7 zone, 20 giochi, soglia 15/20 e 87 posti. Sei zone consolidate. I 10 round del Viaggio di Dante restano in sospeso. Nel form unico di riepilogo occorre colmare O1 di Opera e museo e scegliere 6 fra le 7 candidature di Dentro l’opera. Nelle Storie la classificazione degli eventi dell’Iliade richiede 6/6 e vale uno dei quattro round di Omero, con soglia 3/4. La Biblioteca ha due terne con soglia 2/3. I completamenti richiedono l’80% delle parole arrotondato per eccesso. Gli enigmi comprende quattro round di emoji progressive (3/4) e dodici domande di Cultura generale (9/12), inclusa la Gioconda in A2. Il prototipo resta a 83 elementi con i vecchi schieramenti a 5/6 e dieci domande di Cultura generale.
 
 ## Manutenzione del gioco personale — 30 novembre 2026
 

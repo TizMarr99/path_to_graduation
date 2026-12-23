@@ -7,7 +7,7 @@ Riferimento: **24 ottobre 2026**, codice del workspace incluse modifiche non com
 | Esigenza | Documento |
 | --- | --- |
 | Preparare i giochi Arte, Mitologia e Letteratura | [Passaggio di consegne e media provvisori](PASSAGGIO_ARTE_MITO.md) |
-| Definire le domande e recuperare i media di Arte, Mitologia e Letteratura | [Fase 0, revisione per zona e inventario storico delle 20 prove](CONTENUTI_ARTE_MITO.md) |
+| Rivedere domande e media di Arte, Mitologia e Letteratura | [Fase 1 conclusa e selezione per zona](CONTENUTI_ARTE_MITO.md) · [Prompt per la fase 2](CONTENUTI_ARTE_MITO.md#prompt-per-la-nuova-chat) |
 | Comprendere moduli, route, stato e scoring | [Architettura](ARCHITETTURA.md) |
 | Sapere cosa è pronto e cosa manca | [Stato e backlog](STATO_PROGETTO.md) |
 | Gestire reset, accessi, crediti e ripristini admin | [Pannello amministrativo e registro economico](GESTIONE_ADMIN.md) |
