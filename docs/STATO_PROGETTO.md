@@ -2,6 +2,8 @@
 
 ## Arte, Mitologia e Letteratura — prototipo
 
+**Ripresa editoriale.** [Prompt e quattro giochi da chiudere](CONTESTO_CHAT.md#prompt-per-la-nuova-chat). Il piano di fase 2 prevede 7 zone, 18 giochi e 65 elementi. I conteggi del prototipo qui sotto descrivono il codice attuale.
+
 La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punteggio, con soglia 15/20. Opere e autori ha quattro round (due titoli e due autori), Il pezzo mancante del mito e Le cronache di Omero appartengono alle Storie. Lo Sguardo e Indovina il mito hanno tre round e soglia 2/3. La Galleria include Il cartellino sabotato in una schermata unica con tre opere e tre errori distinti. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con coppie illustrate di simboli. Dante comprende Geografia e contrappasso (4 round), Dai versi al personaggio (3 round) ed Episodi (3 sequenze da riordinare), con punteggi indipendenti. Gli enigmi è l'ultima zona; Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
 
 **Verifica della revisione precedente.** Chromium desktop e mobile con tredici risultati iniziali simulati, cinque sottogiochi completati fino alla soglia 12/17, ripresa dei round dopo refresh e un unico archivio. Build, lint e 40 test Node superati. Il collaudo browser delle meccaniche riviste resta da eseguire.
@@ -14,7 +16,27 @@ La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punt
 
 **Omero.** Venti prove, 83 round ed elementi, soglia 15/20. Build, lint e 40 test Node superati. Verificate classificazione 5/6, ripresa delle selezioni, soglia 3/4, passaggio da Omero alla Biblioteca e soglia della sala. Resta il collaudo visivo nel browser.
 
-**Fase 1 editoriale conclusa.** Il [piano per la fase 2](CONTENUTI_ARTE_MITO.md#passaggio-alla-fase-2) prevede 7 zone, 20 giochi, soglia 15/20 e 87 posti. Sei zone consolidate. I 10 round del Viaggio di Dante restano in sospeso. Nel form unico di riepilogo occorre colmare O1 di Opera e museo e scegliere 6 fra le 7 candidature di Dentro l’opera. Nelle Storie la classificazione degli eventi dell’Iliade richiede 6/6 e vale uno dei quattro round di Omero, con soglia 3/4. La Biblioteca ha due terne con soglia 2/3. I completamenti richiedono l’80% delle parole arrotondato per eccesso. Gli enigmi comprende quattro round di emoji progressive (3/4) e dodici domande di Cultura generale (9/12), inclusa la Gioconda in A2. Il prototipo resta a 83 elementi con i vecchi schieramenti a 5/6 e dieci domande di Cultura generale.
+**Fase 2 editoriale, sei zone consolidate.** Le [scelte del form](CONTENUTI_ARTE_MITO.md) aggiornano la fase 1 di `5f28863`. Coperti 77 posti in 17 giochi, senza eccedenze. In Galleria O1 è la Venere di Milo, IN4 resta Dora Maar con il quesito rivisto e Degas va in riserva. Prima della separazione dell’Odissea, Omero prevedeva 6/6 nel primo round e 3/4 complessivo. La Biblioteca conserva due terne da 2/3 e l’80% arrotondato per eccesso nei completamenti, con B6 a 4/5. Cultura generale richiede 9/12 con 10 aperte e 2 scelte singole. Revisione solo documentale, locale. Il prototipo resta a 83 elementi con i vecchi schieramenti a 5/6 e dieci domande di Cultura generale.
+
+**Dante, previsto dal 24 dicembre 2026.** [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) sostituirà le tre prove con un solo round. Quattro cerchi esplorabili, versi sulle figure, riconoscimenti aperti e domanda a scelta singola sul contrappasso senza anticipare i personaggi. Prima della separazione dell’Odissea il piano contava 7 zone, 18 giochi e 78 elementi. Soglie da ricalibrare. Il prototipo giocabile resta invariato.
+
+**Odissea, prevista dal 24 dicembre 2026.** [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) diventa un gioco autonomo al posto del quarto round delle Cronache, che conservano i tre round dell’Iliade. Sei scene da riconoscere e riordinare, con punteggi separati e soglia da calibrare. Prima del Filo di Arianna il piano contava 7 zone, 19 giochi e 78 elementi. Revisione solo documentale.
+
+**Restauro, previsto dal 24 dicembre 2026.** [Il laboratorio di restauro](CONTENUTI_ARTE_MITO.md#il-laboratorio-di-restauro) sostituirà i tre ritagli. Conteggi invariati. Confermate La danza e La camera di Vincent. R3 assegnato ad Amore e Psiche di Canova. D4 eliminato. Revisione solo documentale.
+
+**Bottega del pittore, prevista dal 24 dicembre 2026.** Approvati [la lanterna di Goya e il righello di Leonardo](CONTENUTI_ARTE_MITO.md#la-bottega-del-pittore) al posto delle scelte singole M1 e IN3. Tolleranze da calibrare sulle immagini definitive. Revisione solo documentale.
+
+**Il filo di Arianna, previsto dal 24 dicembre 2026.** [I tre labirinti](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna) sostituiscono i quattro round del Pezzo mancante del mito. Prima delle illusioni il piano contava 7 zone, 19 giochi e 77 elementi. Calibrare la difficoltà alla stesura dei quiz. Prototipo invariato.
+
+**Il gabinetto delle illusioni, previsto dal 24 dicembre 2026.** [Gioco autonomo](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) su Holbein, Arcimboldo e Dalí. Dentro l’opera mantiene Seurat. Soglia 4/6. Vista e figura insieme sbloccano la seconda prova. Restano da calibrare le tolleranze. Il piano passa a 7 zone, 20 giochi e 80 elementi. Solo documentazione, prototipo invariato.
+
+**Enigmi per immagini, previsto dal 24 dicembre 2026.** [Il pittore cieco e i miti in emoji](CONTENUTI_ARTE_MITO.md#enigmi-per-immagini) sostituiranno i quattro round in emoji. Soglia 3/4 e conteggi invariati. Solo documentazione.
+
+**Le ombre rubate, previste dal 24 dicembre 2026.** [Due round di memoria visiva](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) su Discobolo e Pensatore chiudono Lo sguardo. Prospettiva più nota riservata alla soluzione. Prima dei tagli il piano contava 7 zone, 21 giochi e 82 elementi. Solo documentazione, prototipo invariato.
+
+**Tagli editoriali del 24 dicembre 2026.** Rimossi dal [piano](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) i tre round delle Cronache di Omero sull’Iliade, i sei della Timeline delle opere e il posto vacante D4. Restano quattro Dupe e la Tela del ritorno autonoma. Prima della fusione dei giochi museali il piano contava 7 zone, 19 giochi e 72 elementi. Prototipo invariato.
+
+**Fusione e tagli del 24 dicembre 2026.** Il [Cartellino sabotato](CONTENUTI_ARTE_MITO.md#il-cartellino-sabotato) integra Opera e museo e passa da tre a cinque opere. Due fasi con cinque individuazioni e cinque correzioni a scelta singola, soglia 7/10. Cultura generale scende da dodici a nove quesiti (rimossi A3, M4, L3). Piano editoriale aggiornato a 7 zone, 18 giochi e 65 elementi. Solo documentazione, prototipo invariato.
 
 ## Manutenzione del gioco personale — 30 novembre 2026
 

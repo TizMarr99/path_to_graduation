@@ -1,56 +1,142 @@
-# Arte, Mitologia e Letteratura — fase 1 conclusa
+# Arte, Mitologia e Letteratura — fase 2
 
-Branch `codex/arte-mito-giochi`. **Sei zone consolidate su sette, compresi Gli enigmi.** Il viaggio di Dante resta in sospeso in attesa di chiarimenti sulla familiarità di Francesca con le cantiche. Le decisioni di fase 1 prevalgono sulla struttura di fase 0 e sulle approvazioni storiche. Il [prototipo](PASSAGGIO_ARTE_MITO.md) resta a 83 elementi. Nessuna modifica al gioco in questa fase.
+Branch `codex/arte-mito-giochi`. **Sette zone con 18 giochi e 65 elementi previsti.** Le scelte del form aggiornano la fase 1 del commit `5f28863` e prevalgono sugli archivi. Il [prototipo](PASSAGGIO_ARTE_MITO.md) resta a 83 elementi.
 
-Per la nuova chat usare il [passaggio alla fase 2](#passaggio-alla-fase-2) e il [prompt da copiare](#prompt-per-la-nuova-chat).
+**Decisioni del 24 dicembre 2026.** [La discesa nell’Inferno](#la-discesa-nellinferno) sostituisce le tre prove di Dante. [La tela del ritorno](#la-tela-del-ritorno) diventa un gioco autonomo al posto di Omero 4. Restano da rifinire i quesiti e ricalibrare le soglie. [Struttura complessiva](#struttura-di-riferimento) · [Criteri da conservare](#come-proseguire).
 
-## Fase 1 — Lo sguardo consolidato
+Le tabelle riportano le scelte dell’autore. Le note di revisione restano valide salvo le eccezioni esplicite del form. Le alternative non selezionate restano in riserva. Le sigle CG-M e CG-L nel form indicano le righe M e L di Cultura generale.
 
-Undici elementi. Le opere, le soluzioni e i dettagli di riferimento sono scelti. Restano da provare sulle immagini effettive le alterazioni, le inquadrature e le coperture. Le sigle qui sotto sono riferimenti editoriali.
+## Fase 2 — Lo sguardo
+
+Dodici posti assegnati. Il 24 dicembre 2026 Dupe o originale passa a quattro confronti. Si elimina il posto vacante D4, mantenendo le sigle degli altri round. L’IA curerà i ritocchi dei dupe. La difficoltà tecnica del ritocco non incide sulla selezione. Conservare una sola differenza intenzionale e verificare la leggibilità dei dettagli su telefono nella fase media.
 
 | Round | Opera | Consegna o media | Soluzione o variante |
 | --- | --- | --- | --- |
 | D1 | Il bacio — Hayez, Brera 1859 | Confrontare l'abito della donna | Azzurro nell'originale, rosa antico nella copia |
 | D2 | American Gothic — Wood | Confrontare il forcone | Tre punte nell'originale, quattro nella copia |
 | D3 | Ragazza con l'orecchino di perla — Vermeer | Confrontare le labbra | Socchiuse nell'originale, chiuse nella copia |
-| D4 | La danza — Matisse | Confrontare le mani in primo piano | Separate nell'originale, unite nella copia. Fissare la versione prima del ritocco |
 | D5 | Il viandante sul mare di nebbia — Friedrich | Confrontare il bastone | Nella mano destra nell'originale, assente nella copia con presa adattata |
-| R1 | Notte stellata — Van Gogh | Campanile, villaggio e poco cielo, senza luna né grande vortice | Notte stellata |
-| R2 | Giuditta I — Klimt | Parte del volto, collare dorato e sfondo decorato | Giuditta I, accettare anche Giuditta |
-| R3 | Guernica — Picasso | Figura che si affaccia con la lampada | Guernica |
-| M1 | Il 3 maggio 1808 — Goya | Quale oggetto si trova a terra tra il plotone d'esecuzione e i condannati? Lasciare visibili gli effetti della luce | Lanterna |
+| R1–R3 | [Il laboratorio di restauro](#il-laboratorio-di-restauro) | Tre ricostruzioni visive al posto dei ritagli | Matisse, Van Gogh e Canova |
+| M1 | Il 3 maggio 1808 — Goya | [Riposiziona la lanterna](#la-bottega-del-pittore) osservando gli effetti della luce sul dipinto | Posizione della lanterna sul terreno nell’originale |
 | M2 | La Libertà che guida il popolo — Delacroix | Quale copricapo indossa la figura femminile che guida il popolo? Nascondere anche la sagoma | Berretto frigio |
 | M3 | Primavera — Botticelli | Che cosa esce dalla bocca di Clori mentre Zefiro la afferra? Coprire ciò che esce dalla bocca | Fiori |
 
-Consegna D1–D5 «Quale delle due immagini riproduce il dipinto originale?». Una sola modifica plausibile per opera. Consegna R1–R3 «A quale opera appartiene questo particolare?». Mostrare l'intero nel feedback.
+Consegna D1, D2, D3 e D5 «Quale delle due immagini riproduce il dipinto originale?». Una sola modifica plausibile per opera. Mostrare l'intero nel feedback.
 
-**Continuità tra zone.** Vermeer, Matisse e Friedrich sono ora nello Sguardo. Evitare di riprenderne le stesse opere dalle vecchie tabelle. Anche una zona consolidata può ricevere nuove candidature o essere rivista per uno spostamento motivato.
+**Inquadrature.** In M2 e M3 evitare una maschera che sveli il contorno della soluzione. La luce di M1 è un indizio visivo intenzionale.
 
-## Fase 1 — La galleria consolidata
+### Il laboratorio di restauro
 
-La zona mantiene 21 posti. Per il form finale rimangono un posto libero in *Opera e museo* e una candidatura in eccesso in *Dentro l’opera*.
+**Approvato il 24 dicembre 2026, da implementare.** Sostituisce Dal ritaglio all’opera nei tre posti R1–R3, con soglia 2/3. Preferire composizioni piane, leggibili anche su telefono, con linee che attraversano più pezzi come nel prototipo del vaso. Escludere La grande onda da questa prova. Passano in riserva i ritagli di Notte stellata (campanile), Giuditta I (volto e collare) e Guernica (figura con la lampada).
 
-| Gioco | Selezione di lavoro |
+Sei frammenti mescolati per cinque posti, scambiabili con due tocchi, senza rotazioni né timer. Un solo falso, identificabile dalla continuità del disegno anche senza conoscere il dipinto. Verificare i raccordi su telefono.
+
+**Preparazione dei pezzi.** Creare prima il dupe sull’immagine completa, modificando solo una zona fino al bordo previsto del taglio. Usare la stessa griglia di cinque tessere uguali su entrambe le versioni. Eliminare le quattro copie identiche prima della compressione. Restano cinque originali e una variante. La tessera falsa deve sembrare credibile da sola e tradirsi nel raccordo con quella accanto. Scartare le versioni riconoscibili per luce, contorno o qualità. Mostrare soltanto i sei pezzi mescolati, senza confronto A/B preliminare.
+
+- **R1 confermato · [La danza — Matisse, Ermitage, 1910](https://www.hermitagemuseum.org/digital-collection/28411/?lng=en).** Il falso sposta l’avambraccio laterale e interrompe il profilo. Evitare le mani in primo piano, già separate nell’originale.
+- **R2 confermato · La camera di Vincent — Van Gogh.** Sfruttare le linee del letto e della finestra. Nel falso spostare il bordo del letto in modo che la diagonale si spezzi alla giunzione.
+- **R3 · [Amore e Psiche — Canova, Louvre](https://collections.louvre.fr/ark%3A/53355/cl010091976).** Vista frontale su fondo uniforme. Tenere intero il cerchio delle braccia come riferimento e tagliare in diagonale il profilo di un’ala con un bordo della griglia. Nel falso variare la pendenza dell’ala, lasciando invariato il resto. Il vaso delle Sirene resta in riserva.
+
+### Le ombre rubate
+
+**Approvato il 24 dicembre 2026, da implementare.** Gioco autonomo a chiusura di Lo sguardo. Due round, uno sul *Discobolo* di Mirone e uno sul *Pensatore* di Rodin. Dietro un telo, una scultura si riconosce dalle ombre proiettate da lampade disposte a semicerchio. **Escludere la prospettiva più celebre da tutte le lampade, anche a pagamento.** Riservarla alla rivelazione dell’opera dopo la conferma.
+
+- La giocatrice decide l’ordine di accensione. Ogni luce offre una sola osservazione gratuita di 4 secondi, poi torna il buio. Il tempo parte quando la sagoma è visibile. Si può rispondere in qualsiasi momento scrivendo il titolo. Dopo la conferma il telo si apre e compare la scultura.
+- **Configurazione di prova da confermare.** Ridurre da cinque a quattro prospettive per opera. Per evitare che la fortuna decida l’esito, consentire una prima visione di ciascuna e applicare il limite di due alle lampade già viste che si possono acquistare e tenere disponibili per il round. Chiarire l’ambito del limite prima dell’implementazione.
+- Calibrare angoli, durata, costo e soglia sui due round. Verificare su telefono che le proiezioni aggiungano informazioni distinte e che si possa riconoscere ciascuna opera senza acquistare aiuti. Servono sagome coerenti da più angoli, ricavate da fotografie o da un modello tridimensionale, e immagini per la rivelazione finale.
+
+## Fase 2 — La galleria consolidata
+
+Quattordici posti previsti. La Gioconda compare solo in Cultura generale A2. IN7 (*La scuola di danza* di Degas, taglio fotografico) passa in riserva.
+
+| Gioco | Selezione confermata |
 | --- | --- |
-| Opera e museo · 4/6 | O1 libero dopo lo spostamento della Gioconda. O2 Nike di Samotracia → Louvre. O3 Nascita di Venere → Uffizi. O4 David di Michelangelo → Galleria dell'Accademia di Firenze. O5 Laocoonte e O6 Scuola di Atene → Musei Vaticani. Per il David evitare di spiegare in quale momento dello scontro è raffigurato. |
-| Timeline · 4/6 | Servono almeno quattro posizioni esatte su sei. Ordine cronologico — Creazione di Adamo, Vocazione di san Matteo, Amore e Psiche, Impressione, levar del sole, Il Quarto Stato, La persistenza della memoria. Canova resta qui. Il David di Donatello passa al confronto di Cultura generale. |
-| Dentro l’opera · 4/6 | Canestra di frutta → Caravaggio. Grande Jatte → Neoimpressionismo. Quattro letture visive come nella tabella sotto — Ultima Cena, Ritratto di Dora Maar, Cattedrale di Rouen, Il tradimento delle immagini. Degas in coda. |
-| Il cartellino sabotato · 3/3 | C1 La zattera della Medusa di Géricault, Louvre, errore sul titolo. C2 Colazione sull'erba di Édouard Manet, Musée d'Orsay, errore sull'autore. C3 Il ratto di Proserpina di Bernini, Galleria Borghese, errore sul museo. I dati falsi saranno definiti in seguito. |
+| Dentro l’opera · 4/6 | IN1–IN6 confermate. Un’attribuzione, un movimento e quattro letture visive. |
+| [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) · 4/6 | Tre opere, due punti per opera. Gioco autonomo. |
+| [Il cartellino sabotato](#il-cartellino-sabotato) · 7/10 | Cinque opere, con individuazione e correzione del dato falso. Integra Opera e museo. |
 
-### Candidature aggiunte ai giochi
+**Timeline ritirata il 24 dicembre 2026.** In riserva Creazione di Adamo, Vocazione di san Matteo, Impressione, levar del sole, Il Quarto Stato e La persistenza della memoria.
 
-| Gioco di destinazione proposto | Opera da recuperare | Perché qui |
+**Opera e museo accorpato il 24 dicembre 2026.** La Nascita di Venere e la Scuola di Atene passano al Cartellino. Passano in riserva Venere di Milo, Nike di Samotracia, David di Michelangelo e Laocoonte. Resta il confronto tra i tre David in Cultura generale A4.
+
+### Dentro l’opera · 4/6
+
+Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove previsti.
+
+| Round | Quesito | Soluzione | Media |
+| --- | --- | --- | --- |
+| IN1 | Chi ha dipinto *Canestra di frutta*? | Caravaggio | Dipinto intero |
+| IN2 | A quale movimento appartiene *Una domenica pomeriggio all’isola della Grande Jatte*? | Neoimpressionismo. Distinguere il movimento dalla tecnica del puntinismo. | Dipinto intero ingrandibile |
+| IN3 | [Indica il punto di fuga](#la-bottega-del-pittore) dell’*Ultima Cena* di Leonardo. | Convergenza in corrispondenza della testa di Cristo | Dipinto intero e righello virtuale |
+| IN4 | Che cosa suggerisce il modo in cui sono disegnati gli occhi e il naso di Dora Maar? | Una stessa figura osservata da angolazioni diverse nello stesso istante. | *Ritratto di Dora Maar* di Picasso, 1937. Evitare «fronte» e «profilo» nella domanda. |
+| IN5 | Perché Monet dipinge più volte la cattedrale di Rouen? | Per studiare gli effetti della luce e dell’atmosfera sulla percezione della facciata. | Una versione, tre affiancate su richiesta |
+| IN6 | Quale rapporto mette in discussione la pipa di Magritte? | Quello tra oggetto e rappresentazione. | *Il tradimento delle immagini*, scritta leggibile |
+
+**Nota di equilibrio.** IN3 è più accessibile per la centralità di Cristo.
+
+**Riserve facoltative per tutta la sala.** *Il giuramento degli Orazi* di Jacques-Louis David, *La grande onda di Kanagawa* di Hokusai e *Il figlio dell'uomo* di Magritte (ora assegnato a EM2). *Nighthawks* di Hopper resta un'alternativa per il Novecento se Dalí cambia gioco. *Il tradimento delle immagini* resta previsto in Galleria.
+
+### Il cartellino sabotato
+
+**Fusione approvata il 24 dicembre 2026.** Cinque opere con titolo, autore e museo. Consegna «Ogni cartellino contiene un solo errore. Seleziona il dato sbagliato per ciascuna opera». Un gioco, cinque cartellini e due fasi. Soglia **7/10**.
+
+1. **Individuazione.** Selezionare un campo per ogni opera. Le scelte restano modificabili fino alla conferma collettiva, che blocca tutte e cinque le risposte prima di mostrare le alternative. Un punto per ogni campo individuato.
+2. **Correzione.** Scegliere per ogni opera il dato corretto fra quattro alternative plausibili. Un punto per ogni correzione esatta. Mostrare le soluzioni e le spiegazioni dopo la conferma finale.
+
+**Punteggio indipendente.** Nella seconda fase indicare a tutti il campo effettivamente alterato, anche se la prima scelta era errata. Conservare alla ripresa le risposte già bloccate e l’ordine delle alternative.
+
+**Regola interna.** Un titolo, due autori e due musei alterati. Consentire le ripetizioni senza vincoli sulla distribuzione. Non rivelare le quote nella consegna, negli indizi o accanto alla conferma. In fase di implementazione rimuovere il blocco del prototipo sulle ripetizioni e preservare la compatibilità dei salvataggi.
+
+| Posto | Titolo corretto | Autore corretto | Museo corretto | Campo alterato e dato falso |
+| --- | --- | --- | --- | --- |
+| C1 | La zattera della Medusa | Théodore Géricault | Louvre | Titolo alterato in La zattera dell’Argus |
+| C2 | Colazione sull’erba | Édouard Manet | Musée d’Orsay | Autore alterato in Claude Monet |
+| C3 | Il ratto di Proserpina | Gian Lorenzo Bernini | Galleria Borghese | Museo alterato in Palazzo Barberini, Roma |
+| C4 | [Nascita di Venere](https://www.uffizi.it/opere/nascita-di-venere) | Sandro Botticelli | Gallerie degli Uffizi, Firenze | Museo alterato in Galleria dell’Accademia di Firenze |
+| C5 | [Scuola di Atene](https://www.museivaticani.va/content/museivaticani/it/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html) | Raffaello Sanzio | Musei Vaticani | Autore alterato in Michelangelo Buonarroti |
+
+**Correzioni.** Mescolare a ogni nuova partita. Grassetto riservato alla redazione. Per C1 i titoli falsi sono costruiti per il gioco.
+
+| Posto | Quattro alternative |
+| --- | --- |
+| C1 | La zattera della Minerva · **La zattera della Medusa** · La zattera della Nereide · La zattera della Sirena |
+| C2 | Gustave Courbet · Auguste Renoir · **Édouard Manet** · Edgar Degas |
+| C3 | Galleria Doria Pamphilj, Roma · Musei Capitolini, Roma · **Galleria Borghese, Roma** · Museo di Roma, Palazzo Braschi |
+| C4 | **Gallerie degli Uffizi, Firenze** · Galleria Palatina, Firenze · Gallerie dell’Accademia, Venezia · Pinacoteca di Brera, Milano |
+| C5 | Pietro Perugino · **Raffaello Sanzio** · Sebastiano del Piombo · Giulio Romano |
+
+**Feedback.** Per C2 mostrare il dipinto di Manet del 1863. Il museo conserva anche frammenti della [versione omonima di Monet](https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-25651), quindi servono i dettagli dell’immagine per sciogliere il dubbio. Per C4 anche [l’Accademia](https://www.galleriaaccademiafirenze.it/opere/madonna-con-bambino-san-giovannino-botticelli/) conserva opere di Botticelli. Per C5 evidenziare Eraclito, cui Raffaello diede i tratti di Michelangelo. Evitare la dicitura «Stanze di Raffaello» prima della conferma.
+
+### Il gabinetto delle illusioni
+
+**Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Collocazione proposta in Galleria. Dentro l’opera conserva i sei round, incluso Seurat in IN2. Il righello di Leonardo resta in IN3 e la lanterna di Goya in M1.
+
+**Scoperta.** «Quest’opera nasconde una seconda immagine. Trova il modo di rivelarla.» Mostrare il quadro senza titolo o indicazioni sul trucco. In ogni round offrire gli stessi strumenti combinabili e ripristinabili, senza timer. Rotazione da 0° a 360°, angolazione da −85° a +85°, distanza e inclinazione verticale e orizzontale. Mostrare i parametri. «Ho trovato l’illusione» blocca e salva i parametri del tentativo prima di mostrare «Che cosa vedi?» con quattro alternative plausibili a scelta singola. Mantenere il blocco anche alla ripresa. Alla conferma verificare insieme la vista salvata e l’opzione selezionata tramite la sua chiave, senza testo libero né IA. Nessun segnale di vicinanza alla soluzione. Indizio facoltativo a pagamento sullo strumento utile.
+
+**Comprensione.** Dopo la scoperta, valutare il significato o la costruzione dell’illusione. Per le domande visive ripristinare il quadro iniziale e consentire la selezione diretta dei dettagli.
+
+| Opera | Trasformazione e risposta | Seconda prova |
 | --- | --- | --- |
-| Cultura generale · A2, confermata | Gioconda — Leonardo | Chiedere come arrivò in Francia. Ritirata la domanda sul nome della tecnica. |
-| Dentro l’opera | La scuola di danza — Degas | Leggere il taglio fotografico della scena. Evitare la semplice attribuzione delle ballerine. |
+| [Gli ambasciatori · Holbein](https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors) | Vista obliqua da destra, un teschio | «Che cosa suggerisce questa presenza fra strumenti scientifici e oggetti preziosi?» Mescolare «Il sapere può vincere il tempo» · «Il prestigio non salva dalla morte» (corretta) · «La ricchezza ostacola la conoscenza» · «La scienza allontana dalla fede». |
+| [L’ortolano · Arcimboldo](https://musei.comune.cremona.it/it/musei/museo-civico-ala-ponzone/sala-cinquecento/ortolano) | Partire dalla ciotola di ortaggi. Ruotare di 180° per vedere il volto. | Indicare nella ciotola i due elementi che diventano gli occhi. Verificare le aree sulla riproduzione definitiva. |
+| [Mercato degli schiavi con il busto di Voltaire · Dalí](https://thedali.org/wp-content/uploads/2024/10/Website-Research-Text.pdf#page=9) | Allontanarsi per distinguere il busto. Chiedere di riconoscere un busto maschile senza esigere il nome. | Individuare le teste delle due donne che formano gli occhi. |
 
-Con Degas, *Dentro l’opera* ha sette candidati per sei posti. Nessuna esclusione automatica di Seurat o delle altre proposte. La Gioconda si conta solo negli Enigmi.
+**Un round per opera, due punti possibili.** Il primo richiede sia la figura corretta sia una vista valida. Solo allora si apre la seconda prova, senza didascalia, spiegazioni o dettagli evidenziati. In caso di errore, nascondere le opzioni e riattivare i comandi per un secondo tentativo senza dire quale parte è sbagliata. Bloccare di nuovo la vista prima di ripresentare le opzioni. Dopo due errori passare oltre con zero punti. Tenere le soluzioni per la fine del gioco.
 
-**Riserve facoltative per tutta la sala.** *Il giuramento degli Orazi* di Jacques-Louis David, *La grande onda di Kanagawa* di Hokusai e *Il figlio dell'uomo* di Magritte. *Nighthawks* di Hopper resta un'alternativa per il Novecento se Dalí cambia gioco. *Il tradimento delle immagini* resta previsto in Galleria.
+La seconda prova vale un punto. Per gli occhi servono due tocchi distinti, uno per zona in qualsiasi ordine, modificabili fino alla conferma. Un errore conserva il punto della scoperta. **Superamento a 4/6**, quindi servono almeno due illusioni risolte. Valgono sia 2 + 2 + 0 sia 2 + 1 + 1.
 
-**Cartellino, indizio facoltativo.** Consegna «Ogni cartellino contiene un solo errore. Seleziona il dato sbagliato per ciascuna opera». Solo su richiesta «I tre errori riguardano campi diversi. Sono stati cambiati un titolo, un autore e un museo». Mantenere 3/3 e la conferma unica. Per non rivelare la regola, in fase di implementazione aggiornare anche il messaggio accanto alla conferma e consentire l'invio di tre scelte valide anche se il campo si ripete. Il prototipo esplicita la distribuzione e blocca le ripetizioni.
+**Da tarare sui media.** Usare intervalli per i parametri che incidono sulla leggibilità, ammettendo viste equivalenti. Verificare la prospettiva di Holbein da destra, la rotazione di Arcimboldo modulo 360° e la dimensione apparente del busto di Dalí su schermi diversi. Restano da testare tolleranze, aree degli occhi e resa su telefono. Rinviare costo dell’aiuto e verifica dei diritti.
 
-## Fase 1 — Gli dèi consolidati
+### La bottega del pittore
+
+**Approvata il 24 dicembre 2026, da implementare.** Due interazioni sostituiscono le scelte singole esistenti nelle rispettive zone. Ciascuna vale un punto nel proprio gioco. Conteggi e soglie invariati.
+
+- **M1 · Goya.** Rimuovere la lanterna conservando gli indizi di luce e ombra. Francesca sposta una sorgente luminosa sul dipinto e osserva come cambia l’illuminazione. Alla conferma sovrapporre l’originale per confrontare le posizioni.
+- **IN3 · Leonardo.** Due tocchi sul dipinto tracciano e prolungano una retta. Consentire più rette, cancellazioni e riposizionamento del segno finale. Francesca indica il punto di fuga. Mostrare le linee prospettiche di riferimento solo alla conferma.
+
+**Valutazione da calibrare.** Proposta per entrambi i round: considerare solo la posizione confermata. Consentire correzioni libere durante l’esplorazione. Definire le zone valide sull’immagine originale, indipendentemente da zoom e dimensione dello schermo. Provare una zona intorno alla convergenza per Leonardo e l’ingombro della lanterna con un piccolo margine per Goya. Verificare su telefono e desktop prima di fissare le tolleranze.
+
+## Fase 2 — Gli dèi consolidati
 
 Confermati tutti gli otto round. Due giochi da quattro round, entrambi con soglia 3/4. La domanda sulla doppia parentela di Giocasta e Antigone è esclusa per difficoltà eccessiva.
 
@@ -60,7 +146,7 @@ Confermati tutti gli otto round. Due giochi da quattro round, entrambi con sogli
 
 | Round | Nomi attesi | Media di riferimento e motivazione |
 | --- | --- | --- |
-| N1 | Efesto e Vulcano | [La fucina di Vulcano, Velázquez](https://boletin.museodelprado.es/index.php/bmp/en/article/download/1221/1221/1221#page=2). Isolare il fabbro barbuto con incudine e ferro rovente, escludendo Apollo. Più informativo del riconoscimento immediato di Zeus dal fulmine. |
+| N1 | Dioniso e Bacco | [Bacco di Caravaggio](https://www.uffizi.it/opere/caravaggio-bacco). Mostrare il dio con calice, uva e foglie senza titolo. Evitare un dettaglio isolato della frutta che richiami IN1. |
 | N2 | Atena e Minerva | [Pallade di Velletri](https://collections.louvre.fr/ark%3A/53355/cl010278203). Elmo ed egida con testa di Medusa. Evitare l'ulivo anche nel feedback per preservare CG mito 2. |
 | N3 | Artemide e Diana | [Diana di Versailles](https://collections.louvre.fr/ark%3A/53355/cl010278930). Conservare faretra e cervide per rendere inequivocabile il soggetto. |
 | N4 | Ermes e Mercurio | Mercurio volante di Giambologna, Bargello. Figura intera, caduceo e ali visibili. Opera diversa dalla Primavera. |
@@ -71,20 +157,45 @@ Quattro quesiti testuali a scelta multipla. Valutare la difficoltà sulla parent
 
 | Round | Quesito | Soluzione e controllo delle anticipazioni |
 | --- | --- | --- |
-| L1 | Chi sono i genitori di Perseo? | Zeus e Danae. Evitare nel feedback l'episodio di Andromeda, candidato per Miti nei dipinti. |
-| L2 | Quale legame di parentela univa Arianna e il Minotauro? | Avevano la stessa madre. Riservare il nome Pasifae al feedback. Non citare il filo di Arianna. |
+| L1 | Chi sono i genitori di Perseo? | Zeus e Danae. Evitare nel feedback l'episodio di Andromeda, in Miti nei dipinti. |
+| L2 | Quale legame di sangue univa Arianna e il Minotauro? | Avevano la stessa madre. Riservare il nome Pasifae al feedback. Non citare il filo di Arianna. |
 | L3 | Nell’Iliade, quale figlio cerca di salvare Afrodite quando viene ferita? | Enea ([Iliade V](https://www.theoi.com/Text/HomerIliad5.html)). |
-| L4 | Che legame di parentela c’era tra Elena di Sparta e Agamennone? | Erano cognati. Solo nel feedback spiegare che [Agamennone era fratello di Menelao, marito di Elena](https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901001079). |
+| L4 | Quale dea cerca sua figlia dopo che Ade l’ha portata negli Inferi, lasciando la terra sterile? | [Demetra](https://www.theoi.com/Khthonios/Persephone.html). La figlia è Persefone. |
+
+**Alternative definitive.** Il grassetto indica la chiave editoriale. Mescolare una volta per partita e conservare l’ordine alla ripresa.
+
+| Round | Quattro alternative |
+| --- | --- |
+| L1 | Poseidone e Danae · Zeus e Alcmena · **Zeus e Danae** · Poseidone e Alcmena |
+| L2 | Erano madre e figlio · **Avevano la stessa madre** · Erano zia e nipote · Avevano lo stesso padre |
+| L3 | Ettore · Paride · Sarpedonte · **Enea** |
+| L4 | **Demetra** · Era · Rea · Leto |
+
+**Controllo per tutta la sala.** Per le coppie incrociare due nomi con altri due, se tutte le combinazioni sono plausibili. In L1 ciascun nome ricorre due volte. In L2 chiedere il legame di sangue per escludere rapporti adottivi. Verificare anche senza leggere la domanda che ripetizioni, lunghezza, precisione o posizione non distinguano la chiave. Non imporre una risposta corretta per lettera.
+
+**Scelta dal form.** La variante «Restare sulla parentela», proposta per L3, entra in L4 al posto di Elena e Agamennone. L3 resta su Enea. In C3 evitare di nominare la madre di Proserpina nel feedback, perché anticiperebbe L4. La fucina di Vulcano (Efesto/Vulcano) e la domanda sui cognati passano in riserva.
 
 **Fuori selezione.** Zeus e Giove con fulmine e aquila e i gemelli Apollo e Artemide sono più facili del livello desiderato. La domanda diretta sulla madre di Enea è sostituita da L3. Evitare anche la variante Edipo–Antigone, che ripete la soluzione di L2 (stessa madre).
 
 **Controlli tra zone.** Il punto delicato è Atena. In N2 evitare la contesa per Atene e l'ulivo anche nei media e nel feedback. In CG mito 2 evitare il nome romano di Atena. Mercurio nella Primavera non richiede interventi sull'immagine. La sua ricorrenza è accettabile.
 
-## Fase 1 — Le storie consolidate
+## Fase 2 — Le storie consolidate
 
-Quindici round confermati. Francesca conosce le divinità e ha visto di recente l’Odissea. Per l’epica partire dagli episodi principali, senza presupporre la conoscenza dei personaggi secondari o delle singole scene dell’Iliade. Inquadrature, file e diritti restano da verificare. Nessun media indispensabile al di fuori dei tre dipinti.
+Undici round previsti. Francesca conosce le divinità. La recente visione dell’Odissea di Nolan le ha rinfrescato la memoria degli episodi, con possibili differenze rispetto al poema. Per l’epica partire dagli episodi principali, senza presupporre la conoscenza dei personaggi secondari o delle singole scene dell’Iliade. Oltre ai tre dipinti servono i tre labirinti, la mappa della Tela del ritorno e le sue scene. Inquadrature, file e diritti restano da verificare.
 
-### Il pezzo mancante del mito · 3/4
+### Il filo di Arianna
+
+**Meccanica approvata il 24 dicembre 2026.** Raggiungere la meta passando per i simboli del mito nell’ordine richiesto, evitando i distrattori. Il filo non può incrociarsi. Riavvolgimento libero, nessun timer e una conferma per labirinto. **Calibrare la difficoltà durante la stesura dei quiz, prima di implementare.** Per ogni mito valutare insieme domande, chiarezza dei simboli, distrattori, bivi e percorsi validi.
+
+**Sostituzione e tre miti approvati.** Il filo di Arianna prende il posto del Pezzo mancante del mito. Tre labirinti con soglia indicativa 2/3. Sequenze di simboli da rifinire insieme ai quesiti.
+
+1. Orfeo ed Euridice, come nel prototipo. Serpente → lira → sguardo all’indietro.
+2. [Perseo e Medusa](https://www.theoi.com/Text/Apollodorus2.html). Scudo riflettente → lama → Pegaso. Chiedere quale creatura alata nacque alla morte di Medusa.
+3. [Teseo e Arianna](https://www.theoi.com/Text/ApollodorusE.html). Gomitolo → Minotauro → vela nera → corona di Atene. Proposta per il finale del labirinto, con il Minotauro al centro e l’uscita come meta. Distinguere il colore visto da Egeo da quello promesso.
+
+<details>
+<summary>Archivio · Il pezzo mancante del mito, sostituito dal Filo di Arianna</summary>
+
 
 Consegna «Ricostruisci il passaggio mancante. Rispondi con una sola parola». Nel passaggio centrale inserire una breve domanda con il campo vuoto separato, senza articoli, preposizioni articolate o aggettivi concordati con la soluzione. Valutare l'intera risposta con le varianti previste (`free_text` e `acceptedAnswers`). La parola singola è la forma richiesta. Tollerare articoli o varianti esplicite equivalenti, senza penalizzare una risposta corretta più estesa.
 
@@ -93,9 +204,11 @@ Consegna «Ricostruisci il passaggio mancante. Rispondi con una sola parola». N
 | P1 · Perseo e Medusa | Perseo raggiunge Medusa addormentata → Su cosa ne osserva il riflesso? → La colpisce senza guardarla direttamente. | [Scudo](https://www.theoi.com/Text/Apollodorus2.html). Accettare anche scudo di bronzo, scudo lucido, scudo di Atena. |
 | P2 · Teseo | Teseo torna vivo da Creta → Che cosa dimentica di cambiare sulla nave? → Vedendo la nave, suo padre lo crede morto. | [Vele](https://www.theoi.com/Text/ApollodorusE.html). Accettare anche vela, vele nere, vela nera, colore delle vele, colore della vela. Il colore esatto non è richiesto. |
 | P3 · Eracle e l’Idra | Le teste recise ricrescono → Che cosa usa il compagno di Eracle sulle ferite? → La ricrescita si arresta. | [Fuoco](https://www.theoi.com/Text/DiodorusSiculus4A.html). Accettare anche fiamme, torcia, torce, torcia accesa, tizzone ardente. Il nome Iolao è riservato al feedback. |
-| P4 · Ulisse e Polifemo | Il ciclope accecato sorveglia l’uscita → Sotto la pancia di quali animali Ulisse lega i compagni? → Il gruppo riesce a fuggire. | [Montoni](https://www.theoi.com/Gallery/L8.4.html). Accettare anche arieti e pecore, incluse le varianti al singolare. Evitare riferimenti all'ordine delle tappe di Omero 4. |
+| P4 · Il giudizio di Paride | Era, Atena e Afrodite si contendono il premio per la più bella → Che cosa consegna Paride alla vincitrice? → Afrodite ottiene il premio. | [Mela](https://www.theoi.com/Olympios/HermesMyths2.html). Anche pomo, mela d’oro o pomo della discordia. Non chiedere il nome di Eris. |
 
-**Riserve.** Fetonte, la mela di Eris e il drago di Giasone richiedono più familiarità con le vicende. Se il ritorno di Teseo risulta troppo difficile, la prima alternativa è il pomo della discordia con le tre dee e Paride già nella sequenza. Non chiedere il nome di Eris.
+**Riserve.** Ulisse e Polifemo (montoni) lasciano P4 al giudizio di Paride. Polifemo compare nella mappa della Tela del ritorno. Fetonte passa a T1. Il drago di Giasone resta in riserva. P2 è il richiamo meno guidato della serie.
+
+</details>
 
 ### Indovina il mito · 3/4
 
@@ -104,11 +217,11 @@ Chiedere il nome del protagonista. Primo indizio gratuito e sufficiente per un t
 | Round e soluzione | Primo indizio | Secondo indizio | Terzo indizio |
 | --- | --- | --- | --- |
 | I1 · [Pandora](https://www.theoi.com/Text/HesiodWorksDays.html) | Gli dèi mi colmarono di doni. Un solo mio gesto diffuse i mali fra gli uomini. | Sollevai un coperchio e lo richiusi troppo tardi. | Nel recipiente rimase soltanto la speranza. |
-| I2 · [Sisifo](https://www.theoi.com/Text/HomerOdyssey11.html) | Negli Inferi, ogni volta che sto per raggiungere la cima, la mia fatica ricomincia da capo. | Spingo un peso enorme su per un pendio. | Il masso rotola sempre a valle. |
+| I2 · [Dafne](https://www.theoi.com/Nymphe/NympheDaphne.html) | In fuga da Apollo, chiesi a mio padre di cambiare il mio aspetto. | Sentii i piedi mettere radici. | Le mie foglie divennero la corona di alloro del dio. |
 | I3 · [Mida](https://www.theoi.com/Heros/Midas.html) | Ero un re e chiesi a Dioniso di riprendersi un dono che avevo scelto io stesso. | Persino il cibo diventava immangiabile tra le mie mani. | Tutto ciò che toccavo diventava oro. |
 | I4 · [Aracne](https://www.theoi.com/Heroine/Arakhne.html) | Sfidai una dea a dimostrare chi fosse più abile al telaio. | Nella mia tela raffigurai gli inganni degli dèi. | Continuai a tessere anche dopo essere stata trasformata in ragno. |
 
-In I4, se si aggiungessero immagini, evitare di mostrare l’ulivo donato da Atena nella contesa con Poseidone. Rivelerebbe CG mito 2.
+Dafne sostituisce Sisifo, ora in riserva. In I4 conservare il ragno per l’ultimo indizio. In I4, se si aggiungessero immagini, evitare di mostrare l’ulivo donato da Atena nella contesa con Poseidone. Rivelerebbe CG mito 2.
 
 ### Miti nei dipinti · 2/3 · selezione confermata
 
@@ -116,24 +229,51 @@ Risposta aperta senza didascalia risolutiva. Titolo e artista nel feedback. Most
 
 | Round | Opera e dettagli da rendere leggibili | Domanda e risposta |
 | --- | --- | --- |
-| T1 | [Orfeo conduce Euridice fuori dagli Inferi, Corot](https://emuseum.mfah.org/fr/objects/11407/orpheus-leading-eurydice-from-the-underworld). Coppia, lira e ombre sullo sfondo. | Chi è il musicista che guida la giovane? **Orfeo**. Accettare anche Orfeo ed Euridice. La leggibilità della lira su telefono è decisiva. |
+| T1 | [La caduta di Fetonte, Rubens](https://www.nga.gov/artworks/71349-fall-phaeton). Mantenere visibili il giovane a testa in giù, il carro e i cavalli imbizzarriti. | Chi è il giovane che precipita dopo aver perso il controllo del carro del Sole? **Fetonte**. Accettare anche La caduta di Fetonte e Phaethon. Nel feedback collegare la caduta alle redini sfuggite al giovane. |
 | T2 | [Il ratto di Europa, Tiziano](https://www.gardnermuseum.org/rape-of-europa). Giovane in mare sul toro bianco. | Chi è la giovane trasportata dal toro? **Europa**. Accettare anche i titoli che la nominano. |
 | T3 | [Perseo libera Andromeda, Piero di Cosimo](https://www.uffizi.it/opere/perseo-libera-andromeda). Giovane legata e mostro marino nello stesso campo visivo. | Come si chiama la giovane che sta per essere salvata? **Andromeda**. Accettare anche Perseo e Andromeda. Il solo Perseo, già in L1, non risponde alla domanda. Nel feedback omettere i genitori dell'eroe. |
 
-**Fuori dalla selezione attiva.** Narciso attribuito a Caravaggio resta in riserva. Il riflesso rende la risposta immediata e la domanda su Eco nomina Narciso. Il filo di Arianna è molto facile, mentre il ritorno di Teseo resta candidato in P2. Orfeo passa da P1 a T1.
+**Riserve.** Orfeo ed Euridice di Corot lascia spazio a Fetonte per preservare la sorpresa del labirinto. Narciso resta in riserva.
 
-### Le cronache di Omero · 3/4
+<details>
+<summary>Archivio · Le cronache di Omero, tre round dell’Iliade ritirati il 24 dicembre 2026</summary>
 
 | Round | Consegna | Soluzione e controlli |
 | --- | --- | --- |
 | Omero 1 · È davvero nell’Iliade? · 6/6 | Assegna ogni evento a una delle due colonne, «Durante l’azione dell’Iliade» e «Prima o dopo». Conta quando accade l’evento, anche se il poema lo ricorda o lo profetizza. | Durante — [duello tra Paride e Menelao](https://www.theoi.com/Text/HomerIliad3.html), duello tra Achille ed Ettore, [Priamo chiede ad Achille il corpo di Ettore](https://www.theoi.com/Text/HomerIliad24.html). Prima o dopo — partenza di Elena con Paride, morte di Achille, ingresso del cavallo a Troia. [Limiti del racconto](https://www.open.edu/openlearn/mod/oucontent/view.php?id=75801&section=1.2). Mescolare le carte senza vincoli numerici per colonna. Non citare le risposte di O2 e O3 nel feedback. |
 | Omero 2 · aperta | Come si chiama la prigioniera che Agamennone sottrae ad Achille, provocandone l’ira? | [Briseide, Iliade I](https://www.theoi.com/Text/HomerIliad1.html). Accettare anche Briseis. È il recupero mnemonico più impegnativo. |
 | Omero 3 · aperta | Chi indossa le armi di Achille per far credere ai Troiani che sia tornato in battaglia? | [Patroclo, Iliade XVI](https://it.wikisource.org/wiki/Iliade_%28Romagnoli%29/Canto_XVI). Accettare anche Patroclus e Patroklos. |
-| Omero 4 | Ordina questi incontri secondo il viaggio di Ulisse da Troia a Itaca. | Polifemo → Circe → Sirene → Calipso ([Odissea IX–XII](https://www.theoi.com/Text/HomerOdyssey12.html)). Ordine esatto delle esperienze vissute. Calipso compare prima nel racconto. Non citare i versi di Dante né mostrare una mappa con il percorso prima della conferma. |
 
-O1 vale un solo round e richiede tutte e sei le assegnazioni corrette. Anche con un errore in O1 si può superare il gioco risolvendo O2, O3 e O4. Gli schieramenti e le domande a scelta multipla restano nell'archivio storico.
+</details>
 
-## Fase 1 — La biblioteca consolidata
+### La tela del ritorno
+
+**Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Nelle Storie l’Odissea si separa da `am-omero`. La tela sostituisce il quarto round, con un proprio esito e punteggio. Il telaio di Penelope e la mappa formano una sola prova. Le sei tappe già previste valgono un elemento nel conteggio editoriale. Nessuna nuova zona.
+
+**Flusso di lavoro proposto.**
+
+1. Esplorare sei frammenti di tessuto mescolati. Ogni frammento apre una scena ingrandibile. Identificare l’episodio a risposta aperta osservando le tracce. Evitare citazioni di Dante e usare il poema come riferimento.
+2. Disporre gli stessi frammenti sul telaio nell’ordine vissuto da Ulisse da Troia a Itaca. Ogni inserimento fa avanzare il filo dorato sulla mappa ricamata del Mediterraneo, anche se la posizione è sbagliata. Si possono cambiare nomi e ordine fino alla conferma unica. Nessun distrattore nella prima versione.
+3. Alla conferma arriva la notte. Penelope disfa i tratti fuori posto e mostra il viaggio ricostruito. Distinguere le correzioni dei nomi da quelle dell’ordine. In caso di successo la nave arriva a Itaca.
+
+**Punti aperti.** Valutare separatamente i nomi e la posizione di ciascun frammento, così un nome errato non incide sull’ordine. Ipotesi di 6 + 6 punti e soglia 8/12 da provare. Verificare quanto penalizza lo slittamento di più tappe e se mantenere un minimo di riconoscimenti. Le vecchie soglie 4/6 per la sola mappa e 3/4 per Omero non si applicano automaticamente. Rivedere anche la soglia della sala e la compatibilità dei salvataggi.
+
+**Mappa da prototipare.** Riferimento visivo fornito dall’autore, la carta di World History Encyclopedia *I dieci anni di viaggio di Ulisse verso casa*, con il possibile itinerario di Peter Struck. Provare il riordino con due tocchi sul telefono. Verificare che il filo segnali l’avanzamento senza svelare la cronologia, eventualmente riservando la rotta dettagliata alla conferma.
+
+**Etichette da decidere.** Preferenza di lavoro per sei punti senza nome. In alternativa usare toponimi moderni solo se utili per orientarsi e privi di suggerimenti involontari. Evitare nomi risolutivi come «Ciclopi» e «Isola delle Sirene», anche nelle didascalie. Presentare la rotta come ricostruzione possibile. Nessuna domanda sulla geografia moderna.
+
+| Tappa in ordine di viaggio | Possibili tracce visive da calibrare | Risposta aperta proposta |
+| --- | --- | --- |
+| [Terra dei Ciclopi · IX](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_IX) | Grotta, recinti, formaggi e un masso all’ingresso | Polifemo |
+| [Eea · X](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_X) | Palazzo nel bosco, lupi e leoni mansueti, coppa | Circe |
+| [Evocazione dei morti · XI](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XI) | Costa nella nebbia, fossa rituale, spada e ombre che si radunano | Ade, Inferi o regno dei morti. Chiedere il luogo, senza esigere «Cimmeri» o il nome di Tiresia. |
+| [Sirene · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Prato sulla costa, resti di naviganti, corde sul ponte | Sirene |
+| [Scilla e Cariddi · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Una sola veduta dello stretto, con rupe e grotta da un lato, vortice dall’altro | Scilla e Cariddi, entrambi i nomi in qualunque ordine per una sola tappa |
+| [Ogigia · V](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_V) | Grotta con telaio e vegetazione, Ulisse solo sulla riva | Calipso |
+
+**Da rifinire.** Decidere cosa mostrare subito, cosa riservare allo zoom o alla soluzione e quali varianti accettare. Le scene e le formulazioni della tabella sono proposte. Curare in particolare la distinzione tra Circe e Calipso. Evitare che la soluzione sia già leggibile nella figura, nel nome del punto o nella descrizione accessibile. Dopo la conferma si possono svelare nomi e scene complete.
+
+## Fase 2 — La biblioteca consolidata
 
 Sei round confermati in due giochi testuali indipendenti. Soglia di 2/3 per ciascuno, con un errore ammesso in ogni terna. Nessun media necessario. Mostrare i versi con gli a capo originali e rivelare autore e titolo nel feedback. Nelle tabelle la barra separa i versi.
 
@@ -155,13 +295,36 @@ Consegna «Ricostruisci il passaggio mancante rispettando l’ordine delle parol
 | --- | --- | --- |
 | B4 | [Leopardi, L’infinito](https://it.wikisource.org/wiki/Canti_%28Leopardi_-_Ginzburg%29/L%27infinito) — «Sempre caro mi fu quest’ermo colle, / ___ / dell’ultimo orizzonte il guardo esclude.» | «e questa siepe, che da tanta parte» · **6/7**. I due versi visibili aiutano a ricostruire il passaggio. |
 | B5 | [Manzoni, Il cinque maggio](https://it.wikisource.org/wiki/Il_Cinque_maggio_%281922%29) — «Ei fu. ___ / Stette la spoglia immemore / Orba di tanto spiro,» | «Siccome immobile, / Dato il mortal sospiro,» · **5/6**. L’incipit dà l’attacco, la rima con «spiro» aiuta a ricostruire la chiusa. |
-| B6 | [Foscolo, A Zacinto](https://it.wikisource.org/wiki/A_Zacinto_%281835%29) — «Né più mai toccherò le sacre sponde / ___ / Zacinto mia, che te specchi nell’onde» | «Ove il mio corpo fanciulletto giacque» · **5/6**. Lasciare la prima e la terza riga come contesto. È il passaggio da verificare con più attenzione per il carico di memoria. |
+| B6 | [Foscolo, A Zacinto](https://it.wikisource.org/wiki/A_Zacinto_%281835%29) — «Né più mai toccherò le sacre sponde / Ove ___ / Zacinto mia, che te specchi nell’onde» | «il mio corpo fanciulletto giacque» · **4/5**. Lasciare la prima e la terza riga come contesto. «Ove» resta visibile e non si conta. L’avvio aiuta a ricostruire il verso in assenza della rima con «giacque». |
 
 **Correzione proposta per la fase di implementazione.** Ignorare maiuscole, accenti, punteggiatura e differenze tipografiche negli apostrofi. Contare anche articoli e preposizioni. Confrontare le parole in ordine, riallineandole dopo un'omissione o un'aggiunta. Ogni parola omessa, aggiunta o sostituita costa un errore. Tollerare solo le varianti testuali documentate oltre al margine previsto. Per esempio «e questa siepe da tanta parte» vale 6/7. Il valutatore di Musica confronta posizioni fisse e arrotonda per difetto. La Biblioteca richiederà una regola dedicata, preservando il comportamento di Musica.
 
 **Riserve per B5.** [Petrarca, Canzoniere XXXV](https://it.wikisource.org/wiki/Canzoniere_%28Rerum_vulgarium_fragmenta%29/Solo_et_pensoso_i_pi%C3%BA_deserti_campi), con «a passi tardi et lenti» (4/5, accettare anche «e»), e [Manzoni, I promessi sposi](https://it.wikisource.org/wiki/Pagina%3AI_promessi_sposi_%281840%29.djvu/15), con «che volge a mezzogiorno, tra due catene» (6/7) se si apre il gioco alla prosa. Nessuno dei due passi di Manzoni suggerisce il nome di fra Cristoforo prima dei voti.
 
-## Fase 1 — Il viaggio di Dante in sospeso
+## La discesa nell’Inferno
+
+**Decisione editoriale del 24 dicembre 2026, da implementare.** La zona Il viaggio di Dante diventa un unico gioco di esplorazione, con un solo round, senza timer e con un unico esito. Sostituisce Geografia e contrappasso, Dai versi al personaggio ed Episodi. Francesca esplora l’Inferno e riconosce le anime dai versi. La variante con i processi di Minosse resta fuori dalla selezione.
+
+**Mappa e scene.** Mostrare l’intera voragine con i nove cerchi. Cinque hanno il nome visibile. Solo i quattro senza nome si possono aprire, in qualsiasi ordine. Il clic o il tocco porta a un’illustrazione dedicata ad alta risoluzione, realistica e statica, esplorabile con lo zoom. Al passaggio del mouse, al focus o al tocco sulla figura appare un breve estratto autentico con gli a capo originali. Tornando alla mappa si ritrovano le risposte e lo stato di ciascuna scena.
+
+| Cerchio e risposta attesa | Chi riconoscere | Ambientazione e punto da esplorare |
+| --- | --- | --- |
+| II · Lussuriosi | [Paolo e Francesca](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_V) | La bufera trascina le anime. La coppia apre i versi di Francesca. Chiedere entrambi i nomi in qualsiasi ordine. |
+| III · Golosi | [Ciacco](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_VI) | Pioggia, fango e Cerbero. I versi si aprono sull’anima che si solleva. |
+| VIII · Fraudolenti | [Ulisse](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXVI), anche Odisseo | Malebolge vista dal ponte. La fiamma biforcuta apre i versi. Chiedere chi parla, senza richiedere Diomede o il nome della bolgia. |
+| IX · Traditori | [Conte Ugolino](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXXIII), anche Ugolino | Ghiaccio di Cocito. Evidenziare il dannato che prende la parola. Lucifero può comparire in lontananza. |
+
+**Risposte.** Per ciascuna scena chiedere in forma aperta quale categoria di dannati occupa il cerchio e chi è raffigurato o prende la parola. Il numero del cerchio da solo non basta. La pena fa parte dell’ambiente. Lasciare a Francesca il compito di riconoscerla, senza didascalie esplicative, nomi suggeriti o versi che contengano direttamente la soluzione. Controllare anche titoli, testi alternativi e descrizioni accessibili.
+
+**Contrappasso.** Aggiungere una domanda a scelta singola sulla pena o sul suo significato. Privilegiare il rapporto fra colpa e pena, dato che la scena mostra già il castigo. Formulare le opzioni senza nomi, citazioni o dettagli biografici. Proposta per evitare anticipazioni in entrambe le direzioni, da provare su telefono:
+
+1. Lasciare modificabili le otto identificazioni durante l’esplorazione. Prima di mostrare le opzioni, avvertire che proseguendo si fissano le risposte. Salvare il passaggio senza correzioni, consumo di tentativi o attribuzione di punti intermedi.
+2. Nello stesso round mostrare le domande sul contrappasso con la scena consultabile. Esempio per il II cerchio «Quale legame c’è tra il vento che trascina le anime e la loro condotta in vita?» La risposta attesa collega la perdita di controllo nella bufera all’essersi lasciati trascinare dalla passione. Mostrare soluzioni, nomi e spiegazioni solo dopo l’unico invio finale.
+
+**Da definire.** Selezionare i versi e gli alias, scrivere i distrattori e confermare la frequenza della domanda sul contrappasso. Una per cerchio darebbe 12 risposte indipendenti in un round. La soglia iniziale di 6/8 riguardava le sole identificazioni. Ricalibrare la soglia del gioco e quella della sala dopo la revisione delle altre idee. Preparare una panoramica e quattro scene. Prima dell’integrazione definire la compatibilità con gli ID e i salvataggi delle tre prove esistenti.
+
+<details>
+<summary>Archivio di fase 2 · precedente proposta di dieci round in tre giochi</summary>
 
 Dieci proposte da discutere. A Francesca piace la Commedia e la sua preparazione è scolastica. Le [Indicazioni nazionali per i licei, p. 46](https://www.istruzione.it/alternanza/allegati/NORMATIVA%20ASL/INDICAZIONI%20NAZIONALI%20PER%20I%20LICEI.pdf#page=46) prevedono almeno 25 canti complessivi nel triennio. La selezione effettiva può variare. Distribuzione proposta per questa giocatrice — 5 round sull’Inferno, 3 sul Purgatorio e 2 sul Paradiso. Nei due giochi da tre round mantenere una prova per cantica. Conservare i tre punteggi indipendenti. Nessuna immagine necessaria. Estratti testuali con gli a capo originali.
 
@@ -200,123 +363,90 @@ Presentare quattro carte mescolate per cantica. Un punto solo per l'ordine esatt
 | E2 · [Casella, Purgatorio II](https://it.wikisource.org/wiki/Divina_Commedia_%28Guerri%29/Purgatorio/Canto_II) | L’angelo nocchiero sbarca le anime → Dante tenta tre volte di abbracciare Casella → Casella intona una canzone di Dante → Catone rimprovera il gruppo fermatosi ad ascoltare. | Conservare. La logica della scena aiuta a ordinare anche senza ricordare i versi. |
 | E3 · [Visione di Dio, Paradiso XXXIII](https://it.wikisource.org/wiki/Divina_Commedia_%28Guerri%29/Paradiso/Canto_XXXIII) | Maria volge gli occhi alla luce eterna → Dante distingue tre cerchi di tre colori → riconosce in uno di essi l’immagine umana → l’amore divino muove il suo desiderio e la sua volontà. | Sostituire la carta che nominava san Bernardo. Evitare il nome dell’orante anche nella consegna e nel feedback, altrimenti si svela V3. |
 
-## Fase 1 — Gli enigmi consolidati
+</details>
 
-Confermati tutti e sedici i round. Per la revisione finale usare le tabelle seguenti. La vecchia selezione di dieci domande di Cultura generale nell’archivio è superata. Le sigle distinguono le materie e non impongono l’ordine di gioco.
+## Fase 2 — Gli enigmi consolidati
 
-### Arte e miti in emoji · 3/4
+Tredici round confermati. Le sigle distinguono le materie senza imporre l’ordine di gioco.
 
-**Concordato.** Risposta aperta e indizi cumulativi come in `cc-brand-emoji-01`. Categoria e prima emoji gratuite. In questa sala ogni emoji successiva si acquista singolarmente con crediti. Consentire la risposta a ogni passaggio. Per i miti accettare anche il nome del protagonista. Verificare la leggibilità sul telefono. I titoli compaiono solo nel feedback.
+### Enigmi per immagini
 
-Tre passaggi per round. Come in *Indovina il mito*, ogni risposta esatta vale un punto anche dopo gli acquisti. Prezzi da definire in seguito. In prova controllare se il primo simbolo permette un tentativo ragionato, soprattutto in EM1. Se serve, precisare gratuitamente la categoria, ad esempio «dipinto di fine Ottocento».
+**Approvato il 24 dicembre 2026, da implementare.** Sostituisce Arte e miti in emoji mantenendo l’ID `am-emoji`, quattro round e soglia 3/4. Due disegni su carta e due miti in emoji. Categoria e primo indizio gratuiti. Ogni indizio successivo si acquista singolarmente e si aggiunge ai precedenti. Consentire la risposta aperta in ogni momento. Ogni soluzione corretta vale un punto anche dopo gli acquisti. Prezzi da definire.
 
-| Round | Sequenza | Soluzione e varianti | Giudizio |
+**Il pittore cieco.** Prima dei disegni invitare a prendere carta e penna. Valutare solo il titolo. Dopo la conferma mostrare il dipinto intero per il confronto con lo schizzo. Mostrare una sola istruzione nuova per volta e lasciare visibili le precedenti. Nessuna valutazione dello schizzo. Per i miti chiedere «Quale mito raccontano questi simboli?». Ignorare maiuscole, articoli iniziali e varianti degli apostrofi.
+
+| Round | Sequenza | Soluzione e varianti | Note |
 | --- | --- | --- | --- |
-| EM1 · opera | 🌉 → 🌅 → 😱 | [L’urlo, Munch](https://www.munch.no/en/our-collection/5-things-you-should-know-about-the-scream/). Accettare anche Urlo, L’urlo di Munch, Il grido e The Scream. | Il ponte e il cielo rosso richiamano la composizione. Tenere il volto, quasi risolutivo, solo come ultimo aiuto. |
-| EM2 · opera | 📐 → 🧍‍♂️ → ⭕ | [Uomo vitruviano, Leonardo](https://www.gallerieaccademia.it/opera/studio-di-proporzioni-del-corpo-noto-come-uomo-vitruviano/). Accettare anche L’uomo vitruviano, Uomo di Vitruvio e Vitruvian Man. | Dalle proporzioni alla figura umana inscritta nel cerchio. |
-| EM3 · mito | 🪶 → ☀️ → 🌊 | Icaro, Dedalo e Icaro, volo di Icaro, caduta di Icaro. | Il più accessibile. Il mare distingue la sorte del figlio da quella del padre. |
-| EM4 · mito | 🔥 → ⛓️ → 🦅 | [Prometeo](https://www.theoi.com/Text/DiodorusSiculus4A.html), mito di Prometeo, Prometeo incatenato. | Dal furto del fuoco al castigo. |
+| EM1 · disegno | Metti il foglio in verticale. Dal bordo inferiore traccia due linee che si avvicinano verso l’alto a sinistra. → Vicino al punto in cui si incontrano disegna due piccole sagome in piedi. → Riempi il cielo di lunghe onde parallele. → Al centro, in primo piano, disegna una figura esile con la testa ovale e le mani sulle guance. → Aggiungi due occhi spalancati e una grande bocca a forma di O. | [L’urlo, Munch](https://www.munch.no/en/our-collection/5-things-you-should-know-about-the-scream/). Accettare anche Urlo, L’urlo di Munch, Il grido e The Scream. | Conservare il volto per la fine. |
+| EM2 · disegno | Al centro del foglio disegna un uomo di fronte, con le braccia lungo i fianchi. Lascia il viso vuoto. → Aggiungi un cappotto abbottonato, colletto e cravatta. → Dietro di lui disegna un muretto e, più lontano, il mare e il cielo. → Mettigli un cappello a cupola con una tesa stretta. → Coprigli il viso con una mela sospesa, con il picciolo e una foglia. | Il figlio dell’uomo, Magritte. Accettare anche Figlio dell’uomo, Il figlio dell’uomo di Magritte e The Son of Man. | Conservare la mela per l’ultimo passaggio. |
+| EM3 · mito | 🪶 → ☀️ → 🌊 | Icaro, Dedalo e Icaro, volo di Icaro, caduta di Icaro. | Accettare anche Il volo di Icaro. Il solo Dedalo non identifica chi cade in mare. |
+| EM4 · mito | 🔥 → ⛓️ → 🦅 | [Prometeo](https://www.theoi.com/Text/DiodorusSiculus4A.html), mito di Prometeo, Prometeo incatenato. | Dal furto del fuoco al castigo. Accettare anche Il supplizio di Prometeo. |
 
-**Riserva per EM1.** [La grande onda di Kanagawa, Hokusai](https://www.metmuseum.org/art/collection/search/56353), 🗻 → 🛶 → 🌊. Accettare anche La grande onda, Onda di Kanagawa, La grande onda al largo di Kanagawa, La grande onda di Hokusai e The Great Wave. La sola parola «onda» descrive un simbolo. Nessun recupero di immagini necessario per il gioco.
+**Riserve.** Uomo vitruviano e le precedenti sequenze in emoji per le opere. Per EM3 e EM4 mantenere tre passaggi e accettare anche il nome del protagonista. Verificare su telefono la leggibilità dei simboli e raccogliere le due riproduzioni per i disegni.
 
-### Cultura generale · 9/12
+### Cultura generale · 7/9 proposto
 
-Quattro quesiti per materia, nove risposte aperte brevi e tre scelte singole. Due domande di architettura. Ordine suggerito in quattro giri alternando arte, mito e letteratura. Distinguere le immagini iniziali da quelle sbloccabili. Prezzi da definire in seguito.
+Tre quesiti per materia, **otto risposte aperte e una scelta singola** (A2). Alternare arte, mito e letteratura in tre giri. Conservare le sigle editoriali. Prezzi degli aiuti da definire.
 
 | Arte | Domanda | Soluzione e modalità | Media e valutazione |
 | --- | --- | --- | --- |
 | A1 | Quale solido geometrico si può idealmente inscrivere nella rotonda del Pantheon di Roma, dal pavimento alla sommità della cupola? | [Sfera](https://www.pantheonroma.com/it/il-pantheon/), aperta. | Esterno. Sezione senza sfera disegnata come aiuto. Nel feedback spiegare che l’altezza interna coincide con il diametro. |
 | A2 | In quale occasione la Gioconda arrivò per la prima volta in Francia? | [Leonardo la portò con sé quando si trasferì in Francia su invito di Francesco I](https://mini-site.louvre.fr/trimestriel/2021/Vol-de-La-Joconde/8/), scelta singola. | Dipinto intero visibile subito. Chiedere la circostanza del viaggio. Riservare il nome del re e l’anno 1516 al feedback. Distinguere il primo arrivo in Francia dal successivo ingresso nelle collezioni reali. |
-| A3 | Quale difficoltà di costruzione rese eccezionale la soluzione di Brunelleschi per la cupola del Duomo di Firenze? | [Costruirla senza una centina completa](https://duomo.firenze.it/en/40/dome), scelta singola. | Esterno e schema costruttivo come aiuto. Formulare la soluzione in lingua comune, «senza una struttura provvisoria di legno che sostenesse l’intera volta». Non escludere l'uso di ponteggi. |
 | A4 | Quale scultore ha rappresentato David durante lo scontro con Golia? | [Gian Lorenzo Bernini](https://galleriaborghese.beniculturali.it/en/wp-content/uploads/Facciamo-che-ero-...-David-stampa.pdf#page=3), aperta. Accettare anche Bernini e Gianlorenzo Bernini. | Confermato. Mostrare subito le tre sculture affiancate e ingrandibili, senza nomi. Indizio acquistabile con i soli nomi Michelangelo, Bernini e Donatello in ordine indipendente dalle immagini, senza associarli alle opere. Spiegare prima, durante e dopo solo nel feedback. |
 
 **Riserve arte.** A2, [archi rampanti di Notre-Dame](https://www.notredamedeparis.fr/comprendre/architecture/facades-architecture-exterieure/) per la funzione di sostegno, con vista laterale. Il [David con la testa di Golia di Caravaggio](https://www.collezionegalleriaborghese.it/opere/david-con-la-testa-di-golia) resta in riserva, fuori dal confronto fra le tre sculture.
 
 | Mitologia | Domanda e soluzione aperta | Indizio facoltativo e giudizio |
 | --- | --- | --- |
-| M1 | Secondo il mito, quale scia luminosa nel cielo nacque da un episodio che coinvolse Era ed Eracle neonato? **Via Lattea**. | Eracle stava bevendo il latte di Era. Conservare il collegamento tra mito e cielo. Possibile [Tintoretto](https://www.nationalgallery.org.uk/paintings/jacopo-tintoretto-the-origin-of-the-milky-way) solo nel feedback. |
+| M1 | Secondo il mito, che cosa si formò in cielo quando Era allontanò da sé Eracle neonato? **Via Lattea**. | Eracle stava bevendo il latte di Era. Conservare il collegamento tra mito e cielo. Possibile [Tintoretto](https://www.nationalgallery.org.uk/paintings/jacopo-tintoretto-the-origin-of-the-milky-way) solo nel feedback. |
 | M2 | Quale dono permise ad Atena di prevalere su Poseidone nella contesa per Atene? [Ulivo, olivo](https://www.theoi.com/Text/NonnusDionysiaca2.html). | «Un suo ramo è simbolo di pace». Evitare la pianta e il racconto della contesa nei media e nel feedback del riconoscimento di Atena. |
 | M3 | Quale personaggio degli Inferi è condannato a soffrire la fame e la sete pur avendo cibo e acqua a portata di mano? [Tantalo](https://www.theoi.com/Text/HomerOdyssey11.html). | «Quando si china, l’acqua si ritira. Quando tende la mano, i rami si sollevano». Accettare anche «supplizio di Tantalo». Quesito più impegnativo, anticipare fame e sete già nella domanda. |
-| M4 | Quale fenomeno sonoro prende il nome dalla ninfa innamorata di Narciso? [Eco](https://ovid.lib.virginia.edu/trans/MetindexEFGHI.htm). | Nessun aiuto. Non descrivere la ripetizione delle parole nella domanda. Nel feedback distinguere la punizione di Era dall’amore per Narciso. |
 
 | Letteratura | Domanda | Soluzione e modalità | Valutazione |
 | --- | --- | --- | --- |
 | L1 | In quale romanzo un’osservazione della moglie sul naso del protagonista scatena una crisi d’identità? | [Uno, nessuno e centomila](https://it.wikisource.org/wiki/Uno%2C_nessuno_e_centomila/Libro_primo), aperta. | Ottimo punto di partenza narrativo. Aiuto «Vitangelo Moscarda». Accettare il titolo anche senza virgole. |
 | L2 | In quale romanzo il naufragio di una barca carica di lupini segna l’inizio della rovina di una famiglia? | [I Malavoglia](https://it.wikisource.org/wiki/I_Malavoglia/Capitolo_I), aperta. | Aiuto «La barca si chiama Provvidenza». Accettare anche Malavoglia. |
-| L3 | Come si chiamava fra Cristoforo prima di prendere i voti? | [Lodovico](https://it.wikisource.org/wiki/I_promessi_sposi_%281840%29/Capitolo_IV), aperta. | Dettaglio di memoria tra i più difficili. Possibile iniziale «L» su richiesta. Nel feedback spiegare il legame con il servitore Cristoforo. |
-| L4 | Quale dubbio tormenta Zeno dopo lo schiaffo del padre morente? | [Si chiede se il padre abbia voluto punirlo o se il gesto sia stato involontario](https://it.wikisource.org/wiki/Pagina%3ASvevo_-_La_coscienza_di_Zeno%2C_Milano_1930.djvu/75), scelta singola. | Domanda di comprensione dopo il richiamo del nome in L3. Evitare di attribuire al padre un’intenzione certa. In riserva la domanda sul gesto, aperta, con soluzione «schiaffo», «sberla» o «ceffone». |
+| L4 | Quale gesto del padre morente tormenta Zeno, lasciandolo incerto sul significato? | [Schiaffo](https://it.wikisource.org/wiki/Pagina%3ASvevo_-_La_coscienza_di_Zeno%2C_Milano_1930.djvu/75), aperta di una parola. Accettare anche «sberla» o «ceffone». | Nessun aiuto o opzione. Lasciare aperta l’intenzione del padre nel feedback. |
 
-**Controlli finali.** Conservare *Il fu Mattia Pascal* come riserva per L1 per avere quattro autori distinti. I versi del *Cinque maggio* non aiutano con Lodovico. Per A4 il feedback di *Opera e museo* deve evitare di spiegare i tre momenti dello scontro. In senso inverso il confronto non deve citare l’Accademia. Per M2 bastano elmo ed egida della Pallade di Velletri in N2, senza ulivo né racconto della contesa. Confermati Tantalo con fame e sete già nella domanda e il linguaggio comune per Brunelleschi.
+**Tagli approvati il 24 dicembre 2026.** In riserva A3 (cupola di Brunelleschi), M4 (Eco e Narciso) e L3 (Lodovico, nome di fra Cristoforo). Conservare Il fu Mattia Pascal come riserva per L1. Per M2 evitare l’ulivo e la contesa in N2. Per M3 mantenere fame e sete già nella domanda.
 
 ## Passaggio alla fase 2
 
-| Voce | Situazione da riprendere nel form unico |
-| --- | --- |
-| Copertura | 7 zone, 20 giochi, soglia 15/20. Su 87 posti previsti, 77 riguardano le sei zone consolidate e 10 Dante. I due squilibri della Galleria si compensano solo nel totale. Le riserve restano separate. |
-| La galleria | Proporre alternative per O1 di *Opera e museo* rispettando le quattro destinazioni. Far scegliere 6 fra i 7 candidati di *Dentro l’opera*, compreso Degas. Preservare la varietà delle domande. |
-| Il viaggio di Dante | In sospeso per valutare la preparazione di Francesca. Conservare 5 Inferno, 3 Purgatorio, 2 Paradiso fino a nuove indicazioni. |
-| Gli enigmi | Consolidati. L’urlo in EM1 con Hokusai in riserva. Viaggio della Gioconda in Francia in A2, tre David senza didascalie in A4 con risposta aperta Bernini e indizio sui nomi, Lodovico a risposta aperta in L3 e dubbio di Zeno a scelta singola in L4. |
-
-### Prompt per la nuova chat
-
-```text
-Riprendiamo la fase 2 di Arte, Mitologia e Letteratura sul branch codex/arte-mito-giochi.
-Leggi AGENTS.md, README.md, docs/README.md, docs/CONTESTO_CHAT.md, docs/STATO_PROGETTO.md
-e docs/CONTENUTI_ARTE_MITO.md. Per le scelte editoriali prevalgono la fase 1 e
-«Passaggio alla fase 2». Il prototipo e l’archivio storico hanno contenuti superati.
-
-La fase 1 è chiusa. Sei zone sono consolidate, inclusi Gli enigmi. Lascia Dante in
-sospeso finché ti aggiorno sulla preparazione di Francesca. Mostra le dieci proposte
-di Dante in una sezione separata e facoltativa, senza richiederne l’approvazione.
-
-Prepara un unico form a crocette per la mia revisione finale, suddiviso per zona e gioco.
-Per ogni gioco mostra soglia, domande, soluzioni, modalità, media previsti e indizi.
-Fammi scegliere cosa mantenere, sostituire o spostare. Proponi alternative motivate
-per ogni gioco, anche dalle riserve e dalle altre zone. Dopo le mie scelte proponi
-sostituzioni per eventuali nuovi buchi. Privilegia sempre la qualità per quel gioco.
-
-Verifica 7 zone, 20 giochi, 87 posti e soglia 15/20. Nella Galleria proponi alternative
-per O1 di Opera e museo e fammi scegliere 6 fra i 7 candidati di Dentro l’opera.
-Conta la Gioconda solo in Cultura generale A2. Controlla errori, duplicati e anticipazioni
-reali, indicando quale informazione aiuta a rispondere a quale domanda.
-
-Mantieni massima imparzialità, difficoltà intermedia e tabelle compatte. Evita banalità
-e nozioni specialistiche. Segui il profilo di Francesca nel documento. Niente distrattori,
-prezzi, recupero dei media o implementazione. Registra le decisioni dopo le mie risposte.
-```
+Il form unico richiesto in `5f28863` è stato compilato. Le sei zone oltre a Dante prevedono 64 posti. Le riserve restano fuori dai conteggi.
 
 ## Struttura di riferimento
 
-Sette zone, 20 giochi di pari peso, vittoria a **15/20**. Il conteggio di lavoro è **87 elementi** (11 + 21 + 8 + 15 + 6 + 10 + 16). La Biblioteca è divisa in due terne con soglia 2/3 ciascuna. Si contano le tre opere del Cartellino separatamente e Omero come quattro round.
+Sette zone e **18 giochi** nel piano attuale. I 64 elementi delle altre sei zone e il round unico di Dante portano a **65 elementi** (12 + 14 + 8 + 11 + 6 + 1 + 13). Le quattro scene di Dante valgono un round, le cinque opere del Cartellino contano separatamente e la Tela del ritorno vale un elemento. Soglia della sala da ricalibrare. Il prototipo conserva 20 giochi e soglia 15/20.
 
-| Zona | Gioco | Soglia | Indicazioni per la revisione |
+| Zona | Gioco | Soglia | Regole editoriali |
 | --- | --- | ---: | --- |
-| Lo sguardo | Dupe o originale | 4/5 | Cinque confronti A/B, una modifica plausibile per dipinto. |
-| Lo sguardo | Dal ritaglio all’opera | 2/3 | Titolo aperto, opera intera nel feedback. |
-| Lo sguardo | Cosa manca nel quadro? | 2/3 | Dettaglio coperto, scelta multipla. |
-| La galleria | Opera e museo | 4/6 | Sei opere e quattro destinazioni, anche ripetute o vuote. |
-| La galleria | Timeline delle opere | 4/6 | Sei opere, un punto per posizione esatta. |
-| La galleria | Dentro l’opera | 4/6 | Sostituisce Artisti e movimenti. Un'opera → artista, un'opera → movimento e quattro letture visive sotto riportate. |
-| La galleria | Il cartellino sabotato | 3/3 | Un titolo, un autore e un museo errati, su tre cartellini distinti. |
+| Lo sguardo | Dupe o originale | 3/4 proposto | Quattro confronti A/B, una modifica plausibile per dipinto. |
+| Lo sguardo | Il laboratorio di restauro | 2/3 | Cinque posti e sei tessere, di cui una falsa. |
+| Lo sguardo | Cosa manca nel quadro? | 2/3 | M1 con lanterna spostabile, M2 e M3 a scelta singola. |
+| Lo sguardo | [Le ombre rubate](#le-ombre-rubate) | Da definire | Due sculture da identificare osservando sagome a tempo. Escludere la prospettiva più famosa. |
+| La galleria | Dentro l’opera | 4/6 | Sostituisce Artisti e movimenti. Un'opera → artista, un'opera → movimento e quattro letture visive (IN3–IN6). |
+| La galleria | [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) | 4/6 | Tre round di scoperta e interpretazione. |
+| La galleria | [Il cartellino sabotato](#il-cartellino-sabotato) | 7/10 | Cinque errori da individuare e correggere fra quattro alternative. Distribuzione nascosta. |
 | Gli dèi | Un dio, due nomi | 3/4 | Richiedere entrambi i nomi. Evitare l'ulivo nel ritratto di Atena. |
 | Gli dèi | Legami divini | 3/4 | Recuperato come gioco autonomo al posto dei simboli. Quattro parentele a scelta multipla. |
-| Le storie | Il pezzo mancante del mito | 3/4 | Quattro sequenze con una domanda centrale e risposta di una parola senza suggerimenti grammaticali. |
+| Le storie | [Il filo di Arianna](#il-filo-di-arianna) | 2/3 indicativo | Tre labirinti dedicati a Orfeo, Perseo e Teseo. |
 | Le storie | Indovina il mito | 3/4 | Quarto mito Aracne. Primo indizio gratuito, secondo e terzo acquistabili, senza penalità di punteggio. |
-| Le storie | Miti nei dipinti | 2/3 | Orfeo, Europa e Andromeda. |
-| Le storie | Le cronache di Omero | 3/4 | È davvero nell’Iliade? 6/6 in due colonne, due risposte aperte e ordine esatto di quattro incontri dell'Odissea. |
+| Le storie | Miti nei dipinti | 2/3 | Fetonte, Europa e Andromeda. |
+| Le storie | [La tela del ritorno](#la-tela-del-ritorno) | Da definire | Odissea, sei scene da riconoscere e riordinare sul telaio. |
 | La biblioteca | Indovina la poesia | 2/3 | D'Annunzio, Pascoli e Carducci. |
 | La biblioteca | Completa il verso | 2/3 | Leopardi, Manzoni e Foscolo. Almeno l'80% delle parole mancanti per round, arrotondato per eccesso. |
-| Il viaggio di Dante | Geografia e contrappasso | 3/4 | Proposti due luoghi a risposta aperta e due contrappassi a scelta singola. |
-| Il viaggio di Dante | Dai versi al personaggio | 2/3 | Un personaggio per cantica. Proposte due risposte aperte e una scelta singola per il Paradiso. |
-| Il viaggio di Dante | Episodi | 2/3 | Tre sequenze esatte di quattro passaggi, una per cantica. |
-| Gli enigmi | Arte e miti in emoji | 3/4 | Due opere e due miti. Prima emoji gratuita, altre due acquistabili singolarmente senza penalità di punteggio. |
-| Gli enigmi | Cultura generale | 9/12 | Quattro domande per materia. Per la revisione usare la selezione di fase 1 sopra. |
+| Il viaggio di Dante | [La discesa nell’Inferno](#la-discesa-nellinferno) | Da definire | Un round con quattro cerchi esplorabili, versi sulle figure, riconoscimenti aperti e scelta singola sul contrappasso. |
+| Gli enigmi | [Enigmi per immagini](#enigmi-per-immagini) | 3/4 | Due opere da disegnare e due miti in emoji. Indizi progressivi. |
+| Gli enigmi | Cultura generale | 7/9 proposto | Tre domande per materia. Otto aperte e una scelta singola (A2). |
 
-### Candidati da non perdere
+### Equilibrio della stanza
 
-- **Legami divini.** Quattro quesiti consolidati nella selezione di fase 1 sopra.
-- **Il pezzo mancante del mito.** La mela di Eris rimane una riserva. Seguire la revisione delle Storie sopra.
+- Sguardo e Galleria pesano 7 giochi, dèi e storie 6, poesia 2, Dante 1 e prove miste 2.
+- Conservare lo zoom gratuito. I ritocchi e le immagini generate saranno affidati all’IA. La verifica successiva riguarda la fedeltà dei dettagli di gioco e la leggibilità su telefono.
 - **Biblioteca.** Ritirato il gioco autonomo Di chi è quest'opera?. Le due domande sui titoli in Cultura generale partono da scene di romanzi. Evitare di anticiparne le soluzioni.
+
+<details>
+<summary>Archivio di fase 0 · domande e modalità superate</summary>
 
 ### Dentro l’opera e base di fase 0 per Cultura generale
 
@@ -348,17 +478,19 @@ Privilegiare opere emblematiche del percorso liceale, innovazioni, simboli e let
 
 Prima riserva letteraria **Il fu Mattia Pascal**. In quale romanzo il protagonista approfitta della notizia della propria morte per costruirsi una nuova identità? Indizio acquistabile «Adriano Meis». Preferiti quattro autori distinti.
 
+</details>
+
 ## Criterio per i distrattori di tutta la sala
 
 Prepararli dopo la selezione delle domande e dei media. **I distrattori devono essere plausibili e non banali.** Ogni alternativa deve corrispondere a una possibile confusione di chi conosce in parte l'argomento. Usare lo stesso registro, categoria di risposta e livello di dettaglio. Evitare esclusioni immediate per grammatica, lunghezza, assurdità o parole riprese dalla domanda. Nelle scelte singole verificare sulle fonti che una sola risposta sia corretta, precisando la versione del mito o dell'opera se necessario. Scartare le alternative che per essere distinte richiedono dettagli specialistici oltre il livello concordato.
 
 ## Come proseguire
 
-1. **Fase 1 conclusa.** Conservare anche nel riepilogo finale i criteri usati durante la revisione per zona. Presentare tabelle compatte per gioco. Valutare con imparzialità ogni domanda, soluzione e media rispetto a tutta la sala, dando priorità alla qualità della domanda per la meccanica scelta. Motivare gli interventi, distinguendo ripetizioni, anticipazioni e difficoltà.
+1. **Criteri confermati.** Conservare difficoltà intermedia, domande adatte alla meccanica e tabelle compatte per gioco. Le scelte esplicite dell’autore prevalgono sulle proposte del form.
    - Segnalare una sovrapposizione solo quando una consegna, un’immagine, un indizio o una spiegazione aiuta concretamente a rispondere a un’altra prova. Indicare il vantaggio preciso. Si possono riprendere personaggi e miti per chiedere cose indipendenti.
-   - Per ogni contenuto rimosso o sostituito, mettere in riserva ciò che è facoltativo. Aggiungere ciò che si vuole mantenere in coda al gioco più adatto, motivando la scelta, anche se il gioco è pieno o la zona è già stata rivista.
-   - Annotare posti liberi, eccedenze e provenienza degli spostamenti. Si possono lasciare buchi. Le candidature aggiuntive non cambiano il numero di round previsto né le soglie. Distinguere le proposte dalle decisioni dell'autore.
-2. **Fase 2, riepilogo finale.** Dopo le sette zone preparare un unico form a crocette con la selezione completa per gioco, soluzioni e media. Confrontare le candidature in eccesso e colmare i posti vacanti con alternative adatte. Verificare numeri, soglie, duplicazioni, anticipazioni, imprecisioni e difficoltà. Registrare le scelte finali.
+   - **Vincolo del 24 dicembre 2026.** Rivedere le idee una alla volta, indicando gioco esistente, meccanica e opere candidate. Sostituire o integrare le prove esistenti senza aggiungere zone, giochi, round o domande. Eccezioni approvate per la separazione della Tela del ritorno, il Gabinetto delle illusioni e Le ombre rubate. Lasciare in riserva ciò che esce. Scegliere anche opere fuori catalogo quando funzionano meglio.
+   - Scegliere in base alla resa visiva e alla fluidità anche se un’opera è già assegnata. Annotare i posti da recuperare in seguito. Presentare una proposta concisa alla volta, con una o al massimo due opere. Distinguere le proposte dalle decisioni dell'autore.
+2. **Fase 2.** Seguire il [passaggio alla nuova chat](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato) per chiudere Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. Rimandare la taratura della sala.
 3. **In seguito.** Definire i distrattori, verificare fonti, varianti e diritti, raccogliere i media, definire prezzi e aiuti, integrare nel catalogo mantenendo gli ID e collaudare. Nessuna implementazione durante la revisione editoriale.
 
 Francesca ha studiato arte al liceo e ne è appassionata. Conosce le divinità, ha qualche conoscenza di epica greca e ha visto di recente l’Odissea. Non presumere una preparazione approfondita sull’Iliade o sui miti meno comuni. Puntare a difficoltà intermedia, senza banalità o dettagli specialistici. Segnalare i casi al limite prima di alzare la difficoltà. Le risposte aperte richiedono un nome, titolo, oggetto, termine preciso o completamento fisso, con alias prevedibili. Nessun testo libero da interpretare.

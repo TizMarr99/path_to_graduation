@@ -1,6 +1,49 @@
 # Passare il progetto a una nuova chat
 
-Per Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi` la fase 1 editoriale è conclusa. Sei zone consolidate, inclusi Gli enigmi. Il viaggio di Dante resta in sospeso. Usare il [prompt per la fase 2](CONTENUTI_ARTE_MITO.md#prompt-per-la-nuova-chat) per preparare un solo form di riepilogo, con le decisioni aperte della Galleria e Dante facoltativo.
+## Arte e mito · quattro giochi da chiudere
+
+Aprire una nuova chat nella stessa copia locale del branch `codex/arte-mito-giochi`. Il [piano editoriale](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) prevale sul prototipo e sulle sezioni archiviate. Le decisioni approvate sono già nel repository. La chat precedente e i suoi file temporanei non sono necessari.
+
+### Prompt per la nuova chat
+
+> Riprendiamo la fase 2 editoriale di Arte, Mitologia e Letteratura. Leggi AGENTS.md, README.md, docs/README.md, docs/STATO_PROGETTO.md e la lista dei quattro giochi in docs/CONTESTO_CHAT.md. Usa le rispettive sezioni attive di docs/CONTENUTI_ARTE_MITO.md e i criteri di «Come proseguire». Controlla il branch e lo stato Git. Per ora lavoriamo solo su gioco e quiz, senza implementare o produrre asset.
+>
+> Partiamo dal Filo di Arianna. Fammi giocare su carta il primo labirinto di Orfeo ed Euridice, con consegna esatta, bivi e simboli fra cui scegliere. Tieni la soluzione per il confronto dopo il mio tentativo. Voglio giudicare la difficoltà adesso. Procediamo un gioco alla volta, con una proposta concreta e concisa. Dopo ogni approvazione aggiorna il piano distinguendo decisioni e punti aperti. Passa al gioco seguente quando abbiamo chiuso il precedente.
+
+**Anteprime facoltative sulla macchina originale.** Nella cartella locale `~/.codex/visualizations/2026/12/24/01a2a7b9-7668-7842-921f-35c71199ae2b/` sono disponibili `filo-di-arianna.html` e `ombre-rubate.html`. Consultarle per recuperare l’idea visiva prima di proporre i quiz. Le regole aggiornate nel piano prevalgono sulle demo. La precedente Sentenza di Minosse è stata scartata. I file non sono versionati.
+
+**Verifiche della revisione editoriale locale successiva a `5f28863`.** Modificati solo il piano, questo passaggio, lo stato e l’indice dei documenti. Build e lint riusciti, 40 test superati. Avviso Vite sulle dimensioni del bundle. Le nuove prove restano da implementare e collaudare.
+
+### Ordine di lavoro consigliato
+
+1. **[Il filo di Arianna](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna).** Confermati Orfeo ed Euridice, Perseo e Medusa, Teseo e Arianna. Disegnare per ciascuno uno schema leggibile con ingresso, bivi, simboli, distrattori e uscita. Verificare che esista un percorso corretto senza incroci e che la geometria da sola non sveli la risposta. Riavvolgimento libero e conferma unica.
+2. **[La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno).** Un gioco con sei frammenti, telaio e mappa. Precisare per ogni scena cosa si vede e cosa si chiede. Chiudere etichette, alias e avanzamento del filo senza rivelare la rotta. Provare il caso di una tappa spostata che fa slittare le altre. Separare riconoscimento e ordine vissuto da Ulisse.
+3. **[La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno).** Un round, cerchi II, III, VIII e IX. Preparare versi autentici con fonte, punti esplorabili, consegne e nomi accettati. Definire quante domande sul contrappasso proporre e quando bloccare le identificazioni. Evitare che testi e opzioni svelino i personaggi.
+4. **[Le ombre rubate](CONTENUTI_ARTE_MITO.md#le-ombre-rubate).** Discobolo e Pensatore. Chiarire per prima cosa se il massimo di due luci riguarda le viste iniziali o quelle acquistabili e mantenute. Provare quattro angoli per opera, senza la vista iconica. Descrivere cosa rivela ogni sagoma e come si evita che la fortuna decida il risultato.
+
+**Criterio di chiusura.** Per ciascun gioco lasciare un esempio giocabile, contenuti e chiavi di risposta, regole di errore e conferma, necessità visive su telefono e dubbi da provare sui media. Per Francesca puntare a difficoltà intermedia. Accettare risposte aperte solo per nomi o termini con varianti enumerabili. Evitare combinazioni indovinabili contando parole ripetute. Soglie numeriche, prezzi, lanterna e taratura delle illusioni possono aspettare. Non aggiungere giochi o zone.
+
+**Già chiuso.** Nel Gabinetto delle illusioni «Ho trovato l’illusione» blocca la vista prima delle quattro opzioni. Si convalidano insieme parametri e scelta, con due tentativi. Mancano ancora i testi delle alternative di riconoscimento, da preparare nella rifinitura dei quiz. La meccanica è decisa.
+
+## Decisioni già registrate
+
+Per Arte, Mitologia e Letteratura sul branch `codex/arte-mito-giochi` la [fase 2 editoriale](CONTENUTI_ARTE_MITO.md) prevede 6 zone, 17 giochi e 64 posti oltre a Dante. Il 24 dicembre 2026 è stata scelta [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) per la settima zona. Un solo round con quattro cerchi esplorabili sostituirà le tre prove di Dante. Il piano prevede 18 giochi e 65 elementi. Il prototipo conserva i 20 giochi precedenti con 83 elementi. Valutare la durata complessiva dopo la chiusura dei quattro giochi.
+
+Il 24 dicembre 2026 è stata approvata [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) come gioco autonomo. Per l’Odissea si riconoscono e si ordinano sul telaio le stesse sei scene. Soglie e resa della mappa da calibrare. Solo sostituzioni o integrazioni a parità di domande e zone.
+
+Approvato [Il laboratorio di restauro](CONTENUTI_ARTE_MITO.md#il-laboratorio-di-restauro) al posto dei ritagli. Confermate La danza e La camera di Vincent. R3 assegnato ad Amore e Psiche di Canova. Preparare il dupe prima di frammentare le due versioni e scartare i doppioni. D4 eliminato. Privilegiare la resa e la fluidità rispetto alle assegnazioni precedenti. Presentare un gioco per volta e al massimo due opere.
+
+Tagli approvati il 24 dicembre 2026. Ritirati Le cronache di Omero (Iliade) e Timeline delle opere, Dupe ridotto a quattro confronti. La tela del ritorno resta indipendente. Cultura generale scende a nove quesiti senza Brunelleschi, Eco e Lodovico. Opera e museo confluisce nel [Cartellino sabotato](CONTENUTI_ARTE_MITO.md#il-cartellino-sabotato) con cinque opere. Confermate Nascita di Venere e Scuola di Atene. Prima si individuano i cinque errori, poi si correggono con quattro opzioni per opera. Soglia 7/10.
+
+Approvata la meccanica del [Filo di Arianna](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna). Calibrare la difficoltà quando si scrivono i quiz, prima dell’implementazione. Confermati Orfeo ed Euridice, Perseo e Medusa, Teseo e Arianna. I tre labirinti sostituiscono i quattro round del Pezzo mancante del mito.
+
+Approvato [Il gabinetto delle illusioni](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) come gioco autonomo. Holbein, Arcimboldo e Dalí, 4/6 con vista e figura convalidate insieme prima della seconda domanda. Da tarare le tolleranze. Dentro l’opera conserva Seurat.
+
+Definiti i cinque cartellini, le alternative di Legami divini e le sequenze di Enigmi per immagini. In Miti nei dipinti Fetonte di Rubens sostituisce Orfeo di Corot. Rinviare la taratura della lanterna.
+
+Approvati [Enigmi per immagini](CONTENUTI_ARTE_MITO.md#enigmi-per-immagini) al posto di Arte e miti in emoji. Due disegni su carta (Munch e Magritte) e due miti in emoji (Icaro e Prometeo), soglia 3/4.
+
+Approvate [Le ombre rubate](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) a chiusura di Lo sguardo. Discobolo e Pensatore, senza la prospettiva più famosa. Ipotesi di quattro viste temporanee e due riacquisti al massimo per opera, da confermare.
 
 ## Coding agent con accesso al repository
 
