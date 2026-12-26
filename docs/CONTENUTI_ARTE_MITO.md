@@ -41,9 +41,18 @@ Sei frammenti mescolati per cinque posti, scambiabili con due tocchi, senza rota
 
 **Approvato il 24 dicembre 2026, da implementare.** Gioco autonomo a chiusura di Lo sguardo. Due round, uno sul *Discobolo* di Mirone e uno sul *Pensatore* di Rodin. Dietro un telo, una scultura si riconosce dalle ombre proiettate da lampade disposte a semicerchio. **Escludere la prospettiva più celebre da tutte le lampade, anche a pagamento.** Riservarla alla rivelazione dell’opera dopo la conferma.
 
-- La giocatrice decide l’ordine di accensione. Ogni luce offre una sola osservazione gratuita di 4 secondi, poi torna il buio. Il tempo parte quando la sagoma è visibile. Si può rispondere in qualsiasi momento scrivendo il titolo. Dopo la conferma il telo si apre e compare la scultura.
-- **Configurazione di prova da confermare.** Ridurre da cinque a quattro prospettive per opera. Per evitare che la fortuna decida l’esito, consentire una prima visione di ciascuna e applicare il limite di due alle lampade già viste che si possono acquistare e tenere disponibili per il round. Chiarire l’ambito del limite prima dell’implementazione.
-- Calibrare angoli, durata, costo e soglia sui due round. Verificare su telefono che le proiezioni aggiungano informazioni distinte e che si possa riconoscere ciascuna opera senza acquistare aiuti. Servono sagome coerenti da più angoli, ricavate da fotografie o da un modello tridimensionale, e immagini per la rivelazione finale.
+**Sequenza approvata.** «Accendi le luci» avvia un solo passaggio gratuito per opera. Quattro lampade si accendono automaticamente da sinistra a destra, ciascuna per 1,25 secondi. Il tempo parte quando la prima sagoma è visibile. Le tre dissolvenze di circa 150 ms sono comprese nei cinque secondi complessivi, senza intervalli al buio. La scultura resta ferma. Un lieve scatto meccanico e il fascio nella polvere accompagnano ogni accensione. Dopo la quarta vista torna il buio.
+
+**Risposta e aiuti approvati.** Dopo il passaggio, scrivere il titolo senza limite di tempo oppure spendere crediti per riaccendere fino a due delle quattro lampade a scelta per opera. Ogni vista acquistata resta consultabile liberamente fino alla conferma del round. Nessuna replica gratuita dell’intera sequenza. Alla conferma si spengono le luci, si apre il telo e un fascio dall’alto rivela la scultura dalla prospettiva più celebre, con titolo, autore ed esito.
+
+**Titoli e soglia approvati.** Chiedere solo «Quale scultura si nasconde dietro il telo?». Una conferma per opera, un punto per titolo corretto. Per vincere servono **2/2**. Il solo autore non basta.
+
+| Round | Titoli accettati | Indizi visivi in ordine di accensione |
+| --- | --- | --- |
+| 1 | Discobolo, Il Discobolo, Discobolo di Mirone, Lanciatore del disco | Gambe flesse → torsione del busto → braccio arretrato → disco di scorcio, mai perfettamente circolare |
+| 2 | Pensatore, Il Pensatore, Pensatore di Rodin, Le Penseur | Figura seduta → dorso curvo → gomito sul ginocchio → mano sotto il mento parzialmente visibile |
+
+**Da calibrare sulle sagome reali.** Usare lo stesso modello 3D per le quattro sagome di ogni opera, con piedistallo fisso, altezza costante e intervalli angolari regolari. Provare 125°, 95°, 65° e 35° rispetto alla vista celebre (0°), scegliendo il lato adatto a ciascuna opera. Evitare anche la vista speculare riconoscibile. Verificare su telefono la continuità del movimento e che entrambe le opere siano riconoscibili in cinque secondi senza acquistare aiuti. Convalidare così la difficoltà del 2/2. Prezzo delle riaccensioni da definire.
 
 ## Fase 2 — La galleria consolidata
 
@@ -185,13 +194,26 @@ Undici round previsti. Francesca conosce le divinità. La recente visione dell�
 
 ### Il filo di Arianna
 
-**Meccanica approvata il 24 dicembre 2026.** Raggiungere la meta passando per i simboli del mito nell’ordine richiesto, evitando i distrattori. Il filo non può incrociarsi. Riavvolgimento libero, nessun timer e una conferma per labirinto. **Calibrare la difficoltà durante la stesura dei quiz, prima di implementare.** Per ogni mito valutare insieme domande, chiarezza dei simboli, distrattori, bivi e percorsi validi.
+**Decisioni approvate.** Tre labirinti sostituiscono il Pezzo mancante del mito. Le domande sono visibili fin dall’ingresso. La torcia illumina i passaggi vicini, le aree esplorate restano in penombra e i simboli scoperti rimangono visibili. Il Minotauro è visibile al centro. Mostrare il nome del simbolo prima della scelta al passaggio del mouse, al focus o al tocco. Su telefono distinguere l’ispezione dall’avanzamento.
 
-**Sostituzione e tre miti approvati.** Il filo di Arianna prende il posto del Pezzo mancante del mito. Tre labirinti con soglia indicativa 2/3. Sequenze di simboli da rifinire insieme ai quesiti.
+Ogni simbolo attraversato annoda il filo rosso e occupa il prossimo spazio. Riavvolgere liberamente scioglie i nodi corrispondenti. Vietato incrociare il filo. Nessun timer. Anche le sequenze errate devono poter raggiungere la meta. **Nessun segnale di correttezza prima della conferma unica** per labirinto. Alla conferma illuminare la mappa e confrontare i nodi con il racconto. Vale un punto la sequenza interamente corretta. Soglia indicativa 2/3.
 
-1. Orfeo ed Euridice, come nel prototipo. Serpente → lira → sguardo all’indietro.
-2. [Perseo e Medusa](https://www.theoi.com/Text/Apollodorus2.html). Scudo riflettente → lama → Pegaso. Chiedere quale creatura alata nacque alla morte di Medusa.
-3. [Teseo e Arianna](https://www.theoi.com/Text/ApollodorusE.html). Gomitolo → Minotauro → vela nera → corona di Atene. Proposta per il finale del labirinto, con il Minotauro al centro e l’uscita come meta. Distinguere il colore visto da Egeo da quello promesso.
+| Mito | Domanda in ordine di percorso | Simbolo corretto | Distrattore |
+| --- | --- | --- | --- |
+| Orfeo 1 | Che cosa provocò la morte di Euridice? | Serpente | Coppa avvelenata |
+| Orfeo 2 | Con quale strumento Orfeo riuscì a commuovere i sovrani degli Inferi? | Lira | Flauto di Pan |
+| Orfeo 3 | Quale gesto condannò Euridice a rimanere per sempre nel regno dei morti? | Voltarsi a guardarla | Tenderle la mano |
+| [Perseo 1](https://www.theoi.com/Text/Apollodorus2.html) | Quale oggetto permise a Perseo di osservare Medusa senza guardarla direttamente? | Scudo riflettente | Elmo dell’invisibilità |
+| Perseo 2 | Quale arma utilizzò Perseo per uccidere Medusa? | Spada ricurva | Arco e frecce |
+| Perseo 3 | Quale creatura alata nacque dal sangue di Medusa? | Pegaso | Grifone |
+| Teseo 1 | Quanti giovani ateniesi componevano il tributo destinato al Minotauro a ogni invio? | 7 ragazzi e 7 ragazze | 9 ragazzi e 9 ragazze |
+| [Teseo 2 · Epitome I, 9](https://www.theoi.com/Text/ApollodorusE.html) | Chi suggerì ad Arianna il modo per aiutare Teseo a uscire dal labirinto? | Dedalo | Ermes |
+| Teseo 3 | Di quale colore erano le vele che Egeo vide all’orizzonte al ritorno del figlio? | Vele nere | Vele bianche |
+| Teseo 4 | Di quale città divenne re Teseo dopo la morte del padre? | Atene | Cnosso |
+
+**Percorsi.** Orfeo introduce la meccanica (5×5). Perseo aggiunge vicoli ciechi e una scorciatoia che obbliga a riavvolgere (6×6). In entrambi si raggiunge il centro dopo tre nodi. In Teseo (7×7) il gomitolo segna l’ingresso e il Minotauro è un passaggio obbligatorio dopo due nodi qualsiasi. Si apre la via del ritorno per raccogliere altri due nodi e raggiungere l’uscita. Conservare il filo dell’andata. Usare medaglioni con 7 + 7 e 9 + 9, compasso e caduceo, navi identiche con vele diverse, Acropoli e palazzo di Cnosso.
+
+**Da verificare.** Disegnare e provare i bivi delle tre griglie, la leggibilità su telefono e la difficoltà. Verificare che ogni soluzione sia percorribile senza incroci e che la geometria lasci plausibili anche le alternative. L’anteprima storica di Orfeo usa altri distrattori e mostra tutta la mappa.
 
 <details>
 <summary>Archivio · Il pezzo mancante del mito, sostituito dal Filo di Arianna</summary>
@@ -250,28 +272,26 @@ Risposta aperta senza didascalia risolutiva. Titolo e artista nel feedback. Most
 
 **Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Nelle Storie l’Odissea si separa da `am-omero`. La tela sostituisce il quarto round, con un proprio esito e punteggio. Il telaio di Penelope e la mappa formano una sola prova. Le sei tappe già previste valgono un elemento nel conteggio editoriale. Nessuna nuova zona.
 
-**Flusso di lavoro proposto.**
+**Consegna.** «Ogni giorno Penelope tesseva. Ogni notte disfaceva il suo lavoro. Osserva i sei frammenti, rispondi alle domande e ricomponi il viaggio nell’ordine in cui Ulisse visse le sue avventure, da Troia a Itaca.»
 
-1. Esplorare sei frammenti di tessuto mescolati. Ogni frammento apre una scena ingrandibile. Identificare l’episodio a risposta aperta osservando le tracce. Evitare citazioni di Dante e usare il poema come riferimento.
-2. Disporre gli stessi frammenti sul telaio nell’ordine vissuto da Ulisse da Troia a Itaca. Ogni inserimento fa avanzare il filo dorato sulla mappa ricamata del Mediterraneo, anche se la posizione è sbagliata. Si possono cambiare nomi e ordine fino alla conferma unica. Nessun distrattore nella prima versione.
-3. Alla conferma arriva la notte. Penelope disfa i tratti fuori posto e mostra il viaggio ricostruito. Distinguere le correzioni dei nomi da quelle dell’ordine. In caso di successo la nave arriva a Itaca.
+**Fase 1 · I frammenti della memoria.** Sul tavolo di legno appaiono sei ricami mescolati, ingrandibili, senza mappa. Il riconoscimento è implicito. Si scrive solo la risposta al quesito su ciascuna scena. La prima colonna è riservata alla redazione e segue il viaggio, anche quando il poema racconta gli eventi in un altro ordine. Tenere nascosti i titoli degli episodi fino alla conferma, anche nelle descrizioni accessibili.
 
-**Punti aperti.** Valutare separatamente i nomi e la posizione di ciascun frammento, così un nome errato non incide sull’ordine. Ipotesi di 6 + 6 punti e soglia 8/12 da provare. Verificare quanto penalizza lo slittamento di più tappe e se mantenere un minimo di riconoscimenti. Le vecchie soglie 4/6 per la sola mappa e 3/4 per Omero non si applicano automaticamente. Rivedere anche la soglia della sala e la compatibilità dei salvataggi.
+| Episodio | Ricamo | Domanda approvata | Soluzione |
+| --- | --- | --- | --- |
+| [Terra dei Ciclopi · IX](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_IX) | Grotta, pecore, forme di formaggio e masso all’ingresso | Con quale nome Ulisse si presenta al padrone della grotta? | Nessuno |
+| [Eea · X](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_X) | Palazzo nel bosco, lupi e leoni mansueti, coppa abbandonata | Quale divinità aiuta Ulisse a resistere agli incantesimi della maga? | Ermes |
+| [Evocazione dei morti · XI](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XI) | Costa nella nebbia, fossa rituale, spada e ombre | Quale indovino Ulisse deve consultare in questo luogo? | Tiresia |
+| [Sirene · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Prato costiero con ossa, corde intorno all’albero della nave | Con quale sostanza Ulisse protegge i compagni dal pericolo? | Cera |
+| [Scilla e Cariddi · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Stretto con una grotta sulla rupe e un vortice sul lato opposto | Quale delle due creature riesce a strappare sei compagni dalla nave? | Scilla |
+| [Ogigia · V](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_V) | Grotta con telaio, vegetazione, quattro sorgenti e Ulisse solo sulla riva | Che cosa offre la ninfa a Ulisse affinché rinunci a tornare a Itaca? | Immortalità |
 
-**Mappa da prototipare.** Riferimento visivo fornito dall’autore, la carta di World History Encyclopedia *I dieci anni di viaggio di Ulisse verso casa*, con il possibile itinerario di Peter Struck. Provare il riordino con due tocchi sul telefono. Verificare che il filo segnali l’avanzamento senza svelare la cronologia, eventualmente riservando la rotta dettagliata alla conferma.
+**Fase 2 · Il viaggio verso Itaca.** Sul telaio appare il Mediterraneo ricamato. Una rotta tratteggiata unisce Troia e Itaca, gli unici nomi visibili, attraverso sei punti numerati da 1 a 6. Collocare gli stessi frammenti, senza distrattori, consultando liberamente immagini e risposte. Ogni inserimento ricama in oro il tratto associato anche se la scelta è errata. Nessun timer o feedback intermedio. Risposte e posizioni modificabili fino all’unica conferma.
 
-**Etichette da decidere.** Preferenza di lavoro per sei punti senza nome. In alternativa usare toponimi moderni solo se utili per orientarsi e privi di suggerimenti involontari. Evitare nomi risolutivi come «Ciclopi» e «Isola delle Sirene», anche nelle didascalie. Presentare la rotta come ricostruzione possibile. Nessuna domanda sulla geografia moderna.
+**Rivelazione.** Cala la notte, si accende una candela e Penelope disfa i tratti da correggere. Ricompone il viaggio svelando titoli e scene complete. Mostrare separatamente la correzione dei quesiti e quella della rotta. Se la prova è superata, la nave raggiunge Itaca.
 
-| Tappa in ordine di viaggio | Possibili tracce visive da calibrare | Risposta aperta proposta |
-| --- | --- | --- |
-| [Terra dei Ciclopi · IX](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_IX) | Grotta, recinti, formaggi e un masso all’ingresso | Polifemo |
-| [Eea · X](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_X) | Palazzo nel bosco, lupi e leoni mansueti, coppa | Circe |
-| [Evocazione dei morti · XI](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XI) | Costa nella nebbia, fossa rituale, spada e ombre che si radunano | Ade, Inferi o regno dei morti. Chiedere il luogo, senza esigere «Cimmeri» o il nome di Tiresia. |
-| [Sirene · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Prato sulla costa, resti di naviganti, corde sul ponte | Sirene |
-| [Scilla e Cariddi · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Una sola veduta dello stretto, con rupe e grotta da un lato, vortice dall’altro | Scilla e Cariddi, entrambi i nomi in qualunque ordine per una sola tappa |
-| [Ogigia · V](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_V) | Grotta con telaio e vegetazione, Ulisse solo sulla riva | Calipso |
+**Punteggio approvato.** Un punto per risposta esatta, fino a 6. Per l’ordine partire da 6 e sottrarre il numero minimo di frammenti da estrarre e reinserire per ricostruire il viaggio. Valutare i frammenti indipendentemente dal testo digitato. Con 1–3–4–5–2–6 basta reinserire il 2 dopo l’1, quindi l’ordine vale 5/6. Con quattro risposte corrette si arriva a 9/12. Servono almeno **9/12 e 4 risposte corrette su 6**. Tre risposte corrette e ordine perfetto non bastano.
 
-**Da rifinire.** Decidere cosa mostrare subito, cosa riservare allo zoom o alla soluzione e quali varianti accettare. Le scene e le formulazioni della tabella sono proposte. Curare in particolare la distinzione tra Circe e Calipso. Evitare che la soluzione sia già leggibile nella figura, nel nome del punto o nella descrizione accessibile. Dopo la conferma si possono svelare nomi e scene complete.
+**Rifinitura e collaudo futuri.** Consolidare gli alias (esempi da verificare: Hermes, cera d’api, l’immortalità). Provare su telefono zoom e collocamento in due tocchi, distinguibilità delle due grotte e leggibilità dello stretto. Presentare la rotta come ricostruzione possibile. Riferimento visivo fornito dall’autore, la carta di World History Encyclopedia *I dieci anni di viaggio di Ulisse verso casa*, con il possibile itinerario di Peter Struck.
 
 ## Fase 2 — La biblioteca consolidata
 
@@ -314,14 +334,50 @@ Consegna «Ricostruisci il passaggio mancante rispettando l’ordine delle parol
 | VIII · Fraudolenti | [Ulisse](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXVI), anche Odisseo | Malebolge vista dal ponte. La fiamma biforcuta apre i versi. Chiedere chi parla, senza richiedere Diomede o il nome della bolgia. |
 | IX · Traditori | [Conte Ugolino](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXXIII), anche Ugolino | Ghiaccio di Cocito. Evidenziare il dannato che prende la parola. Lucifero può comparire in lontananza. |
 
-**Risposte.** Per ciascuna scena chiedere in forma aperta quale categoria di dannati occupa il cerchio e chi è raffigurato o prende la parola. Il numero del cerchio da solo non basta. La pena fa parte dell’ambiente. Lasciare a Francesca il compito di riconoscerla, senza didascalie esplicative, nomi suggeriti o versi che contengano direttamente la soluzione. Controllare anche titoli, testi alternativi e descrizioni accessibili.
+**Esplorazione approvata.** Illustrazioni a colori ispirate alle incisioni di Gustave Doré. Ogni scena offre due o tre punti consultabili liberamente, senza costo o penalità. Uno solo apre i versi del personaggio da riconoscere. Gli altri rivelano terzine sulla pena, l’ambiente o il guardiano. Mantenere il livello di lettura delle superiori. Le fonti dei brani principali sono collegate nella tabella. Conservare gli a capo.
 
-**Contrappasso.** Aggiungere una domanda a scelta singola sulla pena o sul suo significato. Privilegiare il rapporto fra colpa e pena, dato che la scena mostra già il castigo. Formulare le opzioni senza nomi, citazioni o dettagli biografici. Proposta per evitare anticipazioni in entrambe le direzioni, da provare su telefono:
+**II · Coppia nella bufera · V, 127–129**
 
-1. Lasciare modificabili le otto identificazioni durante l’esplorazione. Prima di mostrare le opzioni, avvertire che proseguendo si fissano le risposte. Salvare il passaggio senza correzioni, consumo di tentativi o attribuzione di punti intermedi.
-2. Nello stesso round mostrare le domande sul contrappasso con la scena consultabile. Esempio per il II cerchio «Quale legame c’è tra il vento che trascina le anime e la loro condotta in vita?» La risposta attesa collega la perdita di controllo nella bufera all’essersi lasciati trascinare dalla passione. Mostrare soluzioni, nomi e spiegazioni solo dopo l’unico invio finale.
+> Noi leggiavamo un giorno per diletto<br>
+> di Lancialotto come amor lo strinse;<br>
+> soli eravamo e sanza alcun sospetto.
 
-**Da definire.** Selezionare i versi e gli alias, scrivere i distrattori e confermare la frequenza della domanda sul contrappasso. Una per cerchio darebbe 12 risposte indipendenti in un round. La soglia iniziale di 6/8 riguardava le sole identificazioni. Ricalibrare la soglia del gioco e quella della sala dopo la revisione delle altre idee. Preparare una panoramica e quattro scene. Prima dell’integrazione definire la compatibilità con gli ID e i salvataggi delle tre prove esistenti.
+**III · Anima che si solleva · VI, 49–51**
+
+> Ed elli a me: «La tua città, ch’è piena<br>
+> d’invidia sì che già trabocca il sacco,<br>
+> seco mi tenne in la vita serena.
+
+**VIII · Fiamma biforcuta · XXVI, 118–120**
+
+> Considerate la vostra semenza:<br>
+> fatti non foste a viver come bruti,<br>
+> ma per seguir virtute e canoscenza».
+
+**IX · Dannato che solleva il capo · XXXIII, 73–75**
+
+> già cieco, a brancolar sovra ciascuno,<br>
+> e due dì li chiamai, poi che fur morti.<br>
+> Poscia, più che ’l dolor, poté ’l digiuno».
+
+**Proposta per i punti secondari.** Bufera (V, 31–33), grandine sul fango (VI, 10–12) e Cerbero (VI, 13–15), distesa di fiamme (XXVI, 31–33), [lago di ghiaccio (XXXII, 22–24)](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XXXII). Non estendere gli estratti alle righe che rivelano le soluzioni.
+
+**Tre risposte nella stessa scena · approvato.** Nel titolo, accanto al numero del cerchio, completare il nome della categoria di dannati. Il numero da solo non basta. Nell’immagine, selezionando la figura, si apre una pergamena con la terzina e il campo per il personaggio. Nel II cerchio chiedere «Chi sono queste due anime?» e assegnare un solo punto per entrambi i nomi. Negli altri chiedere «Chi parla?». Per l’VIII accettare sia «fraudolenti» sia «consiglieri fraudolenti», dato che la scena mostra l’ottava bolgia. Sotto la scena, o accanto su schermi ampi, mostrare subito il quesito sul contrappasso a scelta singola.
+
+**Unica conferma finale.** Esplorazione libera e tutte le risposte modificabili fino all’invio. Sulla mappa indicare solo il numero di risposte compilate per cerchio (es. 2/3). Nessun blocco intermedio o segnale di correttezza. Mostrare soluzioni e spiegazioni solo alla fine. Evitare di anticipare le risposte nelle opzioni, nelle didascalie e nelle descrizioni accessibili.
+
+**Contrappasso · testi di lavoro per la rifinitura.** Le lettere delle soluzioni sono riservate alla redazione. Poiché i tre campi convivono, controllare che le alternative richiedano di interpretare la scena senza nominare direttamente la categoria.
+
+| Cerchio | Domanda | A | B | C | Soluzione |
+| --- | --- | --- | --- | --- | --- |
+| II | Perché queste anime sono trascinate eternamente dal vento? | In vita cambiarono continuamente i propri sentimenti. | Si lasciarono trascinare dalle passioni senza ascoltare la ragione. | Cercarono di sfuggire alle conseguenze dei propri amori. | B |
+| III | Quale contrasto rappresenta l’immersione di queste anime nel fango maleodorante? | Ai piaceri sensoriali si sostituiscono sensazioni ripugnanti. | All’abbondanza si sostituisce un desiderio impossibile da soddisfare. | Alla ricchezza accumulata si sostituisce la miseria più assoluta. | A |
+| VIII | La punta della fiamma si muove come una lingua che parla. Quale colpa richiama questa immagine? | Aver utilizzato la parola per seminare discordia. | Aver pronunciato false testimonianze. | Aver utilizzato l’ingegno e la parola per suggerire inganni. | C |
+| IX | Perché Dante colloca queste anime nel ghiaccio, nel punto più profondo dell’Inferno? | Per rappresentare l’incapacità di reagire davanti alle ingiustizie. | Per rappresentare la freddezza di chi ha spezzato i legami di fiducia e d’affetto. | Per rappresentare l’ostinazione di chi ha rifiutato il pentimento fino alla morte. | B |
+
+**Vittoria approvata.** Un punto per risposta. Servono contemporaneamente almeno **3/4 cerchi, 3/4 personaggi e 8/12 complessivi**. Il contrappasso concorre al totale senza un minimo autonomo. Nell’ordine cerchi, personaggi, contrappasso, superano la prova 3+3+2, 4+3+1 e 4+4+0. Falliscono 3+3+1 per il totale, 2+4+4 per i cerchi e 4+2+4 per i personaggi. Nel riepilogo distinguere le tre condizioni.
+
+**Rifiniture future.** Verificare i punti secondari e gli alias, provare la leggibilità dei tre campi su telefono e preparare la panoramica e le quattro scene. Prima dell’integrazione definire la compatibilità con gli ID e i salvataggi delle tre prove precedenti.
 
 <details>
 <summary>Archivio di fase 2 · precedente proposta di dieci round in tre giochi</summary>
@@ -423,7 +479,7 @@ Sette zone e **18 giochi** nel piano attuale. I 64 elementi delle altre sei zone
 | Lo sguardo | Dupe o originale | 3/4 proposto | Quattro confronti A/B, una modifica plausibile per dipinto. |
 | Lo sguardo | Il laboratorio di restauro | 2/3 | Cinque posti e sei tessere, di cui una falsa. |
 | Lo sguardo | Cosa manca nel quadro? | 2/3 | M1 con lanterna spostabile, M2 e M3 a scelta singola. |
-| Lo sguardo | [Le ombre rubate](#le-ombre-rubate) | Da definire | Due sculture da identificare osservando sagome a tempo. Escludere la prospettiva più famosa. |
+| Lo sguardo | [Le ombre rubate](#le-ombre-rubate) | 2/2 | Due sculture da identificare osservando sagome a tempo. Escludere la prospettiva più famosa. |
 | La galleria | Dentro l’opera | 4/6 | Sostituisce Artisti e movimenti. Un'opera → artista, un'opera → movimento e quattro letture visive (IN3–IN6). |
 | La galleria | [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) | 4/6 | Tre round di scoperta e interpretazione. |
 | La galleria | [Il cartellino sabotato](#il-cartellino-sabotato) | 7/10 | Cinque errori da individuare e correggere fra quattro alternative. Distribuzione nascosta. |
@@ -432,10 +488,10 @@ Sette zone e **18 giochi** nel piano attuale. I 64 elementi delle altre sei zone
 | Le storie | [Il filo di Arianna](#il-filo-di-arianna) | 2/3 indicativo | Tre labirinti dedicati a Orfeo, Perseo e Teseo. |
 | Le storie | Indovina il mito | 3/4 | Quarto mito Aracne. Primo indizio gratuito, secondo e terzo acquistabili, senza penalità di punteggio. |
 | Le storie | Miti nei dipinti | 2/3 | Fetonte, Europa e Andromeda. |
-| Le storie | [La tela del ritorno](#la-tela-del-ritorno) | Da definire | Odissea, sei scene da riconoscere e riordinare sul telaio. |
+| Le storie | [La tela del ritorno](#la-tela-del-ritorno) | 9/12, almeno 4/6 risposte | Sei quesiti sui ricami e ordine del viaggio sul telaio. |
 | La biblioteca | Indovina la poesia | 2/3 | D'Annunzio, Pascoli e Carducci. |
 | La biblioteca | Completa il verso | 2/3 | Leopardi, Manzoni e Foscolo. Almeno l'80% delle parole mancanti per round, arrotondato per eccesso. |
-| Il viaggio di Dante | [La discesa nell’Inferno](#la-discesa-nellinferno) | Da definire | Un round con quattro cerchi esplorabili, versi sulle figure, riconoscimenti aperti e scelta singola sul contrappasso. |
+| Il viaggio di Dante | [La discesa nell’Inferno](#la-discesa-nellinferno) | 8/12, almeno 3/4 cerchi e 3/4 personaggi | Quattro scene con contrappasso integrato e un’unica conferma finale. |
 | Gli enigmi | [Enigmi per immagini](#enigmi-per-immagini) | 3/4 | Due opere da disegnare e due miti in emoji. Indizi progressivi. |
 | Gli enigmi | Cultura generale | 7/9 proposto | Tre domande per materia. Otto aperte e una scelta singola (A2). |
 
@@ -490,7 +546,7 @@ Prepararli dopo la selezione delle domande e dei media. **I distrattori devono e
    - Segnalare una sovrapposizione solo quando una consegna, un’immagine, un indizio o una spiegazione aiuta concretamente a rispondere a un’altra prova. Indicare il vantaggio preciso. Si possono riprendere personaggi e miti per chiedere cose indipendenti.
    - **Vincolo del 24 dicembre 2026.** Rivedere le idee una alla volta, indicando gioco esistente, meccanica e opere candidate. Sostituire o integrare le prove esistenti senza aggiungere zone, giochi, round o domande. Eccezioni approvate per la separazione della Tela del ritorno, il Gabinetto delle illusioni e Le ombre rubate. Lasciare in riserva ciò che esce. Scegliere anche opere fuori catalogo quando funzionano meglio.
    - Scegliere in base alla resa visiva e alla fluidità anche se un’opera è già assegnata. Annotare i posti da recuperare in seguito. Presentare una proposta concisa alla volta, con una o al massimo due opere. Distinguere le proposte dalle decisioni dell'autore.
-2. **Fase 2.** Seguire il [passaggio alla nuova chat](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato) per chiudere Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. Rimandare la taratura della sala.
+2. **Fase 2.** La progettazione editoriale dei [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato) è chiusa. Valutare la durata complessiva e la soglia della sala separatamente.
 3. **In seguito.** Definire i distrattori, verificare fonti, varianti e diritti, raccogliere i media, definire prezzi e aiuti, integrare nel catalogo mantenendo gli ID e collaudare. Nessuna implementazione durante la revisione editoriale.
 
 Francesca ha studiato arte al liceo e ne è appassionata. Conosce le divinità, ha qualche conoscenza di epica greca e ha visto di recente l’Odissea. Non presumere una preparazione approfondita sull’Iliade o sui miti meno comuni. Puntare a difficoltà intermedia, senza banalità o dettagli specialistici. Segnalare i casi al limite prima di alzare la difficoltà. Le risposte aperte richiedono un nome, titolo, oggetto, termine preciso o completamento fisso, con alias prevedibili. Nessun testo libero da interpretare.

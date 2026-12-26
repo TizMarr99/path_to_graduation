@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura — prototipo
 
-**Ripresa editoriale.** [Prompt e quattro giochi da chiudere](CONTESTO_CHAT.md#prompt-per-la-nuova-chat). Il piano di fase 2 prevede 7 zone, 18 giochi e 65 elementi. I conteggi del prototipo qui sotto descrivono il codice attuale.
+**Progettazione editoriale chiusa per i [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato).** Dopo `bfb9baa` sono stati definiti Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. Solo documentazione. Restano da verificare i percorsi, la leggibilità su telefono e la difficoltà con i media definitivi. Il piano di fase 2 prevede 7 zone, 18 giochi e 65 elementi. I conteggi del prototipo qui sotto descrivono il codice attuale.
 
 La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punteggio, con soglia 15/20. Opere e autori ha quattro round (due titoli e due autori), Il pezzo mancante del mito e Le cronache di Omero appartengono alle Storie. Lo Sguardo e Indovina il mito hanno tre round e soglia 2/3. La Galleria include Il cartellino sabotato in una schermata unica con tre opere e tre errori distinti. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con coppie illustrate di simboli. Dante comprende Geografia e contrappasso (4 round), Dai versi al personaggio (3 round) ed Episodi (3 sequenze da riordinare), con punteggi indipendenti. Gli enigmi è l'ultima zona; Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
 
