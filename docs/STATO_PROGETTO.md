@@ -1,5 +1,9 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · media di fase 2
+
+Sul ramo `codex/media-arte-mito` sono disponibili 121 risorse per il piano di fase 2, con sorgenti, anteprime e controlli tecnici. Le serie illustrate previste sono complete. Restano da recuperare L’Ortolano di Arcimboldo, il Mercato di schiavi con il busto invisibile di Voltaire di Dalí, la Pallade di Velletri e il Mercurio volante del Bargello. I singoli crediti, le verifiche di riuso e il collaudo futuro sono descritti nell’[inventario dei media](MEDIA_ARTE_MITO.md). Le meccaniche di fase 2 devono ancora essere integrate.
+
 ## Arte, Mitologia e Letteratura — prototipo
 
 **Progettazione editoriale chiusa per i [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato).** Dopo `bfb9baa` sono stati definiti Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. Solo documentazione. Restano da verificare i percorsi, la leggibilità su telefono e la difficoltà con i media definitivi. Il piano di fase 2 prevede 7 zone, 18 giochi e 65 elementi. I conteggi del prototipo qui sotto descrivono il codice attuale.

@@ -1,5 +1,11 @@
 # Passare il progetto a una nuova chat
 
+## Arte e mito · ripresa dopo la produzione media
+
+Per riprendere il lavoro usa il ramo `codex/media-arte-mito`. Consulta l’[inventario per gioco](MEDIA_ARTE_MITO.md), il [manifest](MEDIA_ARTE_MITO_MANIFEST.json) e la [struttura di riferimento](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento). L’inventario riporta i quattro recuperi bloccati, i collegamenti alle anteprime e le verifiche da completare durante l’integrazione.
+
+Il prompt riportato nella sezione successiva appartiene alla fase editoriale precedente.
+
 ## Arte e mito · quattro giochi approvati
 
 Aprire una nuova chat nella stessa copia locale del branch `codex/arte-mito-giochi`. Il [piano editoriale](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) prevale sul prototipo e sulle sezioni archiviate. Le decisioni approvate sono già nel repository. La chat precedente e i suoi file temporanei non sono necessari.
