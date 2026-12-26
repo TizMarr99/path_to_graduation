@@ -1,0 +1,3597 @@
+[
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-01.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Serpente",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 335,
+    "sha256": "edfc9634e8cd19e1b1153c1eb5c05957f3b8292d633a9fa19772f29070c10a39"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-02.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Coppa avvelenata",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 338,
+    "sha256": "0bbf186494b0975f67ee9f10d77926a18724cc363c2601fe4b33b08f9a8294f8"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-03.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Flauto di Pan",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 347,
+    "sha256": "702d219c23553d199026026662884437cd945442bd43d2d44c35bf484a9def82"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-04.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Lira",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 354,
+    "sha256": "5984ac48198363052c56cb525105f5614e54f2c1304110aecf52b19c481b525c"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-05.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Voltarsi a guardarla",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 376,
+    "sha256": "1f2112937a88cbc2693f882bde6ad37af3fac38da8ea7b2a895786f228589143"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-06.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Tenderle la mano",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 382,
+    "sha256": "0215e058317cf1ebbb89c1d0f4415ac7d2dd23c378ac4934ab399b0b1e666d24"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-07.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Elmo dell’invisibilità",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 356,
+    "sha256": "fc6f6cec1945caac49cb159bfeef213540cd3093a4478f862a42ffa7a667a561"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-08.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Scudo riflettente",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 344,
+    "sha256": "348f852c3692ee7f23f4c8a51a7470122e2a60d3228e8307788b3d9181ba5d96"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-09.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Spada ricurva",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 332,
+    "sha256": "1bfcad4e153633ffd6e0a7fe37340189fd7227f6d61605bf171a2a986cce43db"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-10.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Arco e frecce",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 328,
+    "sha256": "d541c7ddd96652e751083b27ee133bf7d9d0fd0c183eec563bfa9ab556e1d9af"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-11.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Grifone",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 367,
+    "sha256": "9131e828665911c7113cd90fc62a4527fda89806e0f98022736f1d278cdbb818"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-12.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Pegaso",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 361,
+    "sha256": "a048aad164de4386f287d4810e29617533917a66c8be421beadccf3d2f0f2c63"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-13.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "7 + 7",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 325,
+    "sha256": "83804aefb76660c5e691f186149fa8e79b9776c93d80d441813e05a43133d2ae"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-14.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "9 + 9",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 379,
+    "sha256": "fc625e5bd262d8f7768322391e998077d872937ee5cde0e448eed9cf75e0a124"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-15.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Ermes · caduceo",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 352,
+    "sha256": "851012ef5887492fd2f1aa41346c3c13d019be1854ce312836488f9645a418ca"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-16.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Dedalo · compasso",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 353,
+    "sha256": "90cb3d8a89fe8b0305d896cc2b75fd20a577b74df5c9a9e5c7ac371d1ff882b8"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-17.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Vele bianche",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 363,
+    "sha256": "f78385651ef4204d6353030caf3c68ce27c6a0a2254f811aeb54af69f86c108d"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-18.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Vele nere",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 363,
+    "sha256": "77daf0fe767eae3c1ec3818dfdaed7a969dd7bfe055b2010499b439288c5787e"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-19.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Atene · Acropoli",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 350,
+    "sha256": "72b1d2803694116b9578ce19e77da91d260a6633621ad1fe4a3eda5f844848cc"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-20.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Cnosso",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 356,
+    "sha256": "af66b774f652146d1af857b19ce42305704af704d6005c7f4b40240043fcd2f2"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-21.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Gomitolo",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 413,
+    "sha256": "375ab8832157c5217be4be0b4172f50a7cf6f097e916532074f138b3dd9da0cb"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-22.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Minotauro",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 382,
+    "sha256": "bedfdb33af64fe5c9ad9b5365726ecf574efd4ded5d80bd62ea1f3d436c2d385"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-23.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "simbolo": "Uscita",
+    "dimensioni": [
+      64,
+      64
+    ],
+    "formato": "svg",
+    "byte": 343,
+    "sha256": "126bea44d3fd7798089b0c986486adb4284c260829b5d99aa2d681dc34d934d4"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f1.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "lato": 5,
+    "passaggi": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        22,
+        32
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        23,
+        33
+      ],
+      [
+        24,
+        34
+      ],
+      [
+        31,
+        41
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        32,
+        42
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        34,
+        44
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        41,
+        42
+      ]
+    ],
+    "percorsiCompleti": 8,
+    "centri": [
+      {
+        "cella": 0,
+        "xy": [
+          0.1,
+          0.1
+        ],
+        "icona": "s-21"
+      },
+      {
+        "cella": 22,
+        "xy": [
+          0.5,
+          0.5
+        ],
+        "icona": "s-23"
+      },
+      {
+        "cella": 1,
+        "xy": [
+          0.1,
+          0.3
+        ],
+        "icona": "s-02"
+      },
+      {
+        "cella": 10,
+        "xy": [
+          0.3,
+          0.1
+        ],
+        "icona": "s-01"
+      },
+      {
+        "cella": 13,
+        "xy": [
+          0.3,
+          0.7
+        ],
+        "icona": "s-04"
+      },
+      {
+        "cella": 2,
+        "xy": [
+          0.1,
+          0.5
+        ],
+        "icona": "s-03"
+      },
+      {
+        "cella": 23,
+        "xy": [
+          0.5,
+          0.7
+        ],
+        "icona": "s-05"
+      },
+      {
+        "cella": 34,
+        "xy": [
+          0.7,
+          0.9
+        ],
+        "icona": "s-06"
+      }
+    ],
+    "dimensioni": [
+      500,
+      500
+    ],
+    "formato": "svg",
+    "byte": 1503,
+    "sha256": "7e37a06dcb47707608493fab21357e18e85b5135142d76e99ae684c30f37752f"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f2.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "lato": 6,
+    "passaggi": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        22
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        22,
+        32
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        24,
+        25
+      ],
+      [
+        24,
+        34
+      ],
+      [
+        25,
+        35
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        32,
+        42
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        34,
+        44
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        41,
+        51
+      ],
+      [
+        42,
+        43
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        44,
+        45
+      ],
+      [
+        45,
+        55
+      ],
+      [
+        50,
+        51
+      ],
+      [
+        51,
+        52
+      ],
+      [
+        52,
+        53
+      ],
+      [
+        54,
+        55
+      ]
+    ],
+    "percorsiCompleti": 8,
+    "centri": [
+      {
+        "cella": 0,
+        "xy": [
+          0.08333,
+          0.08333
+        ],
+        "icona": "s-21"
+      },
+      {
+        "cella": 23,
+        "xy": [
+          0.41667,
+          0.58333
+        ],
+        "icona": "s-23"
+      },
+      {
+        "cella": 1,
+        "xy": [
+          0.08333,
+          0.25
+        ],
+        "icona": "s-08"
+      },
+      {
+        "cella": 10,
+        "xy": [
+          0.25,
+          0.08333
+        ],
+        "icona": "s-07"
+      },
+      {
+        "cella": 12,
+        "xy": [
+          0.25,
+          0.41667
+        ],
+        "icona": "s-09"
+      },
+      {
+        "cella": 21,
+        "xy": [
+          0.41667,
+          0.25
+        ],
+        "icona": "s-10"
+      },
+      {
+        "cella": 33,
+        "xy": [
+          0.58333,
+          0.58333
+        ],
+        "icona": "s-11"
+      },
+      {
+        "cella": 42,
+        "xy": [
+          0.75,
+          0.41667
+        ],
+        "icona": "s-12"
+      }
+    ],
+    "dimensioni": [
+      600,
+      600
+    ],
+    "formato": "svg",
+    "byte": 2081,
+    "sha256": "972ada30e3daa88881840ce64aa238eb644630ba981434f523514841ac516c4e"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f3.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "lato": 7,
+    "passaggi": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        22
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        16,
+        26
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        22,
+        32
+      ],
+      [
+        23,
+        33
+      ],
+      [
+        24,
+        34
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        34,
+        44
+      ],
+      [
+        36,
+        46
+      ],
+      [
+        40,
+        50
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        42,
+        43
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        43,
+        53
+      ],
+      [
+        44,
+        45
+      ],
+      [
+        45,
+        46
+      ],
+      [
+        45,
+        55
+      ],
+      [
+        46,
+        56
+      ],
+      [
+        50,
+        60
+      ],
+      [
+        51,
+        52
+      ],
+      [
+        52,
+        62
+      ],
+      [
+        53,
+        54
+      ],
+      [
+        53,
+        63
+      ],
+      [
+        54,
+        64
+      ],
+      [
+        55,
+        56
+      ],
+      [
+        56,
+        66
+      ],
+      [
+        61,
+        62
+      ],
+      [
+        62,
+        63
+      ],
+      [
+        65,
+        66
+      ]
+    ],
+    "percorsiCompleti": 16,
+    "centri": [
+      {
+        "cella": 0,
+        "xy": [
+          0.07143,
+          0.07143
+        ],
+        "icona": "s-21"
+      },
+      {
+        "cella": 66,
+        "xy": [
+          0.92857,
+          0.92857
+        ],
+        "icona": "s-23"
+      },
+      {
+        "cella": 33,
+        "xy": [
+          0.5,
+          0.5
+        ],
+        "icona": "s-22"
+      },
+      {
+        "cella": 1,
+        "xy": [
+          0.07143,
+          0.21429
+        ],
+        "icona": "s-14"
+      },
+      {
+        "cella": 10,
+        "xy": [
+          0.21429,
+          0.07143
+        ],
+        "icona": "s-13"
+      },
+      {
+        "cella": 12,
+        "xy": [
+          0.21429,
+          0.35714
+        ],
+        "icona": "s-16"
+      },
+      {
+        "cella": 21,
+        "xy": [
+          0.35714,
+          0.21429
+        ],
+        "icona": "s-15"
+      },
+      {
+        "cella": 34,
+        "xy": [
+          0.5,
+          0.64286
+        ],
+        "icona": "s-17"
+      },
+      {
+        "cella": 43,
+        "xy": [
+          0.64286,
+          0.5
+        ],
+        "icona": "s-18"
+      },
+      {
+        "cella": 46,
+        "xy": [
+          0.64286,
+          0.92857
+        ],
+        "icona": "s-20"
+      },
+      {
+        "cella": 55,
+        "xy": [
+          0.78571,
+          0.78571
+        ],
+        "icona": "s-19"
+      }
+    ],
+    "dimensioni": [
+      700,
+      700
+    ],
+    "formato": "svg",
+    "byte": 2833,
+    "sha256": "6bd945104b93d4b3f6d5b0219bf665125394999001b693cf5f4870d18aa3c9cb"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/ii.webp",
+    "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d2.png",
+    "provenienza": "ImageGen",
+    "prompt": "Landscape 3:2 large detailed hand colored Gustave Doré engraving, Dante Inferno canto V. Full bleed no words. Sublime dramatic copper and storm blue light. Paolo and Francesca fully clothed adult medieval lovers in flowing rust and ivory robes clutch one another floating helplessly right of center above a precipice. At left a great spiraling whirlwind sweeps many smaller fully robed souls through the abyss. Meticulous engraved hatch lines and realistic anatomy. No border.",
+    "riferimento": null,
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "puntiMisurati": [
+      {
+        "xy": [
+          0.69,
+          0.23
+        ],
+        "versi": "V 127–129",
+        "principale": true
+      },
+      {
+        "xy": [
+          0.23,
+          0.23
+        ],
+        "versi": "V 31–33",
+        "principale": false
+      }
+    ],
+    "raggioProposto": 0.085,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 859550,
+    "sha256": "f657182e5afde9ac218518f0b7c291a90564aff67a8cdab4a0b6674d0b074f3c"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/iii.webp",
+    "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d3.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, landscape 3:2 Gustave Doré colored engraving Dante Inferno. No lovers, all adults fully clothed. No text. Ciacco, solitary heavyset medieval man in muddy tunic raising himself from the mud in foreground, head lifted in speech. Cerberus a huge menacing black dog with three heads behind him at left. Hail and rain splash into mire.",
+    "riferimento": "D2",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "puntiMisurati": [
+      {
+        "xy": [
+          0.58,
+          0.39
+        ],
+        "versi": "VI 49–51",
+        "principale": true
+      },
+      {
+        "xy": [
+          0.22,
+          0.22
+        ],
+        "versi": "VI 13–15",
+        "principale": false
+      },
+      {
+        "xy": [
+          0.84,
+          0.81
+        ],
+        "versi": "VI 10–12",
+        "principale": false
+      }
+    ],
+    "raggioProposto": 0.085,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 777946,
+    "sha256": "e79829805d10df2cd186f2eb07bc588b87e794206599e260723d4e40ebe0e3d9"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D8",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/viii.webp",
+    "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d8.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, landscape 3:2 Gustave Doré colored engraving Dante Inferno. No lovers, all adults fully clothed. No text. From a high rough stone bridge parapet looking down into rocky Malebolge. One enormous unmistakably FORKED golden flame, ONE base splitting halfway up into TWO tall separate tongues in foreground, and hundreds of distant tiny single fires. No people.",
+    "riferimento": "D2",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "puntiMisurati": [
+      {
+        "xy": [
+          0.62,
+          0.49
+        ],
+        "versi": "XXVI 118–120",
+        "principale": true
+      },
+      {
+        "xy": [
+          0.26,
+          0.39
+        ],
+        "versi": "XXVI 31–33",
+        "principale": false
+      }
+    ],
+    "raggioProposto": 0.085,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 707108,
+    "sha256": "9402e432d1678e0e71650eb43fb9175c5445842f23314e1754eb1a58e8445344"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D9",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/ix.webp",
+    "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d9.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, landscape 3:2 Gustave Doré colored engraving Dante Inferno. No lovers, all adults fully clothed. No text. Count Ugolino, ancient gaunt bearded man in tattered dark robe frozen up to shoulders in cracked blue ice, raising his head to speak, beside another bowed head. Vast frozen lake Cocytus dotted with tiny trapped heads in distance. No gore.",
+    "riferimento": "D2",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "puntiMisurati": [
+      {
+        "xy": [
+          0.3,
+          0.36
+        ],
+        "versi": "XXXIII 73–75",
+        "principale": true
+      },
+      {
+        "xy": [
+          0.78,
+          0.76
+        ],
+        "versi": "XXXII 22–24",
+        "principale": false
+      }
+    ],
+    "raggioProposto": 0.085,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 768532,
+    "sha256": "08ee90f86df42a5b4a68c20bd0e7fcec01da0b0d2ebd72758e36cf596dd367b1"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-04.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t1.png",
+    "provenienza": "ImageGen",
+    "prompt": "Square full bleed museum quality macro photograph flat overhead of a richly hand embroidered pictorial scene covering the entire linen, ancient Greek Odyssey. Inside rocky cave with sheep, round wheels of golden cheese in foreground, massive boulder partly blocking entrance overlooking turquoise sea. Charming stylized naive folk tapestry with raised visible fine wool stitches, indigo, ochre, russet, cream and teal. No people, no text, no frame or margins.",
+    "riferimento": null,
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 828540,
+    "sha256": "b5fb7517e4fde19c115fd05bc90ad9cd320118a010b0c7ca29910e63fea4ae14"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-01.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t2.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Classical palace in lush forest with tame wolves and lions resting together and an abandoned tipped golden goblet foreground.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 867522,
+    "sha256": "9137ef931e7f5012ff9ae3593a940e4969bedf29213df3a09dbbddbe04a7ada8"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-06.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t3.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Foggy grey sea coast, dark open rectangular ritual pit dug in earth foreground, bronze sword beside it, mysterious ghostly human shadows looming through mist.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 630650,
+    "sha256": "577c9488eee97b443ec0ca90d4fa5645f88dfd1008296d5c7c623b6d15dce454"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-02.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t4.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Coastal meadow strewn with bleached bones. In foreground on right a Greek ship seen close with thick ropes wound many times around its upright mast.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 818320,
+    "sha256": "e8903949266d3c51de73042c94cbcee10cb62eb35ebcc6c701249e2af08324e4"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T5",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-05.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t5.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Narrow sea strait, high cliff with conspicuous dark cave on LEFT side, huge spiralling whirlpool in water far RIGHT opposite side, tiny ancient Greek ship between.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 806830,
+    "sha256": "a2ce749f77ba636995a8d747c4a11c2377ff44e7c8710f730c05670fc7832189"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T6",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/tela/tr-03.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t6.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Lush green coastal grotto containing wooden weaving loom with fabric on left, exactly four separate freshwater springs flowing down rocks, solitary adult Ulysses in red cloak seated on shore on right facing sea.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 854462,
+    "sha256": "56b53d544c8abccf3ef61e90a8c4efe549fb57a3a10f359ca9e9900572965f3c"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T7",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-07.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t7.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars.  No text. Landscape horizontal 3:2 overhead photograph. Wooden embroidery frame filling image containing embroidered accurate north-up map of Mediterranean Sea from Spain to Anatolia incl Italy Greece and north Africa, land ochre sea teal. Absolutely NO route markings, symbols, labels or lettering.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "sfondo"
+    ],
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 832100,
+    "sha256": "27bcd18e38faa6f551270177d99cce9b9d21dbdd84bfebbcdea875bb030909cd"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T8",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-08.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/t8.png",
+    "provenienza": "ImageGen",
+    "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars.  No text. Landscape 3:2 background texture, overhead photo rich warm aged walnut plank table empty, a few embroidery threads only in outermost corners, no other objects, no cloth.",
+    "riferimento": "T1",
+    "modifiche": "WebP Q91 intero",
+    "stato": "pronto",
+    "verifiche": "Confronto soggetti in tavola",
+    "usi": [
+      "sfondo"
+    ],
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 771604,
+    "sha256": "3c5f235145cd685f4599f1a38ab166489ebdc539bdda52c32f3f7c9a218c717c"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-09.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "centri": [
+      [
+        0.7227,
+        0.4062
+      ],
+      [
+        0.444,
+        0.5811
+      ],
+      [
+        0.4108,
+        0.4443
+      ],
+      [
+        0.2617,
+        0.3828
+      ],
+      [
+        0.332,
+        0.5029
+      ],
+      [
+        0.4883,
+        0.5098
+      ],
+      [
+        0.5234,
+        0.6514
+      ],
+      [
+        0.5866,
+        0.5088
+      ]
+    ],
+    "ordine": "Troia, 1–6, Itaca",
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 2538,
+    "sha256": "7a5bf28b6539d0147a688722f8eb8a85b381ace11f80bf158edacaa8e9063e59"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-10.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 1,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 378,
+    "sha256": "021e777d513c69064a32a4dd1f35ae365fa63d13b22a9a30635d6e8bf95e4ed0"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-11.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 2,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 374,
+    "sha256": "a99ec48cc58b2b9ae01f584a805455b1b3997559031e02bf7f0f32445ced2b5d"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-12.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 3,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 374,
+    "sha256": "077ef1a15a2e6fec2180e128d129856c26b3e722be7d650ccb6e03ca3f445d3f"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-13.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 4,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 374,
+    "sha256": "617380a77d4ec2db359de2346578ce55b659ae196bc96845c8b266fd23fd9e83"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-14.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 5,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 374,
+    "sha256": "744204c22a82bdd2d6f061e259d70d96682a28db74e8fe649a85851d6550800a"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-15.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "posizione": 6,
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 651,
+    "sha256": "7824f7cd1599d4cc9ab3abc4f6ad02f54f81c9b1a1794739ecb1bf9dbedf314c"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-16.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "svg",
+    "byte": 504,
+    "sha256": "fb91258c1b56cc4578a48af5b3d02a641adb8758306937fee9930c80db07981c"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "TR",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/le-storie/tela/tr-17.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "dimensioni": [
+      96,
+      80
+    ],
+    "formato": "svg",
+    "byte": 199,
+    "sha256": "0d460b8d144a0f8f200dd1adbf19ef684c3411c0431a953cbe8a8da353cd2630"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/d-00.svg",
+    "provenienza": "Disegno vettoriale originale",
+    "modifiche": "SVG nativo",
+    "stato": "pronto",
+    "verifiche": "Rendering e tavola",
+    "centri": [
+      [
+        0.5,
+        0.06207
+      ],
+      [
+        0.5,
+        0.16552
+      ],
+      [
+        0.5,
+        0.26897
+      ],
+      [
+        0.5,
+        0.37241
+      ],
+      [
+        0.5,
+        0.47586
+      ],
+      [
+        0.5,
+        0.57931
+      ],
+      [
+        0.5,
+        0.68276
+      ],
+      [
+        0.5,
+        0.78621
+      ],
+      [
+        0.5,
+        0.88966
+      ]
+    ],
+    "attivi": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "dimensioni": [
+      1100,
+      1450
+    ],
+    "formato": "svg",
+    "byte": 130419,
+    "sha256": "e3ef1adfbbfb04507086e5f550f93755de3e0ecd7542cdd20019c57b0b8a27df"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A1",
+    "funzione": "indizio",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a1-02.svg",
+    "provenienza": "Disegno vettoriale originale. Riferimento per le proporzioni https://pantheon.museum/the-pantheon/dome-and-oculus/",
+    "modifiche": "Sezione schematica della rotonda. Diametro interno 860 unità, raggio della calotta 430, apertura 180. Cinque ordini di cassettoni. Decorazioni semplificate.",
+    "stato": "pronto",
+    "verifiche": "Rendering CairoSVG. Oculo e pavimento leggibili, senza sfera, quote o testo.",
+    "dimensioni": [
+      1200,
+      1030
+    ],
+    "formato": "svg",
+    "byte": 23410,
+    "sha256": "32fedb5dfcb309505b8085288d1600ab153744172e9fe607d00ed30aa5c884dd"
+  },
+  {
+    "zona": "Le storie",
+    "gioco": "Miti nei dipinti",
+    "round": "T1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/miti-nei-dipinti/t1-01.webp",
+    "provenienza": "https://github.com/steaklive/ArtLookUp",
+    "url": "https://raw.githubusercontent.com/steaklive/ArtLookUp/d93565d92ea9e5b838ddc500538a1cd88d097ae0/ArtLookUp.Android/Resources/drawable/painting_fall_of_phaeton.jpg",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/miti-nei-dipinti/t1.jpg",
+    "attribuzione": "Rubens, La caduta di Fetonte, NGA 71349",
+    "licenza": "PD-Art",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "ddc5083d622cc1e8cab71bbb07b8e042b508c0e88adcc2449171a9c26b9a3fbb",
+    "zoomPropostoXYXY": [
+      0.26,
+      0.14,
+      0.87,
+      0.9
+    ],
+    "dimensioni": [
+      1280,
+      955
+    ],
+    "formato": "webp",
+    "byte": 243920,
+    "sha256": "131f872463445f894e9b0b9ca67c953aeca9ad81c83159a5b85e411a35c46c35"
+  },
+  {
+    "zona": "Le storie",
+    "gioco": "Miti nei dipinti",
+    "round": "T2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/miti-nei-dipinti/t2-01.webp",
+    "provenienza": "https://github.com/kiarashfa/Galerium",
+    "url": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/titian--the-rape-of-europa.jpg",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/miti-nei-dipinti/t2.jpg",
+    "attribuzione": "Tiziano, Il ratto di Europa, Isabella Stewart Gardner Museum",
+    "licenza": "PD-Art",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "40a80820abfeae8d55a0adced88c28ea5038a5167b64f96f869f8d344d440fe6",
+    "zoomPropostoXYXY": [
+      0.36,
+      0.18,
+      1,
+      0.85
+    ],
+    "dimensioni": [
+      1920,
+      1683
+    ],
+    "formato": "webp",
+    "byte": 986866,
+    "sha256": "de2404f2e895368d92c466ac3f95bdbac96615047a198af01691ea7a98ce3415"
+  },
+  {
+    "zona": "Le storie",
+    "gioco": "Miti nei dipinti",
+    "round": "T3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/le-storie/miti-nei-dipinti/t3-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo_-_Liberazione_di_Andromeda_-_Google_Art_Project.jpg",
+    "url": "https://raw.githubusercontent.com/HistorySims/Uffizi/7eb6dffabc51c8a310e09c77b24a35a1bc117bda/images/perseus.jpg",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/miti-nei-dipinti/t3.jpg",
+    "attribuzione": "Piero di Cosimo, Perseo libera Andromeda, Uffizi",
+    "licenza": "PD-Art",
+    "modifiche": "Riduzione proporzionale a 2600 px di larghezza, WebP q84.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "61d7314582a021524eb0b4e7242a6e9dddc07be9011b4ccfe3057fe05615cd2a",
+    "zoomPropostoXYXY": [
+      0.09,
+      0.27,
+      0.54,
+      0.79
+    ],
+    "dimensioni": [
+      2600,
+      1479
+    ],
+    "formato": "webp",
+    "byte": 684194,
+    "sha256": "71f636ab614499254e5956c68f66f5831c352abd777e4c484eab4bba0dd4cbcc"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Enigmi per immagini",
+    "round": "EM1",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/gli-enigmi/enigmi-per-immagini/em1-01.webp",
+    "provenienza": "https://github.com/kiarashfa/Galerium",
+    "url": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/edvard-munch--the-scream.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/enigmi-per-immagini/em1.jpg",
+    "attribuzione": "Edvard Munch, L’urlo, Nasjonalmuseet NG.M.00939",
+    "licenza": "PD-Art",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "e9ba9d10a81b766388e0d63748909e899294a852e2afc3ad36abc49f39e26aff",
+    "dimensioni": [
+      1920,
+      2383
+    ],
+    "formato": "webp",
+    "byte": 1469452,
+    "sha256": "12707e5f7bc7e3bb9858d92502f3d3dac90e232c3b3e6b3735336a02a427941a"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a4-03.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU004.jpg",
+    "url": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/david.webp",
+    "sorgente": "public/arte-mito/gli-enigmi/cultura-generale/a4-03.webp",
+    "attribuzione": "Michelangelo, David · Jörg Bittner Unna",
+    "licenza": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+    "modifiche": "WebP recuperato senza ricodifica.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "0cfece014a4a8f091ebc89197be3ea474d0c72236d8c1d3110a139a0a68d9d3e",
+    "dimensioni": [
+      1600,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 252316,
+    "sha256": "0cfece014a4a8f091ebc89197be3ea474d0c72236d8c1d3110a139a0a68d9d3e"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a4-01.webp",
+    "provenienza": "https://github.com/emacvetkova1-commits/storia-del-arte",
+    "url": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/DONATELLO/DONATELLO__david.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/cultura-generale/a4-01.jpg",
+    "attribuzione": "Donatello, David · emacvetkova1-commits/storia-del-arte",
+    "licenza": "Autore della fotografia e licenza da accertare. Possibile Yair Haklai, CC BY-SA 4.0, da confermare.",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "da verificare",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "2fc4e6a45246f2dec55bf39a965717eed8afb4e88679fa34736ab872876086d4",
+    "dimensioni": [
+      1125,
+      2000
+    ],
+    "formato": "webp",
+    "byte": 197758,
+    "sha256": "a2f50e81fcf2e03cd8329807f90b7593887a2ffe103026224cf3f87c49f74bfc"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a4-02.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Bernini%27s_David_02.jpg",
+    "url": "https://raw.githubusercontent.com/zerozlw/lumen-collection/d47eb281d7a8495b7e7c78d5f61fadecfe84d525/assets/img/be-david.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/cultura-generale/a4-02.jpg",
+    "attribuzione": "Bernini, David · Burkhard Mücke",
+    "licenza": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "7cf0f4a6bba52b175dedc2898aafee4a6e48372764c05ee8578e1d2f6c6fb990",
+    "dimensioni": [
+      1280,
+      1921
+    ],
+    "formato": "webp",
+    "byte": 236678,
+    "sha256": "8a9a5b1ab28fec90505344b83d07f1ebef6fe1657cb0bccbb2db8eaa38c440a3"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a1-01.webp",
+    "provenienza": "https://github.com/alexhzhai/arthistory",
+    "url": "https://raw.githubusercontent.com/alexhzhai/arthistory/cede432689d926169c01f76b716c69bb05907ef5/images/2/pantheon.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/cultura-generale/a1.jpg",
+    "attribuzione": "Pantheon, Roma · alexhzhai/arthistory",
+    "licenza": "Autore della fotografia e licenza da accertare.",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "da verificare",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "d83e99ea46a5d2c1a3e20ceca93031d83cb729923e7a3ffabfc09ec1093bfbbf",
+    "dimensioni": [
+      1024,
+      804
+    ],
+    "formato": "webp",
+    "byte": 85612,
+    "sha256": "197e3492d53eb73111621cfceb2c9181ca65d93c8749004fe85a5c12aff44093"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "M1",
+    "funzione": "facoltativo",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/m1-01.webp",
+    "provenienza": "https://github.com/steaklive/ArtLookUp",
+    "url": "https://raw.githubusercontent.com/steaklive/ArtLookUp/d93565d92ea9e5b838ddc500538a1cd88d097ae0/ArtLookUp.Android/Resources/drawable/painting_origin_of_the_milky_way.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/cultura-generale/m1.jpg",
+    "attribuzione": "Tintoretto, Origine della Via Lattea, National Gallery",
+    "licenza": "PD-Art",
+    "modifiche": "WebP q84 senza metadati. Nessun ritaglio.",
+    "stato": "facoltativo",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "fa8c540b6e8e6d9eff6e993833dedc2a81371a2321211311afbf1140d3e618bf",
+    "dimensioni": [
+      770,
+      682
+    ],
+    "formato": "webp",
+    "byte": 188612,
+    "sha256": "f4ea9c3a20147e7bdfc5f6886e10d4d3a9f99ff4294ecdef20e30e5cd3abb453"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Cultura generale",
+    "round": "A2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-enigmi/cultura-generale/a2-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg",
+    "url": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-joconde.webp",
+    "sorgente": "public/arte-mito/gli-enigmi/cultura-generale/a2-01.webp",
+    "attribuzione": "Leonardo da Vinci, Gioconda, Louvre",
+    "licenza": "PD-Art",
+    "modifiche": "WebP recuperato senza ricodifica.",
+    "stato": "pronto",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "ffc692fa8ba763e69ace15377f4d31d4ac8d85815a680640901b215584371e1e",
+    "dimensioni": [
+      1586,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 822524,
+    "sha256": "ffc692fa8ba763e69ace15377f4d31d4ac8d85815a680640901b215584371e1e"
+  },
+  {
+    "zona": "Gli enigmi",
+    "gioco": "Enigmi per immagini",
+    "round": "EM2",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/gli-enigmi/enigmi-per-immagini/em2-01.webp",
+    "provenienza": "https://www.sfmoma.org/exhibition/rene-magritte/",
+    "url": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/rene-magritte_the-son-of-man.jpg",
+    "sorgente": "media-sorgenti/arte-mito/gli-enigmi/enigmi-per-immagini/em2.jpg",
+    "attribuzione": "René Magritte, Le fils de l’homme",
+    "licenza": "© Succession René Magritte. Verificare autorizzazione prima della pubblicazione.",
+    "modifiche": "Esclusa la sola cornice della riproduzione, rettangolo in pixel [58,56,1195,1566] su 1252 × 1624. WebP q84.",
+    "stato": "da verificare",
+    "verifiche": "Decodifica WebP e controllo visivo. Note in docs/media/enigmi.md.",
+    "sha256Sorgente": "e7ec6c6e8b7bcafe2d211b22cae99882febbebc4e174942664ec7b6c9c8e32ab",
+    "ritaglioSorgenteXYXY": [
+      0.046326,
+      0.034483,
+      0.954473,
+      0.964286
+    ],
+    "dimensioni": [
+      1137,
+      1510
+    ],
+    "formato": "webp",
+    "byte": 101330,
+    "sha256": "ae1ce563e79ea65d24d8388cdc7c59be76b02e7b7061eab5f9c35e5fdfacff41"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in1.webp",
+    "provenienza": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/caravaggio--basket-of-fruit.jpg",
+    "sha256Sorgente": "0672522b3dbf8fb8eaef356bc433fe54d9fa7ce5608cf938ac8e07c042ee6498",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Canestra intera sul bordo del tavolo",
+    "dimensioni": [
+      1920,
+      1519
+    ],
+    "formato": "webp",
+    "byte": 1460596,
+    "sha256": "268141272b78636bdf295096b17f8f7c8a89b63071f222a1e77db72c093218f6"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in2.webp",
+    "provenienza": "https://raw.githubusercontent.com/MiguelCabralOliveira/desk-canvas/1dfd498559f13497374326d8671f5de6a3052371/paintings/A_Sunday_on_La_Grande_Jatte_Georges_Seurat_1884.jpg",
+    "sha256Sorgente": "7e8f6f4fb2f7aaa255342603c2e92003986afc78296fd5d18ae1bf553c824e84",
+    "modifiche": "WebP Q91, lato massimo 3000, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Intero con bordo dipinto, puntinismo in zoom",
+    "dimensioni": [
+      3000,
+      1997
+    ],
+    "formato": "webp",
+    "byte": 3401328,
+    "sha256": "7a0cf595d4cc55f7a6ebf708153f8372e641f96dad31e0ddb2b8f386eade8bfd"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in3.webp",
+    "provenienza": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-cene.webp",
+    "sha256Sorgente": "c27a6e5cfd683b0d7ff890e1ac589026ec404daa8df53f2ca745df8be8298e9e",
+    "modifiche": "WebP originale conservato",
+    "stato": "pronto",
+    "verifiche": "Testa di Cristo al centro, convergenza di soffitto e arazzi",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+    "coordinate": {
+      "puntoDiFugaStimato": [
+        0.5,
+        0.46
+      ],
+      "raggiProposti": [
+        0.022,
+        0.044
+      ]
+    },
+    "dimensioni": [
+      1920,
+      960
+    ],
+    "formato": "webp",
+    "byte": 502384,
+    "sha256": "c27a6e5cfd683b0d7ff890e1ac589026ec404daa8df53f2ca745df8be8298e9e"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in4.webp",
+    "provenienza": "https://raw.githubusercontent.com/victoralcantara75/best-artworks-of-all-time/2837a20d58dc136b4f2a3f680bcaf30c1373ecad/5-fold/round_1/train/Pablo_Picasso/Pablo_Picasso_92.jpg",
+    "sha256Sorgente": "1a0fc91ad96075525851ea883e4c2f912d17cbf6a9c954478f77afb08f2ca780",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Occhi e naso da angoli differenti",
+    "diritti": "Verificare autorizzazione prima della pubblicazione",
+    "dimensioni": [
+      704,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 234206,
+    "sha256": "9ae69101fd5a5219514c0e089f2b8c6def21df10a83ed75f9a56bc856aa94885"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN5",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in5-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-cathedrale-de-rouen.webp",
+    "sha256Sorgente": "0b03c2f6c1477242cacddffca38032f0d6a4d224a5a767bf772f29dcc03e4d2d",
+    "modifiche": "WebP originale conservato",
+    "stato": "pronto",
+    "verifiche": "Portale in luce diffusa",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Cath%C3%A9drale_de_Rouen._Harmonie_bleue.jpg",
+    "riuso": "Confronto a tre",
+    "dimensioni": [
+      1624,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 937908,
+    "sha256": "0b03c2f6c1477242cacddffca38032f0d6a4d224a5a767bf772f29dcc03e4d2d"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN5",
+    "funzione": "indizio",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in5-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/ToniQStudio/art/c0281967a52900509b05e9a4ca1aff34a1a02271/assets/img/full/monet-rouen-evening.webp",
+    "sha256Sorgente": "35a66c8b2e31d42bf3d18f15679e81edac2d307da7cece33a2ced99cea6ee920",
+    "modifiche": "WebP originale conservato",
+    "stato": "pronto",
+    "verifiche": "Luce calda e zona bassa in ombra",
+    "dimensioni": [
+      1107,
+      1800
+    ],
+    "formato": "webp",
+    "byte": 761976,
+    "sha256": "35a66c8b2e31d42bf3d18f15679e81edac2d307da7cece33a2ced99cea6ee920"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN5",
+    "funzione": "indizio",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in5-03.webp",
+    "provenienza": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/claude-monet--rouen-cathedral.jpg",
+    "sha256Sorgente": "25977819def86e1f903a4d8685b9bb04a8e246da0b89b6c10a97ca8902afe578",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Contrasto tra luci e ombre violacee",
+    "dimensioni": [
+      559,
+      874
+    ],
+    "formato": "webp",
+    "byte": 115218,
+    "sha256": "b29eadb87143ce15224360ebba757c981868048baa7a288b2c2313fd90ab40d7"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "dentro-opera",
+    "round": "IN6",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/dentro-opera/in6.webp",
+    "provenienza": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/rene-magritte_the-treachery-of-images.jpg",
+    "sha256Sorgente": "a62cc98331bffa20db4739d8415f0c1d66c9a70e8733213ca9e356ae02c749c0",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Scritta Ceci n’est pas une pipe leggibile",
+    "diritti": "Verificare autorizzazione prima della pubblicazione",
+    "dimensioni": [
+      1442,
+      1005
+    ],
+    "formato": "webp",
+    "byte": 126882,
+    "sha256": "01d92e7c5ec0a5937c7bb36f76f8906be2e647b7fbe81ecfecbc6980e49332d5"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "illusioni",
+    "round": "IL1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/illusioni/il1.webp",
+    "provenienza": "https://raw.githubusercontent.com/steven068zzy/scientific-figure-color-palettes-from-world-famous-paintings/415fc104b98e386173ede553d06c60a2efde1040/paintings/the_ambassadors.jpg",
+    "sha256Sorgente": "06998fe2a3d1a3489fd4cf084348230a2e4a803e81e4315d86e785dc9f2694f0",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Teschio leggibile in vista obliqua da destra",
+    "coordinate": {
+      "centroProiezione": [
+        0.45833,
+        0.88757
+      ],
+      "parametriProvati": {
+        "rotazioneOraria": 23,
+        "angoloDaDestra": [
+          81,
+          83,
+          84
+        ],
+        "distanzaInLarghezze": 1.75
+      }
+    },
+    "dimensioni": [
+      1200,
+      1183
+    ],
+    "formato": "webp",
+    "byte": 344614,
+    "sha256": "479f18c789f3ac1fcf0575a000c7081e293ad288dd9fb67b9a1cac43fd0ec892"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "cartellino",
+    "round": "C1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/cartellino/c1.webp",
+    "provenienza": "https://raw.githubusercontent.com/MiguelCabralOliveira/desk-canvas/1dfd498559f13497374326d8671f5de6a3052371/paintings/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_Museo_del_Louvre_1818-19.jpg",
+    "sha256Sorgente": "38313b85dd1b310332417129f6b6ca3f82276422ef754a48a96040d34aae6917",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Intero, naufraghi e segnale in alto",
+    "dimensioni": [
+      2400,
+      1553
+    ],
+    "formato": "webp",
+    "byte": 1141386,
+    "sha256": "b1f82405281b86a5808c672d3f43580c8a67920cae56d99d6382c989bf76d29c"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "cartellino",
+    "round": "C2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/cartellino/c2.webp",
+    "provenienza": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/edouard-manet--le-dejeuner-sur-l-herbe.jpg",
+    "sha256Sorgente": "65b23aa1638f5238d95df0b7e37eb173eb26e63df58c3c3d4f9216bc030b5090",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Manet 1863, gruppo di quattro figure",
+    "riuso": "Feedback dopo la conferma finale",
+    "dimensioni": [
+      1920,
+      1492
+    ],
+    "formato": "webp",
+    "byte": 755710,
+    "sha256": "324bc5b1636a4cfc9b3cc74c12f7963c4654d188d10b9034f304ae5f4fd0212b"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "cartellino",
+    "round": "C3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/cartellino/c3.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/BERNINI/BERNINI__ratto_di_proserpina.jpg",
+    "sha256Sorgente": "c740ab959e72d662d0933a22f95854175d07b6793bc61c9f3536ca9b8b25e8a8",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Bernini, gruppo intero, Cerbero alla base",
+    "attribuzione": "Fotografo non identificato nella copia reperita. Verificare diritti prima della pubblicazione.",
+    "dimensioni": [
+      960,
+      1549
+    ],
+    "formato": "webp",
+    "byte": 367782,
+    "sha256": "58d5fc52969c680c897bcd0576d42b2b0e39f8170d35d15ab1d75c1233b552a0"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "cartellino",
+    "round": "C4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/cartellino/c4.webp",
+    "provenienza": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-naissance-de-venus.webp",
+    "sha256Sorgente": "73df34f8484afd973f3e0011b26bcc9f3617bfb7a6e20636ff216215610c1144",
+    "modifiche": "WebP originale conservato",
+    "stato": "pronto",
+    "verifiche": "Conchiglia e figure laterali intere",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+    "dimensioni": [
+      1920,
+      1206
+    ],
+    "formato": "webp",
+    "byte": 684208,
+    "sha256": "73df34f8484afd973f3e0011b26bcc9f3617bfb7a6e20636ff216215610c1144"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "cartellino",
+    "round": "C5",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/cartellino/c5.webp",
+    "provenienza": "https://raw.githubusercontent.com/MiguelCabralOliveira/desk-canvas/1dfd498559f13497374326d8671f5de6a3052371/paintings/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg",
+    "sha256Sorgente": "a351b0b9c429d83e71e992df7d3a433775c37e18ac46ef6f663520b075b17ef4",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Eraclito isolato sul gradino, in basso",
+    "riuso": "Feedback dopo la conferma finale",
+    "coordinate": {
+      "eraclitoStimatoXYWH": [
+        0.393,
+        0.603,
+        0.095,
+        0.188
+      ]
+    },
+    "dimensioni": [
+      2400,
+      1862
+    ],
+    "formato": "webp",
+    "byte": 1557320,
+    "sha256": "c718640b19426a7653d4720dc7bbf6be22eb08a9dff41cdb7187bfbc77fb0d65"
+  },
+  {
+    "zona": "gli-dei",
+    "gioco": "due-nomi",
+    "round": "N1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-dei/due-nomi/n1.webp",
+    "provenienza": "https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/bacchus.webp",
+    "sha256Sorgente": "ee27b29c26dbda194c82b6e2d3356fac899d67846ce7b2661fa21c031e94a1c6",
+    "modifiche": "WebP originale conservato",
+    "stato": "pronto",
+    "verifiche": "Calice, uva e foglie insieme",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg",
+    "dimensioni": [
+      1920,
+      2239
+    ],
+    "formato": "webp",
+    "byte": 1323258,
+    "sha256": "ee27b29c26dbda194c82b6e2d3356fac899d67846ce7b2661fa21c031e94a1c6"
+  },
+  {
+    "zona": "gli-dei",
+    "gioco": "due-nomi",
+    "round": "N3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-dei/due-nomi/n3.webp",
+    "provenienza": "https://raw.githubusercontent.com/oikoslabs/oikoslabs.github.io/12affa47def9848d992548e357b8170d115f4d3b/mythologia/images/artemis.jpg",
+    "sha256Sorgente": "2150c004e6b558b1ecc8eab86ccd3b034939421f04e849a7b841edeb44bcf3a5",
+    "modifiche": "WebP Q91, lato massimo 2400, intero senza ritagli",
+    "stato": "pronto",
+    "verifiche": "Faretra e cervide",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg",
+    "attribuzione": "Shonagon, CC0, secondo i crediti di OikosLabs",
+    "dimensioni": [
+      420,
+      560
+    ],
+    "formato": "webp",
+    "byte": 78022,
+    "sha256": "629b399d73090d08d2ad68d464657852231a4d3f0dfa62192d6b50d120226ba3"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
+    "gradi": 125,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 33550,
+    "sha256": "638009ca3266b5ea1d38657caae692a72c6335570673e717487c57aa463364c7"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
+    "gradi": 95,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 25144,
+    "sha256": "60ca24f677a4a93b925f100e82eeefa4e7158cc6a5437fa237cfdc316d708611"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-03.webp",
+    "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
+    "gradi": 65,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 22930,
+    "sha256": "9f00c4f799cccf02b1303318a551e4572b3fcceb2635fbd04edc13c5bd40c437"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-04.webp",
+    "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
+    "gradi": 35,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 29358,
+    "sha256": "d2523ce60118f1d69748d9c501e734fd933b1b1acacbefbd5a9b5df6ee26b998"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-05.webp",
+    "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
+    "modifiche": "Rendering ortografico illuminato, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
+    "gradi": 0,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 121690,
+    "sha256": "93823d77b102953af3b40acca1291570388393541b16572fc46eb78fdd54b1c0"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O2",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o2-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.gltf",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "Rigsters, The Thinker by Auguste Rodin · CC BY 4.0 · https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+    "gradi": 125,
+    "buffer": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.bin",
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 27094,
+    "sha256": "a5d9a02c812b370a749f74bd5794c9bc7ff8066bc3f94b11e69a7b8c2353e4f7"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O2",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o2-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.gltf",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "Rigsters, The Thinker by Auguste Rodin · CC BY 4.0 · https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+    "gradi": 95,
+    "buffer": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.bin",
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 23104,
+    "sha256": "611b5eeed47e640a0f57a0b0d206db4f2a3ffbaaf71c8c1588f9054617a4315e"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O2",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o2-03.webp",
+    "provenienza": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.gltf",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "Rigsters, The Thinker by Auguste Rodin · CC BY 4.0 · https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+    "gradi": 65,
+    "buffer": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.bin",
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 24622,
+    "sha256": "8243680b1996aaaaa255300ef6bba6e5e8f3e14aeaf7d070378c6fdd91cbb959"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O2",
+    "funzione": "domanda e indizio",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o2-04.webp",
+    "provenienza": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.gltf",
+    "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "Rigsters, The Thinker by Auguste Rodin · CC BY 4.0 · https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+    "gradi": 35,
+    "buffer": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.bin",
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 29420,
+    "sha256": "8d485473b4128ae977c2b9c8e496c116672029d3a78ca30cc6849f36c90d0806"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O2",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o2-05.webp",
+    "provenienza": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.gltf",
+    "modifiche": "Rendering ortografico illuminato, fondo trasparente",
+    "stato": "da verificare",
+    "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
+    "attribuzione": "Rigsters, The Thinker by Auguste Rodin · CC BY 4.0 · https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae",
+    "gradi": 0,
+    "buffer": "https://raw.githubusercontent.com/alexeysoloberezin/Esoterium_client/4122ca96524f5b2e1bcee65ae5c560cb7d52143e/public/the_thinker_by_auguste_rodin/scene.bin",
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 346928,
+    "sha256": "5895966b2ccbee2ab964fea4497c3befaa080859d1ca5d810881bce8d7a14577"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1-O2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/s-01.webp",
+    "provenienza": "Sintesi locale originale",
+    "modifiche": "Telo in trama a luce calda",
+    "stato": "pronto",
+    "verifiche": "Decodifica e dimensioni",
+    "dimensioni": [
+      1600,
+      1200
+    ],
+    "formato": "webp",
+    "byte": 311508,
+    "sha256": "93cca2eb9d2c624a5184b6ac2f61205b28e59393ea3e43ee7176a18b5291f416"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1-O2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/s-02.webp",
+    "provenienza": "Sintesi locale originale",
+    "modifiche": "Fascio trasparente con pulviscolo",
+    "stato": "pronto",
+    "verifiche": "Decodifica e dimensioni",
+    "dimensioni": [
+      1600,
+      1200
+    ],
+    "formato": "webp",
+    "byte": 77830,
+    "sha256": "652af6dbe78ea8d6e3bffb7d55e95d4256a2c3ed562c6ce8a778e85d3a5ef6fc"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1-O2",
+    "funzione": "elemento di scena",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/s-03.wav",
+    "provenienza": "Sintesi locale originale",
+    "modifiche": "Scatto meccanico, rumore rosa a doppio impulso filtrato",
+    "stato": "pronto",
+    "verifiche": "PCM mono 44,1 kHz, 160 ms",
+    "hz": 44100,
+    "secondi": 0.16,
+    "formato": "wav",
+    "byte": 14190,
+    "sha256": "00b64cde268a73ec029fdc7d3a7ebd3aaed7d6a778e7419243627427eb771cb6"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d1-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/francesco-hayez_the-kiss-hayez.jpg",
+    "modifiche": "Transfer cromatico locale HSL da campione ImageGen, mantenuta luminanza del raso",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "1fc503bcd559337fbe4429413289d84889131f305151ef5ac5eca65ba19502ee",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.33047,
+      0.3605,
+      0.68047,
+      0.95925
+    ],
+    "dimensioni": [
+      1280,
+      1595
+    ],
+    "formato": "webp",
+    "byte": 424036,
+    "sha256": "54af3a6889d3a8b2c1b96e8aee7f6474958c98cba5b25430b3ca85c3882e7d7b"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D1",
+    "funzione": "domanda e soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d1-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/francesco-hayez_the-kiss-hayez.jpg",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "1fc503bcd559337fbe4429413289d84889131f305151ef5ac5eca65ba19502ee",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.33047,
+      0.3605,
+      0.68047,
+      0.95925
+    ],
+    "dimensioni": [
+      1280,
+      1595
+    ],
+    "formato": "webp",
+    "byte": 426418,
+    "sha256": "f8475b89099b5f436fe4542954097e6acdb48b36761db3130ad1e06e1e46bddd"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D2",
+    "funzione": "domanda e soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d2-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/grant-wood_american-gothic.jpg",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "5446e442c4734ee15cc58833c9c57f5f9fca01521a9ebeb59ead7e6851c177da",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.45312,
+      0.39948,
+      0.60547,
+      0.77699
+    ],
+    "dimensioni": [
+      1280,
+      1547
+    ],
+    "formato": "webp",
+    "byte": 585514,
+    "sha256": "ddeab47d0e7a3b9e0e4abbd0dd4dd9e7b438c653f64bff6000f127f717cc2c0f"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d2-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/ThomasPericoi/FoggyMuseum/7377af98ad1f6df50a288d40d8cc2d4444363a9b/assets/medias/paintings/grant-wood_american-gothic.jpg",
+    "modifiche": "ImageGen, sostituzione delle punte centrali con maschera sfumata",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "5446e442c4734ee15cc58833c9c57f5f9fca01521a9ebeb59ead7e6851c177da",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.45312,
+      0.39948,
+      0.60547,
+      0.77699
+    ],
+    "dimensioni": [
+      1280,
+      1547
+    ],
+    "formato": "webp",
+    "byte": 583444,
+    "sha256": "c7721b0e274e81de857ae759a2ba991c9d9c238ba6e2a456e3c1c918f870641a"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d3-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-jeune-fille-a-la-perle.webp",
+    "modifiche": "ImageGen, chiusura delle labbra con maschera sfumata",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "85cab422280b103e2fedab5c313bdc00e4f21401ff1bbc188b381d110a38f277",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.325,
+      0.49164,
+      0.45104,
+      0.5686
+    ],
+    "dimensioni": [
+      1920,
+      2274
+    ],
+    "formato": "webp",
+    "byte": 1428908,
+    "sha256": "3a3faf42143ad62e4ea3ebaf405eb1ba2693493b4dd9f638a3af4b699ce2acad"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D3",
+    "funzione": "domanda e soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d3-02.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-jeune-fille-a-la-perle.webp",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "85cab422280b103e2fedab5c313bdc00e4f21401ff1bbc188b381d110a38f277",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.325,
+      0.49164,
+      0.45104,
+      0.5686
+    ],
+    "dimensioni": [
+      1920,
+      2274
+    ],
+    "formato": "webp",
+    "byte": 1426274,
+    "sha256": "c7928984fc3289b571a8afad28f88674f0ab3e8900c5b2aec54e2011796abd9b"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D5",
+    "funzione": "domanda e soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d5-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/caspar-david-friedrich--wanderer-above-the-sea-of-fog.jpg",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "07b2a4d84844d571f00a57cce7ca662d0381c13e710a9f134d72a5b702c98160",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.52083,
+      0.49492,
+      0.65104,
+      0.74909
+    ],
+    "dimensioni": [
+      1920,
+      2463
+    ],
+    "formato": "webp",
+    "byte": 2030050,
+    "sha256": "2d309eaca09ba0af8dc22699ee38d6ee00da2be656a1d26ba779923db4f45b93"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "dupe",
+    "round": "D5",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/dupe/d5-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/kiarashfa/Galerium/ade939a34eabb306f9d4a83b7d71c31a80dba736/public/images/paintings/caspar-david-friedrich--wanderer-above-the-sea-of-fog.jpg",
+    "modifiche": "ImageGen, mano rilassata e rimozione bastone, composito locale",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "07b2a4d84844d571f00a57cce7ca662d0381c13e710a9f134d72a5b702c98160",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.52083,
+      0.49492,
+      0.65104,
+      0.74909
+    ],
+    "dimensioni": [
+      1920,
+      2463
+    ],
+    "formato": "webp",
+    "byte": 2027350,
+    "sha256": "03799f4054f743b66d9c76fcc02415ae4673cd68a0423852fef8b72e1f45b63f"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m1-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/tres-de-mayo.webp",
+    "modifiche": "ImageGen, rimozione della lanterna con luce sul terreno conservata",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "759e1aafb79c328fc39ac18c031fe4d43e5281d528d9a9a24d2d2e82d3ed9bf5",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.54479,
+      0.6298,
+      0.68594,
+      0.83682
+    ],
+    "lanterna_xyxy": [
+      0.569,
+      0.651,
+      0.665,
+      0.82
+    ],
+    "centro": [
+      0.617,
+      0.736
+    ],
+    "margine_proposto": 0.012,
+    "dimensioni": [
+      1920,
+      1483
+    ],
+    "formato": "webp",
+    "byte": 321880,
+    "sha256": "2f11087f2c03f20b2b6cb8eadc40c4c32d2445f2e0b98b698c28157d3be7f881"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M1",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m1-02.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/tres-de-mayo.webp",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "759e1aafb79c328fc39ac18c031fe4d43e5281d528d9a9a24d2d2e82d3ed9bf5",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.54479,
+      0.6298,
+      0.68594,
+      0.83682
+    ],
+    "lanterna_xyxy": [
+      0.569,
+      0.651,
+      0.665,
+      0.82
+    ],
+    "centro": [
+      0.617,
+      0.736
+    ],
+    "margine_proposto": 0.012,
+    "dimensioni": [
+      1920,
+      1483
+    ],
+    "formato": "webp",
+    "byte": 322104,
+    "sha256": "5805bb3a5bbe5e31d972d1739d7bba9ed747d69d01fdc545919dc7637aff1561"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M2",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m2-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-liberte-guidant-le-peuple.webp",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "8e1b52abdc5ed468492234b795c953b5166ab5a6994d29d2d7e030d71a1c76e5",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.57135,
+      0.08919,
+      0.68854,
+      0.18099
+    ],
+    "dimensioni": [
+      1920,
+      1536
+    ],
+    "formato": "webp",
+    "byte": 520118,
+    "sha256": "9c2608db5deae2c2f2c528f7f983a3fab9754d48aa4689af84e8bafd16ef7836"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m2-02.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-liberte-guidant-le-peuple.webp",
+    "modifiche": "Copertura ellittica opaca del copricapo",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "8e1b52abdc5ed468492234b795c953b5166ab5a6994d29d2d7e030d71a1c76e5",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.57135,
+      0.08919,
+      0.68854,
+      0.18099
+    ],
+    "dimensioni": [
+      1920,
+      1536
+    ],
+    "formato": "webp",
+    "byte": 518634,
+    "sha256": "da7ed026dd23f9ba5f7f0e7f556ad9fad887717d1509a6076306722278f38b8e"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m3-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/SANDRO_BOTTICELLI/SANDRO_BOTTICELLI__la_primavera.jpg",
+    "modifiche": "Copertura ellittica opaca dei fiori",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "08eed375bedd620cf1987b930030f4beebfe429e1f48c77aef08e13f1743bcb6",
+    "originale": false,
+    "area_modificata_xyxy": [
+      0.71286,
+      0.35796,
+      0.78639,
+      0.46078
+    ],
+    "dimensioni": [
+      1999,
+      1313
+    ],
+    "formato": "webp",
+    "byte": 1104030,
+    "sha256": "e1ea493e1300c572c9b4360963e33e3bba99cf0dbaa3e88f5c7a6879c8800b2d"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "manca",
+    "round": "M3",
+    "funzione": "soluzione",
+    "percorso": "public/arte-mito/lo-sguardo/manca/m3-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/SANDRO_BOTTICELLI/SANDRO_BOTTICELLI__la_primavera.jpg",
+    "modifiche": "Conversione WebP 92",
+    "stato": "pronto",
+    "verifiche": "Dimensioni identiche e differenza locale prima della codifica, confronto su tavola e dettaglio",
+    "sorgente_sha256": "08eed375bedd620cf1987b930030f4beebfe429e1f48c77aef08e13f1743bcb6",
+    "originale": true,
+    "area_modificata_xyxy": [
+      0.71286,
+      0.35796,
+      0.78639,
+      0.46078
+    ],
+    "dimensioni": [
+      1999,
+      1313
+    ],
+    "formato": "webp",
+    "byte": 1111108,
+    "sha256": "6a5a646866f81cebd69b018b745e3d841d7684589bf30bb0b3d934c21ca606fc"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.4,
+      0,
+      0.6,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 97110,
+    "sha256": "3dbbf1b1a5acfc9b25255acef07bf93059461fd2a4a8905fcee68c92c5899dae"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Spostamento avambraccio",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.8,
+      0,
+      1.0,
+      1
+    ],
+    "originale": false,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 100004,
+    "sha256": "46fdf48d9f47075c41bc69cad47e963932bae38d8f9ff034fd07ca450a55da38"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-03.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.8,
+      0,
+      1.0,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 100102,
+    "sha256": "f1e4378d85649977fb10c244c4be0d88c21a9f0fbbe999dc40bd143b18938351"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-04.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.0,
+      0,
+      0.2,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 104046,
+    "sha256": "2733d08f55b49f61e5069707e851f9be440e98f19c0ea6555c6dfdc355afd42e"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-05.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.6,
+      0,
+      0.8,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 106060,
+    "sha256": "71aa6d8803d275345cf02067158c7b72fbf9387f74042cb2326ac6e9365e11e3"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R1",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r1-06.webp",
+    "provenienza": "https://raw.githubusercontent.com/pmilovanov/hermitage-art/b8ead49c010eac0c8366bafc4ffaaf1f1a447805/Matisse%2C_Henri_-_The_Dance.jpg",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.2,
+      0,
+      0.4,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2f13be265af456cd0d2c28c5dd36323c3abed2c61f9689b7327c9f3e7a0f0711",
+    "dimensioni": [
+      360,
+      1210
+    ],
+    "formato": "webp",
+    "byte": 104996,
+    "sha256": "228ddd037bb2805ce70bf24f3bd165bdf265cb342f7054a56fed64c2dc0f06ca"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-01.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.2,
+      0,
+      0.4,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 257558,
+    "sha256": "af77f8d37b1bb87588ca8b9e4723e5e3709fa33d012ad9ff17ca5ded04ff46b7"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-02.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.8,
+      0,
+      1.0,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 246790,
+    "sha256": "a951c4d97b9eccc133c8eebb8c6aaebcfdde94890355abc4744d0512cd6fcd87"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-03.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Spostamento bordo letto",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.6,
+      0,
+      0.8,
+      1
+    ],
+    "originale": false,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 234682,
+    "sha256": "8d882363bc73ea088d229b8d2ee9e68cd90671b73aaf1befc99ef9cc8f0f2295"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-04.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.4,
+      0,
+      0.6,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 246770,
+    "sha256": "fee85a6510c40b8a95bef63fb2f5d637e50f57e5a2b145d11c869e2a1fcc95c4"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-05.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.0,
+      0,
+      0.2,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 263048,
+    "sha256": "f287f46eeef09ba46a2e4271aa8e90fc9070f0c6e86733f938881fc76301952d"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r2-06.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg · PD · https://raw.githubusercontent.com/M-U-C-K-A/musee-imaginaire/9d1b779f720520337636b4245ec5c4ed35cad65c/public/art/lg/la-chambre-a-arles.webp",
+    "modifiche": "Taglio verticale",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.6,
+      0,
+      0.8,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "2815edfa0a93c7f3e5bb8d7f8bbb50c75f1ba24adad3e8e24cadc13b1f544703",
+    "dimensioni": [
+      360,
+      1430
+    ],
+    "formato": "webp",
+    "byte": 235408,
+    "sha256": "21840a9da2ee28ad6111e1fe9273e706c060e4c195f2b0293cb362c2d8a0801a"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-01.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Pendenza ala sinistra, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.2,
+      0,
+      0.4,
+      1
+    ],
+    "originale": false,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 7498,
+    "sha256": "52fdb9dad718dd42706ef588c8c388855b454618b9b6647cdac9a00a5060c7cb"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-02.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Taglio verticale, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.0,
+      0,
+      0.2,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 510,
+    "sha256": "89f6a3abbab6180a6ebd2ef2b10c7e97fabbcbcf3205a38fa515439c31cca73c"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-03.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Taglio verticale, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.4,
+      0,
+      0.6,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 17672,
+    "sha256": "54cf6c0adbc7e5cb5587aacee27a1660dc62df5f6215f882748d42d6684d0e7d"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-04.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Taglio verticale, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.8,
+      0,
+      1.0,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 6406,
+    "sha256": "c36533e1c7315364e78dacced6682962e70d977dd37cd246dc2cc41f12ee9916"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-05.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Taglio verticale, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.2,
+      0,
+      0.4,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 7400,
+    "sha256": "a16812df91b38116cf31c4ba01889f1f5cb6765fbffcc878ee9aac0e2f4f9ab4"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "restauro",
+    "round": "R3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/lo-sguardo/restauro/r3-06.webp",
+    "provenienza": "https://raw.githubusercontent.com/emacvetkova1-commits/storia-del-arte/44bfd847d96c523c5413d16fa3b3f76d7ce8d394/ARTWORKS_1400_1800/ANTONIO_CANOVA/ANTONIO_CANOVA__amore_e_psiche.jpg",
+    "modifiche": "Taglio verticale, scontorno vettoriale su fondo uniforme; inquadratura comune x160–860 e scala orizzontale a tratti per mantenere la giunzione a 0,4 con scultura in tutte le strisce",
+    "stato": "pronto",
+    "verifiche": "Quattro strisce invariate pixel per pixel prima della compressione, verifica visuale della giunzione",
+    "ritaglio_xyxy": [
+      0.6,
+      0,
+      0.8,
+      1
+    ],
+    "originale": true,
+    "sorgente_sha256": "a6fbab370aeb08286f20b51c28e52ab36066d92dc2932400c8543795378a4c44",
+    "attribuzione": "Wilfredor, CC0 1.0 Universal Public Domain come da metadati EXIF",
+    "dimensioni": [
+      140,
+      680
+    ],
+    "formato": "webp",
+    "byte": 13414,
+    "sha256": "acc7e2889e113759854b465152856fe98e47342e23721fd54f4433dc15d97b09"
+  }
+]

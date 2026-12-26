@@ -6,6 +6,7 @@ Riferimento: **24 ottobre 2026**, codice del workspace incluse modifiche non com
 
 | Esigenza | Documento |
 | --- | --- |
+| Riprendere la produzione dei media di Arte, Mitologia e Letteratura | [Inventario, anteprime e recuperi aperti](MEDIA_ARTE_MITO.md) |
 | Preparare i giochi Arte, Mitologia e Letteratura | [Passaggio di consegne e media provvisori](PASSAGGIO_ARTE_MITO.md) |
 | Rivedere domande e media di Arte, Mitologia e Letteratura | [Quattro giochi approvati](CONTESTO_CHAT.md#prompt-per-la-nuova-chat) · [Fase 2](CONTENUTI_ARTE_MITO.md) · [Le ombre rubate](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) · [Il gabinetto delle illusioni](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) · [Il filo di Arianna](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna) · [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) · [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) |
 | Comprendere moduli, route, stato e scoring | [Architettura](ARCHITETTURA.md) |
