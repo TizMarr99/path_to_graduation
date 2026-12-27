@@ -4,7 +4,11 @@ Inventario per i 18 giochi, le 7 zone e i 65 elementi editoriali approvati alla 
 
 [File di gioco](../public/arte-mito/) · [Manifest per file](MEDIA_ARTE_MITO_MANIFEST.json) · [Anteprime](media/) · [Sorgenti locali](../media-sorgenti/arte-mito/)
 
-La [seconda passata](media/verifica-rifinitura/README.md) registra i file selezionati e le prove a 360 px. La checklist mantiene il conteggio dei 125 file della prima consegna e dei quattro recuperi. Il manifest registra 164 file, comprese le versioni precedenti e i nuovi livelli di Arianna.
+La [seconda passata](media/verifica-rifinitura/README.md) registra i file selezionati e le prove a 360 px. La checklist mantiene il conteggio dei 125 file della prima consegna e dei quattro recuperi. Il manifest registra 166 file, comprese le versioni precedenti e i nuovi livelli di Arianna.
+
+## Sala e navigazione
+
+La [veduta d’ingresso](../public/arte-mito/sala/veduta.webp) è usata come sfondo della sala. La [mappa](../public/arte-mito/sala/mappa.webp) riprende la vasca ottagonale, il marmo bicolore e l’arazzo dell’atrio. In senso orario da sud-ovest si trovano Lo sguardo (cavalletto e lente da restauro), La galleria (quadreria), Gli dèi (fulmine, egida e tridente), Le storie (nave e telaio), La biblioteca (manoscritto aperto), Il viaggio di Dante (scalinata nella roccia) e Gli enigmi (sfera armillare e rompicapo). L’ingresso a sud rimane libero. Il gioco sovrappone i punti cliccabili senza incorporare scritte nella mappa.
 
 ## Checklist per gioco
 

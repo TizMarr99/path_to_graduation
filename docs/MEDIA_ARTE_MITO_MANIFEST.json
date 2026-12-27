@@ -4498,5 +4498,38 @@
     ],
     "byte": 387154,
     "sha256": "7c98554f2970cb36ad42b91b387f74756edc09a660bc93c4cd5d846085552eaf"
+  },
+  {
+    "zona": "sala",
+    "funzione": "Sfondo della sala e dell’introduzione",
+    "percorso": "public/arte-mito/sala/veduta.webp",
+    "sorgente": "media-sorgenti/arte-mito/sala/veduta.png",
+    "provenienza": "ImageGen",
+    "stato": "selezionato",
+    "dimensioni": [
+      1536,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 363846,
+    "sha256": "da51e0af901ef39b0291859bd8aba9cb38dc60314aa7aa0a89e88be807c38cd7",
+    "sha256Sorgente": "b517131d08d832163bded3188b7992e3d28f3da2ffe8b94e8665983216586e82"
+  },
+  {
+    "zona": "sala",
+    "funzione": "Mappa della sala con sette zone cliccabili",
+    "percorso": "public/arte-mito/sala/mappa.webp",
+    "sorgente": "media-sorgenti/arte-mito/sala/mappa.png",
+    "provenienza": "ImageGen",
+    "stato": "selezionato",
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 402460,
+    "sha256": "6b5ba84a7e4f6b333c831594ffb5acb3950735c3c2a33e77c63fe8e257c93ee7",
+    "sha256Sorgente": "3da4311d3348b621dc10f225ad40d0737e890b13445e5d9e0fee3a944b3241c0",
+    "modifiche": "Pianta e atrio conservati, arredi specifici per ciascuna zona. Etichette sovrapposte dal gioco."
   }
 ]

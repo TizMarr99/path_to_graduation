@@ -6,9 +6,9 @@
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
   "introLead": "Sette zone, venti prove a punteggio. Domande, immagini e testi sono in revisione.",
-  "backgroundImage": "/arte-mito/prototipo/mappa.svg",
+  "backgroundImage": "/arte-mito/sala/veduta.webp",
   "ambientAudioSrc": "",
-  "mapImage": "/arte-mito/prototipo/mappa.svg",
+  "mapImage": "/arte-mito/sala/mappa.webp",
   "wrongAnswerImageSrcs": [],
   "fear": null,
   "rewardArtifact": {
@@ -20,79 +20,79 @@
     {
       "id": "lo-sguardo",
       "label": "Lo sguardo",
-      "description": "Giochi con contenuti provvisori",
+      "description": "Laboratorio di restauro e prove di osservazione",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 7,
-      "y": 32,
-      "width": 20,
-      "height": 17
+      "x": 10,
+      "y": 79,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "la-galleria",
       "label": "La galleria",
-      "description": "Giochi con contenuti provvisori",
+      "description": "Dipinti, attribuzioni e illusioni",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 29,
-      "y": 32,
-      "width": 20,
-      "height": 17
+      "x": 11,
+      "y": 52,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "gli-dei",
       "label": "Gli dèi",
-      "description": "Giochi con contenuti provvisori",
+      "description": "Nomi e legami delle divinità",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 51,
-      "y": 32,
-      "width": 20,
-      "height": 17
+      "x": 11,
+      "y": 20,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "le-storie",
       "label": "Le storie",
-      "description": "Giochi con contenuti provvisori",
+      "description": "Miti, labirinti e viaggio di Ulisse",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 73,
-      "y": 32,
-      "width": 20,
-      "height": 17
+      "x": 41,
+      "y": 20,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "la-biblioteca",
       "label": "La biblioteca",
-      "description": "Dante, opere e autori, passi da completare",
+      "description": "Poesie, versi e autori",
       "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
       "icon": "sparkle",
-      "x": 16,
-      "y": 55,
-      "width": 20,
-      "height": 17
+      "x": 71,
+      "y": 22,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "il-viaggio-di-dante",
       "label": "Il viaggio di Dante",
-      "description": "Geografia e contrappasso, versi e ricostruzione degli episodi",
-      "introPrompt": "Apri il taccuino e attraversa le tre cantiche.",
+      "description": "La discesa nell’Inferno e le anime dei cerchi",
+      "introPrompt": "Scendi nella voragine e ascolta le parole delle anime.",
       "icon": "sparkle",
-      "x": 39,
-      "y": 55,
-      "width": 20,
-      "height": 17
+      "x": 73,
+      "y": 51,
+      "width": 18,
+      "height": 14
     },
     {
       "id": "gli-enigmi",
       "label": "Gli enigmi",
-      "description": "Giochi con contenuti provvisori",
+      "description": "Enigmi per immagini e cultura generale",
       "introPrompt": "Esplora le prove di questa zona.",
       "icon": "sparkle",
-      "x": 62,
-      "y": 55,
-      "width": 20,
-      "height": 17
+      "x": 71,
+      "y": 82,
+      "width": 18,
+      "height": 14
     }
   ],
   "weightedScoring": {
