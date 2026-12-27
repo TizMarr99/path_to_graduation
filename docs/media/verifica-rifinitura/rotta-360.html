@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tela del ritorno · prova della rotta</title>
+<style>
+  body { margin: 0 auto; max-width: 360px; background: #211a15; color: #f4e3c9; font: 16px system-ui, sans-serif; }
+  h1, p { margin: 12px; }
+  h1 { font-size: 20px; }
+  .telaio { position: relative; }
+  .telaio img { display: block; width: 100%; }
+  .strato { position: absolute; inset: 0; pointer-events: none; }
+  .strato[hidden] { display: none; }
+  button { font: inherit; color: inherit; border: 1px solid #c09a64; background: #2c2319; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #fff3ae; outline-offset: 2px; }
+  .tappa { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; width: 21px; height: 21px; padding: 0; font-size: 12px; }
+  .tappa[aria-pressed=true], .elenco button[aria-pressed=true] { background: #a56d29; color: #fff; }
+  .elenco { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 10px 0; }
+  .elenco button { min-width: 44px; min-height: 44px; border-radius: 6px; }
+</style>
+<h1>La tela del ritorno</h1>
+<p>Seleziona una tappa sulla mappa o con i pulsanti sotto. Ripeti per spegnere il ricamo.</p>
+<div class="telaio" id="telaio">
+  <img src="../../../public/arte-mito/le-storie/tela/tr-07.webp" alt="Mediterraneo ricamato da Troia a Itaca">
+  <img class="strato" src="../../../public/arte-mito/le-storie/tela/tr-09.svg" alt="">
+</div>
+<div class="elenco" id="elenco" aria-label="Comandi delle sei tappe"></div>
+<p id="esito" role="status">Nessuna tappa selezionata</p>
+<script>
+  const tappe = [[.444,.5811],[.4108,.4443],[.2617,.3828],[.332,.5029],[.4883,.5098],[.5234,.6514]];
+  const area = document.querySelector('#telaio');
+  const elenco = document.querySelector('#elenco');
+  const esito = document.querySelector('#esito');
+  const tavola = '../../../public/arte-mito/le-storie/tela/';
+
+  for (const [indice, [x, y]] of tappe.entries()) {
+    const numero = indice + 1;
+    const ricamo = document.createElement('img');
+    ricamo.className = 'strato';
+    ricamo.src = tavola + 'tr-' + (numero + 9) + '.svg';
+    ricamo.alt = '';
+    ricamo.hidden = true;
+    area.append(ricamo);
+
+    const indicatore = document.createElement('button');
+    indicatore.className = 'tappa';
+    indicatore.tabIndex = -1;
+    indicatore.style.left = (x * 100) + '%';
+    indicatore.style.top = (y * 100) + '%';
+    const comando = document.createElement('button');
+    for (const bottone of [indicatore, comando]) {
+      bottone.textContent = numero;
+      bottone.setAttribute('aria-label', 'Tappa ' + numero);
+      bottone.setAttribute('aria-pressed', 'false');
+      bottone.addEventListener('click', () => {
+        ricamo.hidden = !ricamo.hidden;
+        for (const pulsante of [indicatore, comando]) {
+          pulsante.setAttribute('aria-pressed', String(!ricamo.hidden));
+        }
+        esito.textContent = 'Tappa ' + numero + (ricamo.hidden ? ' disattivata' : ' selezionata');
+      });
+    }
+    area.append(indicatore);
+    elenco.append(comando);
+  }
+</script>

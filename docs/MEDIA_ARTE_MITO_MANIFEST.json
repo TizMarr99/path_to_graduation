@@ -1375,7 +1375,7 @@
     "prompt": "Square full bleed museum quality macro photograph flat overhead of a richly hand embroidered pictorial scene covering the entire linen, ancient Greek Odyssey. Inside rocky cave with sheep, round wheels of golden cheese in foreground, massive boulder partly blocking entrance overlooking turquoise sea. Charming stylized naive folk tapestry with raised visible fine wool stitches, indigo, ochre, russet, cream and teal. No people, no text, no frame or margins.",
     "riferimento": null,
     "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "stato": "precedente",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1401,7 +1401,7 @@
     "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Classical palace in lush forest with tame wolves and lions resting together and an abandoned tipped golden goblet foreground.",
     "riferimento": "T1",
     "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "stato": "precedente",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1420,14 +1420,14 @@
     "zona": "le-storie",
     "gioco": "tela",
     "round": "T1",
-    "funzione": "frammento candidato",
+    "funzione": "frammento",
     "percorso": "public/arte-mito/le-storie/tela/tr-04-v2.webp",
     "sorgente": "media-sorgenti/arte-mito/le-storie/tela/tr-04-v2.png",
     "provenienza": "ImageGen",
     "riferimento": "public/arte-mito/le-storie/tela/tr-04.webp",
     "sha256Sorgente": "c9e5b9150fe8d2f684546354338b9a4dd9e72c11aab71d57d4ed6f690afc1237",
     "modifiche": "Studio di arazzo antico con ordito a vista e luce radente. WebP Q91 intero.",
-    "stato": "candidato",
+    "stato": "selezionato",
     "verifiche": "Grotta, masso, tre pecore in pose diverse e due forme di formaggio. Tonalità di riferimento dal frammento dei morti.",
     "usi": [
       "quesito",
@@ -1440,7 +1440,8 @@
     ],
     "formato": "webp",
     "byte": 730794,
-    "sha256": "3d5b6059340038df8f6fe2e86b54f1f12c7ead15c8f91273abd163d3397f5c39"
+    "sha256": "3d5b6059340038df8f6fe2e86b54f1f12c7ead15c8f91273abd163d3397f5c39",
+    "sostituisce": "public/arte-mito/le-storie/tela/tr-04.webp"
   },
   {
     "zona": "le-storie",
@@ -1453,7 +1454,7 @@
     "riferimento": "public/arte-mito/le-storie/tela/tr-01.webp",
     "sha256Sorgente": "8862c38520f7d20bcf7de1157735ff882b9fe2f3f60d2aa1f11084b0738afee8",
     "modifiche": "Studio di arazzo antico con ordito a vista e luce radente. WebP Q91 intero.",
-    "stato": "candidato",
+    "stato": "precedente",
     "verifiche": "Palazzo nel bosco, lupo e leone distanziati, coppa leggibile in primo piano.",
     "usi": [
       "quesito",
@@ -1479,7 +1480,7 @@
     "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Foggy grey sea coast, dark open rectangular ritual pit dug in earth foreground, bronze sword beside it, mysterious ghostly human shadows looming through mist.",
     "riferimento": "T1",
     "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "stato": "selezionato",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1504,8 +1505,8 @@
     "provenienza": "ImageGen",
     "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Coastal meadow strewn with bleached bones. In foreground on right a Greek ship seen close with thick ropes wound many times around its upright mast.",
     "riferimento": "T1",
-    "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "modifiche": "WebP Q91 intero. Armonizzazione cromatica e ricodifica WebP Q91, composizione invariata.",
+    "stato": "selezionato",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1517,8 +1518,8 @@
       1254
     ],
     "formato": "webp",
-    "byte": 818320,
-    "sha256": "e8903949266d3c51de73042c94cbcee10cb62eb35ebcc6c701249e2af08324e4"
+    "byte": 752612,
+    "sha256": "6eeea6b8d56d8289fbf4599936518551b1930712aa9b6d3539434134fc39d57d"
   },
   {
     "zona": "le-storie",
@@ -1530,8 +1531,8 @@
     "provenienza": "ImageGen",
     "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Narrow sea strait, high cliff with conspicuous dark cave on LEFT side, huge spiralling whirlpool in water far RIGHT opposite side, tiny ancient Greek ship between.",
     "riferimento": "T1",
-    "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "modifiche": "WebP Q91 intero. Armonizzazione cromatica e ricodifica WebP Q91, composizione invariata.",
+    "stato": "selezionato",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1543,8 +1544,8 @@
       1254
     ],
     "formato": "webp",
-    "byte": 806830,
-    "sha256": "a2ce749f77ba636995a8d747c4a11c2377ff44e7c8710f730c05670fc7832189"
+    "byte": 731230,
+    "sha256": "e21aa988f67cf971c0a629bed01b05bbcb2f4c3ec04786975a18b70540cf538d"
   },
   {
     "zona": "le-storie",
@@ -1556,8 +1557,8 @@
     "provenienza": "ImageGen",
     "prompt": "Use reference only for art style. Entirely new scene, Odyssey wool embroidery. No sheep, cheese, boulders or jars. Square full bleed textile. No text. Lush green coastal grotto containing wooden weaving loom with fabric on left, exactly four separate freshwater springs flowing down rocks, solitary adult Ulysses in red cloak seated on shore on right facing sea.",
     "riferimento": "T1",
-    "modifiche": "WebP Q91 intero",
-    "stato": "pronto",
+    "modifiche": "WebP Q91 intero. Armonizzazione cromatica e ricodifica WebP Q91, composizione invariata.",
+    "stato": "selezionato",
     "verifiche": "Confronto soggetti in tavola",
     "usi": [
       "quesito",
@@ -1569,8 +1570,8 @@
       1254
     ],
     "formato": "webp",
-    "byte": 854462,
-    "sha256": "56b53d544c8abccf3ef61e90a8c4efe549fb57a3a10f359ca9e9900572965f3c"
+    "byte": 778724,
+    "sha256": "8d43af85f4a74c4e5aaaee4bccc8496222f417ac29a5fdb71ad9b2fb4c1441ea"
   },
   {
     "zona": "le-storie",
@@ -1627,8 +1628,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-09.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "centri": [
       [
@@ -1670,8 +1671,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 2538,
-    "sha256": "7a5bf28b6539d0147a688722f8eb8a85b381ace11f80bf158edacaa8e9063e59"
+    "byte": 2524,
+    "sha256": "43b144eeaf6ed1441feaf927325774eff48ad37067000628adeef000aabfe38b"
   },
   {
     "zona": "le-storie",
@@ -1680,8 +1681,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-10.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 1,
     "dimensioni": [
@@ -1689,8 +1690,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 378,
-    "sha256": "021e777d513c69064a32a4dd1f35ae365fa63d13b22a9a30635d6e8bf95e4ed0"
+    "byte": 376,
+    "sha256": "43b643ee20bf47e8e79eea32d0e5eb66722a8a6e2bf046fc57ccc26733f6fb39"
   },
   {
     "zona": "le-storie",
@@ -1699,8 +1700,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-11.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 2,
     "dimensioni": [
@@ -1708,8 +1709,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 374,
-    "sha256": "a99ec48cc58b2b9ae01f584a805455b1b3997559031e02bf7f0f32445ced2b5d"
+    "byte": 372,
+    "sha256": "e758a28d805549e017a60dfc8df8cf93c8064b30290bb555270fadde653591cf"
   },
   {
     "zona": "le-storie",
@@ -1718,8 +1719,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-12.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 3,
     "dimensioni": [
@@ -1727,8 +1728,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 374,
-    "sha256": "077ef1a15a2e6fec2180e128d129856c26b3e722be7d650ccb6e03ca3f445d3f"
+    "byte": 372,
+    "sha256": "87b9350a19f2f1d73f93e13639ca40a52b2d714b139e735753e8f5d461e1afe8"
   },
   {
     "zona": "le-storie",
@@ -1737,8 +1738,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-13.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 4,
     "dimensioni": [
@@ -1746,8 +1747,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 374,
-    "sha256": "617380a77d4ec2db359de2346578ce55b659ae196bc96845c8b266fd23fd9e83"
+    "byte": 372,
+    "sha256": "ac0a4c257bad5f641b16ab5f0d6a7eacc74350c54bbb8f97bb6be379a62c27a2"
   },
   {
     "zona": "le-storie",
@@ -1756,8 +1757,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-14.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 5,
     "dimensioni": [
@@ -1765,8 +1766,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 374,
-    "sha256": "744204c22a82bdd2d6f061e259d70d96682a28db74e8fe649a85851d6550800a"
+    "byte": 372,
+    "sha256": "4c30157ec76da00483c33764702606cc1129487516e7e700a6c01fa5126027a3"
   },
   {
     "zona": "le-storie",
@@ -1775,8 +1776,8 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-15.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "posizione": 6,
     "dimensioni": [
@@ -1784,8 +1785,8 @@
       1024
     ],
     "formato": "svg",
-    "byte": 651,
-    "sha256": "7824f7cd1599d4cc9ab3abc4f6ad02f54f81c9b1a1794739ecb1bf9dbedf314c"
+    "byte": 647,
+    "sha256": "d5a1b79f810f412152055b62c0eb2130241d2f4c6b4489ecc71bbc47d41ae276"
   },
   {
     "zona": "le-storie",
@@ -1794,16 +1795,16 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-16.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "dimensioni": [
       1536,
       1024
     ],
     "formato": "svg",
-    "byte": 504,
-    "sha256": "fb91258c1b56cc4578a48af5b3d02a641adb8758306937fee9930c80db07981c"
+    "byte": 1192,
+    "sha256": "8be0e1e750d3093682e1d92123b4bce60eec071946410c0c60af4acc919e09ea"
   },
   {
     "zona": "le-storie",
@@ -1812,16 +1813,16 @@
     "funzione": "elemento di scena",
     "percorso": "public/arte-mito/le-storie/tela/tr-17.svg",
     "provenienza": "Disegno vettoriale originale",
-    "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "modifiche": "SVG nativo. Rifinitura di rilievo, ricamo o luce, con livelli separati.",
+    "stato": "selezionato",
     "verifiche": "Rendering e tavola",
     "dimensioni": [
       96,
       80
     ],
     "formato": "svg",
-    "byte": 199,
-    "sha256": "0d460b8d144a0f8f200dd1adbf19ef684c3411c0431a953cbe8a8da353cd2630"
+    "byte": 845,
+    "sha256": "14ff3ca18681a0d83ef53d2bac096799c738eeb58e87913e5612719265c381df"
   },
   {
     "zona": "il-viaggio-di-dante",
@@ -1831,7 +1832,7 @@
     "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/d-00.svg",
     "provenienza": "Disegno vettoriale originale",
     "modifiche": "SVG nativo",
-    "stato": "pronto",
+    "stato": "precedente",
     "verifiche": "Rendering e tavola",
     "centri": [
       [
@@ -1889,7 +1890,7 @@
     "zona": "il-viaggio-di-dante",
     "gioco": "discesa",
     "round": "D",
-    "funzione": "panoramica candidata",
+    "funzione": "panoramica",
     "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/d-00-v2.webp",
     "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d-00-v2.png",
     "provenienza": "ImageGen",
@@ -1897,8 +1898,8 @@
     "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg",
     "sha256Sorgente": "b1f3e2c826184badae0829d91f8dbc9c0fef859337b3b7e905951125e29b9cca",
     "modifiche": "Rielaborazione realistica del riferimento compositivo, WebP Q91 intero",
-    "stato": "candidato",
-    "verifiche": "Tavola statica a 360 px con centri proposti. Quattro bersagli da 44 px distinti e interamente nell’immagine. Collaudo touch da fare.",
+    "stato": "selezionato",
+    "verifiche": "Tavola statica a 360 px con cerchi attivi distinguibili e bersagli distinti. Collaudo nel gioco da fare.",
     "centri": [
       [
         0.55,
@@ -1949,7 +1950,8 @@
     ],
     "formato": "webp",
     "byte": 580898,
-    "sha256": "0f208088350ee21d31d7bec0da9a30548f61d5bafcb19b770bef73b51a321147"
+    "sha256": "0f208088350ee21d31d7bec0da9a30548f61d5bafcb19b770bef73b51a321147",
+    "sostituisce": "public/arte-mito/il-viaggio-di-dante/discesa/d-00.svg"
   },
   {
     "zona": "Gli enigmi",
@@ -2688,7 +2690,7 @@
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-01.webp",
     "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
     "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
-    "stato": "da verificare",
+    "stato": "precedente",
     "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
     "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
     "gradi": 125,
@@ -2708,7 +2710,7 @@
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-02.webp",
     "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
     "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
-    "stato": "da verificare",
+    "stato": "precedente",
     "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
     "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
     "gradi": 95,
@@ -2728,7 +2730,7 @@
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-03.webp",
     "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
     "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
-    "stato": "da verificare",
+    "stato": "precedente",
     "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
     "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
     "gradi": 65,
@@ -2748,7 +2750,7 @@
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-04.webp",
     "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
     "modifiche": "Proiezione ortografica in ombra, fondo trasparente",
-    "stato": "da verificare",
+    "stato": "precedente",
     "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
     "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
     "gradi": 35,
@@ -2768,7 +2770,7 @@
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-05.webp",
     "provenienza": "https://raw.githubusercontent.com/Zephyr-62/Creatures-of-the-Deep/ca78a4cbca40a9d4d1180123acb8662a89f71489/Assets/_MyAssets/Models/Scans/Artefacts/Artefact_discobolus.obj",
     "modifiche": "Rendering ortografico illuminato, fondo trasparente",
-    "stato": "da verificare",
+    "stato": "precedente",
     "verifiche": "Confronto 5 viste e tempi WebP, difficoltà da provare",
     "attribuzione": "SMK KAS1074, copia in gesso del Discobolo di Mirone, mesh decimata, verificare licenza derivato",
     "gradi": 0,
@@ -2784,14 +2786,14 @@
     "zona": "lo-sguardo",
     "gioco": "ombre",
     "round": "O1",
-    "funzione": "ombra candidata",
+    "funzione": "ombra",
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-01-v2.webp",
     "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
     "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
     "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
     "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
-    "stato": "candidato",
-    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "stato": "selezionato",
+    "verifiche": "Prova di 5 secondi, dissolvenze di 150 ms e scatto ad ogni lampada. Riconoscibilità con giocatori da verificare.",
     "gradi": 116,
     "dimensioni": [
       1024,
@@ -2799,20 +2801,21 @@
     ],
     "formato": "webp",
     "byte": 19592,
-    "sha256": "0c77f4d7a141664b9ab5f0d4a3eee3268baf6e54418c2cdf2d75ff6b5fee18d6"
+    "sha256": "0c77f4d7a141664b9ab5f0d4a3eee3268baf6e54418c2cdf2d75ff6b5fee18d6",
+    "sostituisce": "public/arte-mito/lo-sguardo/ombre/o1-01.webp"
   },
   {
     "zona": "lo-sguardo",
     "gioco": "ombre",
     "round": "O1",
-    "funzione": "ombra candidata",
+    "funzione": "ombra",
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-02-v2.webp",
     "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
     "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
     "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
     "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
-    "stato": "candidato",
-    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "stato": "selezionato",
+    "verifiche": "Prova di 5 secondi, dissolvenze di 150 ms e scatto ad ogni lampada. Riconoscibilità con giocatori da verificare.",
     "gradi": 138,
     "dimensioni": [
       1024,
@@ -2820,20 +2823,21 @@
     ],
     "formato": "webp",
     "byte": 22512,
-    "sha256": "241a3517ffd84342cf370a91273c368aa7ba495e360962994d59423c1b48f30a"
+    "sha256": "241a3517ffd84342cf370a91273c368aa7ba495e360962994d59423c1b48f30a",
+    "sostituisce": "public/arte-mito/lo-sguardo/ombre/o1-02.webp"
   },
   {
     "zona": "lo-sguardo",
     "gioco": "ombre",
     "round": "O1",
-    "funzione": "ombra candidata",
+    "funzione": "ombra",
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-03-v2.webp",
     "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
     "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
     "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
     "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
-    "stato": "candidato",
-    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "stato": "selezionato",
+    "verifiche": "Prova di 5 secondi, dissolvenze di 150 ms e scatto ad ogni lampada. Riconoscibilità con giocatori da verificare.",
     "gradi": 160,
     "dimensioni": [
       1024,
@@ -2841,20 +2845,21 @@
     ],
     "formato": "webp",
     "byte": 23526,
-    "sha256": "4b2525911d1ca1fca326817f8a302aaab04fa642c12c00f8b3ddac257e53a3bf"
+    "sha256": "4b2525911d1ca1fca326817f8a302aaab04fa642c12c00f8b3ddac257e53a3bf",
+    "sostituisce": "public/arte-mito/lo-sguardo/ombre/o1-03.webp"
   },
   {
     "zona": "lo-sguardo",
     "gioco": "ombre",
     "round": "O1",
-    "funzione": "ombra candidata",
+    "funzione": "ombra",
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-04-v2.webp",
     "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
     "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
     "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
     "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
-    "stato": "candidato",
-    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "stato": "selezionato",
+    "verifiche": "Prova di 5 secondi, dissolvenze di 150 ms e scatto ad ogni lampada. Riconoscibilità con giocatori da verificare.",
     "gradi": 182,
     "dimensioni": [
       1024,
@@ -2862,20 +2867,21 @@
     ],
     "formato": "webp",
     "byte": 23270,
-    "sha256": "b6380cb3b86a41af859b6768455df4cd883c4b3e67465885a20ece946ffd3e07"
+    "sha256": "b6380cb3b86a41af859b6768455df4cd883c4b3e67465885a20ece946ffd3e07",
+    "sostituisce": "public/arte-mito/lo-sguardo/ombre/o1-04.webp"
   },
   {
     "zona": "lo-sguardo",
     "gioco": "ombre",
     "round": "O1",
-    "funzione": "rivelazione candidata",
+    "funzione": "rivelazione",
     "percorso": "public/arte-mito/lo-sguardo/ombre/o1-05-v2.webp",
     "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
     "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
     "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
     "modifiche": "Proiezione ortografica illuminata da STL, luce radente, WebP Q91 con fondo trasparente",
-    "stato": "candidato",
-    "verifiche": "Controllo visivo della superficie e prova di decodifica.",
+    "stato": "selezionato",
+    "verifiche": "Rivelazione statica a 360 px.",
     "gradi": 0,
     "dimensioni": [
       1024,
@@ -2883,7 +2889,8 @@
     ],
     "formato": "webp",
     "byte": 55674,
-    "sha256": "0722135e36a47297bf51732e03af16a553da9ab04b5e409d423508b717d68c6c"
+    "sha256": "0722135e36a47297bf51732e03af16a553da9ab04b5e409d423508b717d68c6c",
+    "sostituisce": "public/arte-mito/lo-sguardo/ombre/o1-05.webp"
   },
   {
     "zona": "lo-sguardo",
@@ -3901,5 +3908,578 @@
     "formato": "webp",
     "byte": 13414,
     "sha256": "acc7e2889e113759854b465152856fe98e47342e23721fd54f4433dc15d97b09"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T2",
+    "funzione": "frammento",
+    "percorso": "public/arte-mito/le-storie/tela/tr-01-v3.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/tr-01-v3.png",
+    "provenienza": "ImageGen",
+    "riferimento": "public/arte-mito/le-storie/tela/tr-01.webp",
+    "sha256Sorgente": "b828f57dde11947e3a28e4f1c74968f37b3cd368541ed71fc1074c34c530bef9",
+    "modifiche": "Unica generazione della rifinitura, ispirata al campione della chat. WebP Q91 intero.",
+    "stato": "selezionato",
+    "verifiche": "A 120 px coppa, lupo, leone e ingresso restano leggibili.",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 704166,
+    "sha256": "dd0aec002a683ed441623f7bf22aec0ab5a5610bc55a47eb6de54709c85b462c",
+    "sostituisce": "public/arte-mito/le-storie/tela/tr-01.webp"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f1-pareti.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 21752,
+    "sha256": "815efaff10d1a0f920f0628eb07ea2bedd2eefba8e3e998e4e12b91a789866ae",
+    "dimensioni": [
+      720,
+      720
+    ],
+    "geometria": "public/arte-mito/le-storie/filo/f1.svg"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F2",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f2-pareti.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 24808,
+    "sha256": "51fc37c27c2b3a06ace2af4eabfce45bd87e3054683ccbe6206a84fa54abff0f",
+    "dimensioni": [
+      720,
+      720
+    ],
+    "geometria": "public/arte-mito/le-storie/filo/f2.svg"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/f3-pareti.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 29780,
+    "sha256": "ddcdb4cc36611fb071d902406126436bcbf6278056871ccd33cbc5b90f172f42",
+    "dimensioni": [
+      720,
+      720
+    ],
+    "geometria": "public/arte-mito/le-storie/filo/f3.svg"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/pavimento.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 42368,
+    "sha256": "f6c33ef61bac4281e8db0d462a4e253c2e99aab5de561d0a748415fc8146eab2",
+    "dimensioni": [
+      720,
+      720
+    ]
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-01-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4390,
+    "sha256": "9311166eed21b2917bf02a250f0477bd7bc8971f00002d8a7371959b80b34e66",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-01"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-02-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4400,
+    "sha256": "664482ae67790b5289a7172f9b531cd8073253e31ce349af8ac8fe1cd943eb97",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-02"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-03-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4200,
+    "sha256": "f3bedd5e9be220fbed663ff06410391f3fbfada180803d27798baad7b7b5c73e",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-03"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-04-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4574,
+    "sha256": "6b76ec321e5453bdcc57214e54c83609acdec7b4cd4fd3727859a8eba85e1caf",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-04"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-05-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 5344,
+    "sha256": "88a096e12a3a88f6c25bd076eb5506ed5b5336073973d3fd26a74bf978a5d4d3",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-05"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-06-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4554,
+    "sha256": "a8dad13a101d81302c110fc709669ca38d67c8568a55ee3d5e4a50c89ac7b426",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-06"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-07-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 5064,
+    "sha256": "688f656c3102c078080c54320a1c1c1f8d3c41c33f46dd3853b4a3af7229266a",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-07"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-08-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 5182,
+    "sha256": "8295abab74eda97579db1b1d07a71f7f608329566ddb5125c3795bb3bfc388d0",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-08"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-09-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4498,
+    "sha256": "a6599aa767615c9e17915eea3ab7cb7535eee4eb6721ba0109810d2674442231",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-09"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-10-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4402,
+    "sha256": "5967ea816ec4e77d8510c3bccae43081f435366c47e27de1927a486aa4e659fa",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-10"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-11-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4568,
+    "sha256": "5ed93aca5039b9465d973b3e098130ea6af9cea2dbe82ba0f9a7725240a1dbff",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-11"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-12-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4478,
+    "sha256": "5eae85e1e50801bab1105155ffd97aad16e49efea3adf8f074a9316e819fefa8",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-12"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-13-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 3986,
+    "sha256": "55c693b65aaa1cd587dae75f2055a312f11b9411ecf440d9550e5a9fa60e657c",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-13"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-14-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4196,
+    "sha256": "a8d9bb8952faf4dfa551f9d63833fc463454157efb8d940baf6efd28f18e91b4",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-14"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-15-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4502,
+    "sha256": "b4a506769922b0b80e5f57a84e61314a3d07f64834ac69de72d69e8a2219ea38",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-15"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-16-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4512,
+    "sha256": "77d23ca82f1e0c151cec344079d09727fabfda431b56540a20e37039d52e8f04",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-16"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-17-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4380,
+    "sha256": "0c29e3b22a92c66f6ef6f7b51d5643d33abb4335b9e0d2f851d0df8b465f1364",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-17"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-18-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4552,
+    "sha256": "7fff847e211793789fa2ecbaa8376dcb07145a7db6cb4c3d870ab09868336bf4",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-18"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-19-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4492,
+    "sha256": "35dbbe98cc39d819af2f7785eba4dec845a02cbc6ffbc64037d78bf02849b82e",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-19"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-20-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4352,
+    "sha256": "e16b84d6e412c51e89308913e23639b6d6de35c46bdb35d92d72c6914f2ac977",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-20"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-21-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 5610,
+    "sha256": "12d30d3ea43647bab8a2952b8cf25987694b434bef3c99df8a6a449070508c08",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-21"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-22-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4286,
+    "sha256": "cc84a5f6864a127e6fbbfdab1e618810a74e6e6b3561c8e9dc1745f2f95ec57a",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-22"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "livello di scena",
+    "percorso": "public/arte-mito/le-storie/filo/s-23-bronzo.webp",
+    "provenienza": "Composizione dallo studio dei materiali e dagli SVG esistenti",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "verifiche": "Tavole statiche a 360 px. Illuminazione dinamica da integrare.",
+    "byte": 4378,
+    "sha256": "bb6da9caea9325420753330da36145f188fe26856d446d09c14d5e5c92c6a001",
+    "dimensioni": [
+      128,
+      128
+    ],
+    "icona": "s-23"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "luce sovrapponibile",
+    "percorso": "public/arte-mito/le-storie/filo/luce-torcia.webp",
+    "provenienza": "Composizione locale ispirata allo studio dei materiali",
+    "modifiche": "Alone radiale ambra trasparente da posizionare sulla cella illuminata.",
+    "formato": "webp",
+    "stato": "selezionato",
+    "dimensioni": [
+      256,
+      256
+    ],
+    "byte": 3762,
+    "sha256": "2b2d738d33d3b21f0e0b2de27368b10b4ceb70f08f32313150f73a20c646a037"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F1–F3",
+    "funzione": "trama del filo",
+    "percorso": "public/arte-mito/le-storie/filo/filo-rosso.webp",
+    "provenienza": "Composizione locale ispirata allo studio dei materiali",
+    "modifiche": "Campione di cordoncino rosso da applicare alla traiettoria durante il gioco.",
+    "formato": "webp",
+    "stato": "selezionato",
+    "dimensioni": [
+      128,
+      16
+    ],
+    "byte": 128,
+    "sha256": "ae07ec592d309e2480ba79ff71a0135aaafae0bfae5ef1d7bbc6e4ae3eeb4698"
   }
 ]

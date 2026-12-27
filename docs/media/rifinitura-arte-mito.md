@@ -1,6 +1,8 @@
 # Rifinitura artistica di Arte, Mitologia e Letteratura
 
-Prima tornata a partire dalla review visiva del commit e7411bc. Le alternative hanno il suffisso `-v2` e sono registrate nel [manifest](../MEDIA_ARTE_MITO_MANIFEST.json) come candidate. Le anteprime sono tavole statiche per il confronto artistico e la preparazione dell’integrazione.
+Le scelte successive e le prove a 360 px sono raccolte nella [seconda passata](verifica-rifinitura/README.md).
+
+Prima tornata a partire dalla review visiva del commit e7411bc. Le alternative hanno il suffisso `-v2` e sono registrate nel [manifest](../MEDIA_ARTE_MITO_MANIFEST.json) come candidate in questa prima tornata. Le anteprime sono tavole statiche per il confronto artistico e la preparazione dell’integrazione.
 
 ## La discesa nell’Inferno
 

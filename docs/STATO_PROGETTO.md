@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura · media di fase 2
 
-Sul ramo `codex/arte-mito-giochi` l’inventario comprende i 121 media della prima consegna e le quattro opere recuperate. È iniziata la rifinitura artistica con la voragine dell’Inferno ispirata a Botticelli, una nuova sequenza candidata per il Discobolo, uno studio dei materiali per Arianna e due arazzi candidati per la Tela. Le meccaniche di fase 2 sono da integrare dopo la revisione dei media. [Inventario, fonti e verifiche](MEDIA_ARTE_MITO.md) · [Rifinitura artistica](media/rifinitura-arte-mito.md)
+I 121 media della prima consegna e le quattro opere recuperate sono disponibili. Sono selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Le meccaniche di fase 2 sono da integrare. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)
 
 ## Arte, Mitologia e Letteratura — prototipo
 

@@ -4,7 +4,7 @@ Inventario per i 18 giochi, le 7 zone e i 65 elementi editoriali approvati alla 
 
 [File di gioco](../public/arte-mito/) · [Manifest per file](MEDIA_ARTE_MITO_MANIFEST.json) · [Anteprime](media/) · [Sorgenti locali](../media-sorgenti/arte-mito/)
 
-La [rifinitura artistica](media/rifinitura-arte-mito.md) aggiunge quattro recuperi e otto alternative da rivedere prima dell’integrazione. La checklist conta i 125 file della consegna e dei recuperi. Il manifest comprende anche le otto alternative.
+La [seconda passata](media/verifica-rifinitura/README.md) registra i file selezionati e le prove a 360 px. La checklist mantiene il conteggio dei 125 file della prima consegna e dei quattro recuperi. Il manifest registra 163 file, comprese le versioni precedenti e i nuovi livelli di Arianna.
 
 ## Checklist per gioco
 
