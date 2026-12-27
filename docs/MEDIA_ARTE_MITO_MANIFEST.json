@@ -1419,6 +1419,58 @@
   {
     "zona": "le-storie",
     "gioco": "tela",
+    "round": "T1",
+    "funzione": "frammento candidato",
+    "percorso": "public/arte-mito/le-storie/tela/tr-04-v2.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/tr-04-v2.png",
+    "provenienza": "ImageGen",
+    "riferimento": "public/arte-mito/le-storie/tela/tr-04.webp",
+    "sha256Sorgente": "c9e5b9150fe8d2f684546354338b9a4dd9e72c11aab71d57d4ed6f690afc1237",
+    "modifiche": "Studio di arazzo antico con ordito a vista e luce radente. WebP Q91 intero.",
+    "stato": "candidato",
+    "verifiche": "Grotta, masso, tre pecore in pose diverse e due forme di formaggio. Tonalità di riferimento dal frammento dei morti.",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 730794,
+    "sha256": "3d5b6059340038df8f6fe2e86b54f1f12c7ead15c8f91273abd163d3397f5c39"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
+    "round": "T2",
+    "funzione": "frammento candidato",
+    "percorso": "public/arte-mito/le-storie/tela/tr-01-v2.webp",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/tela/tr-01-v2.png",
+    "provenienza": "ImageGen",
+    "riferimento": "public/arte-mito/le-storie/tela/tr-01.webp",
+    "sha256Sorgente": "8862c38520f7d20bcf7de1157735ff882b9fe2f3f60d2aa1f11084b0738afee8",
+    "modifiche": "Studio di arazzo antico con ordito a vista e luce radente. WebP Q91 intero.",
+    "stato": "candidato",
+    "verifiche": "Palazzo nel bosco, lupo e leone distanziati, coppa leggibile in primo piano.",
+    "usi": [
+      "quesito",
+      "rotta",
+      "rivelazione"
+    ],
+    "dimensioni": [
+      1254,
+      1254
+    ],
+    "formato": "webp",
+    "byte": 769554,
+    "sha256": "d0e52df0033dfc64bdafd182882d03524b21ed3a264956439b4381cfd5c37add"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "tela",
     "round": "T3",
     "funzione": "domanda",
     "percorso": "public/arte-mito/le-storie/tela/tr-06.webp",
@@ -1832,6 +1884,72 @@
     "formato": "svg",
     "byte": 130419,
     "sha256": "e3ef1adfbbfb04507086e5f550f93755de3e0ecd7542cdd20019c57b0b8a27df"
+  },
+  {
+    "zona": "il-viaggio-di-dante",
+    "gioco": "discesa",
+    "round": "D",
+    "funzione": "panoramica candidata",
+    "percorso": "public/arte-mito/il-viaggio-di-dante/discesa/d-00-v2.webp",
+    "sorgente": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/d-00-v2.png",
+    "provenienza": "ImageGen",
+    "riferimento": "media-sorgenti/arte-mito/il-viaggio-di-dante/discesa/botticelli-riferimento.jpg",
+    "fontePrimaria": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg",
+    "sha256Sorgente": "b1f3e2c826184badae0829d91f8dbc9c0fef859337b3b7e905951125e29b9cca",
+    "modifiche": "Rielaborazione realistica del riferimento compositivo, WebP Q91 intero",
+    "stato": "candidato",
+    "verifiche": "Tavola statica a 360 px con centri proposti. Quattro bersagli da 44 px distinti e interamente nell’immagine. Collaudo touch da fare.",
+    "centri": [
+      [
+        0.55,
+        0.132
+      ],
+      [
+        0.45,
+        0.215
+      ],
+      [
+        0.67,
+        0.282
+      ],
+      [
+        0.47,
+        0.348
+      ],
+      [
+        0.52,
+        0.476
+      ],
+      [
+        0.63,
+        0.553
+      ],
+      [
+        0.43,
+        0.625
+      ],
+      [
+        0.54,
+        0.727
+      ],
+      [
+        0.49,
+        0.914
+      ]
+    ],
+    "attivi": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "dimensioni": [
+      1122,
+      1402
+    ],
+    "formato": "webp",
+    "byte": 580898,
+    "sha256": "0f208088350ee21d31d7bec0da9a30548f61d5bafcb19b770bef73b51a321147"
   },
   {
     "zona": "Gli enigmi",
@@ -2331,6 +2449,48 @@
   },
   {
     "zona": "la-galleria",
+    "gioco": "illusioni",
+    "round": "IL2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/illusioni/il2.webp",
+    "sorgente": "media-sorgenti/arte-mito/la-galleria/illusioni/il2.jpg",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Arcimboldo_Vegetables_upsidedown.jpg",
+    "attribuzione": "Giuseppe Arcimboldo, L’Ortolano. Riproduzione di opera in pubblico dominio secondo la scheda Commons.",
+    "modifiche": "WebP Q91, intero con la ciotola in basso, lato massimo 2400",
+    "stato": "da verificare",
+    "verifiche": "Ciotola in partenza, volto visibile a 180°. Da misurare gli occhi per l’interazione.",
+    "sha256Sorgente": "7d4a4b7fda2f073def70c12907f3c7c5fb13f6776a49123e14067ac1e7b47a73",
+    "dimensioni": [
+      1832,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 1126740,
+    "sha256": "a4c6bd6350fac9e6731d6e6fe60f1263ea8929157980fbe734796d608fe4ed34"
+  },
+  {
+    "zona": "la-galleria",
+    "gioco": "illusioni",
+    "round": "IL3",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/la-galleria/illusioni/il3.webp",
+    "sorgente": "media-sorgenti/arte-mito/la-galleria/illusioni/il3.jpg",
+    "provenienza": "JPEG fornito dall’utente, scaricato da Facebook. Autore della riproduzione e licenza da verificare prima della diffusione.",
+    "fontePrimaria": "https://thedali.org/wp-content/uploads/2024/10/Website-Research-Text.pdf#page=9",
+    "modifiche": "WebP Q91, intero senza ingrandimento",
+    "stato": "da verificare",
+    "verifiche": "Busto leggibile a scala ridotta. Da misurare le due teste.",
+    "sha256Sorgente": "35e6827f3b30b150423a01abe21a13bdc22942170f4f8ead70809915af06462b",
+    "dimensioni": [
+      960,
+      667
+    ],
+    "formato": "webp",
+    "byte": 156854,
+    "sha256": "c7239b1077a8e836a04cb3eca70c819ee55fa9e53074e4b41006611bb2719bcb"
+  },
+  {
+    "zona": "la-galleria",
     "gioco": "cartellino",
     "round": "C1",
     "funzione": "domanda",
@@ -2459,6 +2619,28 @@
   {
     "zona": "gli-dei",
     "gioco": "due-nomi",
+    "round": "N2",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-dei/due-nomi/n2.webp",
+    "sorgente": "media-sorgenti/arte-mito/gli-dei/due-nomi/n2.jpg",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Velletri_Pallas_(6284950966).jpg",
+    "fontePrimaria": "https://collections.louvre.fr/ark:/53355/cl010278203",
+    "attribuzione": "Kimberly Vardeman (kimberlykv), CC BY 2.0, https://creativecommons.org/licenses/by/2.0/",
+    "modifiche": "Orientamento EXIF applicato. WebP Q91, intero, lato massimo 2400.",
+    "stato": "pronto",
+    "verifiche": "Pallade di Velletri del Louvre. Presenti elmo ed egida, nessun ulivo.",
+    "sha256Sorgente": "8719da55979e0dd170ae832a650a712a920a29718f444ccb702ded550a9beead",
+    "dimensioni": [
+      1594,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 964078,
+    "sha256": "42e884521652e9b0f0ab9a46d092ece1bbbc0a1e3ef53a7e401ca391a60ba1a9"
+  },
+  {
+    "zona": "gli-dei",
+    "gioco": "due-nomi",
     "round": "N3",
     "funzione": "domanda",
     "percorso": "public/arte-mito/gli-dei/due-nomi/n3.webp",
@@ -2476,6 +2658,27 @@
     "formato": "webp",
     "byte": 78022,
     "sha256": "629b399d73090d08d2ad68d464657852231a4d3f0dfa62192d6b50d120226ba3"
+  },
+  {
+    "zona": "gli-dei",
+    "gioco": "due-nomi",
+    "round": "N4",
+    "funzione": "domanda",
+    "percorso": "public/arte-mito/gli-dei/due-nomi/n4.webp",
+    "sorgente": "media-sorgenti/arte-mito/gli-dei/due-nomi/n4.jpg",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Mercurio_volante,_Giambologna,_Bargello_Florenz-01.jpg",
+    "attribuzione": "Foto di Rufus46, ritaglio e livelli di Sailko, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifiche": "WebP Q91, figura intera, lato massimo 2400",
+    "stato": "pronto",
+    "verifiche": "Versione del Bargello, caduceo e ali visibili.",
+    "sha256Sorgente": "4595749e79f7ac91f7404ddbe5dd97eb238c0ec1fb11656c44e30058d2ac0fb3",
+    "dimensioni": [
+      1057,
+      2400
+    ],
+    "formato": "webp",
+    "byte": 248938,
+    "sha256": "f21f36268b12e2b0470bee3830f62e13fb9c9f1bc5b56f4b659d2bbebec01b3b"
   },
   {
     "zona": "lo-sguardo",
@@ -2576,6 +2779,111 @@
     "formato": "webp",
     "byte": 121690,
     "sha256": "93823d77b102953af3b40acca1291570388393541b16572fc46eb78fdd54b1c0"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "ombra candidata",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-01-v2.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
+    "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
+    "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
+    "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
+    "stato": "candidato",
+    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "gradi": 116,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 19592,
+    "sha256": "0c77f4d7a141664b9ab5f0d4a3eee3268baf6e54418c2cdf2d75ff6b5fee18d6"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "ombra candidata",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-02-v2.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
+    "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
+    "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
+    "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
+    "stato": "candidato",
+    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "gradi": 138,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 22512,
+    "sha256": "241a3517ffd84342cf370a91273c368aa7ba495e360962994d59423c1b48f30a"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "ombra candidata",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-03-v2.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
+    "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
+    "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
+    "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
+    "stato": "candidato",
+    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "gradi": 160,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 23526,
+    "sha256": "4b2525911d1ca1fca326817f8a302aaab04fa642c12c00f8b3ddac257e53a3bf"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "ombra candidata",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-04-v2.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
+    "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
+    "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
+    "modifiche": "Proiezione ortografica in ombra da STL, WebP Q91 con fondo trasparente",
+    "stato": "candidato",
+    "verifiche": "Controllo visivo delle quattro viste. Riconoscibilità da collaudare.",
+    "gradi": 182,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 23270,
+    "sha256": "b6380cb3b86a41af859b6768455df4cd883c4b3e67465885a20ece946ffd3e07"
+  },
+  {
+    "zona": "lo-sguardo",
+    "gioco": "ombre",
+    "round": "O1",
+    "funzione": "rivelazione candidata",
+    "percorso": "public/arte-mito/lo-sguardo/ombre/o1-05-v2.webp",
+    "provenienza": "https://commons.wikimedia.org/wiki/File:Diskoskasteren_(Discobolos)_-_KAS1549.stl",
+    "attribuzione": "Statens Museum for Kunst, calco KAS1549, scansione CC0",
+    "sha256Sorgente": "f1c9457f52590725ec6159cc9646f1a4517fa3d5360694ea9f7f1c7e8561ebd8",
+    "modifiche": "Proiezione ortografica illuminata da STL, luce radente, WebP Q91 con fondo trasparente",
+    "stato": "candidato",
+    "verifiche": "Controllo visivo della superficie e prova di decodifica.",
+    "gradi": 0,
+    "dimensioni": [
+      1024,
+      1024
+    ],
+    "formato": "webp",
+    "byte": 55674,
+    "sha256": "0722135e36a47297bf51732e03af16a553da9ab04b5e409d423508b717d68c6c"
   },
   {
     "zona": "lo-sguardo",

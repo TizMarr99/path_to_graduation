@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura · media di fase 2
 
-Sul ramo `codex/media-arte-mito` sono disponibili 121 risorse per il piano di fase 2, con sorgenti, anteprime e controlli tecnici. Le serie illustrate previste sono complete. Restano da recuperare L’Ortolano di Arcimboldo, il Mercato di schiavi con il busto invisibile di Voltaire di Dalí, la Pallade di Velletri e il Mercurio volante del Bargello. I singoli crediti, le verifiche di riuso e il collaudo futuro sono descritti nell’[inventario dei media](MEDIA_ARTE_MITO.md). Le meccaniche di fase 2 devono ancora essere integrate.
+Sul ramo `codex/arte-mito-giochi` l’inventario comprende i 121 media della prima consegna e le quattro opere recuperate. È iniziata la rifinitura artistica con la voragine dell’Inferno ispirata a Botticelli, una nuova sequenza candidata per il Discobolo, uno studio dei materiali per Arianna e due arazzi candidati per la Tela. Le meccaniche di fase 2 sono da integrare dopo la revisione dei media. [Inventario, fonti e verifiche](MEDIA_ARTE_MITO.md) · [Rifinitura artistica](media/rifinitura-arte-mito.md)
 
 ## Arte, Mitologia e Letteratura — prototipo
 

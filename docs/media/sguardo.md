@@ -26,6 +26,8 @@ Tre riproduzioni e tre versioni di domanda. M1 ha un riempimento ImageGen sul te
 
 [Viste](sguardo/ombre.jpg) · [Telo e fascio](sguardo/scena.jpg) · [Prova Discobolo](sguardo/prova-1.webp) · [Prova Pensatore](sguardo/prova-2.webp)
 
+La [rifinitura artistica](rifinitura-arte-mito.md#le-ombre-rubate) propone cinque nuovi fotogrammi del Discobolo da scansione ad alta risoluzione. Le viste e i tempi descritti qui sotto si riferiscono alla prima consegna.
+
 Dieci rendering da due modelli e tre elementi di scena condivisi. Scaricare l'OBJ di O1 o la coppia glTF e BIN di O2 indicata nel manifest. O1 deriva dal calco SMK KAS1074, versione decimata. Verificare le condizioni di riuso del derivato. O2 deriva da [Rigsters](https://sketchfab.com/3d-models/the-thinker-by-auguste-rodin-08a1e693c9674a3292dec2298b09e0ae), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), proiezioni ortografiche, ombre e rendering illuminato.
 
 Rotazione attorno all'asse verticale della mesh centrata, Y in alto per O1 e Z in alto per O2. Zero celebre a 10° e 20° rispettivamente dopo conversione a Y verticale. Proiezioni successive a +125°, +95°, +65°, +35°. Altezza 90% della tavola quadrata. Zoccolo rettangolare fisso per O1, piano d'appoggio della roccia per O2. Nessuna vista a 180°. La quinta immagine illuminata è riservata alla soluzione. Il disco appare di scorcio anche nella prima vista e la mano del Pensatore emerge soprattutto nell'ultima. Da verificare quanto presto si riconoscano le due figure e se il 2/2 sia adeguato.
