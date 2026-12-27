@@ -429,6 +429,7 @@ function normalizeChallenge(rawChallenge) {
       simultaneousRounds: rawChallenge.simultaneousRounds ?? false,
       visualMode: rawChallenge.visualMode ?? 'general',
       rounds: (rawChallenge.rounds ?? []).map((round) => ({
+        ...(round.maze ? { maze: round.maze } : {}),
         id: round.id,
         title: round.title ?? '',
         prompt: round.prompt ?? '',

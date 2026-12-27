@@ -1,3 +1,4 @@
+import { evaluateMaze, isMazeComplete } from './ariadneMaze.js'
 import { matchesAcceptedAnswer, normalizeAnswer } from './answerNormalization.js'
 
 function matchesPassageAnswer(answer, aliases) {
@@ -7,6 +8,7 @@ function matchesPassageAnswer(answer, aliases) {
 }
 
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
+  if (round.maze) return evaluateMaze(round.maze, answer)
   if (round.mode === 'ordering') {
     const expected = round.correctOrder
     return {
@@ -122,6 +124,9 @@ export function canSubmitCartellino(challenge, draft) {
 
 export function canSubmitVisualChallenge(challenge, state = {}, now = Date.now(), draft = {}) {
   if (challenge.contentStatus && challenge.contentStatus !== 'ready') return false
+  if (challenge.quizSubType === 'am-filo-arianna') {
+    return challenge.rounds.every((round) => round.maze && isMazeComplete(round.maze, draft.lockedRounds?.[round.id]?.answer))
+  }
   if (challenge.quizSubType === 'am-cartellino' && challenge.simultaneousRounds) {
     return canSubmitCartellino(challenge, draft)
   }

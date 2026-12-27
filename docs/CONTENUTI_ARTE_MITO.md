@@ -213,7 +213,7 @@ Ogni simbolo attraversato annoda il filo rosso e occupa il prossimo spazio. Riav
 
 **Percorsi.** Orfeo introduce la meccanica (5×5). Perseo aggiunge vicoli ciechi e una scorciatoia che obbliga a riavvolgere (6×6). In entrambi si raggiunge il centro dopo tre nodi. In Teseo (7×7) il gomitolo segna l’ingresso e il Minotauro è un passaggio obbligatorio dopo due nodi qualsiasi. Si apre la via del ritorno per raccogliere altri due nodi e raggiungere l’uscita. Conservare il filo dell’andata. Usare medaglioni con 7 + 7 e 9 + 9, compasso e caduceo, navi identiche con vele diverse, Acropoli e palazzo di Cnosso.
 
-**Da verificare.** Disegnare e provare i bivi delle tre griglie, la leggibilità su telefono e la difficoltà. Verificare che ogni soluzione sia percorribile senza incroci e che la geometria lasci plausibili anche le alternative. L’anteprima storica di Orfeo usa altri distrattori e mostra tutta la mappa.
+**Integrazione di Arianna.** Le tre griglie usano materiali, posizioni dei medaglioni e passaggi già verificati. La fiaccola si sposta ad ogni passo e le celle esplorate restano in penombra. Il filo segue le svolte e annoda i medaglioni selezionati. Un tocco su un medaglione apre una breve descrizione e lo ingrandisce sulla mappa. Per annodarlo serve il comando «Attraversa». Al centro di Teseo, dopo due nodi qualsiasi, si apre la scena realistica del Minotauro. La chiusura riporta alla stessa cella e conserva il filo fino all’uscita. I tre labirinti si confermano separatamente e la soglia è 2/3.
 
 <details>
 <summary>Archivio · Il pezzo mancante del mito, sostituito dal Filo di Arianna</summary>

@@ -24,7 +24,7 @@ test('la sala provvisoria conserva gruppi distinti e soglia quindici su venti', 
     assert.equal(dupe.minimumCorrectRounds, 2)
     for (const [id, count, threshold] of [
       ['am-ritaglio', 3, 2], ['am-dettaglio', 3, 2], ['am-artisti', 6, 4],
-      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 3, 3], ['am-pezzo-mito', 4, 3], ['am-indovina-mito', 3, 2], ['am-omero', 4, 3],
+      ['am-divinita', 4, 3], ['am-simboli-dei', 3, 2], ['am-cartellino', 3, 3], ['am-pezzo-mito', 3, 2], ['am-indovina-mito', 3, 2], ['am-omero', 4, 3],
       ['am-miti-dipinti', 3, 2], ['am-emoji', 4, 3],
       ['am-cultura', 10, 7], ['am-dante', 3, 2], ['am-dante-personaggi', 3, 2], ['am-dante-geografia', 4, 3], ['am-opere-autori', 4, 3], ['am-completa-testo', 4, 3],
     ]) {
@@ -73,6 +73,33 @@ test('la sala provvisoria conserva gruppi distinti e soglia quindici su venti', 
       }
     }
     const { evaluateVisualRound, canSubmitCartellino } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
+    const arianna = room.challenges.find(({ id }) => id === 'am-pezzo-mito')
+    const { mazeNeighbors, canStepInMaze, restoreMazePath, isMazeComplete, evaluateMaze } =
+      await server.ssrLoadModule('/src/lib/ariadneMaze.js')
+    const { canSubmitVisualChallenge } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
+    const lockedMazes = {}
+    for (const [index, round] of arianna.rounds.entries()) {
+      const maze = round.maze
+      const paths = []
+      const traverse = (path) => {
+        if (isMazeComplete(maze, path)) paths.push(path)
+        for (const next of mazeNeighbors(maze, path.at(-1))) {
+          if (canStepInMaze(maze, path, next)) traverse([...path, next])
+        }
+      }
+      traverse([maze.entrance])
+      assert.equal(paths.length, index === 2 ? 16 : 8)
+      const correct = paths.filter((path) => evaluateMaze(maze, path).isCorrect)
+      assert.equal(correct.length, 1)
+      assert.deepEqual(restoreMazePath(maze, JSON.parse(JSON.stringify(correct[0]))), correct[0])
+      assert.equal(isMazeComplete(maze, [...correct[0], maze.entrance]), false)
+      assert.equal(isMazeComplete(maze, [maze.entrance, maze.exit]), false)
+      lockedMazes[round.id] = { answer: index === 2 ? paths.find((path) => !evaluateMaze(maze, path).isCorrect) : correct[0] }
+    }
+    assert.equal(canSubmitVisualChallenge(arianna, {}, 0, { lockedRounds: lockedMazes }), true)
+    assert.equal(evaluate(arianna, { lockedRounds: lockedMazes }).scoreEarned, 2)
+    assert.equal(evaluate(arianna, { lockedRounds: lockedMazes }).isCorrect, true)
+    assert.equal(canSubmitVisualChallenge(arianna, {}, 0, { lockedRounds: { perseo: { answer: '0' } } }), false)
     const passage = library.at(-1)
     const round = passage.rounds.find(({ id }) => id === 'parole-2')
     assert.equal(evaluateVisualRound(passage, round, 'la lanternà!').isCorrect, true)

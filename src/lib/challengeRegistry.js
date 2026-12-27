@@ -318,6 +318,10 @@ function resolveSolutionLines(challenge) {
 
   if (challenge.type === 'multi_round_quiz') {
     return challenge.rounds.map((round) => {
+      if (round.maze) {
+        return `${round.title}: ${evaluateVisualRound(challenge, round, []).solution}`
+      }
+
       if (round.mode === 'free_text') {
         return `${round.title || round.id}: ${round.acceptedAnswers?.[0] ?? 'n/d'}`
       }

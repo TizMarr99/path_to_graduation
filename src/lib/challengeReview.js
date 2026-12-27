@@ -1,3 +1,5 @@
+import { mazeNodes } from './ariadneMaze.js'
+
 const fields = {
   selectedChoiceId: 'Scelta', selectedItemId: 'Scelta', textAnswer: 'Risposta',
   titleAnswer: 'Titolo', authorAnswer: 'Autore', orderedItemIds: 'Ordine',
@@ -69,7 +71,9 @@ export function describePlayerAnswers(challenge, draft) {
         const response = challenge.simultaneousRounds
           ? value?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer
           : draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id]
-        const entry = ['text_fields', 'classification'].includes(round.mode) && Array.isArray(response)
+        const entry = round.maze && Array.isArray(response)
+          ? mazeNodes(round.maze, response).map((node) => node.label).join(' → ')
+          : ['text_fields', 'classification'].includes(round.mode) && Array.isArray(response)
           ? round.answerFields.map((field, i) => `${field.label}: ${(round.mode === 'classification' ? choices.get(response[i]) : response[i]) || '—'}`).join(' · ')
           : describe(response, choices)
         return entry ? [`${round.prompt || `Round ${index + 1}`} · ${entry}`] : []

@@ -2,8 +2,11 @@
 import ChallengeAssetGallery from '../common/ChallengeAssetGallery.jsx'
 import CartellinoChallenge from './CartellinoChallenge.jsx'
 
+import AriadneMazeChallenge from './AriadneMazeChallenge.jsx'
+
 export default function MultiRoundQuizChallenge(props) {
   const { challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled } = props
+  if (challenge.quizSubType === 'am-filo-arianna') return <AriadneMazeChallenge {...props} />
   if (!challenge.simultaneousRounds) return <SequentialRoundChallenge {...props} />
   if (challenge.quizSubType === 'am-cartellino') return <CartellinoChallenge {...props} />
   const answers = draftAnswer.multiRoundAnswers ?? {}

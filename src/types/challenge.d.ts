@@ -346,7 +346,19 @@ export interface RoundAnswerField {
 }
 export type MultiRoundVisualMode = 'detail' | 'intruder' | 'dupe' | 'emoji' | 'notes' | 'general'
 
+export interface AriadneMaze {
+  size: number
+  wallsImage: string
+  entrance: string
+  exit: string
+  passages: [string, string][]
+  medallions: { id: string; label: string; description: string; image: string }[]
+  questions: { prompt: string; correctCell: string; cells: [string, string] }[]
+  encounter?: { cell: string; afterNodes: number; image: string }
+}
+
 export interface MultiRoundQuizRound {
+  maze?: AriadneMaze
   questionNote?: string
   solutionLabel?: string
   recognizedBrands?: string[]
@@ -461,6 +473,8 @@ export interface ChallengeDraftAnswer {
   cardSelections: Record<string, { number: string; suit: string }>
   memoryPaletteSelections: Record<string, string[]>
   multiRoundAnswers: Record<string, string | string[]>
+  mazeExploredCells?: Record<string, string[]>
+  mazeEncounterSeen?: Record<string, boolean>
   visualTimelineOrderIds: string[]
   visualTimelineStyleAnswers: Record<string, string>
   progressiveClueAnswers: Record<string, string>
@@ -827,6 +841,7 @@ export interface RawMemoryPaletteChallenge extends RawChallengeBase {
 }
 
 export interface RawMultiRoundQuizRound {
+  maze?: AriadneMaze
   questionNote?: string
   solutionLabel?: string
   recognizedBrands?: string[]

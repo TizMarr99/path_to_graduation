@@ -4481,5 +4481,22 @@
     ],
     "byte": 128,
     "sha256": "ae07ec592d309e2480ba79ff71a0135aaafae0bfae5ef1d7bbc6e4ae3eeb4698"
+  },
+  {
+    "zona": "le-storie",
+    "gioco": "filo",
+    "round": "F3",
+    "funzione": "incontro al centro del labirinto",
+    "percorso": "public/arte-mito/le-storie/filo/minotauro.webp",
+    "provenienza": "Studio dei materiali già approvato",
+    "sorgente": "media-sorgenti/arte-mito/le-storie/filo/studio-materiali.webp",
+    "formato": "webp",
+    "stato": "selezionato",
+    "dimensioni": [
+      1200,
+      1200
+    ],
+    "byte": 387154,
+    "sha256": "7c98554f2970cb36ad42b91b387f74756edc09a660bc93c4cd5d846085552eaf"
   }
 ]

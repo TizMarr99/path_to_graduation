@@ -157,7 +157,7 @@
       },
       {
         "id": "am-pezzo-mito",
-        "label": "Il pezzo mancante del mito",
+        "label": "Il filo di Arianna",
         "weight": 1,
         "challengeIds": [
           "am-pezzo-mito"
@@ -1642,117 +1642,745 @@
       "id": "am-pezzo-mito",
       "zoneId": "le-storie",
       "type": "multi_round_quiz",
-      "quizSubType": "am-pezzo-mito",
+      "quizSubType": "am-filo-arianna",
       "difficulty": "medium",
-      "title": "Il pezzo mancante del mito",
-      "prompt": "Completa la sequenza di eventi.",
-      "minimumCorrectRounds": 3,
+      "title": "Il filo di Arianna",
+      "prompt": "Attraversa il labirinto e annoda il filo ai medaglioni che rispondono alle domande.",
+      "minimumCorrectRounds": 2,
       "rounds": [
         {
-          "id": "perseo",
-          "mode": "multiple_choice",
-          "prompt": "Perseo deve affrontare Medusa. … Poi riesce ad avvicinarsi senza guardarla direttamente.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Usa il riflesso dello scudo"
-            },
-            {
-              "id": "1",
-              "text": "Chiede ad Ade una barca"
-            },
-            {
-              "id": "2",
-              "text": "Chiude gli occhi per sempre"
-            },
-            {
-              "id": "3",
-              "text": "Si trasforma in aquila"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Perseo deve affrontare Medusa. Usa il riflesso dello scudo Poi riesce ad avvicinarsi senza guardarla direttamente."
+          "id": "filo-orfeo",
+          "title": "Orfeo ed Euridice",
+          "prompt": "Orfeo ed Euridice",
+          "maze": {
+            "size": 5,
+            "wallsImage": "/arte-mito/le-storie/filo/f1-pareti.webp",
+            "entrance": "0",
+            "exit": "22",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "3",
+                "13"
+              ],
+              [
+                "4",
+                "14"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "10",
+                "20"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "14",
+                "24"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "24"
+              ],
+              [
+                "23",
+                "33"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "31",
+                "41"
+              ],
+              [
+                "32",
+                "33"
+              ],
+              [
+                "32",
+                "42"
+              ],
+              [
+                "33",
+                "34"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "40",
+                "41"
+              ],
+              [
+                "41",
+                "42"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "Coppa avvelenata",
+                "description": "Una coppa contenente del veleno.",
+                "image": "/arte-mito/le-storie/filo/s-02-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "Serpente",
+                "description": "Un serpente avvolto su sé stesso.",
+                "image": "/arte-mito/le-storie/filo/s-01-bronzo.webp"
+              },
+              {
+                "id": "13",
+                "label": "Lira",
+                "description": "Uno strumento a corde con due bracci.",
+                "image": "/arte-mito/le-storie/filo/s-04-bronzo.webp"
+              },
+              {
+                "id": "2",
+                "label": "Flauto di Pan",
+                "description": "Canne di diversa lunghezza legate insieme.",
+                "image": "/arte-mito/le-storie/filo/s-03-bronzo.webp"
+              },
+              {
+                "id": "23",
+                "label": "Voltarsi a guardarla",
+                "description": "Una figura volge lo sguardo alle proprie spalle.",
+                "image": "/arte-mito/le-storie/filo/s-05-bronzo.webp"
+              },
+              {
+                "id": "34",
+                "label": "Tenderle la mano",
+                "description": "Una figura protende la mano verso un’altra.",
+                "image": "/arte-mito/le-storie/filo/s-06-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Che cosa provocò la morte di Euridice?",
+                "correctCell": "10",
+                "cells": [
+                  "10",
+                  "1"
+                ]
+              },
+              {
+                "prompt": "Con quale strumento Orfeo commosse i sovrani degli Inferi?",
+                "correctCell": "13",
+                "cells": [
+                  "13",
+                  "2"
+                ]
+              },
+              {
+                "prompt": "Quale gesto condannò Euridice a rimanere negli Inferi?",
+                "correctCell": "23",
+                "cells": [
+                  "23",
+                  "34"
+                ]
+              }
+            ]
+          }
         },
         {
-          "id": "teseo",
-          "mode": "multiple_choice",
-          "prompt": "Teseo entra nel labirinto. … Dopo aver sconfitto il Minotauro, ritrova la via d’uscita.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Segue il filo ricevuto da Arianna"
-            },
-            {
-              "id": "1",
-              "text": "Spezza il tridente di Poseidone"
-            },
-            {
-              "id": "2",
-              "text": "Costruisce ali di cera"
-            },
-            {
-              "id": "3",
-              "text": "Beve dal fiume Lete"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Teseo entra nel labirinto. Segue il filo ricevuto da Arianna Dopo aver sconfitto il Minotauro, ritrova la via d’uscita."
+          "id": "filo-perseo",
+          "title": "Perseo e Medusa",
+          "prompt": "Perseo e Medusa",
+          "maze": {
+            "size": 6,
+            "wallsImage": "/arte-mito/le-storie/filo/f2-pareti.webp",
+            "entrance": "0",
+            "exit": "23",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "5",
+                "15"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "11",
+                "21"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "12",
+                "22"
+              ],
+              [
+                "13",
+                "14"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "23"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "24"
+              ],
+              [
+                "24",
+                "25"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "25",
+                "35"
+              ],
+              [
+                "30",
+                "40"
+              ],
+              [
+                "31",
+                "32"
+              ],
+              [
+                "32",
+                "33"
+              ],
+              [
+                "32",
+                "42"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "40",
+                "41"
+              ],
+              [
+                "41",
+                "42"
+              ],
+              [
+                "41",
+                "51"
+              ],
+              [
+                "42",
+                "43"
+              ],
+              [
+                "43",
+                "44"
+              ],
+              [
+                "44",
+                "45"
+              ],
+              [
+                "45",
+                "55"
+              ],
+              [
+                "50",
+                "51"
+              ],
+              [
+                "51",
+                "52"
+              ],
+              [
+                "52",
+                "53"
+              ],
+              [
+                "54",
+                "55"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "Scudo riflettente",
+                "description": "Uno scudo levigato come uno specchio.",
+                "image": "/arte-mito/le-storie/filo/s-08-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "Elmo dell’invisibilità",
+                "description": "Un elmo che rende invisibile chi lo indossa.",
+                "image": "/arte-mito/le-storie/filo/s-07-bronzo.webp"
+              },
+              {
+                "id": "12",
+                "label": "Spada ricurva",
+                "description": "Una lama con la punta ricurva.",
+                "image": "/arte-mito/le-storie/filo/s-09-bronzo.webp"
+              },
+              {
+                "id": "21",
+                "label": "Arco e frecce",
+                "description": "Un arco con una freccia incoccata.",
+                "image": "/arte-mito/le-storie/filo/s-10-bronzo.webp"
+              },
+              {
+                "id": "33",
+                "label": "Grifone",
+                "description": "Una creatura con becco, ali e corpo leonino.",
+                "image": "/arte-mito/le-storie/filo/s-11-bronzo.webp"
+              },
+              {
+                "id": "42",
+                "label": "Pegaso",
+                "description": "Un cavallo alato.",
+                "image": "/arte-mito/le-storie/filo/s-12-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Quale oggetto permise a Perseo di osservare Medusa senza guardarla direttamente?",
+                "correctCell": "1",
+                "cells": [
+                  "1",
+                  "10"
+                ]
+              },
+              {
+                "prompt": "Quale arma usò Perseo per uccidere Medusa?",
+                "correctCell": "12",
+                "cells": [
+                  "12",
+                  "21"
+                ]
+              },
+              {
+                "prompt": "Quale creatura alata nacque dal sangue di Medusa?",
+                "correctCell": "42",
+                "cells": [
+                  "42",
+                  "33"
+                ]
+              }
+            ]
+          }
         },
         {
-          "id": "icarus",
-          "mode": "multiple_choice",
-          "prompt": "Dedalo fabbrica ali per sé e per Icaro. … Icaro precipita in mare.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Icaro vola troppo vicino al sole"
-            },
-            {
-              "id": "1",
-              "text": "Icaro trova il vello d’oro"
-            },
-            {
-              "id": "2",
-              "text": "Dedalo sconfigge la Sfinge"
-            },
-            {
-              "id": "3",
-              "text": "Icaro apre un vaso"
+          "id": "filo-teseo",
+          "title": "Teseo e Arianna",
+          "prompt": "Teseo e Arianna",
+          "maze": {
+            "size": 7,
+            "wallsImage": "/arte-mito/le-storie/filo/f3-pareti.webp",
+            "entrance": "0",
+            "exit": "66",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "13"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "4",
+                "14"
+              ],
+              [
+                "5",
+                "6"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "11",
+                "21"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "12",
+                "22"
+              ],
+              [
+                "14",
+                "15"
+              ],
+              [
+                "14",
+                "24"
+              ],
+              [
+                "15",
+                "16"
+              ],
+              [
+                "15",
+                "25"
+              ],
+              [
+                "16",
+                "26"
+              ],
+              [
+                "20",
+                "21"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "23"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "33"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "30",
+                "31"
+              ],
+              [
+                "30",
+                "40"
+              ],
+              [
+                "33",
+                "34"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "35"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "36",
+                "46"
+              ],
+              [
+                "40",
+                "50"
+              ],
+              [
+                "41",
+                "42"
+              ],
+              [
+                "42",
+                "43"
+              ],
+              [
+                "43",
+                "44"
+              ],
+              [
+                "43",
+                "53"
+              ],
+              [
+                "44",
+                "45"
+              ],
+              [
+                "45",
+                "46"
+              ],
+              [
+                "45",
+                "55"
+              ],
+              [
+                "46",
+                "56"
+              ],
+              [
+                "50",
+                "60"
+              ],
+              [
+                "51",
+                "52"
+              ],
+              [
+                "52",
+                "62"
+              ],
+              [
+                "53",
+                "54"
+              ],
+              [
+                "53",
+                "63"
+              ],
+              [
+                "54",
+                "64"
+              ],
+              [
+                "55",
+                "56"
+              ],
+              [
+                "56",
+                "66"
+              ],
+              [
+                "61",
+                "62"
+              ],
+              [
+                "62",
+                "63"
+              ],
+              [
+                "65",
+                "66"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "9 ragazzi e 9 ragazze",
+                "description": "Due gruppi di nove giovani.",
+                "image": "/arte-mito/le-storie/filo/s-14-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "7 ragazzi e 7 ragazze",
+                "description": "Due gruppi di sette giovani.",
+                "image": "/arte-mito/le-storie/filo/s-13-bronzo.webp"
+              },
+              {
+                "id": "12",
+                "label": "Il compasso di Dedalo",
+                "description": "Due bracci snodati per tracciare un cerchio.",
+                "image": "/arte-mito/le-storie/filo/s-16-bronzo.webp"
+              },
+              {
+                "id": "21",
+                "label": "Il caduceo di Ermes",
+                "description": "Una verga con due serpenti intrecciati.",
+                "image": "/arte-mito/le-storie/filo/s-15-bronzo.webp"
+              },
+              {
+                "id": "34",
+                "label": "Vele bianche",
+                "description": "Una nave con le vele chiare.",
+                "image": "/arte-mito/le-storie/filo/s-17-bronzo.webp"
+              },
+              {
+                "id": "43",
+                "label": "Vele nere",
+                "description": "Una nave con le vele scure.",
+                "image": "/arte-mito/le-storie/filo/s-18-bronzo.webp"
+              },
+              {
+                "id": "46",
+                "label": "Il palazzo di Cnosso",
+                "description": "Il palazzo cretese di Cnosso.",
+                "image": "/arte-mito/le-storie/filo/s-20-bronzo.webp"
+              },
+              {
+                "id": "55",
+                "label": "L’Acropoli di Atene",
+                "description": "Il santuario sulla rocca di Atene.",
+                "image": "/arte-mito/le-storie/filo/s-19-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Quanti giovani ateniesi componevano il tributo destinato al Minotauro?",
+                "correctCell": "10",
+                "cells": [
+                  "10",
+                  "1"
+                ]
+              },
+              {
+                "prompt": "Chi suggerì ad Arianna come aiutare Teseo a uscire dal labirinto?",
+                "correctCell": "12",
+                "cells": [
+                  "12",
+                  "21"
+                ]
+              },
+              {
+                "prompt": "Di quale colore erano le vele che Egeo vide al ritorno del figlio?",
+                "correctCell": "43",
+                "cells": [
+                  "43",
+                  "34"
+                ]
+              },
+              {
+                "prompt": "Di quale città divenne re Teseo?",
+                "correctCell": "55",
+                "cells": [
+                  "55",
+                  "46"
+                ]
+              }
+            ],
+            "encounter": {
+              "cell": "33",
+              "afterNodes": 2,
+              "image": "/arte-mito/le-storie/filo/minotauro.webp"
             }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Dedalo fabbrica ali per sé e per Icaro. Icaro vola troppo vicino al sole Icaro precipita in mare."
-        },
-        {
-          "id": "orpheus",
-          "mode": "multiple_choice",
-          "prompt": "Orfeo convince Ade a lasciar partire Euridice. … Euridice torna nel regno dei morti.",
-          "choices": [
-            {
-              "id": "0",
-              "text": "Orfeo si volta prima di uscire"
-            },
-            {
-              "id": "1",
-              "text": "Orfeo combatte il Minotauro"
-            },
-            {
-              "id": "2",
-              "text": "Euridice trova il filo"
-            },
-            {
-              "id": "3",
-              "text": "Ade restituisce il fuoco"
-            }
-          ],
-          "correctChoiceId": "0",
-          "explanation": "Orfeo convince Ade a lasciar partire Euridice. Orfeo si volta prima di uscire Euridice torna nel regno dei morti."
+          }
         }
       ],
       "creditReward": 0,
       "contentStatus": "ready",
       "contentVersion": 2,
-      "subgameIntroText": "Completa la sequenza di eventi."
+      "subgameIntroText": "La fiaccola illumina i passaggi vicini. Ispeziona i medaglioni, scegli il percorso e riavvolgi il filo per tornare indietro."
     },
     {
       "id": "am-indovina-mito",
