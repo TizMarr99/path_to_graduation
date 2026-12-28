@@ -1,5 +1,5 @@
 /**
- * Client-side API helpers for sending Music Room prize emails
+ * Client-side API helpers for sending room prize emails
  *
  * These functions call the serverless API endpoints to send emails
  * with tracking to prevent duplicate sends.
@@ -71,4 +71,8 @@ export function sendSerieFilmArtifactMail(accessCode) {
 
 export function sendSerieFilmPrizeMail(accessCode) {
   return sendPrizeMail('serie-film-prize', accessCode);
+}
+
+export function sendArtRoomPrizeMail(accessCode) {
+  return sendPrizeMail('arte-mito-premi', accessCode);
 }

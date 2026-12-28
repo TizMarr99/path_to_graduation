@@ -1,18 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePlayerState } from '../hooks/usePlayerState'
+import { ART_ROOM_ID, hasArtRoomEmailAwards } from '../lib/artRoomRewards'
 import {
   sendMusicPrizeMail1, sendMusicPrizeMail2,
   sendSerieFilmArtifactMail, sendSerieFilmPrizeMail,
+  sendArtRoomPrizeMail,
 } from '../lib/emailApi'
 
-const deliveries = [
-  ['musica', sendMusicPrizeMail1],
-  ['musica', sendMusicPrizeMail2],
-  ['serie-film', sendSerieFilmArtifactMail],
-  ['serie-film', sendSerieFilmPrizeMail],
-]
-
-function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, waitingForSave }) {
+function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, artWon, waitingForSave }) {
   const completed = useRef(new Set())
   const inFlight = useRef(false)
   const [attempt, setAttempt] = useState(0)
@@ -20,15 +15,17 @@ function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, waitingForSave })
 
   useEffect(() => {
     if (waitingForSave || inFlight.current || failedAttempt?.attempt === attempt) return
-    const eligible = deliveries.filter(([room, send]) =>
-      (room === 'musica' ? musicWon : seriesWon) && !completed.current.has(send),
-    )
+    const eligible = [
+      ...(musicWon ? [sendMusicPrizeMail1, sendMusicPrizeMail2] : []),
+      ...(seriesWon ? [sendSerieFilmArtifactMail, sendSerieFilmPrizeMail] : []),
+      ...(artWon ? [sendArtRoomPrizeMail] : []),
+    ].filter((send) => !completed.current.has(send))
     if (!eligible.length) return
     inFlight.current = true
 
     async function deliver() {
       let message = ''
-      for (const [, send] of eligible) {
+      for (const send of eligible) {
         try {
           await send(accessCode)
           completed.current.add(send)
@@ -42,7 +39,7 @@ function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, waitingForSave })
       else setAttempt((value) => value + 1)
     }
     void deliver()
-  }, [accessCode, attempt, failedAttempt, musicWon, seriesWon, waitingForSave])
+  }, [accessCode, artWon, attempt, failedAttempt, musicWon, seriesWon, waitingForSave])
 
   if (failedAttempt?.attempt !== attempt) return null
   return (
@@ -64,6 +61,7 @@ export default function PrizeEmailNotice() {
       accessCode={accessCode}
       musicWon={playerState.roomProgress.musica?.prizeWon === true}
       seriesWon={playerState.roomProgress['serie-film']?.prizeWon === true}
+      artWon={hasArtRoomEmailAwards(playerState.roomProgress[ART_ROOM_ID]?.lastOutcomeSummary?.artRoomRewards)}
       waitingForSave={isSyncing || Boolean(syncError) || Boolean(playerState._roomArchives?.length)}
     />
   )

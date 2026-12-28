@@ -9,6 +9,7 @@ import ChallengeLayout from '../components/challenges/ChallengeLayout.jsx'
 import ChallengeProgress from '../components/challenges/ChallengeProgress.jsx'
 import ChallengeRenderer from '../components/challenges/ChallengeRenderer.jsx'
 import ChallengeSelectorGrid from '../components/challenges/ChallengeSelectorGrid.jsx'
+import ArtRoomResult from '../components/music-room/ArtRoomResult.jsx'
 import CharacterPanel from '../components/music-room/CharacterPanel.jsx'
 import HintModal from '../components/music-room/HintModal.jsx'
 import MusicChallengeIntro from '../components/music-room/MusicChallengeIntro.jsx'
@@ -23,6 +24,7 @@ import { useCharacterComments } from '../hooks/useCharacterComments'
 import { useChallengeSession } from '../hooks/useChallengeSession'
 import { useFearEffects } from '../hooks/useFearEffects'
 import { usePlayerState } from '../hooks/usePlayerState'
+import { ART_ROOM_ID, buildArtRoomOutcome } from '../lib/artRoomRewards'
 import { getCategoryWithContent } from '../lib/challengeData'
 import { appGetChallengeContent } from '../lib/supabaseGameApi'
 import { getRoomCharacterBySpeaker } from '../lib/roomSpeakers'
@@ -440,7 +442,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   )
   const roomTransition = getRoomTransition(category.id)
   const isMusicRoom = category.id === 'musica'
-  const isArtRoom = category.id === 'arte-mito-letteratura'
+  const isArtRoom = category.id === ART_ROOM_ID
   const artGroupCount = isArtRoom ? category.weightedScoring.scoreGroups.length : 0
   const artPassingCount = isArtRoom ? Math.ceil(category.weightedScoring.passingThreshold * artGroupCount) : 0
   const isImmersiveRoom = Boolean(category.mapHotspots?.length)
@@ -454,6 +456,11 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     const feedbackMap = new Map(Object.entries(challengeResults))
     return computeWeightedRoomScore(category, feedbackMap)
   }, [category, challengeResults, hasWeightedScoring])
+  const artRoomOutcome = useMemo(() => isArtRoom && weightedResult
+    ? buildArtRoomOutcome(category, weightedResult)
+    : null, [category, isArtRoom, weightedResult])
+  const artRoomResult = archivedRoomReadOnly ? completedSession.outcomeSummary?.artRoomRewards : artRoomOutcome
+  const canShowArtRoomResult = Boolean(isArtRoom && artRoomResult && (archivedRoomReadOnly || isComplete))
   const roomOutcomeSummary = useMemo(() => {
     if (!weightedResult) {
       return null
@@ -465,8 +472,9 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       subPrizesWon: weightedResult.subPrizesWon,
       typeResults: weightedResult.typeResults,
       groupResults: weightedResult.groupResults,
+      ...(artRoomOutcome ? { artRoomRewards: artRoomOutcome } : {}),
     }
-  }, [weightedResult])
+  }, [artRoomOutcome, weightedResult])
   const sessionSubgameSummary = useMemo(
     () => computeSessionSubgameSummary(category, challengeResults, weightedResult),
     [category, challengeResults, weightedResult],
@@ -488,7 +496,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       : nonWeightedSubgamePass
   const shouldShowRoomVictoryModal =
     earlyMusicVictory ||
-    (isComplete && passedRoom && !victoryModalAlreadySeen)
+    (!isArtRoom && isComplete && passedRoom && !victoryModalAlreadySeen)
   const roomTransitionTargetUnlocked = roomTransition
     ? playerState.unlockedCategoryIds.includes(roomTransition.targetCategoryId)
     : false
@@ -962,18 +970,19 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     )
   }
 
+  if (canShowArtRoomResult && !reviewingRoomEnd) {
+    return (
+      <ArtRoomResult
+        outcome={artRoomResult}
+        isMusicEnabled={isMusicEnabled}
+        playArtifactSound={!archivedRoomReadOnly}
+        onReview={archivedRoomReadOnly ? () => onReviewRoomEnd(true) : null}
+      />
+    )
+  }
+
   // Show special victory modal when passing threshold reached
   if (shouldShowRoomVictoryModal && !reviewingRoomEnd) {
-    if (isArtRoom) {
-      return (
-        <section className="mx-auto my-8 max-w-2xl space-y-5 rounded-3xl border border-amber-300/40 bg-slate-950 p-8 text-white">
-          <p className="text-sm uppercase tracking-widest text-amber-200">Allestimento provvisorio</p>
-          <h2 className="text-3xl font-semibold">Sala dell’Arte, della Mitologia e della Letteratura completata</h2>
-          <p>Hai superato {displaySessionCorrectCount} prove su {artGroupCount}. La soglia della sala è di {artPassingCount} prove.</p>
-          <button className="rounded-full bg-amber-300 px-6 py-3 font-semibold text-slate-950" type="button" onClick={() => markVictoryModalSeen(category.id)}>Continua</button>
-        </section>
-      )
-    }
     if (category.id === 'serie-film' || category.id === 'cura-corpo') {
       return (
         <SeriesFilmVictoryModal
@@ -1116,22 +1125,22 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       </p>
     </div>
   ) : null
-  const canContinueRoomEnding = shouldShowRoomVictoryModal ||
+  const canContinueRoomEnding = canShowArtRoomResult || shouldShowRoomVictoryModal ||
     (isComplete && roomTransition && !roomTransitionTargetUnlocked && !pendingBridge?.bridgeCompletedAt)
   const roomEndAction = reviewingRoomEnd && canContinueRoomEnding ? (
     <button type="button" onClick={() => onReviewRoomEnd(false)} className="mt-3 rounded-full border border-amber-200/40 px-4 py-2 text-sm text-amber-100">
-      Continua dalla fine della sala
+      {canShowArtRoomResult ? 'Rivedi premi e risultati' : 'Continua dalla fine della sala'}
     </button>
   ) : null
   const archivedBanner = archivedRoomReadOnly ? (
     <div className="rounded-[1.4rem] border border-cyan-300/25 bg-cyan-400/10 px-4 py-4">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-100/80">
-        {isArtRoom && !passedRoom ? 'Soglia della sala non raggiunta' : 'Sala completata'}
+        {isArtRoom && !(artRoomResult?.artifactWon ?? passedRoom) ? 'Soglia della sala non raggiunta' : 'Sala completata'}
       </p>
       {isArtRoom ? (
         <p className="mt-2 text-sm leading-6 text-cyan-50/90">
-          Hai chiuso {artGroupCount} prove, con {displaySessionCorrectCount} corrette e {displaySessionWrongCount} errate.
-          Per superare la sala servono {artPassingCount} prove corrette.
+          Hai superato {artRoomResult?.passed ?? displaySessionCorrectCount} su {artRoomResult?.total ?? artGroupCount} prove.
+          Per superare la sala ne servono {artRoomResult?.required ?? artPassingCount}.
         </p>
       ) : null}
       <p className="mt-2 text-sm leading-6 text-cyan-50/90">
@@ -1328,6 +1337,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             currentChallengeId={currentChallengeId}
             currentZoneId={currentZoneId}
             interactionDisabled={mapDisabled}
+            prizeProgress={artRoomResult?.prizes ?? artRoomOutcome?.prizes}
             isOpen={isRoomMapOpen}
             onClose={() => setIsRoomMapVisible(false)}
             onSelectZone={(id) => selectFromMap(zoneChallengeMap[id] ?? [])}
@@ -1515,7 +1525,7 @@ function PlayPage() {
   const overrides = contentReady ? contentLoad.content : null
   const category = useMemo(() => getCategoryWithContent(categoryId, overrides), [categoryId, overrides])
   const preferredChallengeId = searchParams.get('challenge') ?? ''
-  const [reviewingRoomEndFor, setReviewingRoomEndFor] = useState(null)
+  const [roomEndReview, setRoomEndReview] = useState(null)
   const [archiveLoadError, setArchiveLoadError] = useState({
     categoryId: '',
     message: '',
@@ -1634,8 +1644,10 @@ function PlayPage() {
       key={sessionKey}
       category={category}
       preferredChallengeId={preferredChallengeId}
-      reviewingRoomEnd={reviewingRoomEndFor === category.id}
-      onReviewRoomEnd={(review) => setReviewingRoomEndFor(review ? category.id : null)}
+      reviewingRoomEnd={roomEndReview?.categoryId === category.id
+        ? roomEndReview.review
+        : Boolean(category.id === ART_ROOM_ID && preferredChallengeId && roomProgress?.lastCompletedSession)}
+      onReviewRoomEnd={(review) => setRoomEndReview({ categoryId: category.id, review })}
     />
   )
 }

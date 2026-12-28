@@ -4,6 +4,7 @@ function RoomMapModal({
   currentZoneId,
   activeZoneIds,
   interactionDisabled,
+  prizeProgress,
   onClose,
   onSelectZone,
 }) {
@@ -83,6 +84,18 @@ function RoomMapModal({
           </div>
 
           <div className="flex min-h-0 flex-col rounded-[1rem] bg-white/[0.04] p-3 sm:p-4">
+            {prizeProgress?.length ? (
+              <details className="mb-3 shrink-0 rounded-lg border border-amber-300/25 bg-amber-950/30 px-3 py-2 text-sm text-amber-50">
+                <summary className="cursor-pointer font-semibold">Soglie dei premi</summary>
+                <ul className="mt-2 space-y-1 text-xs">
+                  {prizeProgress.map((result) => (
+                    <li key={result.id}>
+                      {category.subPrizes.find(({ id }) => id === result.id)?.label} · {result.passed}/{result.total} prove · soglia {result.required}/{result.total}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <p className="mb-3 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-cyan-200/80">
               Scegli una zona
             </p>

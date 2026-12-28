@@ -1,5 +1,9 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · viaggi e artefatto
+
+Il ramo `codex/arte-mito-premi` aggiunge Roma per Arte, Napoli per Mitologia e Firenze per Letteratura. La soglia globale dà il Filo di Arianna. Il risultato mostra gli esiti e avvia la mail dopo il salvataggio. Sono disponibili cinque clip, due già collegate al gioco. [Soglie, invio e fonti audio](PREMI_ARTE_MITO.md)
+
 ## Arte, Mitologia e Letteratura · media di fase 2
 
 I 121 media della prima consegna e le quattro opere recuperate sono disponibili. Sono selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Il filo di Arianna è integrato con tre labirinti e soglia 2/3 sul gruppo esistente `am-pezzo-mito`. Il percorso, i medaglioni attraversati e l’incontro col Minotauro si riprendono dalla bozza. Le altre meccaniche di fase 2 restano da integrare. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)

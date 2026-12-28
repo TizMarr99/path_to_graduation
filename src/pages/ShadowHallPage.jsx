@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useBackgroundAudio } from '../hooks/useBackgroundAudio'
 import { usePlayerState } from '../hooks/usePlayerState'
+import { ART_ROOM_ARTIFACT, ART_ROOM_ID } from '../lib/artRoomRewards'
 import { getCategoryById } from '../lib/challengeData'
 import { getAttemptsRemaining, getLivesRemaining } from '../lib/playerStateSnapshot'
 import { getIncomingRoomTransition } from '../lib/roomTransitions'
@@ -18,6 +19,7 @@ const roomArtifacts = {
   musica: { src: '/images/rooms/music-artifact-no-bg.png', label: 'Accordatore di Ombre' },
   'serie-film': { src: '/images/rooms/serie-film-artifact.png', label: 'Proiettore di Ombre' },
   'cura-corpo': { src: '/images/rooms/corpo-moda-fotografia-artifact.png', label: 'Specchio Prismatico' },
+  [ART_ROOM_ID]: ART_ROOM_ARTIFACT,
 }
 
 const slotThemes = {

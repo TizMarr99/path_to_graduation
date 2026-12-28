@@ -10,11 +10,12 @@
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/sala/mappa.webp",
   "wrongAnswerImageSrcs": [],
-  "fear": null,
-  "rewardArtifact": {
-    "type": "hint",
-    "label": "Frammento della Galleria (provvisorio)",
-    "description": "Ricompensa narrativa provvisoria."
+  "fear": {
+    "id": "sentenza-di-minosse",
+    "name": "La sentenza di Minosse",
+    "icon": "🐍",
+    "description": "Un varco di pietra si chiude mentre Minosse pronuncia la sua sentenza.",
+    "sfxSrc": "/arte-mito/audio/errore-minosse.mp3"
   },
   "mapHotspots": [
     {
