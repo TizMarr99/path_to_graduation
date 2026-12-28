@@ -1,12 +1,14 @@
 # Passare il progetto a una nuova chat
 
-## Arte e mito · ripresa dopo la produzione media
+## Arte e mito · ripresa dell’integrazione
 
-Per riprendere il lavoro usa il ramo `codex/media-arte-mito`. Consulta l’[inventario per gioco](MEDIA_ARTE_MITO.md), il [manifest](MEDIA_ARTE_MITO_MANIFEST.json) e la [struttura di riferimento](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento). L’inventario riporta i quattro recuperi bloccati, i collegamenti alle anteprime e le verifiche da completare durante l’integrazione.
+Riparti dal ramo `codex/arte-mito-giochi`. Consulta lo [stato del progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--media-di-fase-2), l’[inventario](MEDIA_ARTE_MITO.md), il [manifest](MEDIA_ARTE_MITO_MANIFEST.json) e la [struttura di riferimento dei 18 giochi](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento). Le quattro opere recuperate, i media delle sfide, la veduta d’ingresso e la mappa con sette zone sono nel repository.
 
-Il prompt riportato nella sezione successiva appartiene alla fase editoriale precedente.
+Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Minotauro, sul gruppo esistente `am-pezzo-mito`. Virgilio e Minosse hanno ritratti frontali a colori e sono il guardiano e l’inquisitore della sala. Andrea e Miranda appartengono alla Mostra. Le battute dedicate sono rinviate.
 
-## Arte e mito · quattro giochi approvati
+Le prossime integrazioni riguardano La tela del ritorno, La discesa nell’Inferno, Le ombre rubate e l’allineamento del catalogo al piano definitivo. Usa i media selezionati nel manifest. Il collaudo con Supabase e i premi resta da fare. La stanza usa ancora il sottofondo di fallback e lo scatto del Discobolo è disponibile fra i media. Il sottofondo dedicato, gli altri effetti eventuali, la paura di sala e il premio vanno definiti separatamente.
+
+## Archivio · passaggio editoriale dei quattro giochi
 
 Aprire una nuova chat nella stessa copia locale del branch `codex/arte-mito-giochi`. Il [piano editoriale](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) prevale sul prototipo e sulle sezioni archiviate. Le decisioni approvate sono già nel repository. La chat precedente e i suoi file temporanei non sono necessari.
 

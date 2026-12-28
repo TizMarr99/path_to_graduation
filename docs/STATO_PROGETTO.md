@@ -6,6 +6,8 @@ I 121 media della prima consegna e le quattro opere recuperate sono disponibili.
 
 **Veduta e mappa della sala.** Un atrio ottagonale in pietra e marmo sostituisce lo sfondo del prototipo. La mappa dall’alto mostra sette ambienti distinti e usa gli stessi ID di zona. Virgilio e Minosse occupano i ruoli di guardiano e inquisitore con ritratti frontali a colori ispirati alle incisioni di Doré. Le battute dedicate restano da scrivere. [Veduta e navigazione](MEDIA_ARTE_MITO.md#sala-e-navigazione)
 
+**Da completare.** Integrare Tela del ritorno, Discesa nell’Inferno e Ombre rubate, poi allineare il catalogo al piano da 18 giochi. Lo scatto delle lampade è già disponibile. Restano da definire il sottofondo dedicato, gli altri effetti, la paura di sala e il premio. Collaudare navigazione e salvataggi nel gioco integrato.
+
 **Verifica di Arianna.** Build, lint e 40 test Node superati. Verificati 8 percorsi per Orfeo, 8 per Perseo e 16 per Teseo, con una sola sequenza corretta per ciascun labirinto. Chromium a 360 px ha verificato ispezione prima della scelta, riavvolgimento, incontro a schermo intero, ripresa da una bozza serializzata e punteggio. Il test browser usa dati locali e il renderer registrato, senza collegarsi a Supabase.
 
 ## Arte, Mitologia e Letteratura — prototipo
