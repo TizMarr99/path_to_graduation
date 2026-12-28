@@ -1,54 +1,46 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { ART_ROOM_ID, buildArtRoomOutcome, buildArtRoomPrizes } from '../src/lib/artRoomRewards.js'
+import { ART_ROOM_ID, buildArtRoomOutcome, buildArtRoomPrizes, getNewArtRoomAwards } from '../src/lib/artRoomRewards.js'
 import { computeWeightedRoomScore } from '../src/lib/challengeRewards.js'
 import sendArtRoomPrize from '../api/mail/arte-mito-premi.js'
 
 const rawRoom = JSON.parse(readFileSync(new URL('../src/data/categories/arte-mito-letteratura.json', import.meta.url)))
-const latestCatalog = {
-  'lo-sguardo': 4, 'la-galleria': 3, 'gli-dei': 2, 'le-storie': 4,
-  'la-biblioteca': 2, 'il-viaggio-di-dante': 1, 'gli-enigmi': 2,
-}
-const latestChallenges = Object.entries(latestCatalog).flatMap(([zoneId, count]) =>
-  Array.from({ length: count }, (_, index) => ({ id: `${zoneId}-${index}`, zoneId, type: 'free_text' })),
-)
-const finalRoom = {
-  ...rawRoom,
-  challenges: latestChallenges,
-  weightedScoring: {
-    ...rawRoom.weightedScoring,
-    scoreGroups: latestChallenges.map(({ id }) => ({ id, challengeIds: [id], weight: 1 })),
-  },
-}
+test('each threshold triggers its own reward once in the active eighteen-game catalog', () => {
+  const room = { ...rawRoom, subPrizes: buildArtRoomPrizes(rawRoom) }
+  const groups = room.weightedScoring.scoreGroups
+  const outcome = (groupIds) => buildArtRoomOutcome(room, computeWeightedRoomScore(room, new Map(
+    groups.filter(({ id }) => groupIds.includes(id)).flatMap(({ challengeIds }) =>
+      challengeIds.map((id) => [id, { isCorrect: true }]),
+    ),
+  )))
 
-test('three equal prizes are scored separately from the global artifact on both catalogs', () => {
-  for (const raw of [rawRoom, finalRoom]) {
-    const room = { ...raw, subPrizes: buildArtRoomPrizes(raw) }
-    const groups = room.weightedScoring.scoreGroups
-    const score = (groupIds) => computeWeightedRoomScore(room, new Map(groups.flatMap((group) =>
-      group.challengeIds.map((id) => [id, { isCorrect: groupIds.includes(group.id) }]),
-    )))
+  assert.equal(groups.length, 18)
+  const common = groups.filter((group) => !room.subPrizes.some(({ condition }) => condition.groupIds.includes(group.id)))
+  assert.deepEqual(common.map(({ id }) => id), ['am-emoji', 'am-cultura'])
+  const allMinimums = room.subPrizes.flatMap(({ condition }) => condition.groupIds.slice(0, condition.threshold))
+  const partial = outcome(allMinimums)
+  assert.equal(partial.artifactWon, false)
+  assert.deepEqual(partial.prizes.map(({ won }) => won), [true, true, true])
+  assert.deepEqual(partial.prizes.map(({ required, total }) => [required, total]), [[5, 7], [4, 6], [2, 3]])
 
-    const common = groups.filter((group) => !room.subPrizes.some(({ condition }) => condition.groupIds.includes(group.id)))
-    assert.deepEqual(common.map(({ id }) => id).length, 2)
-    const allMinimums = room.subPrizes.flatMap(({ condition }) => condition.groupIds.slice(0, condition.threshold))
-    const partial = buildArtRoomOutcome(room, score(allMinimums))
-    assert.equal(partial.artifactWon, false)
-    assert.deepEqual(partial.prizes.map(({ won }) => won), [true, true, true])
-    for (const prize of room.subPrizes) {
-      const { groupIds, threshold } = prize.condition
-      assert.deepEqual(score(groupIds.slice(0, threshold - 1)).subPrizesWon, [])
-      assert.deepEqual(score(groupIds.slice(0, threshold)).subPrizesWon, [prize.id])
-    }
-
-    const count = Math.ceil(0.75 * groups.length)
-    const result = buildArtRoomOutcome(room, score(groups.slice(0, count).map(({ id }) => id)))
-    assert.equal(result.artifactWon, true)
-    assert.equal(result.required, count)
-    assert.equal(result.passed, count)
-    if (raw === finalRoom) assert.deepEqual(result.prizes.map(({ required, total }) => [required, total]), [[5, 7], [4, 6], [2, 3]])
+  for (const prize of room.subPrizes) {
+    const { groupIds, threshold } = prize.condition
+    const before = outcome(groupIds.slice(0, threshold - 1))
+    const earned = outcome(groupIds.slice(0, threshold))
+    const notice = getNewArtRoomAwards(before, earned)
+    assert.deepEqual(notice.trips.map(({ id }) => id), [prize.id])
+    assert.equal(notice.artifactWon, false)
+    assert.equal(getNewArtRoomAwards(earned, earned), null)
   }
+
+  const extraGroups = groups.filter(({ id }) => !allMinimums.includes(id)).map(({ id }) => id)
+  const before = outcome([...allMinimums, ...extraGroups.slice(0, 2)])
+  const result = outcome([...allMinimums, ...extraGroups.slice(0, 3)])
+  assert.equal(before.artifactWon, false)
+  assert.equal(result.required, 14)
+  assert.deepEqual(getNewArtRoomAwards(before, result), { artifactWon: true, trips: [] })
+  assert.equal(getNewArtRoomAwards(result, result), null)
 })
 
 test('mail includes earned trips independently of global victory and records one delivery', async (t) => {

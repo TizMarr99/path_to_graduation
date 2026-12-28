@@ -72,6 +72,15 @@ L'esempio non configura da solo zona o gruppo di scoring: aggiungere quei campi 
 7. Definire modale vittoria e, se prevista, email con handler, helper client, trigger e tracking. Il riuso della modale serie-film richiede una verifica dei testi.
 8. Verificare sblocco, acquisto, completamento, archivio, ritorno all'hub e ripresa con un profilo esistente e uno nuovo.
 
+## Arte, Mitologia e Letteratura
+
+Il catalogo di fase 2 riusa `multi_round_quiz` e `progressive_clue_rounds`. `artGame` seleziona le interazioni e il calcolo aggregato per Tela, Inferno, Cartellino, Ombre e Illusioni. Il campo `art` descrive punti, aree e soluzioni dei round. `image_point` usa coordinate normalizzate indipendenti dalla dimensione del dipinto. `restoration` conserva la sequenza dei frammenti scelti e riusa l’ordine mescolato alla ripresa.
+
+- Tela accetta una sola conferma. La rotta vale la lunghezza della sottosequenza più lunga già nell’ordine corretto, equivalente a sei meno il numero minimo di frammenti da spostare. Cartellino salva le individuazioni prima delle correzioni. Inferno tiene separate categorie, personaggi e contrappassi fino all’invio.
+- Ombre registra la scadenza assoluta dopo il caricamento delle quattro viste. Le riaccensioni acquistate, la vista congelata e i tentativi delle Illusioni si conservano in `artTools`. Arianna conserva anche le celle esplorate e l’incontro col Minotauro.
+- I salvataggi e i risultati passano dal provider esistente. I giochi sostituiti conservano gli ID attivi, con nuovi ID per i round riscritti. Tela ha un ID autonomo. I giochi ritirati restano consultabili negli archivi precedenti. Il punteggio attivo usa i 18 gruppi correnti.
+- I prezzi iniziali sono 1 credito per ciascun indizio testuale, aiuto di Cultura generale e riaccensione. La Galleria usa tolleranze iniziali in coordinate normalizzate, da confermare sui media con una prova di leggibilità e difficoltà. Per il testo della Biblioteca si confrontano le parole in ordine con una distanza di modifica; il valutatore dei testi musicali segue il suo contratto.
+
 ## Continua tra giochi
 
 Dal 17 novembre 2026 il popup dell'ultimo round di `SequentialRoundChallenge` chiama `onSubmit(event, { continueToNext: true })`. `PlayPage` registra valutazione ed economia una sola volta, poi usa lo stesso `handleContinue` del risultato ordinario: chiude effetti e pannelli, seleziona la prossima prova non risolta e prepara l'introduzione del nuovo sottogioco. Non apre il riepilogo aggregato intermedio né la mappa. L'ordine delle prove segue il catalogo, attualmente coerente con zone e sottogiochi della mappa; le prove già risolte vengono saltate, ripartendo dall'inizio se necessario.

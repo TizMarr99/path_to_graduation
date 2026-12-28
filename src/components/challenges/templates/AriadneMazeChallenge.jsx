@@ -5,7 +5,7 @@ import './ariadne-maze.css'
 const assets = '/arte-mito/le-storie/filo'
 const boardPosition = ([x, y]) => ({ left: `${x}%`, top: `${y}%` })
 
-function MinotaurEncounter({ encounter, onContinue }) {
+function MinotaurEncounter({ encounter, onContinue, isMusicEnabled }) {
   const dialog = useRef(null)
   useEffect(() => {
     dialog.current?.showModal()
@@ -13,6 +13,7 @@ function MinotaurEncounter({ encounter, onContinue }) {
   return <dialog ref={dialog} className="ariadne-encounter" aria-labelledby="ariadne-encounter-title"
     onCancel={(event) => { event.preventDefault(); onContinue() }}>
     <img src={encounter.image} alt="Il Minotauro fra le mura di pietra, alla luce della fiaccola" />
+    {isMusicEnabled ? <audio autoPlay src="/arte-mito/audio/respiro-minotauro.mp3" /> : null}
     <div>
       <h3 id="ariadne-encounter-title">Il Minotauro</h3>
       <button type="button" onClick={onContinue}>Torna al labirinto</button>
@@ -91,7 +92,7 @@ export default function AriadneMazeChallenge(props) {
   return <AriadneRound key={round.id} {...props} round={round} index={index} />
 }
 
-function AriadneRound({ challenge, round, index, draftAnswer, onDraftAnswerChange, onSubmit, disabled }) {
+function AriadneRound({ challenge, round, index, draftAnswer, onDraftAnswerChange, onSubmit, disabled, isMusicEnabled }) {
   const [inspection, setInspection] = useState(null)
   const maze = round.maze
   const locked = draftAnswer.lockedRounds?.[round.id]
@@ -164,7 +165,7 @@ function AriadneRound({ challenge, round, index, draftAnswer, onDraftAnswerChang
         else onDraftAnswerChange({ roundCursor: index + 1 })
       }}>{finalRound ? 'Concludi la prova' : 'Prossimo labirinto'}</button>}
     </div>
-    {encounter && <MinotaurEncounter encounter={encounter} onContinue={() =>
+    {encounter && <MinotaurEncounter encounter={encounter} isMusicEnabled={isMusicEnabled} onContinue={() =>
       onDraftAnswerChange({ mazeEncounterSeen: { ...draftAnswer.mazeEncounterSeen, [round.id]: true } })} />}
   </section>
 }

@@ -1,3 +1,5 @@
+import { ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+
 function RoomMapModal({
   isOpen,
   category,
@@ -90,7 +92,9 @@ function RoomMapModal({
                 <ul className="mt-2 space-y-1 text-xs">
                   {prizeProgress.map((result) => (
                     <li key={result.id}>
-                      {category.subPrizes.find(({ id }) => id === result.id)?.label} · {result.passed}/{result.total} prove · soglia {result.required}/{result.total}
+                      {category.subPrizes.find(({ id }) => id === result.id)?.label} · {result.passed}/{result.total} prove · {result.won
+                        ? `${ART_ROOM_TRIPS.find(({ id }) => id === result.id)?.city ?? 'Viaggio'} conquistata`
+                        : `soglia ${result.required}/${result.total}`}
                     </li>
                   ))}
                 </ul>

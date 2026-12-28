@@ -83,3 +83,11 @@ export function hasArtRoomEmailAwards(outcome) {
   const { trips, artifactWon } = getArtRoomEmailAwards(outcome)
   return artifactWon || trips.length > 0
 }
+
+export function getNewArtRoomAwards(previousOutcome, nextOutcome) {
+  const previous = getArtRoomEmailAwards(previousOutcome)
+  const next = getArtRoomEmailAwards(nextOutcome)
+  const trips = next.trips.filter((trip) => !previous.trips.includes(trip))
+  const artifactWon = next.artifactWon && !previous.artifactWon
+  return artifactWon || trips.length ? { trips, artifactWon } : null
+}

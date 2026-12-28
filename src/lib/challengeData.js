@@ -426,10 +426,19 @@ function normalizeChallenge(rawChallenge) {
     return {
       ...baseChallenge,
       type: 'multi_round_quiz',
+      ...(rawChallenge.artGame ? {
+        artGame: rawChallenge.artGame,
+        correctOrder: rawChallenge.correctOrder ?? [],
+      } : {}),
+      ...(rawChallenge.artHintCost ? { artHintCost: normalizeHintCost(rawChallenge.artHintCost, 0) } : {}),
       simultaneousRounds: rawChallenge.simultaneousRounds ?? false,
       visualMode: rawChallenge.visualMode ?? 'general',
       rounds: (rawChallenge.rounds ?? []).map((round) => ({
         ...(round.maze ? { maze: round.maze } : {}),
+        ...(round.art ? { art: {
+          ...round.art,
+          ...(round.art.hintAssets ? { hintAssets: normalizeAssets(round.art.hintAssets) } : {}),
+        } } : {}),
         id: round.id,
         title: round.title ?? '',
         prompt: round.prompt ?? '',
@@ -485,6 +494,7 @@ function normalizeChallenge(rawChallenge) {
     return {
       ...baseChallenge,
       type: 'progressive_clue_rounds',
+      ...(rawChallenge.artHintCost ? { artHintCost: normalizeHintCost(rawChallenge.artHintCost, 0) } : {}),
       minimumCorrectRounds: rawChallenge.minimumCorrectRounds ?? 3,
       rounds: (rawChallenge.rounds ?? []).map((round) => ({
         id: round.id,
@@ -492,6 +502,8 @@ function normalizeChallenge(rawChallenge) {
         solutionLabel: round.solutionLabel ?? '',
         acceptedAnswers: round.acceptedAnswers ?? [],
         clues: round.clues ?? [],
+        prompt: round.prompt ?? '',
+        solutionAssets: normalizeAssets(round.solutionAssets),
       })),
       initialVisibleClues: Math.max(1, rawChallenge.initialVisibleClues ?? 1),
       scoring: {

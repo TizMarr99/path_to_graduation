@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ART_ROOM_ARTIFACT, ART_ROOM_TRIPS, hasArtRoomEmailAwards } from '../../lib/artRoomRewards'
 
-export default function ArtRoomResult({ outcome, isMusicEnabled, playArtifactSound, onReview }) {
+export default function ArtRoomResult({ outcome, onReview }) {
   const headingRef = useRef(null)
-  const [playSound] = useState(playArtifactSound)
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -45,7 +44,6 @@ export default function ArtRoomResult({ outcome, isMusicEnabled, playArtifactSou
             <h3 className="mt-1 font-serif text-2xl text-white">{ART_ROOM_ARTIFACT.label}</h3>
             <p className="mt-2 text-sm leading-6 text-stone-300">{ART_ROOM_ARTIFACT.description}</p>
           </div>
-          {playSound && isMusicEnabled ? <audio autoPlay src="/arte-mito/audio/rintocco-arianna.mp3" /> : null}
         </div>
       ) : null}
 

@@ -2,21 +2,29 @@
 
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 
-Il ramo `codex/arte-mito-premi` aggiunge Roma per Arte, Napoli per Mitologia e Firenze per Letteratura. La soglia globale dà il Filo di Arianna. Il risultato mostra gli esiti e avvia la mail dopo il salvataggio. Sono disponibili cinque clip, due già collegate al gioco. [Soglie, invio e fonti audio](PREMI_ARTE_MITO.md)
+Il ramo `codex/arte-mito-premi` riunisce i 18 giochi e i viaggi di Roma per Arte, Napoli per Mitologia e Firenze per Letteratura. Il feedback della prova rivela le mete appena vinte. La quattordicesima prova superata fa apparire il Filo di Arianna e illumina il portale nell’hub. La mail di riepilogo parte alla chiusura dell’intera sala dopo il salvataggio. Satie e le clip di scena sono collegate. [Soglie, invio e colonna sonora](PREMI_ARTE_MITO.md)
 
-## Arte, Mitologia e Letteratura · media di fase 2
+## Arte, Mitologia e Letteratura · giochi di fase 2
 
-I 121 media della prima consegna e le quattro opere recuperate sono disponibili. Sono selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Il filo di Arianna è integrato con tre labirinti e soglia 2/3 sul gruppo esistente `am-pezzo-mito`. Il percorso, i medaglioni attraversati e l’incontro col Minotauro si riprendono dalla bozza. Le altre meccaniche di fase 2 restano da integrare. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)
+**Implementato il 28 dicembre 2026.** La sala ha 7 zone, 18 giochi e 65 elementi editoriali. Ogni gioco pesa un punto. La soglia del 75% corrisponde a **14/18**. Il catalogo usa le opere selezionate e contiene Tela del ritorno, Discesa nell’Inferno, Ombre rubate, Gabinetto delle illusioni, Restauro, Cartellino in due fasi e Filo di Arianna. Sono attivi anche i nuovi quesiti di Galleria, dèi, Storie, Biblioteca ed Enigmi. [Regole editoriali](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) · [Contratti di gioco e salvataggi](GUIDA_SVILUPPO.md#arte-mitologia-e-letteratura)
+
+**Decisioni per il collaudo.** Indizi di Indovina il mito, Enigmi per immagini e Cultura generale, e ogni riaccensione di Ombre, costano 1 credito. Le tolleranze delle interazioni sui dipinti e delle illusioni sono iniziali. Resta da calibrare la riconoscibilità delle sagome in cinque secondi, specialmente da telefono.
+
+**Verificato localmente.** Build, lint e 49 test Node superati. Resta l’avviso Vite sulle dimensioni del bundle. Chromium con RPC simulate ha percorso Tela e Inferno a 1366×768 e 360×800, compresi ricaricamento delle risposte, correzione, vittoria a 14/18 e riapertura di un unico archivio. Verificati anche la conferma in due fasi del Cartellino, il timer e le due riaccensioni di Ombre, la vista congelata delle Illusioni, il Restauro con due tocchi e un indizio di Cultura generale conservato dopo il ricaricamento. La prova con una persona e il collaudo con Supabase reale restano aperti.
+
+## Arte, Mitologia e Letteratura · media e prototipo precedente
+
+La consegna dei media comprendeva 121 file e quattro opere recuperate. Erano già selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Il filo di Arianna era già integrato con tre labirinti e soglia 2/3 sul gruppo esistente `am-pezzo-mito`. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)
 
 **Veduta e mappa della sala.** Un atrio ottagonale in pietra e marmo sostituisce lo sfondo del prototipo. La mappa dall’alto mostra sette ambienti distinti e usa gli stessi ID di zona. Virgilio e Minosse occupano i ruoli di guardiano e inquisitore con ritratti frontali a colori ispirati alle incisioni di Doré. Le battute dedicate restano da scrivere. [Veduta e navigazione](MEDIA_ARTE_MITO.md#sala-e-navigazione)
 
-**Da completare.** Integrare Tela del ritorno, Discesa nell’Inferno e Ombre rubate, poi allineare il catalogo al piano da 18 giochi. Lo scatto delle lampade è già disponibile. Restano da definire il sottofondo dedicato, gli altri effetti, la paura di sala e il premio. Collaudare navigazione e salvataggi nel gioco integrato.
+Il paragrafo precedente descriveva la consegna dei media prima dell’integrazione dei 18 giochi.
 
 **Verifica di Arianna.** Build, lint e 40 test Node superati. Verificati 8 percorsi per Orfeo, 8 per Perseo e 16 per Teseo, con una sola sequenza corretta per ciascun labirinto. Chromium a 360 px ha verificato ispezione prima della scelta, riavvolgimento, incontro a schermo intero, ripresa da una bozza serializzata e punteggio. Il test browser usa dati locali e il renderer registrato, senza collegarsi a Supabase.
 
-## Arte, Mitologia e Letteratura — prototipo
+### Configurazione storica da 20 giochi
 
-**Progettazione editoriale chiusa per i [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato).** Dopo `bfb9baa` sono stati definiti Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. Solo documentazione. Restano da verificare i percorsi, la leggibilità su telefono e la difficoltà con i media definitivi. Il piano di fase 2 prevede 7 zone, 18 giochi e 65 elementi. I conteggi del prototipo qui sotto descrivono il codice attuale.
+**Progettazione editoriale dei [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato).** Dopo `bfb9baa` sono stati definiti Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. I conteggi qui sotto descrivono il prototipo che precedeva l’integrazione.
 
 La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punteggio, con soglia 15/20. Opere e autori ha quattro round (due titoli e due autori), Il filo di Arianna e Le cronache di Omero appartengono alle Storie. Lo Sguardo e Indovina il mito hanno tre round e soglia 2/3. La Galleria include Il cartellino sabotato in una schermata unica con tre opere e tre errori distinti. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con coppie illustrate di simboli. Dante comprende Geografia e contrappasso (4 round), Dai versi al personaggio (3 round) ed Episodi (3 sequenze da riordinare), con punteggi indipendenti. Gli enigmi è l'ultima zona; Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
 

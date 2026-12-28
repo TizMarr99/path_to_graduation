@@ -25,6 +25,35 @@ function collectLabels(value, labels) {
 
 export function describePlayerAnswers(challenge, draft) {
   if (!draft) return []
+  if (challenge.artGame === 'weaving') {
+    const pieceOrder = draft.artPieceOrder ?? challenge.rounds.map(({ id }) => id)
+    return [
+      ...pieceOrder.map((id, index) => ({ label: `Frammento ${index + 1}`, answer: draft.multiRoundAnswers?.[id] || '—' })),
+      { label: 'Rotta', answer: (draft.orderedItemIds ?? []).map((id) => `Frammento ${pieceOrder.indexOf(id) + 1}`).join(' → ') },
+    ]
+  }
+  if (challenge.artGame === 'inferno') {
+    return challenge.rounds.map((round) => {
+      const [circle, person, reason] = draft.multiRoundAnswers?.[round.id] ?? []
+      return { label: round.title, answer: `${circle || '—'} · ${person || '—'}\n${round.choices.find(({ id }) => id === reason)?.text ?? '—'}` }
+    })
+  }
+  if (challenge.artGame === 'labels') {
+    return challenge.rounds.map((round, index) => {
+      const wrongField = draft.lockedRounds?.[round.id]?.answer
+      const correction = draft.multiRoundAnswers?.[round.id]
+      return { label: `Opera ${index + 1}`,
+        answer: `${round.choices.find(({ id }) => id === wrongField)?.text ?? '—'} → ${round.art.corrections.find(({ id }) => id === correction)?.text ?? '—'}` }
+    })
+  }
+  if (challenge.artGame === 'illusions') {
+    return challenge.rounds.map((round, index) => {
+      const response = draft.lockedRounds?.[round.id]?.answer
+      const discovery = round.choices.find(({ id }) => id === response?.choice)?.text ?? '—'
+      const second = round.art.second.choices?.find(({ id }) => id === response?.second)?.text
+      return { label: `Opera ${index + 1}`, answer: [discovery, second ?? (Array.isArray(response?.second) ? 'Due dettagli selezionati' : '')].filter(Boolean).join(' · ') }
+    })
+  }
   const labels = new Map()
   collectLabels(challenge, labels)
   const answerLabels = { number: 'Numero', suit: 'Seme', title: 'Titolo', artist: 'Artista', titleAnswer: 'Titolo', artistAnswer: 'Artista', year: 'Anno' }
@@ -75,6 +104,10 @@ export function describePlayerAnswers(challenge, draft) {
           ? mazeNodes(round.maze, response).map((node) => node.label).join(' → ')
           : ['text_fields', 'classification'].includes(round.mode) && Array.isArray(response)
           ? round.answerFields.map((field, i) => `${field.label}: ${(round.mode === 'classification' ? choices.get(response[i]) : response[i]) || '—'}`).join(' · ')
+          : round.mode === 'restoration' && Array.isArray(response)
+          ? response.map((id) => (draft.roundChoiceOrders?.[round.id] ?? round.choices.map((choice) => choice.id)).indexOf(id) + 1).join(' → ')
+          : round.mode === 'image_point' && Array.isArray(response)
+          ? `Punto a ${Math.round(response[0] * 100)}% in orizzontale, ${Math.round(response[1] * 100)}% in verticale`
           : describe(response, choices)
         return entry ? [`${round.prompt || `Round ${index + 1}`} · ${entry}`] : []
       })

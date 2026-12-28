@@ -86,6 +86,7 @@ function resolveInitialDraftAnswer(challenge, persistedDraftAnswer = null) {
   return {
     ...initialDraft,
     ...persistedDraftAnswer,
+    roundChoiceOrders: { ...initialDraft.roundChoiceOrders, ...persistedDraftAnswer.roundChoiceOrders },
     ...(nextUnconfirmedIndex >= 0 ? {
       roundCursor: Math.min(persistedDraftAnswer.roundCursor ?? 0, nextUnconfirmedIndex),
     } : {}),
@@ -131,9 +132,10 @@ function resolvePersistedDraftAnswersByChallengeId(
   }
 
   const initialPersistedDraft =
-    persistedDraftAnswers[initialChallengeId] ?? persistedSession?.draftAnswer ?? null
+    persistedDraftAnswers[initialChallengeId] ??
+    (persistedSession?.currentChallengeId === initialChallengeId ? persistedSession.draftAnswer : null)
 
-  if (!initialPersistedDraft) {
+  if (!initialPersistedDraft && initialChallenge.contentVersion !== 2) {
     return persistedDraftAnswers
   }
 
@@ -156,7 +158,8 @@ function resolvePersistedChallengeStatesByChallengeId(
   }
 
   const initialPersistedChallengeState =
-    persistedChallengeStates[initialChallengeId] ?? persistedSession?.challengeState ?? null
+    persistedChallengeStates[initialChallengeId] ??
+    (persistedSession?.currentChallengeId === initialChallengeId ? persistedSession.challengeState : null)
 
   if (!initialPersistedChallengeState) {
     return persistedChallengeStates

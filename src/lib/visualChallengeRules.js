@@ -1,5 +1,6 @@
 import { evaluateMaze, isMazeComplete } from './ariadneMaze.js'
 import { matchesAcceptedAnswer, normalizeAnswer } from './answerNormalization.js'
+import { canSubmitArtGame, countVerseWords, pointInArtArea, shadowTourFinished } from './artGames.js'
 
 function matchesPassageAnswer(answer, aliases) {
   const normalizeWords = (value) => normalizeAnswer(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -9,6 +10,20 @@ function matchesPassageAnswer(answer, aliases) {
 
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
   if (round.maze) return evaluateMaze(round.maze, answer)
+  if (round.mode === 'restoration') {
+    return {
+      isCorrect: Array.isArray(answer) && answer.length === round.correctOrder.length &&
+        round.correctOrder.every((id, index) => id === answer[index]),
+      solution: round.solutionLabel,
+    }
+  }
+  if (round.mode === 'image_point') {
+    return { isCorrect: pointInArtArea(answer, round.art.area), solution: round.solutionLabel }
+  }
+  if (round.art?.minimumWords) {
+    const words = countVerseWords(typeof answer === 'string' ? answer : '', round.acceptedAnswers[0])
+    return { isCorrect: words >= round.art.minimumWords, solution: round.solutionLabel }
+  }
   if (round.mode === 'ordering') {
     const expected = round.correctOrder
     return {
@@ -124,6 +139,10 @@ export function canSubmitCartellino(challenge, draft) {
 
 export function canSubmitVisualChallenge(challenge, state = {}, now = Date.now(), draft = {}) {
   if (challenge.contentStatus && challenge.contentStatus !== 'ready') return false
+  if (challenge.artGame) {
+    return canSubmitArtGame(challenge, draft) && (challenge.artGame !== 'shadows' ||
+      challenge.rounds.every((round) => shadowTourFinished(state, round.id, now)))
+  }
   if (challenge.quizSubType === 'am-filo-arianna') {
     return challenge.rounds.every((round) => round.maze && isMazeComplete(round.maze, draft.lockedRounds?.[round.id]?.answer))
   }

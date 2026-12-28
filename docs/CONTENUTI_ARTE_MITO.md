@@ -2,6 +2,8 @@
 
 Branch `codex/arte-mito-giochi`. **Sette zone con 18 giochi e 65 elementi previsti.** Le scelte del form aggiornano la fase 1 del commit `5f28863` e prevalgono sugli archivi. Il [prototipo](PASSAGGIO_ARTE_MITO.md) resta a 83 elementi.
 
+Le sezioni seguenti documentano la progettazione editoriale. Per sapere quali interazioni sono in gioco e come sono state provate, partire dallo [stato della fase 2](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2).
+
 **Decisioni del 24 dicembre 2026.** [La discesa nell’Inferno](#la-discesa-nellinferno) sostituisce le tre prove di Dante. [La tela del ritorno](#la-tela-del-ritorno) diventa un gioco autonomo al posto di Omero 4. Restano da rifinire i quesiti e ricalibrare le soglie. [Struttura complessiva](#struttura-di-riferimento) · [Criteri da conservare](#come-proseguire).
 
 Le tabelle riportano le scelte dell’autore. Le note di revisione restano valide salvo le eccezioni esplicite del form. Le alternative non selezionate restano in riserva. Le sigle CG-M e CG-L nel form indicano le righe M e L di Cultura generale.

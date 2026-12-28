@@ -4,6 +4,7 @@ import { useBackgroundAudio } from '../hooks/useBackgroundAudio'
 import { usePlayerState } from '../hooks/usePlayerState'
 import { ART_ROOM_ARTIFACT, ART_ROOM_ID } from '../lib/artRoomRewards'
 import { getCategoryById } from '../lib/challengeData'
+import { computeWeightedRoomScore } from '../lib/challengeRewards'
 import { getAttemptsRemaining, getLivesRemaining } from '../lib/playerStateSnapshot'
 import { getIncomingRoomTransition } from '../lib/roomTransitions'
 
@@ -768,12 +769,14 @@ export default function ShadowHallPage() {
         {shadowSlots.map((slot) => {
           const unlocked = unlockedCategoryIds.includes(slot.categoryId)
           const slotProgress = roomProgress[slot.categoryId] ?? null
-          const prizeWon = slotProgress?.prizeWon === true
           const completed = hasStoredRoomCompletion(slotProgress)
           const activeSessionForSlot = playerState.activeSession?.categoryId === slot.categoryId
             ? playerState.activeSession
             : null
           const slotCategory = getCategoryById(slot.categoryId)
+          const artRoomPassed = slot.categoryId === ART_ROOM_ID && slotCategory && activeSessionForSlot
+            && computeWeightedRoomScore(slotCategory, new Map(Object.entries(activeSessionForSlot.challengeResults ?? {}))).isPassing
+          const prizeWon = slotProgress?.prizeWon === true || Boolean(artRoomPassed)
           const slotOutcome = resolvePortalOutcome(slotProgress, activeSessionForSlot, slotCategory)
           const defeated =
             unlocked &&
@@ -874,7 +877,7 @@ export default function ShadowHallPage() {
               fontWeight: '600',
             }}
           >
-            {purchaseSourceTransition?.purchasePrompt?.title ?? (purchaseCategoryId === 'arte-mito-letteratura' ? 'La galleria provvisoria è pronta.' : 'La Soglia di Mezzo e pronta.')}
+            {purchaseSourceTransition?.purchasePrompt?.title ?? (purchaseCategoryId === ART_ROOM_ID ? 'La galleria è pronta.' : 'La Soglia di Mezzo e pronta.')}
           </h2>
           <p
             style={{

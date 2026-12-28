@@ -19,6 +19,7 @@ function ResultModal({
   isOpen,
   feedback,
   mode = 'fresh',
+  rewardNotice,
   awardedCredits,
   creditReward,
   onClose,
@@ -132,6 +133,7 @@ function ResultModal({
           {feedback.title}
         </h2>
 
+        {rewardNotice}
         {hasSolutionContent ? (
           <div
             className={[
