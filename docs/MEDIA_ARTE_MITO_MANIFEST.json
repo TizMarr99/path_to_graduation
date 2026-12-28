@@ -4531,5 +4531,47 @@
     "sha256": "6b5ba84a7e4f6b333c831594ffb5acb3950735c3c2a33e77c63fe8e257c93ee7",
     "sha256Sorgente": "3da4311d3348b621dc10f225ad40d0737e890b13445e5d9e0fee3a944b3241c0",
     "modifiche": "Pianta e atrio conservati, arredi specifici per ciascuna zona. Etichette sovrapposte dal gioco."
+  },
+  {
+    "zona": "sala",
+    "funzione": "Ritratto · Guardiano",
+    "percorso": "public/arte-mito/personaggi/virgilio.webp",
+    "sorgente": "media-sorgenti/arte-mito/personaggi/virgilio-ritratto.png",
+    "provenienza": "Ritratto originale ImageGen, a colori con sguardo frontale",
+    "attribuzione": "Caratterizzazione ispirata alle incisioni di Gustave Doré per l’Inferno",
+    "modifiche": "Inquadratura 4:5 e conversione WebP",
+    "stato": "selezionato",
+    "dimensioni": [
+      640,
+      800
+    ],
+    "formato": "webp",
+    "byte": 151740,
+    "sha256": "449e0f71d0a8334a3edd285369f54b5cfa331ae1ec3deaff7607f15048e5ff73",
+    "sha256Sorgente": "6d8c1de226c063f547eaa827e2457b2fca93245663647e250fc67cc913cce036",
+    "riferimento": "media-sorgenti/arte-mito/personaggi/virgilio-dore.jpg",
+    "fonteRiferimento": "https://raw.githubusercontent.com/GITenberg/The-vision-of-hell.---13-and-illustrated-with-the-seventy-five-designs-of-Gustave-Dor-._8789/d100f406b37e5dea35e41d52141886795afffdd4/8789-h/images/19-187.jpg",
+    "sha256Riferimento": "7697e8f92f9fc3a91f505cfb3ba6aed68a04494d92cc38fd1ec48fefe20c2b73"
+  },
+  {
+    "zona": "sala",
+    "funzione": "Ritratto · Inquisitore",
+    "percorso": "public/arte-mito/personaggi/minosse.webp",
+    "sorgente": "media-sorgenti/arte-mito/personaggi/minosse-ritratto.png",
+    "provenienza": "Ritratto originale ImageGen, a colori con sguardo frontale",
+    "attribuzione": "Caratterizzazione ispirata alle incisioni di Gustave Doré per l’Inferno",
+    "modifiche": "Inquadratura 4:5 e conversione WebP",
+    "stato": "selezionato",
+    "dimensioni": [
+      640,
+      800
+    ],
+    "formato": "webp",
+    "byte": 127506,
+    "sha256": "a03a65d96bd7773e28f48307c01f967e81071d85b1686289ba485aafd273fc88",
+    "sha256Sorgente": "872a2c3c38153d01d38659567dd4472db2db1c9d21a93d781e33179cd3413b63",
+    "riferimento": "media-sorgenti/arte-mito/personaggi/minosse-dore.jpg",
+    "fonteRiferimento": "https://raw.githubusercontent.com/GITenberg/The-vision-of-hell.---13-and-illustrated-with-the-seventy-five-designs-of-Gustave-Dor-._8789/d100f406b37e5dea35e41d52141886795afffdd4/8789-h/images/05-047.jpg",
+    "sha256Riferimento": "38cd99836d50f0a3976672e7e0f685ca0117c74281dbc961ec7e8830451ea097"
   }
 ]
