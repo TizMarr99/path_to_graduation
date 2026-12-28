@@ -5,7 +5,7 @@
   "ghost": "La Custode della Galleria",
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
   "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Sette zone, venti prove a punteggio. Domande, immagini e testi sono in revisione.",
+  "introLead": "Sette zone tra arte, miti e letteratura. Per superare la sala, risolvi almeno tre quarti delle prove.",
   "backgroundImage": "/arte-mito/sala/veduta.webp",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/sala/mappa.webp",
@@ -283,14 +283,111 @@
   "introNarrative": {
     "guardian": {
       "name": "Virgilio",
-      "message": "Benvenuta nella sala. Esplora sette zone e affronta le prove di arte, mitologia e letteratura."
+      "message": "Di là ti levavano le figure da sotto gli occhi. Qui t’ingannano anche appese al muro. Vieni. Ho già condotto un vivo per scale peggiori."
     },
     "inquisitor": {
       "name": "Minosse",
-      "message": "Per superare la sala servono quindici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
+      "message": "Guarda com’entri. Il poeta ti mostra la via, a me tocca il conto. Bada a quel che consegni. La mia coda non ha mai fatto un giro di cortesia."
     }
   },
-  "characterComments": null,
+  "characterComments": {
+    "onCorrect": [
+      {
+        "speaker": "guardian",
+        "text": "Ben veduto. Tieni a mente il particolare che t’ha fatto decidere."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Giusto. Andiamo, prima che a Minosse venga voglia di ricontare."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Questa è buona. Rifai a mente il cammino, ché vale più d’una risposta imparata."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Sì. Se Minosse ha da ridire, lo dica a me."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Questa portala con te. Più giù avrai meno luce e lo stesso paio d’occhi."
+      }
+    ],
+    "onWrong": [
+      {
+        "speaker": "inquisitor",
+        "text": "Se bastasse dirlo con fermezza, avrei i cerchi vuoti."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Nemmeno un giro di coda. La risposta cade da sé."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Stavo per chiederti ragione. Poi ho riletto la risposta."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Ne ho sentite di più false. Quelle almeno tentavano d’ingannarmi."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Leggi la soluzione. Lo stesso errore due volte comincia a sembrare una scelta."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Il poeta ti mostri dov’hai perso la via. Io ho già finito di contare."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "No. Se hai un’arringa pronta, serbala per il poeta. A lui piacciono i discorsi lunghi."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Ho l’Inferno pieno d’errori. Per il tuo ho trovato posto a occhi chiusi."
+      }
+    ],
+    "onHintUsed": [
+      {
+        "speaker": "guardian",
+        "text": "Se due risposte ti paiono buone, cerca dove si dividono."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Il lume basta per un passo. Dopo, vedrai un poco più in là."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Rileggi la domanda con questo in mano. Può cambiare ciò che ti pareva certo."
+      },
+      {
+        "speaker": "guardian",
+        "text": "Torna a guardare quel che credevi d’aver già visto. Lì serve l’indizio."
+      }
+    ],
+    "onHesitation": [
+      {
+        "speaker": "inquisitor",
+        "text": "Ti lascio pensare. È il privilegio dei vivi, qui dentro."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Quando avrai finito di giudicare le risposte, tocca a me."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Se aspetti che una risposta si confessi, mettiti comoda."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "Alla mia soglia anche i morti si decidono a parlare."
+      },
+      {
+        "speaker": "inquisitor",
+        "text": "La coda è ferma. Bada che non è un invito a imitarla."
+      }
+    ]
+  },
   "challenges": [
     {
       "id": "am-dupe",

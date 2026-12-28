@@ -4,7 +4,7 @@
 
 Riparti dal ramo `codex/arte-mito-giochi`. Consulta lo [stato del progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--media-di-fase-2), l’[inventario](MEDIA_ARTE_MITO.md), il [manifest](MEDIA_ARTE_MITO_MANIFEST.json) e la [struttura di riferimento dei 18 giochi](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento). Le quattro opere recuperate, i media delle sfide, la veduta d’ingresso e la mappa con sette zone sono nel repository.
 
-Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Minotauro, sul gruppo esistente `am-pezzo-mito`. Virgilio e Minosse hanno ritratti frontali a colori e sono il guardiano e l’inquisitore della sala. Andrea e Miranda appartengono alla Mostra. Le battute dedicate sono rinviate.
+Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Minotauro, sul gruppo esistente `am-pezzo-mito`. Virgilio e Minosse hanno ritratti frontali a colori, un’introduzione a due voci e commenti durante le prove. Andrea e Miranda appartengono alla Mostra.
 
 Le prossime integrazioni riguardano La tela del ritorno, La discesa nell’Inferno, Le ombre rubate e l’allineamento del catalogo al piano definitivo. Usa i media selezionati nel manifest. Il collaudo con Supabase e i premi resta da fare. La stanza usa ancora il sottofondo di fallback e lo scatto del Discobolo è disponibile fra i media. Il sottofondo dedicato, gli altri effetti eventuali, la paura di sala e il premio vanno definiti separatamente.
 

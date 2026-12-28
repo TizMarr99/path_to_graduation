@@ -12,7 +12,9 @@ La [veduta d’ingresso](../public/arte-mito/sala/veduta.webp) è usata come sfo
 
 ## Personaggi
 
-Virgilio è il guardiano e Minosse è l’inquisitore della sala. I ritratti a colori di [Virgilio](../public/arte-mito/personaggi/virgilio.webp) e [Minosse](../public/arte-mito/personaggi/minosse.webp) sono reimmaginazioni frontali delle figure nelle incisioni di Gustave Doré per l’Inferno, rispettivamente dal canto XIX e dal canto V. Le tavole storiche e i file generati sono registrati nel manifest. Il gioco conserva il testo informativo d’ingresso e le battute dei due personaggi restano da scrivere.
+Virgilio è il guardiano e Minosse è l’inquisitore della sala. I ritratti a colori di [Virgilio](../public/arte-mito/personaggi/virgilio.webp) e [Minosse](../public/arte-mito/personaggi/minosse.webp) sono reimmaginazioni frontali delle figure nelle incisioni di Gustave Doré per l’Inferno, rispettivamente dal canto XIX e dal canto V. Le tavole storiche e i file generati sono registrati nel manifest.
+
+L’introduzione e i commenti dei due personaggi sono definiti nel [catalogo della sala](../src/data/categories/arte-mito-letteratura.json). Il commento di Virgilio sugli aiuti è legato alla funzione «Indizio» della sala. Gli indizi progressivi di Indovina il mito fanno parte della singola prova.
 
 ## Checklist per gioco
 
