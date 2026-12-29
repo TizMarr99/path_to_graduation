@@ -1,4 +1,7 @@
 import ChallengeAssetGallery from '../components/challenges/common/ChallengeAssetGallery.jsx'
+import { ArtLabelsSolution } from '../components/challenges/templates/ArtLabelsChallenge.jsx'
+import { TelaSolution } from '../components/challenges/templates/TelaChallenge.jsx'
+import { withArtArchiveCatalog } from '../lib/artArchive.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ChallengeCompleted from '../components/challenges/ChallengeCompleted.jsx'
@@ -310,14 +313,15 @@ function ZoneChallengeNavigator({
   )
 }
 
-function SubgameNavigator({ currentSubgameId, lockedSubgameIds = [], onSelect, resolvedChallengeIds, subgames }) {
+function SubgameNavigator({ currentSubgameId, lockedSubgameIds = [], onSelect, resolvedChallengeIds, subgames, compactDesktop }) {
   if (subgames.length <= 1) {
     return null
   }
 
   return (
-    <div className="space-y-2 rounded-[1.4rem] border border-slate-800 bg-slate-900/60 px-4 py-4">
-      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-slate-300/75">
+    <nav aria-label="Sottogiochi della zona"
+      className={`space-y-2 rounded-[1.4rem] border border-slate-800 bg-slate-900/60 px-4 py-4 ${compactDesktop ? 'lg:space-y-0 lg:py-2.5' : ''}`}>
+      <p className={`text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-slate-300/75 ${compactDesktop ? 'lg:sr-only' : ''}`}>
         Sottogiochi della zona
       </p>
       <div className="flex flex-wrap gap-2">
@@ -348,7 +352,7 @@ function SubgameNavigator({ currentSubgameId, lockedSubgameIds = [], onSelect, r
           )
         })}
       </div>
-    </div>
+    </nav>
   )
 }
 
@@ -771,6 +775,10 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     }
   }
 
+  function buyArtHint(cost, label) {
+    return spendCredits(cost, { kind: 'hint', label, categoryId: category.id, challengeId: currentChallengeId })
+  }
+
   function openHintModal() {
     setInfoModalChallengeId('')
     setHintModalChallengeId(currentChallengeId)
@@ -842,6 +850,10 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
           c.roundChoiceOrders = draft.roundChoiceOrders ?? {}
           c.visualTimelineSlots = draft.visualTimelineSlots ?? {}
           c.visualTimelineDecadeAnswers = draft.visualTimelineDecadeAnswers ?? {}
+          if (draft.mazeExploredCells) c.mazeExploredCells = draft.mazeExploredCells
+          if (draft.mazeEncounterSeen) c.mazeEncounterSeen = draft.mazeEncounterSeen
+          if (draft.artPieceOrder) c.artPieceOrder = draft.artPieceOrder
+          if (draft.artTools) c.artTools = draft.artTools
         }
         return Object.keys(c).length ? [[id, c]] : []
       }),
@@ -867,7 +879,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       currentChallengeId, challengeResults, compactChallengeStatesByChallengeId,
       Object.entries(compactDraftAnswersByChallengeId).map(([id, draft]) => [id,
         draft.lockedRounds, draft.roundCursor, draft.roundChoiceOrders,
-        draft.visualTimelineSlots]),
+        draft.visualTimelineSlots, draft.mazeEncounterSeen, draft.artTools]),
     ]) : ''
     const saveCheckpoint = Boolean(checkpoint && checkpoint !== visualCheckpointRef.current)
     visualCheckpointRef.current = checkpoint
@@ -1179,6 +1191,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   )
   const subgameNavigator = (
     <SubgameNavigator
+      compactDesktop={isArtRoom}
       currentSubgameId={currentSubgameId}
       lockedSubgameIds={
         currentZoneSubgames.filter((game) =>
@@ -1200,6 +1213,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             attemptsRemaining={attemptsRemaining}
             banner={limitBanner || archivedBanner ? <div className="space-y-3">{limitBanner}{archivedBanner}</div> : null}
             category={category}
+            compactDesktop={isArtRoom}
             credits={credits}
             infoDisabled={infoDisabled}
             infoDisabledReason={infoDisabledReason}
@@ -1216,7 +1230,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             sessionCorrectCount={displaySessionCorrectCount}
             sessionWrongCount={displaySessionWrongCount}
           >
-            <div className="space-y-4">
+            <div className={`space-y-4 ${isArtRoom ? 'lg:space-y-3' : ''}`}>
               {subgameNavigator}
 
               {/* Achille brief panel for onHintUsed (above quiz card) */}
@@ -1242,12 +1256,12 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
                     ref={challengeMediaRef}
                   >
                     {currentChallengeLocked ? <DailyLimitOverlay /> : null}
-                    <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6">
-                      <div className="mb-4">
+                    <div className={`overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6 ${isArtRoom ? 'lg:py-4' : ''}`}>
+                      {!isArtRoom && <div className="mb-4">
                         <span className="inline-flex items-center rounded-full border border-amber-300/20 bg-amber-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-amber-100">
                           {challengeTypeLabels[currentChallenge.type] ?? currentChallenge.type}
                         </span>
-                      </div>
+                      </div>}
                       {shouldShowSubgameIntro ? (
                         <MusicChallengeIntro
                           key={currentIntroKey}
@@ -1267,6 +1281,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
                           onReview={() => selectChallenge(currentChallengeId)}
                           draftAnswer={draftAnswer}
                           onAudioPlay={handleAudioPlay}
+                          onBuyArtHint={buyArtHint}
+                          isMusicEnabled={isMusicEnabled}
                           onBuyTime={(seconds, cost) => spendCredits(cost, { kind: 'extra_time', label: `Tempo aggiuntivo: ${seconds} secondi`, categoryId: category.id, challengeId: currentChallengeId })}
                           onChallengeStateChange={updateChallengeState}
                           onDraftAnswerChange={updateDraftAnswer}
@@ -1336,6 +1352,11 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
 
           <ResultModal
             focusSolution={isArtRoom}
+            visualSolution={hasFeedback && feedbackChallenge?.artGame === 'weaving'
+              ? <TelaSolution key={feedbackMode} challenge={feedbackChallenge} passed={feedback.isCorrect}
+                  fresh={feedbackMode === 'fresh'} submittedOrder={draftAnswersByChallengeId[feedbackChallenge.id]?.orderedItemIds} />
+              : hasFeedback && feedbackChallenge?.artGame === 'labels' && feedback.maxScore === 10
+                ? <ArtLabelsSolution challenge={feedbackChallenge} /> : null}
             spiderImageSrc={isFearActive ? category.fear?.spiderImageSrc : null}
             flyingInsectImageSrcs={isFearActive ? category.fear?.flyingInsectImageSrcs : null}
             fearEffectKey={fearEffectKey}
@@ -1368,7 +1389,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             }}
             onContinue={() => handleContinue()}
           >
-            {hasFeedback && currentChallenge?.simultaneousRounds ? <div className="mt-4">
+            {hasFeedback && currentChallenge?.simultaneousRounds && !currentChallenge.artGame && currentChallenge.rounds?.length ? <div className="mt-4">
               <ChallengeAssetGallery assets={currentChallenge.rounds.flatMap((round) => round.solutionAssets ?? [])} />
             </div> : null}
           </ResultModal>
@@ -1430,6 +1451,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
                 draftAnswer={draftAnswer}
                 onAudioPlay={handleAudioPlay}
                 onBuyTime={(seconds, cost) => spendCredits(cost, { kind: 'extra_time', label: `Tempo aggiuntivo: ${seconds} secondi`, categoryId: category.id, challengeId: currentChallengeId })}
+                onBuyArtHint={buyArtHint}
+                isMusicEnabled={isMusicEnabled}
                 onChallengeStateChange={updateChallengeState}
                 onDraftAnswerChange={updateDraftAnswer}
                 onSubmit={handleSubmit}
@@ -1628,11 +1651,12 @@ function PlayPage() {
   }
 
   const sessionKey = [category.id, roomProgress?.lastCompletedSession?.completedAt ?? 'live'].join(':')
+  const sessionCategory = withArtArchiveCatalog(category, hasActiveSession ? null : roomProgress?.lastCompletedSession)
 
   return (
     <PlayCategorySession
       key={sessionKey}
-      category={category}
+      category={sessionCategory}
       preferredChallengeId={preferredChallengeId}
       reviewingRoomEnd={reviewingRoomEndFor === category.id}
       onReviewRoomEnd={(review) => setReviewingRoomEndFor(review ? category.id : null)}

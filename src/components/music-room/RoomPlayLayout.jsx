@@ -39,6 +39,7 @@ function RoomPlayLayout({
   hintDisabledReason,
   mapDisabled,
   mapDisabledReason,
+  compactDesktop,
   children,
 }) {
   const backgroundImage = category.backgroundImage || null
@@ -56,9 +57,9 @@ function RoomPlayLayout({
 
       <div className={['relative z-20 flex flex-1 flex-col', isFearActive ? 'horror-shake' : ''].join(' ')}>
         {/* Top header bar */}
-        <header className="flex flex-col items-start justify-between gap-3 border-b border-white/10 bg-slate-950/60 px-5 py-3 backdrop-blur-xl sm:flex-row sm:items-center sm:px-7">
+        <header className={`flex flex-col items-start justify-between gap-3 border-b border-white/10 bg-slate-950/60 px-5 py-3 backdrop-blur-xl sm:flex-row sm:items-center sm:px-7 ${compactDesktop ? 'lg:py-2' : ''}`}>
           <div>
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.42em] text-amber-200/60">
+            <p className={`text-[0.65rem] font-semibold uppercase tracking-[0.42em] text-amber-200/60 ${compactDesktop ? 'lg:sr-only' : ''}`}>
               Sala
             </p>
             <h1 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
@@ -90,7 +91,7 @@ function RoomPlayLayout({
         </header>
 
         {/* Main content */}
-        <div className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
+        <div className={`flex flex-1 items-center justify-center px-4 py-8 sm:px-6 ${compactDesktop ? 'lg:py-4' : ''}`}>
           <div className="w-full max-w-5xl xl:max-w-6xl">
             {banner ? <div className="mb-4">{banner}</div> : null}
             {children}

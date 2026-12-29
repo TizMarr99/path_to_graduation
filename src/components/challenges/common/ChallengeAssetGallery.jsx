@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const assetLabels = {
@@ -9,13 +9,9 @@ const assetLabels = {
 
 function ChallengeAssetGallery({ assets = [], onAudioPlay, imageClassName = '', onImageLoad, onImageError, zoomStatus, zoomContent, compact = false }) {
   const [expandedAsset, setExpandedAsset] = useState(null)
+  const zoomDialog = useRef(null)
   useEffect(() => {
-    if (!expandedAsset) return
-    function closeOnEscape(event) {
-      if (event.key === 'Escape') setExpandedAsset(null)
-    }
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
+    if (expandedAsset && !zoomDialog.current.open) zoomDialog.current.showModal()
   }, [expandedAsset])
   const isSingleAsset = assets.length === 1
 
@@ -60,9 +56,10 @@ function ChallengeAssetGallery({ assets = [], onAudioPlay, imageClassName = '', 
                       onLoad={() => onImageLoad?.(index)}
                       onError={onImageError}
                       src={asset.src}
+                      decoding="async"
                     />
-                    <span className="mt-3 block px-2 pb-2 text-left text-xs uppercase tracking-[0.24em] text-cyan-300/80">
-                      Tocca per ingrandire
+                    <span className={`block px-2 text-left text-xs text-cyan-200 ${compact ? 'py-2' : 'mt-3 pb-2 uppercase tracking-[0.24em]'}`}>
+                      {compact ? 'Ingrandisci' : 'Tocca per ingrandire'}
                     </span>
                   </button>
                 ) : null}
@@ -90,13 +87,21 @@ function ChallengeAssetGallery({ assets = [], onAudioPlay, imageClassName = '', 
       </div>
 
       {expandedAsset ? createPortal(
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/90 px-4 py-6" role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
-          <div className="max-h-full w-full max-w-5xl space-y-4 overflow-y-auto">
+        <dialog ref={zoomDialog} className="m-auto max-h-[92dvh] w-11/12 max-w-5xl overflow-y-auto rounded-2xl bg-slate-950 p-3 text-slate-100 backdrop:bg-slate-950/85 sm:p-5"
+          aria-label="Immagine ingrandita" onClose={() => setExpandedAsset(null)}
+          onClick={(event) => {
+            if (event.target !== event.currentTarget) return
+            const rect = event.currentTarget.getBoundingClientRect()
+            if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+              event.currentTarget.close()
+            }
+          }}>
+          <div className="space-y-3">
             {zoomStatus ? <p role="status" className="text-center text-amber-100">{zoomStatus}</p> : null}
-            <div className="flex justify-end">
+            <div className="sticky top-0 z-10 flex justify-end bg-slate-950/95">
               <button
-                className="rounded-full border border-slate-700 bg-slate-950/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-100 transition hover:border-cyan-300/45 hover:text-cyan-100"
-                onClick={() => setExpandedAsset(null)}
+                className="min-h-11 rounded-full border border-slate-700 px-4 py-2 text-sm text-cyan-100 hover:border-cyan-300/45"
+                onClick={() => zoomDialog.current.close()}
                 type="button"
               >
                 Chiudi
@@ -112,7 +117,7 @@ function ChallengeAssetGallery({ assets = [], onAudioPlay, imageClassName = '', 
               <p className="text-center text-sm leading-6 text-slate-300">{expandedAsset.caption}</p>
             ) : null}
           </div>
-        </div>, document.body) : null}
+        </dialog>, document.body) : null}
     </>
   )
 }

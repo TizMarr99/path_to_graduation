@@ -1,7 +1,6 @@
 .ariadne-game {
   display: grid;
   gap: .9rem;
-  max-width: 39rem;
   margin-inline: auto;
   color: #f8ebd4;
 }

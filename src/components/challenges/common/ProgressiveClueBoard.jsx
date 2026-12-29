@@ -1,11 +1,13 @@
 /** Presentation only: revealed clues and answers remain in the session draft. */
-export default function ProgressiveClueBoard({ challenge, round, visible, value, disabled, onChange, onReveal }) {
+export default function ProgressiveClueBoard({ challenge, round, visible, value, disabled, hintUnavailable, onChange, onReveal }) {
   const emoji = challenge.quizSubType === 'brand_emoji'
   const myth = challenge.quizSubType === 'mito_indizi'
+  const imageRiddle = challenge.quizSubType === 'am-emoji'
+  const artRoom = myth || imageRiddle
   const points = Math.max(1, 4 - visible)
   const complete = visible >= round.clues.length
   return <div className="clue-workspace">
-    <section className="clue-evidence" aria-label={myth ? 'Indizi del mito' : emoji ? 'Emoji del brand' : 'Indizi del brand'}>
+    <section className="clue-evidence" aria-label={artRoom ? 'Indizi' : emoji ? 'Emoji del brand' : 'Indizi del brand'}>
       <div className="round-section-heading">
         <span className="round-eyebrow">{emoji ? 'Leggi il rebus' : round.title || 'Segui le tracce'}</span>
         <span className="round-counter">{visible} / {round.clues.length} {emoji ? 'emoji' : 'indizi'}</span>
@@ -20,21 +22,22 @@ export default function ProgressiveClueBoard({ challenge, round, visible, value,
         </div>)}
       </div>
       <div className="clue-reveal-row">
-        <button className="round-reveal" type="button" disabled={disabled || complete} onClick={onReveal}>
+        <button className="round-reveal" type="button" disabled={disabled || complete || hintUnavailable} onClick={onReveal}>
           <span aria-hidden="true">{complete ? '✓' : '+'}</span>
           {complete ? 'Tutti gli indizi rivelati' : emoji ? 'Rivela un’altra emoji' : 'Rivela un altro indizio'}
+          {!complete && challenge.artHintCost ? ` · ${challenge.artHintCost} cr` : ''}
         </button>
-        {!complete ? <p>Un aiuto in più, se ti serve.</p> : null}
+        {!complete && hintUnavailable ? <p>Crediti insufficienti.</p> : null}
       </div>
     </section>
     <section className="clue-answer-panel" aria-label="Rispondi al rebus">
       <span className="round-eyebrow">Il nome dietro le tracce</span>
-      <h4>{myth ? 'Quale mito riconosci?' : 'Quale brand si nasconde?'}</h4>
-      <p>{myth ? 'Collega gli indizi e scrivi il nome del mito.' : emoji ? 'Leggi le emoji insieme e scrivi il nome del brand.' : 'Collega gli indizi e scrivi il nome del brand.'} Puoi rispondere anche subito.</p>
+      <h4>{round.prompt || (myth ? 'Chi è il protagonista del mito?' : 'Quale brand si nasconde?')}</h4>
+      <p>{!artRoom && 'Collega gli indizi e scrivi il nome del brand. '}Puoi rispondere anche subito.</p>
       <label className="round-answer-label" htmlFor={`${challenge.id}-brand-answer`}>La tua risposta</label>
       <input id={`${challenge.id}-brand-answer`} className="round-text-input" autoComplete="off" spellCheck={false}
-        placeholder={myth ? 'Scrivi il nome del mito…' : 'Scrivi il nome del brand…'} disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />
-      {!myth ? <div className="clue-points"><strong>{points}</strong><span>{points === 1 ? 'punto descrittivo' : 'punti descrittivi'}<small>se indovini adesso · non sono crediti</small></span></div> : null}
+        disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />
+      {!artRoom ? <div className="clue-points"><strong>{points}</strong><span>{points === 1 ? 'punto descrittivo' : 'punti descrittivi'}<small>se indovini adesso · non sono crediti</small></span></div> : null}
       <button className="round-confirm" disabled={disabled || !value.trim()} type="submit">Conferma risposta <span aria-hidden="true">→</span></button>
       <small className="round-final-note">La conferma è definitiva per questo round.</small>
     </section>

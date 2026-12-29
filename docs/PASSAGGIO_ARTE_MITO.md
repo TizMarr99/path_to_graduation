@@ -1,5 +1,7 @@
 # Arte, Mitologia e Letteratura — prototipo
 
+Questa scheda conserva le regole del prototipo da 20 giochi. Il catalogo attivo di fase 2 e le verifiche sono nello [stato del progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2).
+
 La stanza contiene 20 giochi giocabili in 7 zone, tutti a punteggio indipendente e di pari peso, con soglia 15/20. Le storie include Le cronache di Omero. Dante comprende Geografia e contrappasso, Dai versi al personaggio ed Episodi, in quest'ordine. Gli enigmi, con Cultura generale, chiude il percorso. Dati e media sono ancora in revisione; le domande di Dante si basano sul testo della Commedia.
 
 ## Identificativi

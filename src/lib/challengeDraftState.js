@@ -83,7 +83,7 @@ export function createInitialDraftAnswerForChallenge(challenge) {
   baseDraft.roundChoiceOrders = Object.fromEntries((challenge?.rounds ?? []).map((round) => [
     round.id, round.mode === 'ordering'
       ? round.choices.map((choice) => choice.id)
-      : shuffleIds((round.colors ?? round.choices ?? []).map((choice) => choice.id)),
+      : shuffleIds((round.art?.corrections ?? round.colors ?? round.choices ?? []).map((choice) => choice.id)),
   ]))
 
   if (!challenge) {
@@ -178,6 +178,10 @@ export function createInitialDraftAnswerForChallenge(challenge) {
     return {
       ...baseDraft,
       multiRoundAnswers: {},
+      ...(challenge.artGame === 'weaving' ? {
+        artPieceOrder: shuffleIds(challenge.rounds.map(({ id }) => id)),
+        orderedItemIds: challenge.rounds.map(() => ''),
+      } : {}),
     }
   }
 

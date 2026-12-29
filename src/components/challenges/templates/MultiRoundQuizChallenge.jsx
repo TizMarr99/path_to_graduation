@@ -3,9 +3,17 @@ import ChallengeAssetGallery from '../common/ChallengeAssetGallery.jsx'
 import CartellinoChallenge from './CartellinoChallenge.jsx'
 
 import AriadneMazeChallenge from './AriadneMazeChallenge.jsx'
+import ArtLabelsChallenge from './ArtLabelsChallenge.jsx'
+import IllusionsChallenge from './IllusionsChallenge.jsx'
+import InfernoChallenge from './InfernoChallenge.jsx'
+import TelaChallenge from './TelaChallenge.jsx'
 
 export default function MultiRoundQuizChallenge(props) {
   const { challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled } = props
+  if (challenge.artGame === 'weaving') return <TelaChallenge {...props} />
+  if (challenge.artGame === 'inferno') return <InfernoChallenge {...props} />
+  if (challenge.artGame === 'labels') return <ArtLabelsChallenge {...props} />
+  if (challenge.artGame === 'illusions') return <IllusionsChallenge {...props} />
   if (challenge.quizSubType === 'am-filo-arianna') return <AriadneMazeChallenge {...props} />
   if (!challenge.simultaneousRounds) return <SequentialRoundChallenge {...props} />
   if (challenge.quizSubType === 'am-cartellino') return <CartellinoChallenge {...props} />

@@ -2,12 +2,12 @@
 
 Aggiornamento cura-corpo del **16 novembre 2026**: [implementazione dei dodici giochi, salvataggi e compatibilità](IMPLEMENTAZIONE_CORPO_MODA_FOTO.md). Questo aggiornamento sostituisce i conteggi storici della stanza riportati nei documenti del 24 ottobre.
 
-Riferimento: **24 ottobre 2026**, codice del workspace incluse modifiche non committate. Implementato significa presente nel codice; verificato significa effettivamente provato. I servizi remoti non sono stati collaudati durante questa analisi.
+Per lo stato corrente e i risultati del collaudo di Arte, Mitologia e Letteratura, consulta lo [stato della fase 2](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2). Le analisi del 24 ottobre 2026 descrivono le versioni storiche delle sale.
 
 | Esigenza | Documento |
 | --- | --- |
 | Riprendere la produzione dei media di Arte, Mitologia e Letteratura | [Rifinitura artistica](media/rifinitura-arte-mito.md) · [Inventario, anteprime e recuperi](MEDIA_ARTE_MITO.md) |
-| Preparare i giochi Arte, Mitologia e Letteratura | [Passaggio di consegne e media provvisori](PASSAGGIO_ARTE_MITO.md) |
+| Riprendere il lavoro sui 18 giochi di Arte, Mitologia e Letteratura | [Stato e verifiche](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2) · [Passaggio di consegne](CONTESTO_CHAT.md#arte-e-mito--ripresa-dellintegrazione) |
 | Rivedere domande e media di Arte, Mitologia e Letteratura | [Ripresa dell’integrazione](CONTESTO_CHAT.md#arte-e-mito--ripresa-dellintegrazione) · [Fase 2](CONTENUTI_ARTE_MITO.md) · [Le ombre rubate](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) · [Il gabinetto delle illusioni](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) · [Il filo di Arianna](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna) · [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) · [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) |
 | Comprendere moduli, route, stato e scoring | [Architettura](ARCHITETTURA.md) |
 | Sapere cosa è pronto e cosa manca | [Stato e backlog](STATO_PROGETTO.md) |
@@ -27,5 +27,7 @@ Per una nuova chat leggere prima contesto e stato, poi il documento pertinente. 
 ## Materiale storico
 
 [shadow_hall_design.md](shadow_hall_design.md) contiene proposte, sale future e il vecchio ID `film-serie`: l'ID attuale è `serie-film`. Cita inoltre `categories.json`, sostituito dai file in `src/data/categories/`.
+
+[PASSAGGIO_ARTE_MITO.md](PASSAGGIO_ARTE_MITO.md) descrive il prototipo di Arte, Mitologia e Letteratura da 20 giochi.
 
 [EMAIL_CONFIGURATION.md](EMAIL_CONFIGURATION.md), [EMAIL_INFRASTRUCTURE.md](EMAIL_INFRASTRUCTURE.md) e [RESEND_SETUP.md](RESEND_SETUP.md) contengono parti superate: integrazione UI, destinatario e template sono già presenti. Per lo stato corrente partire da [Configurazione](CONFIGURAZIONE.md).

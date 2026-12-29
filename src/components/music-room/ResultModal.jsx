@@ -13,6 +13,7 @@ function formatMetricValue(value) {
 
 function ResultModal({
   children,
+  visualSolution,
   showMetrics = true,
   focusSolution = false,
   continueLabel = 'Continua',
@@ -60,7 +61,7 @@ function ResultModal({
   return createPortal(
     <div
       aria-modal="true"
-      className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/92 px-4 py-6"
+      className={`fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/92 px-4 py-6 ${visualSolution ? 'lg:pb-20' : ''}`}
       role="dialog"
     >
       {!feedback.isCorrect && !isHistoryMode && flyingInsectImageSrcs?.length ? (
@@ -85,10 +86,11 @@ function ResultModal({
       <div
         className={[
           'relative z-10 max-h-[90dvh] overflow-y-auto flex w-full max-w-2xl flex-col rounded-[2rem] border p-6 shadow-[0_0_90px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:p-7',
+          visualSolution ? 'lg:max-h-[calc(100dvh-6.5rem)] lg:max-w-5xl' : '',
           spiderImageSrc || flyingInsectImageSrcs?.length ? '!bg-slate-950' : '',
           feedback.isCorrect
             ? 'border-emerald-300/30 bg-emerald-500/10'
-            : 'border-rose-300/25 bg-rose-500/10 sm:-translate-x-8 lg:-translate-x-12',
+            : `border-rose-300/25 bg-rose-500/10 ${visualSolution ? '' : 'sm:-translate-x-8 lg:-translate-x-12'}`,
         ].join(' ')}
       >
         {characterComment && character ? (
@@ -132,28 +134,20 @@ function ResultModal({
           {feedback.title}
         </h2>
 
-        {hasSolutionContent ? (
-          <div
-            className={[
-              'mt-5 w-full rounded-[1.5rem] border px-5 py-5',
-              panelTone,
-            ].join(' ')}
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-200/75">
-              Soluzione
-            </p>
-
-            {feedback.message ? (
-              <p className="mt-3 text-sm leading-6 text-slate-100/90">{feedback.message}</p>
-            ) : null}
-
-            {feedback.solutionLines?.length ? (
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-100/90">
-                {feedback.solutionLines.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            ) : null}
+        {hasSolutionContent || visualSolution ? (
+          <div className={visualSolution ? 'mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : 'mt-5'}>
+            {hasSolutionContent && (
+              <div className={`w-full rounded-[1.5rem] border px-5 py-5 ${panelTone}`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-200/75">Soluzione</p>
+                {feedback.message && <p className="mt-3 text-sm leading-6 text-slate-100/90">{feedback.message}</p>}
+                {feedback.solutionLines?.length ? (
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-100/90">
+                    {feedback.solutionLines.map((line) => <li key={line}>{line}</li>)}
+                  </ul>
+                ) : null}
+              </div>
+            )}
+            {visualSolution && <div className="min-w-0 [&>*:first-child]:mt-0">{visualSolution}</div>}
           </div>
         ) : null}
 

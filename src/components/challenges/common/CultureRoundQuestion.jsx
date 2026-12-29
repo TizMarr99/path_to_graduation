@@ -1,7 +1,8 @@
 import ChallengeAssetGallery from './ChallengeAssetGallery.jsx'
 
 /** Keep the shared round evaluation and draft; adapt only the question layout. */
-export default function CultureRoundQuestion({ challenge, round, choices, value, disabled, onChange }) {
+export default function CultureRoundQuestion({ challenge, round, choices, value, disabled, onChange,
+  hintRevealed, hintUnavailable, onRevealHint }) {
   const open = round.mode === 'free_text'
   const hasImage = round.assets?.some((asset) => asset.kind === 'image')
   const colors = !open && choices.length > 0 && choices.every((choice) => choice.colorHex)
@@ -10,13 +11,22 @@ export default function CultureRoundQuestion({ challenge, round, choices, value,
   return <div className={`culture-question ${hasImage ? 'has-image' : ''}`}>
     {hasImage ? <section className="culture-evidence" aria-label="Foto da osservare">
       <p className="round-eyebrow">Osserva da vicino</p>
-      <ChallengeAssetGallery compact assets={round.assets} imageClassName="culture-photo w-full bg-slate-950 object-contain" />
+      {round.assets.length === 3 ? <div className="grid grid-cols-3 gap-1">
+        {round.assets.map((asset) => <ChallengeAssetGallery key={asset.id} compact assets={[asset]}
+          imageClassName="h-36 w-full bg-slate-950 object-contain sm:h-52" />)}
+      </div> : <ChallengeAssetGallery compact assets={round.assets} imageClassName="culture-photo w-full bg-slate-950 object-contain" />}
     </section> : null}
     <section className="culture-answer">
       <p className="round-eyebrow">{open ? 'Riconosci e scrivi' : colors ? 'Scegli il campione' : 'Scegli una risposta'}</p>
       <h4>{round.prompt}</h4>
       {round.questionNote ? <p className="culture-instruction">{round.questionNote}</p> : null}
       <p className="culture-instruction">{open ? (artRoom ? 'Scrivi la tua risposta, poi conferma.' : 'Scrivi il nome che riconosci nella foto.') : 'Seleziona una sola opzione, poi conferma.'}</p>
+      {round.art?.hint || round.art?.hintAssets ? hintRevealed ? <div role="status" className="space-y-2 text-sm text-cyan-100">
+        {round.art.hint && <p>{round.art.hint}</p>}
+        <ChallengeAssetGallery compact assets={round.art.hintAssets} />
+      </div> : <button className="round-reveal" type="button" disabled={disabled || hintUnavailable} onClick={onRevealHint}>
+        Acquista un indizio · {challenge.artHintCost} cr
+      </button> : null}
       {open ? <label className="round-answer-label block">La tua risposta
         <input className="round-text-input mt-2" autoComplete="off" placeholder="Scrivi la tua risposta…" disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />
       </label> : <fieldset className={`culture-options ${colors ? 'has-colors' : ''}`} disabled={disabled}>

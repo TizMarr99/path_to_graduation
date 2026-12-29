@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { canStepInMaze, evaluateMaze, isMazeComplete, mazeNeighbors, mazeNodes, mazePoint, restoreMazePath } from '../../../lib/ariadneMaze.js'
+import { artColumns } from '../common/ArtGameControls.jsx'
 import './ariadne-maze.css'
 
 const assets = '/arte-mito/le-storie/filo'
@@ -127,42 +128,48 @@ function AriadneRound({ challenge, round, index, draftAnswer, onDraftAnswerChang
     onDraftAnswerChange({ lockedRounds: { ...draftAnswer.lockedRounds, [round.id]: { answer: path, visibleCount: 1 } } })
   }
 
-  return <section className="ariadne-game" aria-label={challenge.title}>
+  return <section className="ariadne-game @container" aria-label={challenge.title}>
     <header>
       <p>Labirinto {index + 1} di {challenge.rounds.length}</p>
       <h3>{round.title}</h3>
     </header>
-    <ol className="ariadne-questions">
-      {maze.questions.map(({ prompt }, i) => <li key={prompt} aria-current={i === nodes.length ? 'step' : undefined}>
-        <span>{prompt}</span>{nodes[i] && <strong>{nodes[i].label}</strong>}
-      </li>)}
-    </ol>
-    <MazeBoard maze={maze} path={path} seen={visited} inspection={inspection} onInspect={setInspection}
-      onStep={step} disabled={disabled || Boolean(encounter)} locked={Boolean(locked)} />
-    {inspected && !locked && <aside className="ariadne-inspection" aria-label="Medaglione ispezionato">
-      <img src={inspected.image} alt="" />
-      <div><h4>{inspected.label}</h4><p>{inspected.description}</p></div>
-      <button type="button" disabled={disabled} onClick={() => step(inspected.id)}>Attraversa</button>
-    </aside>}
-    {result ? <div className="ariadne-result" role="status">
-      <h4>{result.isCorrect ? 'Il filo segue il mito' : 'Il filo ha preso un’altra strada'}</h4>
-      <ol>{result.fieldResults.map(({ label, expected, isCorrect }) =>
-        <li key={expected}>{isCorrect ? expected : `${label} → ${expected}`}</li>)}</ol>
-    </div> : <p className="ariadne-help" role="status">
-      {complete ? 'Sei all’uscita. Puoi confermare il percorso.'
-        : current === maze.exit ? 'Hai raggiunto l’uscita prima di raccogliere tutti i nodi. Riavvolgi il filo.'
-        : `${nodes.length} di ${maze.questions.length} nodi. Ispeziona un medaglione prima di attraversarlo.`}
-    </p>}
-    <div className="ariadne-actions">
-      {!locked && <>
-        <button type="button" disabled={disabled || path.length < 2} onClick={() => savePath(path.slice(0, -1))}>Riavvolgi un passo</button>
-        <button type="button" disabled={disabled || path.length < 2} onClick={() => savePath([maze.entrance])}>Torna all’ingresso</button>
-        <button type="button" disabled={disabled || !complete} onClick={confirm}>Conferma il percorso</button>
-      </>}
-      {locked && <button type="button" disabled={disabled} onClick={(event) => {
-        if (finalRound) onSubmit(event, { continueToNext: true })
-        else onDraftAnswerChange({ roundCursor: index + 1 })
-      }}>{finalRound ? 'Concludi la prova' : 'Prossimo labirinto'}</button>}
+    <div className={`${artColumns} @min-[40rem]:grid-rows-[auto_1fr]`}>
+      <ol className="ariadne-questions @min-[40rem]:col-start-2 @min-[40rem]:row-start-1">
+        {maze.questions.map(({ prompt }, i) => <li key={prompt} aria-current={i === nodes.length ? 'step' : undefined}>
+          <span>{prompt}</span>{nodes[i] && <strong>{nodes[i].label}</strong>}
+        </li>)}
+      </ol>
+      <div className="mx-auto w-full max-w-[39rem] @min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1 @min-[40rem]:max-w-[min(100%,55dvh)]">
+        <MazeBoard maze={maze} path={path} seen={visited} inspection={inspection} onInspect={setInspection}
+          onStep={step} disabled={disabled || Boolean(encounter)} locked={Boolean(locked)} />
+      </div>
+      <div className="space-y-3 @min-[40rem]:col-start-2 @min-[40rem]:row-start-2">
+        {inspected && !locked && <aside className="ariadne-inspection" aria-label="Medaglione ispezionato">
+          <img src={inspected.image} alt="" />
+          <div><h4>{inspected.label}</h4><p>{inspected.description}</p></div>
+          <button type="button" disabled={disabled} onClick={() => step(inspected.id)}>Attraversa</button>
+        </aside>}
+        {result ? <div className="ariadne-result" role="status">
+          <h4>{result.isCorrect ? 'Il filo segue il mito' : 'Il filo ha preso un’altra strada'}</h4>
+          <ol>{result.fieldResults.map(({ label, expected, isCorrect }) =>
+            <li key={expected}>{isCorrect ? expected : `${label} → ${expected}`}</li>)}</ol>
+        </div> : <p className="ariadne-help" role="status">
+          {complete ? 'Sei all’uscita. Puoi confermare il percorso.'
+            : current === maze.exit ? 'Hai raggiunto l’uscita prima di raccogliere tutti i nodi. Riavvolgi il filo.'
+            : `${nodes.length} di ${maze.questions.length} nodi. Ispeziona un medaglione prima di attraversarlo.`}
+        </p>}
+        <div className="ariadne-actions">
+          {!locked && <>
+            <button type="button" disabled={disabled || path.length < 2} onClick={() => savePath(path.slice(0, -1))}>Riavvolgi un passo</button>
+            <button type="button" disabled={disabled || path.length < 2} onClick={() => savePath([maze.entrance])}>Torna all’ingresso</button>
+            <button type="button" disabled={disabled || !complete} onClick={confirm}>Conferma il percorso</button>
+          </>}
+          {locked && <button type="button" disabled={disabled} onClick={(event) => {
+            if (finalRound) onSubmit(event, { continueToNext: true })
+            else onDraftAnswerChange({ roundCursor: index + 1 })
+          }}>{finalRound ? 'Concludi la prova' : 'Prossimo labirinto'}</button>}
+        </div>
+      </div>
     </div>
     {encounter && <MinotaurEncounter encounter={encounter} onContinue={() =>
       onDraftAnswerChange({ mazeEncounterSeen: { ...draftAnswer.mazeEncounterSeen, [round.id]: true } })} />}

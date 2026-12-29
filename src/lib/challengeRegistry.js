@@ -1,4 +1,5 @@
 import { createElement } from 'react'
+import { evaluateArtGame } from './artGames.js'
 import { countVisualTimelinePlacements, evaluateVisualRound, matchesTimelineDecade } from './visualChallengeRules.js'
 import ChallengeTemplateFallback from '../components/challenges/common/ChallengeTemplateFallback.jsx'
 import CardMatchingChallenge from '../components/challenges/templates/CardMatchingChallenge.jsx'
@@ -831,6 +832,11 @@ export function renderChallengeOrFallback(challenge, props) {
  * }} args
  */
 export function evaluateChallenge(args) {
+  if (['weaving', 'inferno', 'labels', 'illusions'].includes(args.challenge.artGame)) {
+    const { challenge, draftAnswer, category } = args
+    const result = evaluateArtGame(challenge, draftAnswer)
+    return buildFeedback(challenge, result.isCorrect, category, result)
+  }
   if (args.challenge.contentVersion === 2 && args.challenge.rounds) {
     const { challenge, draftAnswer, category } = args
     const rounds = challenge.rounds
@@ -842,7 +848,7 @@ export function evaluateChallenge(args) {
     })
     const matchedCount = results.filter((r) => r.isCorrect).length
     const descriptiveScore = results.reduce((sum, r) => sum + (r.descriptivePoints ?? 0), 0)
-    const mythClues = challenge.quizSubType === 'mito_indizi'
+    const mythClues = ['mito_indizi', 'am-emoji'].includes(challenge.quizSubType)
     const progressive = challenge.type === 'progressive_clue_rounds' && !mythClues
     const isCorrect = matchedCount >= challenge.minimumCorrectRounds
     const narrativeMessage = isCorrect ? challenge.successMessage : challenge.failureMessage
