@@ -4,7 +4,7 @@
 
 Riparti dal ramo `codex/arte-mito-giochi`. Consulta lo [stato del progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2), l’[inventario](MEDIA_ARTE_MITO.md), il [manifest](MEDIA_ARTE_MITO_MANIFEST.json) e la [struttura di riferimento dei 18 giochi](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento). La veduta d’ingresso, la mappa a sette zone e i media delle sfide sono nel repository.
 
-Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Minotauro, sul gruppo esistente `am-pezzo-mito`. Virgilio e Minosse hanno ritratti frontali a colori e sono il guardiano e l’inquisitore della sala. Andrea e Miranda appartengono alla Mostra. Le battute dedicate sono rinviate.
+Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Minotauro, sul gruppo esistente `am-pezzo-mito`. Virgilio e Minosse hanno ritratti frontali a colori, un’introduzione a due voci e commenti durante le prove. Andrea e Miranda appartengono alla Mostra.
 
 Il catalogo di fase 2 è giocabile da desktop e telefono, con soglia 14/18. Build, lint e 49 test Node sono passati. Le prove in Chromium hanno usato salvataggi simulati. [Verifiche e limiti](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2) · [Salvataggi e regole](GUIDA_SVILUPPO.md#arte-mitologia-e-letteratura)
 

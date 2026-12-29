@@ -20,7 +20,11 @@
 
 La consegna dei media comprendeva 121 file e quattro opere recuperate. Erano già selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Il filo di Arianna era già integrato con tre labirinti e soglia 2/3 sul gruppo esistente `am-pezzo-mito`. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)
 
-**Veduta e mappa della sala.** Un atrio ottagonale in pietra e marmo sostituisce lo sfondo del prototipo. La mappa dall’alto mostra sette ambienti distinti e usa gli stessi ID di zona. Virgilio e Minosse occupano i ruoli di guardiano e inquisitore con ritratti frontali a colori ispirati alle incisioni di Doré. Le battute dedicate restano da scrivere. [Veduta e navigazione](MEDIA_ARTE_MITO.md#sala-e-navigazione)
+**Veduta e mappa della sala.** Un atrio ottagonale in pietra e marmo sostituisce lo sfondo del prototipo. La mappa dall’alto mostra sette ambienti distinti e usa gli stessi ID di zona. Virgilio e Minosse occupano i ruoli di guardiano e inquisitore con ritratti frontali a colori ispirati alle incisioni di Doré. [Veduta e navigazione](MEDIA_ARTE_MITO.md#sala-e-navigazione)
+
+**Dialoghi di sala.** L’ingresso riprende le figure a tempo della sala di Miranda. Virgilio commenta le risposte corrette e ha battute per gli aiuti del Guardiano. Minosse interviene sugli errori e sulle esitazioni. [Personaggi](MEDIA_ARTE_MITO.md#personaggi)
+
+**Verifica dei dialoghi.** Build, lint e 40 test Node superati. In Chromium a 360 px, con un profilo simulato, sono state verificate le due introduzioni, le battute su una risposta giusta e una errata e l’intervento di Minosse dopo un’esitazione.
 
 **Verifica di Arianna.** Build, lint e 40 test Node superati. Verificati 8 percorsi per Orfeo, 8 per Perseo e 16 per Teseo, con una sola sequenza corretta per ciascun labirinto. Chromium a 360 px ha verificato ispezione prima della scelta, riavvolgimento, incontro a schermo intero, ripresa da una bozza serializzata e punteggio. Il test browser usa dati locali e il renderer registrato, senza collegarsi a Supabase.
 
