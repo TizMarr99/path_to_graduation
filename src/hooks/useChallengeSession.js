@@ -78,9 +78,18 @@ function resolveInitialDraftAnswer(challenge, persistedDraftAnswer = null) {
     return initialDraft
   }
 
+  // A revised prototype can have new rounds ahead of a saved cursor.
+  const nextUnconfirmedIndex = challenge.contentVersion === 2
+    ? challenge.rounds?.findIndex((round) => !persistedDraftAnswer.lockedRounds?.[round.id])
+    : -1
+
   return {
     ...initialDraft,
     ...persistedDraftAnswer,
+    roundChoiceOrders: { ...initialDraft.roundChoiceOrders, ...persistedDraftAnswer.roundChoiceOrders },
+    ...(nextUnconfirmedIndex >= 0 ? {
+      roundCursor: Math.min(persistedDraftAnswer.roundCursor ?? 0, nextUnconfirmedIndex),
+    } : {}),
     visualTimelineOrderIds: challenge.type === 'visual_timeline'
       ? reconcileVisualTimelineOrder(persistedDraftAnswer.visualTimelineOrderIds, challenge.initialOrder)
       : initialDraft.visualTimelineOrderIds,
@@ -123,9 +132,10 @@ function resolvePersistedDraftAnswersByChallengeId(
   }
 
   const initialPersistedDraft =
-    persistedDraftAnswers[initialChallengeId] ?? persistedSession?.draftAnswer ?? null
+    persistedDraftAnswers[initialChallengeId] ??
+    (persistedSession?.currentChallengeId === initialChallengeId ? persistedSession.draftAnswer : null)
 
-  if (!initialPersistedDraft) {
+  if (!initialPersistedDraft && initialChallenge.contentVersion !== 2) {
     return persistedDraftAnswers
   }
 
@@ -148,7 +158,8 @@ function resolvePersistedChallengeStatesByChallengeId(
   }
 
   const initialPersistedChallengeState =
-    persistedChallengeStates[initialChallengeId] ?? persistedSession?.challengeState ?? null
+    persistedChallengeStates[initialChallengeId] ??
+    (persistedSession?.currentChallengeId === initialChallengeId ? persistedSession.challengeState : null)
 
   if (!initialPersistedChallengeState) {
     return persistedChallengeStates

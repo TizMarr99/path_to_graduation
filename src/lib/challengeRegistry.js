@@ -1,4 +1,5 @@
 import { createElement } from 'react'
+import { evaluateArtGame } from './artGames.js'
 import { countVisualTimelinePlacements, evaluateVisualRound, matchesTimelineDecade } from './visualChallengeRules.js'
 import ChallengeTemplateFallback from '../components/challenges/common/ChallengeTemplateFallback.jsx'
 import CardMatchingChallenge from '../components/challenges/templates/CardMatchingChallenge.jsx'
@@ -318,6 +319,10 @@ function resolveSolutionLines(challenge) {
 
   if (challenge.type === 'multi_round_quiz') {
     return challenge.rounds.map((round) => {
+      if (round.maze) {
+        return `${round.title}: ${evaluateVisualRound(challenge, round, []).solution}`
+      }
+
       if (round.mode === 'free_text') {
         return `${round.title || round.id}: ${round.acceptedAnswers?.[0] ?? 'n/d'}`
       }
@@ -445,6 +450,14 @@ export const challengeTypeRegistry = {
   ordering: {
     render: renderOrderingChallenge,
     evaluate: ({ challenge, draftAnswer, category }) => {
+      if (challenge.quizSubType === 'art_timeline') {
+        const score = challenge.correctOrder.filter((id, index) => draftAnswer.orderedItemIds[index] === id).length
+        const items = new Map(challenge.items.map((item) => [item.id, item]))
+        return buildFeedback(challenge, score >= challenge.minimumCorrectPlacements, category, {
+          scoreEarned: score, maxScore: challenge.items.length,
+          solutionLines: challenge.correctOrder.map((id) => `${items.get(id)?.label} · ${items.get(id)?.year}`),
+        })
+      }
       const isCorrect = matchesExactOrder(
         draftAnswer.orderedItemIds,
         challenge.correctOrder,
@@ -631,6 +644,10 @@ export const challengeTypeRegistry = {
       )
       const isCorrect = result.matchedCount >= challenge.minimumCorrectPairs
       const presentation = {}
+      if (challenge.quizSubType === 'museum_matching') {
+        const options = new Map(challenge.options.map((option) => [option.id, option.label]))
+        presentation.solutionLines = challenge.items.map((item) => `${item.label}: scelto ${options.get(draftAnswer.imageOptionSelections?.[item.id]) ?? '—'}; corretto ${options.get(item.correctOptionId) ?? '—'}`)
+      }
       if (challenge.quizSubType === 'photo_supports') {
         const itemsById = new Map(challenge.items.map((item) => [item.id, item]))
         const visibleItems = draftAnswer.imageOptionItemOrderIds?.length
@@ -815,6 +832,11 @@ export function renderChallengeOrFallback(challenge, props) {
  * }} args
  */
 export function evaluateChallenge(args) {
+  if (['weaving', 'inferno', 'labels', 'illusions'].includes(args.challenge.artGame)) {
+    const { challenge, draftAnswer, category } = args
+    const result = evaluateArtGame(challenge, draftAnswer)
+    return buildFeedback(challenge, result.isCorrect, category, result)
+  }
   if (args.challenge.contentVersion === 2 && args.challenge.rounds) {
     const { challenge, draftAnswer, category } = args
     const rounds = challenge.rounds
@@ -826,13 +848,16 @@ export function evaluateChallenge(args) {
     })
     const matchedCount = results.filter((r) => r.isCorrect).length
     const descriptiveScore = results.reduce((sum, r) => sum + (r.descriptivePoints ?? 0), 0)
-    const progressive = challenge.type === 'progressive_clue_rounds'
+    const mythClues = ['mito_indizi', 'am-emoji'].includes(challenge.quizSubType)
+    const progressive = challenge.type === 'progressive_clue_rounds' && !mythClues
     const isCorrect = matchedCount >= challenge.minimumCorrectRounds
     const narrativeMessage = isCorrect ? challenge.successMessage : challenge.failureMessage
     return buildFeedback(challenge, isCorrect, category, {
       scoreEarned: matchedCount, maxScore: rounds.length,
-      metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length },
-      solutionLines: results.map((r, i) => `Round ${i + 1}: ${r.solution}`),
+      metadata: { matchedCount, matchedRoundIds: rounds.filter((_, i) => results[i].isCorrect).map((r) => r.id), ...(mythClues ? {} : { descriptiveScore, descriptiveMaxScore: progressive ? 12 : rounds.length }) },
+      solutionLines: results.map((r, i) => challenge.quizSubType === 'greek_roman'
+        ? `${rounds[i].title}: ${draftAnswer.multiRoundAnswers?.[rounds[i].id] || '—'} → ${r.solution} (${r.isCorrect ? 'corretta' : 'errata'})`
+        : `${challenge.quizSubType === 'am-cartellino' ? 'Opera' : 'Round'} ${i + 1}: ${r.solution}`),
       message: `${narrativeMessage ? `${narrativeMessage} ` : ''}${matchedCount}/${rounds.length} risposte corrette.${progressive ? ` Punti descrittivi: ${descriptiveScore}/12.` : ''}`,
     })
   }

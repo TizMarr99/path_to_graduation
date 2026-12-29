@@ -21,7 +21,9 @@ function ChallengeCompleted({
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
           Hai chiuso {totalChallenges} prove: {sessionCorrectCount} corrette e {sessionWrongCount} errate.
-          {passedRoom
+          {category.id === 'arte-mito-letteratura'
+            ? ' Questo percorso e la sua soglia sono provvisori; i giochi definitivi arriveranno in seguito.'
+            : passedRoom
             ? ' Hai raggiunto la soglia di 8/12, quindi la Sala delle Serie TV e Film risulta subito sbloccata e il premio resta valido.'
             : ' Non hai raggiunto la soglia di 8/12. Se hai completato tutte le 12 prove, dalla mappa potrai sbloccare la Sala delle Serie TV e Film usando i crediti.'}
         </p>

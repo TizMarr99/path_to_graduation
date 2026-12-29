@@ -15,6 +15,7 @@ function ReorderableList({ items, disabled, onMove }) {
             </div>
 
             <div className="min-w-0 flex-1">
+              {item.imageSrc ? <img src={item.imageSrc} alt="" className="mb-2 h-24 w-full object-contain" /> : null}
               <p className="text-sm font-semibold text-white">{item.label}</p>
               {item.description ? (
                 <p className="mt-1 text-sm leading-6 text-slate-300">{item.description}</p>

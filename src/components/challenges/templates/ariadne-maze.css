@@ -1,0 +1,121 @@
+.ariadne-game {
+  display: grid;
+  gap: .9rem;
+  margin-inline: auto;
+  color: #f8ebd4;
+}
+.ariadne-game h3 { margin: 0; font-size: 1.65rem; }
+.ariadne-game h4 { margin: 0; font-weight: 700; }
+.ariadne-game p { margin: 0; }
+.ariadne-game header p, .ariadne-help { color: #d3bda5; font-size: .9rem; }
+.ariadne-questions { display: grid; gap: .3rem; padding-left: 1.45rem; margin: 0; }
+.ariadne-questions li { padding: .2rem .35rem; }
+.ariadne-questions li[aria-current="step"] { background: #e5ab5723; border-radius: .25rem; }
+.ariadne-questions strong { display: block; color: #f2c689; font-size: .88rem; }
+.ariadne-board {
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: .5rem;
+  background: #211a14;
+  box-shadow: 0 0 0 1px #b58b5e66;
+}
+.ariadne-floor, .ariadne-walls, .ariadne-fog, .ariadne-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ariadne-medallion, .ariadne-step, .ariadne-light, .ariadne-torch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.ariadne-medallion { width: calc(var(--cell-size) * .75); transition: transform 160ms ease; }
+.ariadne-medallion.is-inspected { z-index: 3; transform: translate(-50%, -50%) scale(1.33); }
+.ariadne-thread polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ariadne-thread-shadow { stroke: #1d100d; stroke-width: 1.7; }
+.ariadne-thread-cord { stroke: #b13829; stroke-width: 1.05; }
+.ariadne-thread-stitches { stroke: #e16c46; stroke-width: .32; stroke-dasharray: .3 .55; }
+.ariadne-thread circle { fill: #d44b30; stroke: #481e17; stroke-width: .36; }
+.ariadne-fog { fill: #080707; }
+.ariadne-light { width: calc(var(--cell-size) * 4); mix-blend-mode: screen; pointer-events: none; transition: left 180ms, top 180ms; }
+.ariadne-torch {
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  margin-top: 3px;
+  background: linear-gradient(90deg, #442217, #b67544 45%, #643321);
+  box-shadow: 1px 2px 3px #100905c9;
+  pointer-events: none;
+  transition: left 180ms, top 180ms;
+}
+.ariadne-torch::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  top: -8px;
+  left: -2px;
+  border-radius: 80% 30% 58% 40%;
+  transform: rotate(12deg);
+  background: radial-gradient(ellipse at 42% 72%, #fff8cc 5%, #ffc260 38%, #e8752d 66%, #87321d 93%);
+  box-shadow: 0 0 10px 3px #ff9a3e99;
+}
+.ariadne-step {
+  z-index: 4;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: #ffe4ad;
+  text-shadow: 0 1px 5px #000;
+}
+.ariadne-step span { background: #211810b8; border-radius: 100%; padding-inline: .35em; }
+.ariadne-step.is-medallion::after { content: ''; width: 69%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #ffdc9b88; }
+.ariadne-step:focus-visible { outline: 2px solid #ffdc9b; outline-offset: -3px; border-radius: .35rem; }
+.ariadne-inspection, .ariadne-result { padding: .75rem; background: #38281b; border: 1px solid #815d3c; border-radius: .5rem; }
+.ariadne-inspection { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.ariadne-inspection img { width: 3rem; }
+.ariadne-inspection div { flex: 1 1 9rem; }
+.ariadne-inspection p { color: #e4cfb3; font-size: .9rem; }
+.ariadne-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ariadne-game button:not(.ariadne-step), .ariadne-encounter button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid #b78a54;
+  border-radius: .4rem;
+  color: #fff0d6;
+  background: #51341e;
+  cursor: pointer;
+}
+.ariadne-game button:disabled { opacity: .46; cursor: default; }
+.ariadne-encounter {
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+  border: 0;
+  padding: 0;
+  color: #fff0d6;
+  background: #100c09;
+}
+.ariadne-encounter::backdrop { background: #100c09; }
+.ariadne-encounter img { width: 100%; height: 100%; object-fit: contain; }
+.ariadne-encounter > div {
+  position: absolute;
+  text-align: center;
+  inset: auto 0 0;
+  padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #100c09 50%);
+}
+.ariadne-encounter h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ariadne-game *, .ariadne-encounter * { transition: none; }
+}

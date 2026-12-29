@@ -72,6 +72,7 @@ export interface ChoiceItem {
   description?: string
   colorHex?: string
   imageSrc?: string
+  assets?: ChallengeAsset[]
 }
 
 export interface OrderedItem {
@@ -336,10 +337,68 @@ export interface MemoryPaletteChallenge extends ChallengeBase<'memory_palette'> 
   minimumCorrectRounds: number
 }
 
-export type MultiRoundMode = 'multiple_choice' | 'free_text'
+export type MultiRoundMode = 'multiple_choice' | 'free_text' | 'text_fields' | 'multiple_select' | 'ordering' | 'classification' | 'restoration' | 'image_point'
+
+export type ArtGame = 'weaving' | 'inferno' | 'labels' | 'shadows' | 'illusions'
+export type ArtPoint = [number, number]
+export type ArtArea = [number, number, number, number]
+export type ArtView = Record<'rotation' | 'angle' | 'distance' | 'tiltX' | 'tiltY', number>
+
+export interface ArtDiscovery {
+  view: ArtView
+  choice: string
+  second?: string | ArtPoint[]
+}
+
+export interface ArtRoundTools {
+  lamps?: number[]
+  view?: ArtView
+  frozen?: ArtView | null
+  choice?: string
+  failedOnce?: boolean
+  discovery?: ArtDiscovery
+  second?: string | ArtPoint[]
+}
+
+export interface ArtRoundContent {
+  minimumWords?: number
+  hint?: string
+  hintAssets?: ChallengeAsset[]
+  sound?: string
+  tool?: 'lantern' | 'ruler'
+  area?: ArtArea
+  people?: string[][]
+  hotspots?: { label: string; text: string; xy: ArtPoint }[]
+  field?: string
+  corrections?: ChoiceItem[]
+  correctCorrectionId?: string
+  pivot?: ArtPoint
+  validView?: Partial<Record<keyof ArtView, [number, number]>>
+  second?: { prompt: string; choices: ChoiceItem[]; correctChoiceId: string } |
+    { prompt: string; areas: ArtArea[] }
+}
+
+export interface RoundAnswerField {
+  id: string
+  label: string
+  acceptedAnswers: string[]
+}
 export type MultiRoundVisualMode = 'detail' | 'intruder' | 'dupe' | 'emoji' | 'notes' | 'general'
 
+export interface AriadneMaze {
+  size: number
+  wallsImage: string
+  entrance: string
+  exit: string
+  passages: [string, string][]
+  medallions: { id: string; label: string; description: string; image: string }[]
+  questions: { prompt: string; correctCell: string; cells: [string, string] }[]
+  encounter?: { cell: string; afterNodes: number; image: string }
+}
+
 export interface MultiRoundQuizRound {
+  maze?: AriadneMaze
+  art?: ArtRoundContent
   questionNote?: string
   solutionLabel?: string
   recognizedBrands?: string[]
@@ -355,12 +414,19 @@ export interface MultiRoundQuizRound {
   assets: ChallengeAsset[]
   choices?: ChoiceItem[]
   correctChoiceId?: string
+  correctChoiceIds?: string[]
+  correctOrder?: string[]
+  answerFields?: RoundAnswerField[]
+  minimumCorrectFields?: number
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string
 }
 
 export interface MultiRoundQuizChallenge extends ChallengeBase<'multi_round_quiz'> {
+  artGame?: ArtGame
+  artHintCost?: number
+  correctOrder?: string[]
   simultaneousRounds?: boolean
   visualMode?: MultiRoundVisualMode
   rounds: MultiRoundQuizRound[]
@@ -387,9 +453,12 @@ export interface ProgressiveClueRound {
   solutionLabel: string
   acceptedAnswers: string[]
   clues: string[]
+  prompt?: string
+  solutionAssets?: ChallengeAsset[]
 }
 
 export interface ProgressiveClueRoundsChallenge extends ChallengeBase<'progressive_clue_rounds'> {
+  artHintCost?: number
   minimumCorrectRounds: number
   rounds: ProgressiveClueRound[]
   initialVisibleClues: number
@@ -425,7 +494,7 @@ export type Challenge =
 export interface ChallengeDraftAnswer {
   contentVersion?: number
   roundCursor: number
-  lockedRounds: Record<string, { answer: string | string[]; visibleCount: number }>
+  lockedRounds: Record<string, { answer: string | string[] | ArtPoint | ArtDiscovery; visibleCount: number }>
   roundChoiceOrders: Record<string, string[]>
   /** Item ID to zero-based chronological slot; slot 3 accepts two items. */
   visualTimelineSlots: Record<string, number>
@@ -449,7 +518,11 @@ export interface ChallengeDraftAnswer {
   columnBonusNames: Record<string, string>
   cardSelections: Record<string, { number: string; suit: string }>
   memoryPaletteSelections: Record<string, string[]>
-  multiRoundAnswers: Record<string, string>
+  multiRoundAnswers: Record<string, string | string[] | ArtPoint>
+  artPieceOrder?: string[]
+  artTools?: Record<string, ArtRoundTools>
+  mazeExploredCells?: Record<string, string[]>
+  mazeEncounterSeen?: Record<string, boolean>
   visualTimelineOrderIds: string[]
   visualTimelineStyleAnswers: Record<string, string>
   progressiveClueAnswers: Record<string, string>
@@ -816,6 +889,8 @@ export interface RawMemoryPaletteChallenge extends RawChallengeBase {
 }
 
 export interface RawMultiRoundQuizRound {
+  maze?: AriadneMaze
+  art?: ArtRoundContent
   questionNote?: string
   solutionLabel?: string
   recognizedBrands?: string[]
@@ -830,12 +905,19 @@ export interface RawMultiRoundQuizRound {
   assets?: Array<string | ChallengeAsset>
   choices?: ChoiceItem[]
   correctChoiceId?: string
+  correctChoiceIds?: string[]
+  correctOrder?: string[]
+  answerFields?: RoundAnswerField[]
+  minimumCorrectFields?: number
   acceptedAnswers?: string[]
   notes?: string[]
   explanation?: string
 }
 
 export interface RawMultiRoundQuizChallenge extends RawChallengeBase {
+  artGame?: ArtGame
+  artHintCost?: number
+  correctOrder?: string[]
   simultaneousRounds?: boolean
   type: 'multi_round_quiz'
   visualMode?: MultiRoundVisualMode
@@ -859,6 +941,7 @@ export interface RawVisualTimelineChallenge extends RawChallengeBase {
 }
 
 export interface RawProgressiveClueRoundsChallenge extends RawChallengeBase {
+  artHintCost?: number
   minimumCorrectRounds?: number
   type: 'progressive_clue_rounds'
   rounds?: ProgressiveClueRound[]

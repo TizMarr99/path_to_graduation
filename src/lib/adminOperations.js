@@ -59,7 +59,8 @@ function resetSessionChallenges(session, challengeIds, roundChallenge, roundId) 
     const oldRuntime = session.challengeStatesByChallengeId?.[roundChallenge.id] ?? {}
     const draft = createInitialDraftAnswerForChallenge(roundChallenge)
     const runtime = createInitialRuntimeStateForChallenge(roundChallenge)
-    for (const key of ['lockedRounds', 'memoryPaletteSelections', 'multiRoundAnswers', 'progressiveClueAnswers', 'roundChoiceOrders']) {
+    for (const key of ['lockedRounds', 'memoryPaletteSelections', 'multiRoundAnswers', 'progressiveClueAnswers',
+      'roundChoiceOrders', 'mazeExploredCells', 'mazeEncounterSeen', 'artTools']) {
       draft[key] = Object.fromEntries(Object.entries(oldDraft[key] ?? {}).filter(([id]) => keepIds.has(id)))
     }
     draft.roundCursor = index

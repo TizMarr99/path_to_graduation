@@ -10,7 +10,7 @@ const shadowSlots = [
   { id: 'musica',              categoryId: 'musica',                label: 'Sala delle Frequenze', x: '8%',    y: '25%', w: '14%', h: '55%', accent: 'amber' },
   { id: 'serie-film',          categoryId: 'serie-film',            label: 'Sala delle Serie TV & Film', x: '24%', y: '18%', w: '14%', h: '55%', accent: 'cyan' },
   { id: 'cura-corpo',          categoryId: 'cura-corpo',            label: 'Sala del Corpo, della Moda e della Fotografia', x: '43%', y: '15%', w: '14%', h: '62%', accent: 'amber' },
-  { id: 'arte-mito',           categoryId: 'arte-mito-letteratura', label: 'Sala dell\'Arte e del Mito', x: '62%', y: '18%', w: '14%', h: '60%', accent: 'amber' },
+  { id: 'arte-mito',           categoryId: 'arte-mito-letteratura', label: 'Arte, Mitologia e Letteratura', x: '62%', y: '18%', w: '14%', h: '60%', accent: 'amber' },
   { id: 'crittografia-logica', categoryId: 'crittografia-logica',   label: 'Crittografia / Logica', x: '78%',  y: '25%', w: '14%', h: '55%', accent: 'amber' },
 ]
 
@@ -638,11 +638,13 @@ export default function ShadowHallPage() {
   // Serie-film card appears when music room is passed (8+ correct) or fully completed
   const hasSeriesFilmReveal = hasUnlockedMusicByScore || isMusicRoomFullyCompleted
   const hasSerieFilmCompletion = hasStoredRoomCompletion(serieFilmProgress)
+  const hasCuraCorpoCompletion = hasStoredRoomCompletion(roomProgress['cura-corpo'])
   function isRoomRevealed(categoryId) {
     if (categoryId === 'serie-film') return hasSeriesFilmReveal
     if (categoryId === 'cura-corpo') {
       return hasSerieFilmCompletion || pendingBridge?.targetCategoryId === categoryId
     }
+    if (categoryId === 'arte-mito-letteratura') return hasCuraCorpoCompletion
     return false
   }
 
@@ -870,7 +872,7 @@ export default function ShadowHallPage() {
               fontWeight: '600',
             }}
           >
-            {purchaseSourceTransition?.purchasePrompt?.title ?? 'La Soglia di Mezzo e pronta.'}
+            {purchaseSourceTransition?.purchasePrompt?.title ?? (purchaseCategoryId === 'arte-mito-letteratura' ? 'La galleria provvisoria è pronta.' : 'La Soglia di Mezzo e pronta.')}
           </h2>
           <p
             style={{

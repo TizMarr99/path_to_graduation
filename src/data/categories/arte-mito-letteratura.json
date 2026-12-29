@@ -1,0 +1,3477 @@
+{
+  "id": "arte-mito-letteratura",
+  "kind": "room",
+  "title": "Sala dell’Arte, della Mitologia e della Letteratura",
+  "ghost": "La Custode della Galleria",
+  "description": "Una sala tra opere d’arte, miti e testi letterari.",
+  "introHeadline": "Una galleria ancora in allestimento",
+  "introLead": "Sette zone, venti prove a punteggio. Domande, immagini e testi sono in revisione.",
+  "backgroundImage": "/arte-mito/sala/veduta.webp",
+  "ambientAudioSrc": "",
+  "mapImage": "/arte-mito/sala/mappa.webp",
+  "wrongAnswerImageSrcs": [],
+  "fear": null,
+  "rewardArtifact": {
+    "type": "hint",
+    "label": "Frammento della Galleria (provvisorio)",
+    "description": "Ricompensa narrativa provvisoria."
+  },
+  "mapHotspots": [
+    {
+      "id": "lo-sguardo",
+      "label": "Lo sguardo",
+      "description": "Laboratorio di restauro e prove di osservazione",
+      "introPrompt": "Esplora le prove di questa zona.",
+      "icon": "sparkle",
+      "x": 10,
+      "y": 79,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "la-galleria",
+      "label": "La galleria",
+      "description": "Dipinti, attribuzioni e illusioni",
+      "introPrompt": "Esplora le prove di questa zona.",
+      "icon": "sparkle",
+      "x": 11,
+      "y": 52,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "gli-dei",
+      "label": "Gli dèi",
+      "description": "Nomi e legami delle divinità",
+      "introPrompt": "Esplora le prove di questa zona.",
+      "icon": "sparkle",
+      "x": 11,
+      "y": 20,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "le-storie",
+      "label": "Le storie",
+      "description": "Miti, labirinti e viaggio di Ulisse",
+      "introPrompt": "Esplora le prove di questa zona.",
+      "icon": "sparkle",
+      "x": 41,
+      "y": 20,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "la-biblioteca",
+      "label": "La biblioteca",
+      "description": "Poesie, versi e autori",
+      "introPrompt": "Apri il taccuino e sfoglia le opere della biblioteca.",
+      "icon": "sparkle",
+      "x": 71,
+      "y": 22,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "il-viaggio-di-dante",
+      "label": "Il viaggio di Dante",
+      "description": "La discesa nell’Inferno e le anime dei cerchi",
+      "introPrompt": "Scendi nella voragine e ascolta le parole delle anime.",
+      "icon": "sparkle",
+      "x": 73,
+      "y": 51,
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "gli-enigmi",
+      "label": "Gli enigmi",
+      "description": "Enigmi per immagini e cultura generale",
+      "introPrompt": "Esplora le prove di questa zona.",
+      "icon": "sparkle",
+      "x": 71,
+      "y": 82,
+      "width": 18,
+      "height": 14
+    }
+  ],
+  "weightedScoring": {
+    "passingThreshold": 0.75,
+    "groupPassingThreshold": 1,
+    "scoreGroups": [
+      {
+        "id": "am-dupe",
+        "label": "Dupe o originale",
+        "weight": 1,
+        "challengeIds": [
+          "am-dupe"
+        ]
+      },
+      {
+        "id": "am-ritaglio",
+        "label": "Il laboratorio di restauro",
+        "weight": 1,
+        "challengeIds": [
+          "am-ritaglio"
+        ]
+      },
+      {
+        "id": "am-dettaglio",
+        "label": "Cosa manca nel quadro?",
+        "weight": 1,
+        "challengeIds": [
+          "am-dettaglio"
+        ]
+      },
+      {
+        "id": "am-ombre-rubate",
+        "label": "Le ombre rubate",
+        "weight": 1,
+        "challengeIds": [
+          "am-ombre-rubate"
+        ]
+      },
+      {
+        "id": "am-artisti",
+        "label": "Dentro l’opera",
+        "weight": 1,
+        "challengeIds": [
+          "am-artisti"
+        ]
+      },
+      {
+        "id": "am-illusioni",
+        "label": "Il gabinetto delle illusioni",
+        "weight": 1,
+        "challengeIds": [
+          "am-illusioni"
+        ]
+      },
+      {
+        "id": "am-cartellino",
+        "label": "Il cartellino sabotato",
+        "weight": 1,
+        "challengeIds": [
+          "am-cartellino"
+        ]
+      },
+      {
+        "id": "am-divinita",
+        "label": "Un dio, due nomi",
+        "weight": 1,
+        "challengeIds": [
+          "am-divinita"
+        ]
+      },
+      {
+        "id": "am-simboli-dei",
+        "label": "Legami divini",
+        "weight": 1,
+        "challengeIds": [
+          "am-simboli-dei"
+        ]
+      },
+      {
+        "id": "am-pezzo-mito",
+        "label": "Il filo di Arianna",
+        "weight": 1,
+        "challengeIds": [
+          "am-pezzo-mito"
+        ]
+      },
+      {
+        "id": "am-indovina-mito",
+        "label": "Indovina il mito",
+        "weight": 1,
+        "challengeIds": [
+          "am-indovina-mito"
+        ]
+      },
+      {
+        "id": "am-miti-dipinti",
+        "label": "Miti nei dipinti",
+        "weight": 1,
+        "challengeIds": [
+          "am-miti-dipinti"
+        ]
+      },
+      {
+        "id": "am-tela-ritorno",
+        "label": "La tela del ritorno",
+        "weight": 1,
+        "challengeIds": [
+          "am-tela-ritorno"
+        ]
+      },
+      {
+        "id": "am-opere-autori",
+        "label": "Indovina la poesia",
+        "weight": 1,
+        "challengeIds": [
+          "am-opere-autori"
+        ]
+      },
+      {
+        "id": "am-completa-testo",
+        "label": "Completa il verso",
+        "weight": 1,
+        "challengeIds": [
+          "am-completa-testo"
+        ]
+      },
+      {
+        "id": "am-dante",
+        "label": "La discesa nell’Inferno",
+        "weight": 1,
+        "challengeIds": [
+          "am-dante"
+        ]
+      },
+      {
+        "id": "am-emoji",
+        "label": "Enigmi per immagini",
+        "weight": 1,
+        "challengeIds": [
+          "am-emoji"
+        ]
+      },
+      {
+        "id": "am-cultura",
+        "label": "Cultura generale",
+        "weight": 1,
+        "challengeIds": [
+          "am-cultura"
+        ]
+      }
+    ]
+  },
+  "subPrizes": [],
+  "unlockCost": 0,
+  "buyAccessCost": 0,
+  "characters": {
+    "guardian": {
+      "id": "virgilio",
+      "name": "Virgilio",
+      "role": "Il Guardiano",
+      "imageSrc": "/arte-mito/personaggi/virgilio.webp",
+      "tone": "gold"
+    },
+    "inquisitor": {
+      "id": "minosse",
+      "name": "Minosse",
+      "role": "L’Inquisitore",
+      "imageSrc": "/arte-mito/personaggi/minosse.webp",
+      "tone": "silver"
+    }
+  },
+  "introNarrative": {
+    "guardian": {
+      "name": "Virgilio",
+      "message": "Benvenuta nella sala. Esplora sette zone e affronta le prove di arte, mitologia e letteratura."
+    },
+    "inquisitor": {
+      "name": "Minosse",
+      "message": "Per superare la sala servono quindici prove. Nel taccuino di Dante ogni incontro lascia una traccia."
+    }
+  },
+  "characterComments": null,
+  "challenges": [
+    {
+      "id": "am-dupe",
+      "type": "multi_round_quiz",
+      "title": "Dupe o originale",
+      "prompt": "Confronta le due immagini e identifica l’originale.",
+      "zoneId": "lo-sguardo",
+      "quizSubType": "dupe_original",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "d1",
+          "prompt": "Quale delle due immagini riproduce il dipinto originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d1-01.webp",
+              "alt": "Versione A",
+              "caption": "A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d1-02.webp",
+              "alt": "Versione B",
+              "caption": "B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "b",
+          "solutionLabel": "Il bacio · Francesco Hayez",
+          "explanation": "Nell’originale l’abito è azzurro.",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d1-02.webp",
+              "alt": "Versione B",
+              "caption": "Originale · Il bacio · Francesco Hayez"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "prompt": "Quale delle due immagini riproduce il dipinto originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d2-01.webp",
+              "alt": "Versione A",
+              "caption": "A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d2-02.webp",
+              "alt": "Versione B",
+              "caption": "B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "a",
+          "solutionLabel": "American Gothic · Grant Wood",
+          "explanation": "Il forcone originale ha tre punte.",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d2-01.webp",
+              "alt": "Versione A",
+              "caption": "Originale · American Gothic · Grant Wood"
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "prompt": "Quale delle due immagini riproduce il dipinto originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d3-01.webp",
+              "alt": "Versione A",
+              "caption": "A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d3-02.webp",
+              "alt": "Versione B",
+              "caption": "B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "b",
+          "solutionLabel": "Ragazza con l’orecchino di perla · Johannes Vermeer",
+          "explanation": "Nell’originale le labbra sono socchiuse.",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d3-02.webp",
+              "alt": "Versione B",
+              "caption": "Originale · Ragazza con l’orecchino di perla · Johannes Vermeer"
+            }
+          ]
+        },
+        {
+          "id": "d5",
+          "prompt": "Quale delle due immagini riproduce il dipinto originale?",
+          "mode": "multiple_choice",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d5-01.webp",
+              "alt": "Versione A",
+              "caption": "A"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d5-02.webp",
+              "alt": "Versione B",
+              "caption": "B"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correctChoiceId": "a",
+          "solutionLabel": "Il viandante sul mare di nebbia · Caspar David Friedrich",
+          "explanation": "Nell’originale il viandante tiene il bastone nella destra.",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/dupe/d5-01.webp",
+              "alt": "Versione A",
+              "caption": "Originale · Il viandante sul mare di nebbia · Caspar David Friedrich"
+            }
+          ]
+        }
+      ],
+      "subgameIntroText": "Confronta le due versioni: puoi ingrandirle entrambe. Scegli l’originale e conferma. Servono tre risposte corrette su quattro.",
+      "visualMode": "compare"
+    },
+    {
+      "id": "am-ritaglio",
+      "type": "multi_round_quiz",
+      "title": "Il laboratorio di restauro",
+      "prompt": "Scegli un frammento, poi la sua posizione. Completa ogni opera lasciando fuori il falso.",
+      "zoneId": "lo-sguardo",
+      "quizSubType": "am-ritaglio",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "mode": "restoration",
+          "solutionLabel": "La danza · Henri Matisse",
+          "choices": [
+            {
+              "id": "r1-01",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-01.webp"
+            },
+            {
+              "id": "r1-02",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-02.webp"
+            },
+            {
+              "id": "r1-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-03.webp"
+            },
+            {
+              "id": "r1-04",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-04.webp"
+            },
+            {
+              "id": "r1-05",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-05.webp"
+            },
+            {
+              "id": "r1-06",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-06.webp"
+            }
+          ],
+          "correctOrder": [
+            "r1-04",
+            "r1-06",
+            "r1-01",
+            "r1-05",
+            "r1-03"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "mode": "restoration",
+          "solutionLabel": "La camera di Vincent · Vincent van Gogh",
+          "choices": [
+            {
+              "id": "r2-01",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-01.webp"
+            },
+            {
+              "id": "r2-02",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-02.webp"
+            },
+            {
+              "id": "r2-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-03.webp"
+            },
+            {
+              "id": "r2-04",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-04.webp"
+            },
+            {
+              "id": "r2-05",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-05.webp"
+            },
+            {
+              "id": "r2-06",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-06.webp"
+            }
+          ],
+          "correctOrder": [
+            "r2-05",
+            "r2-01",
+            "r2-04",
+            "r2-06",
+            "r2-02"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "mode": "restoration",
+          "solutionLabel": "Amore e Psiche · Antonio Canova",
+          "choices": [
+            {
+              "id": "r3-01",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-01.webp"
+            },
+            {
+              "id": "r3-02",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-02.webp"
+            },
+            {
+              "id": "r3-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-03.webp"
+            },
+            {
+              "id": "r3-04",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-04.webp"
+            },
+            {
+              "id": "r3-05",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-05.webp"
+            },
+            {
+              "id": "r3-06",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-06.webp"
+            }
+          ],
+          "correctOrder": [
+            "r3-02",
+            "r3-05",
+            "r3-03",
+            "r3-06",
+            "r3-04"
+          ]
+        }
+      ],
+      "subgameIntroText": "Seleziona un frammento e poi uno dei cinque posti. Cerca i raccordi e lascia fuori il frammento falso."
+    },
+    {
+      "id": "am-dettaglio",
+      "type": "multi_round_quiz",
+      "title": "Cosa manca nel quadro?",
+      "prompt": "Osserva il dipinto e ricostruisci il dettaglio mancante.",
+      "zoneId": "lo-sguardo",
+      "quizSubType": "am-dettaglio",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "m1",
+          "mode": "image_point",
+          "prompt": "Dove si trova la lanterna nel dipinto di Goya?",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m1-01.webp",
+              "alt": "Dipinto di Goya con la lanterna rimossa"
+            }
+          ],
+          "art": {
+            "tool": "lantern",
+            "area": [
+              0.557,
+              0.639,
+              0.677,
+              0.832
+            ]
+          },
+          "solutionLabel": "Sul terreno tra il plotone e i condannati",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m1-02.webp",
+              "alt": "Il 3 maggio 1808, con la lanterna"
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "prompt": "Quale copricapo indossa la figura femminile che guida il popolo?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Cappello piumato"
+            },
+            {
+              "id": "opzione2",
+              "text": "Berretto frigio"
+            },
+            {
+              "id": "opzione3",
+              "text": "Corona d’alloro"
+            },
+            {
+              "id": "opzione4",
+              "text": "Elmo crestato"
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m2-02.webp",
+              "alt": "Dipinto di Delacroix con il copricapo coperto"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m2-01.webp",
+              "alt": "La Libertà che guida il popolo"
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "prompt": "Che cosa esce dalla bocca di Clori mentre Zefiro la afferra?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Un nastro"
+            },
+            {
+              "id": "opzione2",
+              "text": "Una piuma"
+            },
+            {
+              "id": "opzione3",
+              "text": "Una nube"
+            },
+            {
+              "id": "opzione4",
+              "text": "Fiori"
+            }
+          ],
+          "correctChoiceId": "opzione4",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m3-01.webp",
+              "alt": "Dipinto di Botticelli con un dettaglio coperto"
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/manca/m3-02.webp",
+              "alt": "Primavera di Botticelli"
+            }
+          ]
+        }
+      ],
+      "subgameIntroText": "Rimetti la lanterna al suo posto e riconosci gli altri dettagli coperti."
+    },
+    {
+      "id": "am-ombre-rubate",
+      "type": "multi_round_quiz",
+      "title": "Le ombre rubate",
+      "prompt": "Osserva la scultura dietro il telo. Hai cinque secondi di luce, poi puoi scrivere il titolo con calma.",
+      "zoneId": "lo-sguardo",
+      "quizSubType": "am-ombre-rubate",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "o1",
+          "prompt": "Quale scultura si nasconde dietro il telo?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Discobolo",
+            "Il Discobolo",
+            "Discobolo di Mirone",
+            "Lanciatore del disco"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o1-01-v2.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o1-02-v2.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o1-03-v2.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o1-04-v2.webp",
+              "alt": ""
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o1-05-v2.webp",
+              "alt": "Discobolo · Mirone"
+            }
+          ],
+          "solutionLabel": "Discobolo · Mirone",
+          "art": {
+            "sound": "/arte-mito/lo-sguardo/ombre/s-03.wav"
+          }
+        },
+        {
+          "id": "o2",
+          "prompt": "Quale scultura si nasconde dietro il telo?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Pensatore",
+            "Il Pensatore",
+            "Pensatore di Rodin",
+            "Le Penseur"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o2-01.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o2-02.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o2-03.webp",
+              "alt": ""
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o2-04.webp",
+              "alt": ""
+            }
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/lo-sguardo/ombre/o2-05.webp",
+              "alt": "Il Pensatore · Auguste Rodin"
+            }
+          ],
+          "solutionLabel": "Il Pensatore · Auguste Rodin",
+          "art": {
+            "sound": "/arte-mito/lo-sguardo/ombre/s-03.wav"
+          }
+        }
+      ],
+      "artGame": "shadows",
+      "artHintCost": 1
+    },
+    {
+      "id": "am-artisti",
+      "type": "multi_round_quiz",
+      "title": "Dentro l’opera",
+      "prompt": "Osserva le opere e rispondi alle domande.",
+      "zoneId": "la-galleria",
+      "quizSubType": "am-artisti",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 4,
+      "rounds": [
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in1.webp",
+              "alt": "Dipinto da osservare"
+            }
+          ],
+          "id": "in1",
+          "prompt": "Chi ha dipinto Canestra di frutta?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Giuseppe Arcimboldo"
+            },
+            {
+              "id": "opzione2",
+              "text": "Caravaggio"
+            },
+            {
+              "id": "opzione3",
+              "text": "Annibale Carracci"
+            },
+            {
+              "id": "opzione4",
+              "text": "Lorenzo Lotto"
+            }
+          ],
+          "correctChoiceId": "opzione2"
+        },
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in2.webp",
+              "alt": "Dipinto da osservare"
+            }
+          ],
+          "id": "in2",
+          "prompt": "A quale movimento appartiene Una domenica pomeriggio all’isola della Grande Jatte?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Impressionismo"
+            },
+            {
+              "id": "opzione2",
+              "text": "Simbolismo"
+            },
+            {
+              "id": "opzione3",
+              "text": "Postimpressionismo sintetista"
+            },
+            {
+              "id": "opzione4",
+              "text": "Neoimpressionismo"
+            }
+          ],
+          "correctChoiceId": "opzione4",
+          "explanation": "Il puntinismo è la tecnica. Il movimento di Seurat è il Neoimpressionismo."
+        },
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in3.webp",
+              "alt": "Dipinto da osservare"
+            }
+          ],
+          "id": "in3",
+          "mode": "image_point",
+          "prompt": "Indica il punto di fuga dell’Ultima Cena. Puoi prolungare le linee del dipinto con il righello.",
+          "art": {
+            "tool": "ruler",
+            "area": [
+              0.46,
+              0.42,
+              0.54,
+              0.5
+            ]
+          },
+          "solutionLabel": "Le linee prospettiche convergono all’altezza della testa di Cristo."
+        },
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in4.webp",
+              "alt": "Dipinto da osservare"
+            }
+          ],
+          "id": "in4",
+          "prompt": "Che cosa suggerisce il modo in cui sono disegnati gli occhi e il naso di Dora Maar?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Una figura che cambia espressione mentre posa."
+            },
+            {
+              "id": "opzione2",
+              "text": "Due figure distinte riflesse da uno specchio."
+            },
+            {
+              "id": "opzione3",
+              "text": "Una stessa figura osservata da angolazioni diverse nello stesso istante."
+            },
+            {
+              "id": "opzione4",
+              "text": "Una figura che si riflette in una superficie curva."
+            }
+          ],
+          "correctChoiceId": "opzione3"
+        },
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in5-01.webp",
+              "alt": "Facciata della cattedrale di Rouen"
+            }
+          ],
+          "id": "in5",
+          "prompt": "Perché Monet dipinge più volte la cattedrale di Rouen?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Per documentare i restauri della facciata."
+            },
+            {
+              "id": "opzione2",
+              "text": "Per provare diverse ricostruzioni della facciata medievale."
+            },
+            {
+              "id": "opzione3",
+              "text": "Per riprodurre le vedute che si aprono dalle diverse vie della città."
+            },
+            {
+              "id": "opzione4",
+              "text": "Per studiare gli effetti della luce e dell’atmosfera sulla percezione della facciata."
+            }
+          ],
+          "correctChoiceId": "opzione4",
+          "answerAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in5-01.webp",
+              "alt": "Versione 1"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in5-02.webp",
+              "alt": "Versione 2"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in5-03.webp",
+              "alt": "Versione 3"
+            }
+          ]
+        },
+        {
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/dentro-opera/in6.webp",
+              "alt": "Dipinto da osservare"
+            }
+          ],
+          "id": "in6",
+          "prompt": "Quale rapporto mette in discussione la pipa di Magritte?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Quello tra oggetto e rappresentazione."
+            },
+            {
+              "id": "opzione2",
+              "text": "Quello tra sogno e memoria."
+            },
+            {
+              "id": "opzione3",
+              "text": "Quello tra scrittura e lettura."
+            },
+            {
+              "id": "opzione4",
+              "text": "Quello tra pittura e fotografia."
+            }
+          ],
+          "correctChoiceId": "opzione1"
+        }
+      ],
+      "subgameIntroText": "Osserva i dipinti, prova il righello nell’Ultima Cena e rispondi a sei domande."
+    },
+    {
+      "id": "am-illusioni",
+      "type": "multi_round_quiz",
+      "title": "Il gabinetto delle illusioni",
+      "prompt": "Ogni opera nasconde un’altra immagine. Usa gli strumenti per trovare la vista che la rivela.",
+      "zoneId": "la-galleria",
+      "quizSubType": "am-illusioni",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 4,
+      "rounds": [
+        {
+          "id": "il1",
+          "prompt": "Che cosa vedi?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Una clessidra incrinata"
+            },
+            {
+              "id": "opzione2",
+              "text": "Un teschio"
+            },
+            {
+              "id": "opzione3",
+              "text": "Un animale accovacciato"
+            },
+            {
+              "id": "opzione4",
+              "text": "Un volto di profilo"
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "solutionLabel": "Gli ambasciatori · Hans Holbein il Giovane",
+          "explanation": "La vista obliqua rivela il teschio. Il prestigio non salva dalla morte.",
+          "art": {
+            "pivot": [
+              0.45833,
+              0.88757
+            ],
+            "validView": {
+              "rotation": [
+                15,
+                30
+              ],
+              "angle": [
+                78,
+                85
+              ],
+              "tiltX": [
+                -12,
+                12
+              ],
+              "tiltY": [
+                -10,
+                10
+              ]
+            },
+            "second": {
+              "prompt": "Che cosa suggerisce questa presenza fra strumenti scientifici e oggetti preziosi?",
+              "choices": [
+                {
+                  "id": "opzione1",
+                  "text": "Il sapere può vincere il tempo"
+                },
+                {
+                  "id": "opzione2",
+                  "text": "Il prestigio non salva dalla morte"
+                },
+                {
+                  "id": "opzione3",
+                  "text": "La ricchezza ostacola la conoscenza"
+                },
+                {
+                  "id": "opzione4",
+                  "text": "La scienza allontana dalla fede"
+                }
+              ],
+              "correctChoiceId": "opzione2"
+            }
+          },
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/illusioni/il1.webp",
+              "alt": "Dipinto da esplorare"
+            }
+          ]
+        },
+        {
+          "id": "il2",
+          "prompt": "Che cosa vedi?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Una figura di animale"
+            },
+            {
+              "id": "opzione2",
+              "text": "Un paesaggio con alberi"
+            },
+            {
+              "id": "opzione3",
+              "text": "Una maschera teatrale"
+            },
+            {
+              "id": "opzione4",
+              "text": "Un volto umano"
+            }
+          ],
+          "correctChoiceId": "opzione4",
+          "solutionLabel": "L’ortolano · Giuseppe Arcimboldo",
+          "explanation": "Ruota la ciotola: i due elementi accostati al bordo diventano gli occhi.",
+          "art": {
+            "validView": {
+              "rotation": [
+                165,
+                195
+              ],
+              "angle": [
+                -18,
+                18
+              ],
+              "tiltX": [
+                -18,
+                18
+              ],
+              "tiltY": [
+                -18,
+                18
+              ]
+            },
+            "second": {
+              "prompt": "Quali due elementi nella ciotola diventano gli occhi?",
+              "areas": [
+                [
+                  0.345,
+                  0.624,
+                  0.454,
+                  0.712
+                ],
+                [
+                  0.458,
+                  0.613,
+                  0.563,
+                  0.71
+                ]
+              ]
+            }
+          },
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/illusioni/il2.webp",
+              "alt": "Dipinto da esplorare"
+            }
+          ]
+        },
+        {
+          "id": "il3",
+          "prompt": "Che cosa vedi?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Un busto maschile"
+            },
+            {
+              "id": "opzione2",
+              "text": "Una figura a cavallo"
+            },
+            {
+              "id": "opzione3",
+              "text": "Un teschio animale"
+            },
+            {
+              "id": "opzione4",
+              "text": "Una donna di profilo"
+            }
+          ],
+          "correctChoiceId": "opzione1",
+          "solutionLabel": "Mercato degli schiavi con il busto di Voltaire · Salvador Dalí",
+          "explanation": "Da lontano emerge il busto. Le teste delle due donne ne formano gli occhi.",
+          "art": {
+            "validView": {
+              "distance": [
+                40,
+                62
+              ],
+              "angle": [
+                -20,
+                20
+              ],
+              "tiltX": [
+                -20,
+                20
+              ],
+              "tiltY": [
+                -20,
+                20
+              ]
+            },
+            "second": {
+              "prompt": "Indica le due teste che diventano gli occhi del busto.",
+              "areas": [
+                [
+                  0.355,
+                  0.373,
+                  0.395,
+                  0.432
+                ],
+                [
+                  0.409,
+                  0.367,
+                  0.451,
+                  0.425
+                ]
+              ]
+            }
+          },
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/illusioni/il3.webp",
+              "alt": "Dipinto da esplorare"
+            }
+          ]
+        }
+      ],
+      "artGame": "illusions"
+    },
+    {
+      "id": "am-cartellino",
+      "type": "multi_round_quiz",
+      "title": "Il cartellino sabotato",
+      "prompt": "Ogni cartellino contiene un solo errore. Individua il dato sbagliato, poi correggilo.",
+      "zoneId": "la-galleria",
+      "quizSubType": "am-cartellino",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 7,
+      "rounds": [
+        {
+          "id": "c1",
+          "prompt": "Opera 1",
+          "choices": [
+            {
+              "id": "campo1",
+              "text": "Titolo · La zattera dell’Argus"
+            },
+            {
+              "id": "campo2",
+              "text": "Autore · Théodore Géricault"
+            },
+            {
+              "id": "campo3",
+              "text": "Museo · Louvre"
+            }
+          ],
+          "correctChoiceId": "campo1",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/cartellino/c1.webp",
+              "alt": "Opera 1"
+            }
+          ],
+          "explanation": "Géricault rappresenta i naufraghi della fregata Méduse.",
+          "art": {
+            "field": "Titolo",
+            "corrections": [
+              {
+                "id": "correzione1",
+                "text": "La zattera della Minerva"
+              },
+              {
+                "id": "correzione2",
+                "text": "La zattera della Medusa"
+              },
+              {
+                "id": "correzione3",
+                "text": "La zattera della Nereide"
+              },
+              {
+                "id": "correzione4",
+                "text": "La zattera della Sirena"
+              }
+            ],
+            "correctCorrectionId": "correzione2"
+          }
+        },
+        {
+          "id": "c2",
+          "prompt": "Opera 2",
+          "choices": [
+            {
+              "id": "campo1",
+              "text": "Titolo · Colazione sull’erba"
+            },
+            {
+              "id": "campo2",
+              "text": "Autore · Claude Monet"
+            },
+            {
+              "id": "campo3",
+              "text": "Museo · Musée d’Orsay"
+            }
+          ],
+          "correctChoiceId": "campo2",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/cartellino/c2.webp",
+              "alt": "Opera 2"
+            }
+          ],
+          "explanation": "Questa è la versione dipinta da Manet nel 1863. Il Musée d’Orsay conserva anche frammenti di un dipinto omonimo di Monet.",
+          "art": {
+            "field": "Autore",
+            "corrections": [
+              {
+                "id": "correzione1",
+                "text": "Gustave Courbet"
+              },
+              {
+                "id": "correzione2",
+                "text": "Auguste Renoir"
+              },
+              {
+                "id": "correzione3",
+                "text": "Édouard Manet"
+              },
+              {
+                "id": "correzione4",
+                "text": "Edgar Degas"
+              }
+            ],
+            "correctCorrectionId": "correzione3"
+          }
+        },
+        {
+          "id": "c3",
+          "prompt": "Opera 3",
+          "choices": [
+            {
+              "id": "campo1",
+              "text": "Titolo · Il ratto di Proserpina"
+            },
+            {
+              "id": "campo2",
+              "text": "Autore · Gian Lorenzo Bernini"
+            },
+            {
+              "id": "campo3",
+              "text": "Museo · Palazzo Barberini, Roma"
+            }
+          ],
+          "correctChoiceId": "campo3",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/cartellino/c3.webp",
+              "alt": "Opera 3"
+            }
+          ],
+          "explanation": "Il gruppo marmoreo di Bernini è alla Galleria Borghese.",
+          "art": {
+            "field": "Museo",
+            "corrections": [
+              {
+                "id": "correzione1",
+                "text": "Galleria Doria Pamphilj, Roma"
+              },
+              {
+                "id": "correzione2",
+                "text": "Musei Capitolini, Roma"
+              },
+              {
+                "id": "correzione3",
+                "text": "Galleria Borghese, Roma"
+              },
+              {
+                "id": "correzione4",
+                "text": "Museo di Roma, Palazzo Braschi"
+              }
+            ],
+            "correctCorrectionId": "correzione3"
+          }
+        },
+        {
+          "id": "c4",
+          "prompt": "Opera 4",
+          "choices": [
+            {
+              "id": "campo1",
+              "text": "Titolo · Nascita di Venere"
+            },
+            {
+              "id": "campo2",
+              "text": "Autore · Sandro Botticelli"
+            },
+            {
+              "id": "campo3",
+              "text": "Museo · Galleria dell’Accademia di Firenze"
+            }
+          ],
+          "correctChoiceId": "campo3",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/cartellino/c4.webp",
+              "alt": "Opera 4"
+            }
+          ],
+          "explanation": "La Nascita di Venere è agli Uffizi. Anche l’Accademia conserva opere di Botticelli.",
+          "art": {
+            "field": "Museo",
+            "corrections": [
+              {
+                "id": "correzione1",
+                "text": "Gallerie degli Uffizi, Firenze"
+              },
+              {
+                "id": "correzione2",
+                "text": "Galleria Palatina, Firenze"
+              },
+              {
+                "id": "correzione3",
+                "text": "Gallerie dell’Accademia, Venezia"
+              },
+              {
+                "id": "correzione4",
+                "text": "Pinacoteca di Brera, Milano"
+              }
+            ],
+            "correctCorrectionId": "correzione1"
+          }
+        },
+        {
+          "id": "c5",
+          "prompt": "Opera 5",
+          "choices": [
+            {
+              "id": "campo1",
+              "text": "Titolo · Scuola di Atene"
+            },
+            {
+              "id": "campo2",
+              "text": "Autore · Michelangelo Buonarroti"
+            },
+            {
+              "id": "campo3",
+              "text": "Museo · Musei Vaticani"
+            }
+          ],
+          "correctChoiceId": "campo2",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/la-galleria/cartellino/c5.webp",
+              "alt": "Opera 5"
+            }
+          ],
+          "explanation": "Raffaello diede a Eraclito, in primo piano sul gradino, i tratti di Michelangelo.",
+          "art": {
+            "field": "Autore",
+            "corrections": [
+              {
+                "id": "correzione1",
+                "text": "Pietro Perugino"
+              },
+              {
+                "id": "correzione2",
+                "text": "Raffaello Sanzio"
+              },
+              {
+                "id": "correzione3",
+                "text": "Sebastiano del Piombo"
+              },
+              {
+                "id": "correzione4",
+                "text": "Giulio Romano"
+              }
+            ],
+            "correctCorrectionId": "correzione2"
+          }
+        }
+      ],
+      "subgameIntroText": "Individua un dato alterato per opera. Quando hai controllato tutti e cinque i cartellini, blocca le scelte e passa alle correzioni.",
+      "artGame": "labels",
+      "simultaneousRounds": true
+    },
+    {
+      "id": "am-divinita",
+      "type": "multi_round_quiz",
+      "title": "Un dio, due nomi",
+      "prompt": "Riconosci ogni divinità e scrivi i suoi due nomi.",
+      "zoneId": "gli-dei",
+      "quizSubType": "am-divinita",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "n1",
+          "prompt": "Qual è il nome greco della divinità raffigurata? E quello romano?",
+          "mode": "text_fields",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-dei/due-nomi/n1.webp",
+              "alt": "Ritratto della divinità"
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Dioniso",
+                "Dionysos"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Bacco",
+                "Bacchus"
+              ]
+            }
+          ],
+          "explanation": "Calice e grappoli identificano il dio del vino."
+        },
+        {
+          "id": "n2",
+          "prompt": "Qual è il nome greco della divinità raffigurata? E quello romano?",
+          "mode": "text_fields",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-dei/due-nomi/n2.webp",
+              "alt": "Ritratto della divinità"
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Atena",
+                "Athena",
+                "Pallade Atena",
+                "Pallade"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Minerva"
+              ]
+            }
+          ],
+          "explanation": "L’elmo e l’egida sono attributi di Atena."
+        },
+        {
+          "id": "n3",
+          "prompt": "Qual è il nome greco della divinità raffigurata? E quello romano?",
+          "mode": "text_fields",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-dei/due-nomi/n3.webp",
+              "alt": "Ritratto della divinità"
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Artemide",
+                "Artemis"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Diana"
+              ]
+            }
+          ],
+          "explanation": "Faretra e cervide accompagnano la dea della caccia."
+        },
+        {
+          "id": "n4",
+          "prompt": "Qual è il nome greco della divinità raffigurata? E quello romano?",
+          "mode": "text_fields",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-dei/due-nomi/n4.webp",
+              "alt": "Ritratto della divinità"
+            }
+          ],
+          "answerFields": [
+            {
+              "id": "greco",
+              "label": "Nome greco",
+              "acceptedAnswers": [
+                "Ermes",
+                "Hermes"
+              ]
+            },
+            {
+              "id": "romano",
+              "label": "Nome romano",
+              "acceptedAnswers": [
+                "Mercurio",
+                "Mercurius"
+              ]
+            }
+          ],
+          "explanation": "Caduceo e ali caratterizzano il messaggero degli dèi."
+        }
+      ],
+      "subgameIntroText": "Riconosci quattro divinità. Scrivi entrambi i nomi per completare ogni coppia."
+    },
+    {
+      "id": "am-simboli-dei",
+      "type": "multi_round_quiz",
+      "title": "Legami divini",
+      "prompt": "Riconosci i legami tra dèi, eroi e creature.",
+      "zoneId": "gli-dei",
+      "quizSubType": "am-simboli-dei",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "l1",
+          "prompt": "Chi sono i genitori di Perseo?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Poseidone e Danae"
+            },
+            {
+              "id": "opzione2",
+              "text": "Zeus e Alcmena"
+            },
+            {
+              "id": "opzione3",
+              "text": "Zeus e Danae"
+            },
+            {
+              "id": "opzione4",
+              "text": "Poseidone e Alcmena"
+            }
+          ],
+          "correctChoiceId": "opzione3"
+        },
+        {
+          "id": "l2",
+          "prompt": "Quale legame di sangue univa Arianna e il Minotauro?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Erano madre e figlio"
+            },
+            {
+              "id": "opzione2",
+              "text": "Avevano la stessa madre"
+            },
+            {
+              "id": "opzione3",
+              "text": "Erano zia e nipote"
+            },
+            {
+              "id": "opzione4",
+              "text": "Avevano lo stesso padre"
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "explanation": "La madre di entrambi era Pasifae."
+        },
+        {
+          "id": "l3",
+          "prompt": "Nell’Iliade, quale figlio cerca di salvare Afrodite quando viene ferita?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Ettore"
+            },
+            {
+              "id": "opzione2",
+              "text": "Paride"
+            },
+            {
+              "id": "opzione3",
+              "text": "Sarpedonte"
+            },
+            {
+              "id": "opzione4",
+              "text": "Enea"
+            }
+          ],
+          "correctChoiceId": "opzione4"
+        },
+        {
+          "id": "l4",
+          "prompt": "Quale dea cerca sua figlia dopo che Ade l’ha portata negli Inferi, lasciando la terra sterile?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Demetra"
+            },
+            {
+              "id": "opzione2",
+              "text": "Era"
+            },
+            {
+              "id": "opzione3",
+              "text": "Rea"
+            },
+            {
+              "id": "opzione4",
+              "text": "Leto"
+            }
+          ],
+          "correctChoiceId": "opzione1",
+          "explanation": "La figlia di Demetra è Persefone."
+        }
+      ],
+      "subgameIntroText": "Le prossime quattro domande seguono i legami di famiglia tra dèi, eroi e creature."
+    },
+    {
+      "id": "am-pezzo-mito",
+      "zoneId": "le-storie",
+      "type": "multi_round_quiz",
+      "quizSubType": "am-filo-arianna",
+      "difficulty": "medium",
+      "title": "Il filo di Arianna",
+      "prompt": "Attraversa il labirinto e annoda il filo ai medaglioni che rispondono alle domande.",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "filo-orfeo",
+          "title": "Orfeo ed Euridice",
+          "prompt": "Orfeo ed Euridice",
+          "maze": {
+            "size": 5,
+            "wallsImage": "/arte-mito/le-storie/filo/f1-pareti.webp",
+            "entrance": "0",
+            "exit": "22",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "3",
+                "13"
+              ],
+              [
+                "4",
+                "14"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "10",
+                "20"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "14",
+                "24"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "24"
+              ],
+              [
+                "23",
+                "33"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "31",
+                "41"
+              ],
+              [
+                "32",
+                "33"
+              ],
+              [
+                "32",
+                "42"
+              ],
+              [
+                "33",
+                "34"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "40",
+                "41"
+              ],
+              [
+                "41",
+                "42"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "Coppa avvelenata",
+                "description": "Una coppa contenente del veleno.",
+                "image": "/arte-mito/le-storie/filo/s-02-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "Serpente",
+                "description": "Un serpente avvolto su sé stesso.",
+                "image": "/arte-mito/le-storie/filo/s-01-bronzo.webp"
+              },
+              {
+                "id": "13",
+                "label": "Lira",
+                "description": "Uno strumento a corde con due bracci.",
+                "image": "/arte-mito/le-storie/filo/s-04-bronzo.webp"
+              },
+              {
+                "id": "2",
+                "label": "Flauto di Pan",
+                "description": "Canne di diversa lunghezza legate insieme.",
+                "image": "/arte-mito/le-storie/filo/s-03-bronzo.webp"
+              },
+              {
+                "id": "23",
+                "label": "Voltarsi a guardarla",
+                "description": "Una figura volge lo sguardo alle proprie spalle.",
+                "image": "/arte-mito/le-storie/filo/s-05-bronzo.webp"
+              },
+              {
+                "id": "34",
+                "label": "Tenderle la mano",
+                "description": "Una figura protende la mano verso un’altra.",
+                "image": "/arte-mito/le-storie/filo/s-06-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Che cosa provocò la morte di Euridice?",
+                "correctCell": "10",
+                "cells": [
+                  "10",
+                  "1"
+                ]
+              },
+              {
+                "prompt": "Con quale strumento Orfeo commosse i sovrani degli Inferi?",
+                "correctCell": "13",
+                "cells": [
+                  "13",
+                  "2"
+                ]
+              },
+              {
+                "prompt": "Quale gesto condannò Euridice a rimanere negli Inferi?",
+                "correctCell": "23",
+                "cells": [
+                  "23",
+                  "34"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "filo-perseo",
+          "title": "Perseo e Medusa",
+          "prompt": "Perseo e Medusa",
+          "maze": {
+            "size": 6,
+            "wallsImage": "/arte-mito/le-storie/filo/f2-pareti.webp",
+            "entrance": "0",
+            "exit": "23",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "5",
+                "15"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "11",
+                "21"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "12",
+                "22"
+              ],
+              [
+                "13",
+                "14"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "23"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "24"
+              ],
+              [
+                "24",
+                "25"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "25",
+                "35"
+              ],
+              [
+                "30",
+                "40"
+              ],
+              [
+                "31",
+                "32"
+              ],
+              [
+                "32",
+                "33"
+              ],
+              [
+                "32",
+                "42"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "40",
+                "41"
+              ],
+              [
+                "41",
+                "42"
+              ],
+              [
+                "41",
+                "51"
+              ],
+              [
+                "42",
+                "43"
+              ],
+              [
+                "43",
+                "44"
+              ],
+              [
+                "44",
+                "45"
+              ],
+              [
+                "45",
+                "55"
+              ],
+              [
+                "50",
+                "51"
+              ],
+              [
+                "51",
+                "52"
+              ],
+              [
+                "52",
+                "53"
+              ],
+              [
+                "54",
+                "55"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "Scudo riflettente",
+                "description": "Uno scudo levigato come uno specchio.",
+                "image": "/arte-mito/le-storie/filo/s-08-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "Elmo dell’invisibilità",
+                "description": "Un elmo che rende invisibile chi lo indossa.",
+                "image": "/arte-mito/le-storie/filo/s-07-bronzo.webp"
+              },
+              {
+                "id": "12",
+                "label": "Spada ricurva",
+                "description": "Una lama con la punta ricurva.",
+                "image": "/arte-mito/le-storie/filo/s-09-bronzo.webp"
+              },
+              {
+                "id": "21",
+                "label": "Arco e frecce",
+                "description": "Un arco con una freccia incoccata.",
+                "image": "/arte-mito/le-storie/filo/s-10-bronzo.webp"
+              },
+              {
+                "id": "33",
+                "label": "Grifone",
+                "description": "Una creatura con becco, ali e corpo leonino.",
+                "image": "/arte-mito/le-storie/filo/s-11-bronzo.webp"
+              },
+              {
+                "id": "42",
+                "label": "Pegaso",
+                "description": "Un cavallo alato.",
+                "image": "/arte-mito/le-storie/filo/s-12-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Quale oggetto permise a Perseo di osservare Medusa senza guardarla direttamente?",
+                "correctCell": "1",
+                "cells": [
+                  "1",
+                  "10"
+                ]
+              },
+              {
+                "prompt": "Quale arma usò Perseo per uccidere Medusa?",
+                "correctCell": "12",
+                "cells": [
+                  "12",
+                  "21"
+                ]
+              },
+              {
+                "prompt": "Quale creatura alata nacque dal sangue di Medusa?",
+                "correctCell": "42",
+                "cells": [
+                  "42",
+                  "33"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "filo-teseo",
+          "title": "Teseo e Arianna",
+          "prompt": "Teseo e Arianna",
+          "maze": {
+            "size": 7,
+            "wallsImage": "/arte-mito/le-storie/filo/f3-pareti.webp",
+            "entrance": "0",
+            "exit": "66",
+            "passages": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "13"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "4",
+                "14"
+              ],
+              [
+                "5",
+                "6"
+              ],
+              [
+                "10",
+                "11"
+              ],
+              [
+                "11",
+                "12"
+              ],
+              [
+                "11",
+                "21"
+              ],
+              [
+                "12",
+                "13"
+              ],
+              [
+                "12",
+                "22"
+              ],
+              [
+                "14",
+                "15"
+              ],
+              [
+                "14",
+                "24"
+              ],
+              [
+                "15",
+                "16"
+              ],
+              [
+                "15",
+                "25"
+              ],
+              [
+                "16",
+                "26"
+              ],
+              [
+                "20",
+                "21"
+              ],
+              [
+                "20",
+                "30"
+              ],
+              [
+                "21",
+                "22"
+              ],
+              [
+                "22",
+                "23"
+              ],
+              [
+                "22",
+                "32"
+              ],
+              [
+                "23",
+                "33"
+              ],
+              [
+                "24",
+                "34"
+              ],
+              [
+                "30",
+                "31"
+              ],
+              [
+                "30",
+                "40"
+              ],
+              [
+                "33",
+                "34"
+              ],
+              [
+                "33",
+                "43"
+              ],
+              [
+                "34",
+                "35"
+              ],
+              [
+                "34",
+                "44"
+              ],
+              [
+                "36",
+                "46"
+              ],
+              [
+                "40",
+                "50"
+              ],
+              [
+                "41",
+                "42"
+              ],
+              [
+                "42",
+                "43"
+              ],
+              [
+                "43",
+                "44"
+              ],
+              [
+                "43",
+                "53"
+              ],
+              [
+                "44",
+                "45"
+              ],
+              [
+                "45",
+                "46"
+              ],
+              [
+                "45",
+                "55"
+              ],
+              [
+                "46",
+                "56"
+              ],
+              [
+                "50",
+                "60"
+              ],
+              [
+                "51",
+                "52"
+              ],
+              [
+                "52",
+                "62"
+              ],
+              [
+                "53",
+                "54"
+              ],
+              [
+                "53",
+                "63"
+              ],
+              [
+                "54",
+                "64"
+              ],
+              [
+                "55",
+                "56"
+              ],
+              [
+                "56",
+                "66"
+              ],
+              [
+                "61",
+                "62"
+              ],
+              [
+                "62",
+                "63"
+              ],
+              [
+                "65",
+                "66"
+              ]
+            ],
+            "medallions": [
+              {
+                "id": "1",
+                "label": "9 ragazzi e 9 ragazze",
+                "description": "Due gruppi di nove giovani.",
+                "image": "/arte-mito/le-storie/filo/s-14-bronzo.webp"
+              },
+              {
+                "id": "10",
+                "label": "7 ragazzi e 7 ragazze",
+                "description": "Due gruppi di sette giovani.",
+                "image": "/arte-mito/le-storie/filo/s-13-bronzo.webp"
+              },
+              {
+                "id": "12",
+                "label": "Il compasso di Dedalo",
+                "description": "Due bracci snodati per tracciare un cerchio.",
+                "image": "/arte-mito/le-storie/filo/s-16-bronzo.webp"
+              },
+              {
+                "id": "21",
+                "label": "Il caduceo di Ermes",
+                "description": "Una verga con due serpenti intrecciati.",
+                "image": "/arte-mito/le-storie/filo/s-15-bronzo.webp"
+              },
+              {
+                "id": "34",
+                "label": "Vele bianche",
+                "description": "Una nave con le vele chiare.",
+                "image": "/arte-mito/le-storie/filo/s-17-bronzo.webp"
+              },
+              {
+                "id": "43",
+                "label": "Vele nere",
+                "description": "Una nave con le vele scure.",
+                "image": "/arte-mito/le-storie/filo/s-18-bronzo.webp"
+              },
+              {
+                "id": "46",
+                "label": "Il palazzo di Cnosso",
+                "description": "Il palazzo cretese di Cnosso.",
+                "image": "/arte-mito/le-storie/filo/s-20-bronzo.webp"
+              },
+              {
+                "id": "55",
+                "label": "L’Acropoli di Atene",
+                "description": "Il santuario sulla rocca di Atene.",
+                "image": "/arte-mito/le-storie/filo/s-19-bronzo.webp"
+              }
+            ],
+            "questions": [
+              {
+                "prompt": "Quanti giovani ateniesi componevano il tributo destinato al Minotauro?",
+                "correctCell": "10",
+                "cells": [
+                  "10",
+                  "1"
+                ]
+              },
+              {
+                "prompt": "Chi suggerì ad Arianna come aiutare Teseo a uscire dal labirinto?",
+                "correctCell": "12",
+                "cells": [
+                  "12",
+                  "21"
+                ]
+              },
+              {
+                "prompt": "Di quale colore erano le vele che Egeo vide al ritorno del figlio?",
+                "correctCell": "43",
+                "cells": [
+                  "43",
+                  "34"
+                ]
+              },
+              {
+                "prompt": "Di quale città divenne re Teseo?",
+                "correctCell": "55",
+                "cells": [
+                  "55",
+                  "46"
+                ]
+              }
+            ],
+            "encounter": {
+              "cell": "33",
+              "afterNodes": 2,
+              "image": "/arte-mito/le-storie/filo/minotauro.webp"
+            }
+          }
+        }
+      ],
+      "creditReward": 0,
+      "contentStatus": "ready",
+      "contentVersion": 2,
+      "subgameIntroText": "La fiaccola illumina i passaggi vicini. Ispeziona i medaglioni, scegli il percorso e riavvolgi il filo per tornare indietro."
+    },
+    {
+      "id": "am-indovina-mito",
+      "type": "progressive_clue_rounds",
+      "title": "Indovina il mito",
+      "prompt": "Scopri chi parla a partire dagli indizi.",
+      "zoneId": "le-storie",
+      "quizSubType": "mito_indizi",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "i1",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Pandora",
+          "acceptedAnswers": [
+            "Pandora",
+            "Il vaso di Pandora",
+            "Il mito di Pandora"
+          ],
+          "clues": [
+            "Gli dèi mi colmarono di doni. Un solo mio gesto diffuse i mali fra gli uomini.",
+            "Sollevai un coperchio e lo richiusi troppo tardi.",
+            "Nel recipiente rimase soltanto la speranza."
+          ]
+        },
+        {
+          "id": "i2",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Dafne",
+          "acceptedAnswers": [
+            "Dafne",
+            "Apollo e Dafne"
+          ],
+          "clues": [
+            "In fuga da Apollo, chiesi a mio padre di cambiare il mio aspetto.",
+            "Sentii i piedi mettere radici.",
+            "Le mie foglie divennero la corona di alloro del dio."
+          ]
+        },
+        {
+          "id": "i3",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Mida",
+          "acceptedAnswers": [
+            "Mida",
+            "Re Mida",
+            "Il tocco di Mida"
+          ],
+          "clues": [
+            "Ero un re e chiesi a Dioniso di riprendersi un dono che avevo scelto io stesso.",
+            "Persino il cibo diventava immangiabile tra le mie mani.",
+            "Tutto ciò che toccavo diventava oro."
+          ]
+        },
+        {
+          "id": "i4",
+          "title": "Indizi sul mito",
+          "solutionLabel": "Aracne",
+          "acceptedAnswers": [
+            "Aracne",
+            "Arachne",
+            "Il mito di Aracne"
+          ],
+          "clues": [
+            "Sfidai una dea a dimostrare chi fosse più abile al telaio.",
+            "Nella mia tela raffigurai gli inganni degli dèi.",
+            "Continuai a tessere anche dopo essere stata trasformata in ragno."
+          ]
+        }
+      ],
+      "subgameIntroText": "Puoi rispondere con uno, due o tre indizi: ogni risposta corretta vale un punto.",
+      "initialVisibleClues": 1,
+      "artHintCost": 1
+    },
+    {
+      "id": "am-miti-dipinti",
+      "type": "multi_round_quiz",
+      "title": "Miti nei dipinti",
+      "prompt": "Osserva i dipinti e riconosci i protagonisti.",
+      "zoneId": "le-storie",
+      "quizSubType": "am-miti-dipinti",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "t1",
+          "prompt": "Chi è il giovane che precipita dopo aver perso il controllo del carro del Sole?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Fetonte",
+            "La caduta di Fetonte",
+            "Phaethon"
+          ],
+          "solutionLabel": "La caduta di Fetonte · Peter Paul Rubens",
+          "explanation": "Le redini sfuggono a Fetonte e i cavalli si imbizzarriscono.",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/miti-nei-dipinti/t1-01.webp",
+              "alt": "Scena mitologica"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "prompt": "Chi è la giovane trasportata dal toro?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Europa",
+            "Il ratto di Europa",
+            "Il rapimento di Europa"
+          ],
+          "solutionLabel": "Il ratto di Europa · Tiziano",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/miti-nei-dipinti/t2-01.webp",
+              "alt": "Scena mitologica"
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "prompt": "Come si chiama la giovane che sta per essere salvata?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Andromeda",
+            "Perseo libera Andromeda",
+            "Perseo e Andromeda"
+          ],
+          "solutionLabel": "Perseo libera Andromeda · Piero di Cosimo",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/miti-nei-dipinti/t3-01.webp",
+              "alt": "Scena mitologica"
+            }
+          ]
+        }
+      ],
+      "subgameIntroText": "Osserva i tre dipinti, ingrandisci i dettagli e riconosci i protagonisti."
+    },
+    {
+      "id": "am-tela-ritorno",
+      "type": "multi_round_quiz",
+      "title": "La tela del ritorno",
+      "prompt": "Ogni giorno Penelope tesseva. Ogni notte disfaceva il suo lavoro. Osserva i sei frammenti, rispondi alle domande e ricomponi il viaggio nell’ordine in cui Ulisse visse le sue avventure, da Troia a Itaca.",
+      "zoneId": "le-storie",
+      "quizSubType": "am-tela-ritorno",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 9,
+      "rounds": [
+        {
+          "id": "ciclopi",
+          "prompt": "Con quale nome Ulisse si presenta al padrone della grotta?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Nessuno",
+            "Outis",
+            "Outis, Nessuno"
+          ],
+          "solutionLabel": "Terra dei Ciclopi",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-04-v2.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        },
+        {
+          "id": "eea",
+          "prompt": "Quale divinità aiuta Ulisse a resistere agli incantesimi della maga?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Ermes",
+            "Hermes",
+            "Mercurio"
+          ],
+          "solutionLabel": "Eea",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-01-v3.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        },
+        {
+          "id": "morti",
+          "prompt": "Quale indovino Ulisse deve consultare in questo luogo?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Tiresia",
+            "Teiresia"
+          ],
+          "solutionLabel": "Evocazione dei morti",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-06.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        },
+        {
+          "id": "sirene",
+          "prompt": "Con quale sostanza Ulisse protegge i compagni dal pericolo?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Cera",
+            "Cera d’api"
+          ],
+          "solutionLabel": "Sirene",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-02.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        },
+        {
+          "id": "stretto",
+          "prompt": "Quale delle due creature riesce a strappare sei compagni dalla nave?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Scilla",
+            "Skylla"
+          ],
+          "solutionLabel": "Scilla e Cariddi",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-05.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        },
+        {
+          "id": "ogigia",
+          "prompt": "Che cosa offre la ninfa a Ulisse affinché rinunci a tornare a Itaca?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Immortalità",
+            "L’immortalità",
+            "Vita eterna"
+          ],
+          "solutionLabel": "Ogigia",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/le-storie/tela/tr-03.webp",
+              "alt": "Frammento ricamato"
+            }
+          ]
+        }
+      ],
+      "artGame": "weaving",
+      "simultaneousRounds": true,
+      "correctOrder": [
+        "ciclopi",
+        "eea",
+        "morti",
+        "sirene",
+        "stretto",
+        "ogigia"
+      ]
+    },
+    {
+      "id": "am-opere-autori",
+      "type": "multi_round_quiz",
+      "title": "Indovina la poesia",
+      "prompt": "Leggi i versi e scrivi il titolo della poesia.",
+      "zoneId": "la-biblioteca",
+      "quizSubType": "am-opere-autori",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "b1",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "La pioggia nel pineto",
+            "Pioggia nel pineto"
+          ],
+          "questionNote": "Taci. Su le soglie\ndel bosco non odo\nparole che dici\numane; ma odo\nparole più nuove\nche parlano gocciole e foglie\nlontane.",
+          "explanation": "Gabriele D’Annunzio · Alcyone"
+        },
+        {
+          "id": "b2",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "X agosto",
+            "10 agosto",
+            "Dieci agosto"
+          ],
+          "questionNote": "Ritornava una rondine al tetto:\nl’uccisero: cadde tra spini;\nella bocca aveva un insetto:\nla cena de’ suoi rondinini.",
+          "explanation": "Giovanni Pascoli · Myricae"
+        },
+        {
+          "id": "b3",
+          "prompt": "Qual è il titolo della poesia?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "San Martino",
+            "S. Martino"
+          ],
+          "questionNote": "La nebbia a gl’irti colli\npiovigginando sale,\ne sotto il maestrale\nurla e biancheggia il mar;",
+          "explanation": "Giosuè Carducci · Rime nuove"
+        }
+      ],
+      "subgameIntroText": "Leggi tre estratti e riconosci le poesie. Servono due titoli esatti."
+    },
+    {
+      "id": "am-completa-testo",
+      "type": "multi_round_quiz",
+      "title": "Completa il verso",
+      "prompt": "Ricostruisci il passaggio mancante rispettando l’ordine delle parole.",
+      "zoneId": "la-biblioteca",
+      "quizSubType": "am-completa-testo",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 2,
+      "rounds": [
+        {
+          "id": "b4",
+          "prompt": "Sempre caro mi fu quest’ermo colle,\n____\ndell’ultimo orizzonte il guardo esclude.",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "e questa siepe, che da tanta parte"
+          ],
+          "solutionLabel": "e questa siepe, che da tanta parte",
+          "explanation": "Giacomo Leopardi · L’infinito",
+          "art": {
+            "minimumWords": 6
+          }
+        },
+        {
+          "id": "b5",
+          "prompt": "Ei fu. ____\nStette la spoglia immemore\nOrba di tanto spiro,",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Siccome immobile,\nDato il mortal sospiro,"
+          ],
+          "solutionLabel": "Siccome immobile,\nDato il mortal sospiro,",
+          "explanation": "Alessandro Manzoni · Il cinque maggio",
+          "art": {
+            "minimumWords": 5
+          }
+        },
+        {
+          "id": "b6",
+          "prompt": "Né più mai toccherò le sacre sponde\nOve ____\nZacinto mia, che te specchi nell’onde",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "il mio corpo fanciulletto giacque"
+          ],
+          "solutionLabel": "il mio corpo fanciulletto giacque",
+          "explanation": "Ugo Foscolo · A Zacinto",
+          "art": {
+            "minimumWords": 4
+          }
+        }
+      ],
+      "subgameIntroText": "Completa il tratto mancante di ogni poesia. In ogni verso puoi sbagliare una parola."
+    },
+    {
+      "id": "am-dante",
+      "type": "multi_round_quiz",
+      "title": "La discesa nell’Inferno",
+      "prompt": "Apri i quattro cerchi senza nome. Riconosci le anime dai versi e interpreta le loro pene.",
+      "zoneId": "il-viaggio-di-dante",
+      "quizSubType": "am-dante",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 8,
+      "rounds": [
+        {
+          "id": "cerchio-ii",
+          "prompt": "Perché queste anime sono trascinate eternamente dal vento?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "In vita cambiarono continuamente i propri sentimenti."
+            },
+            {
+              "id": "opzione2",
+              "text": "Si lasciarono trascinare dalle passioni senza ascoltare la ragione."
+            },
+            {
+              "id": "opzione3",
+              "text": "Cercarono di sfuggire alle conseguenze dei propri amori."
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "title": "Cerchio II",
+          "acceptedAnswers": [
+            "Lussuriosi",
+            "Lussuriose",
+            "Peccatori di lussuria",
+            "Lussuria"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/il-viaggio-di-dante/discesa/ii.webp",
+              "alt": "Scena del cerchio II"
+            }
+          ],
+          "art": {
+            "people": [
+              [
+                "Paolo",
+                "Paolo Malatesta"
+              ],
+              [
+                "Francesca",
+                "Francesca da Rimini",
+                "Francesca da Polenta"
+              ]
+            ],
+            "hotspots": [
+              {
+                "label": "La coppia nella bufera",
+                "text": "Noi leggiavamo un giorno per diletto\ndi Lancialotto come amor lo strinse;\nsoli eravamo e sanza alcun sospetto.",
+                "xy": [
+                  0.69,
+                  0.23
+                ]
+              },
+              {
+                "label": "La bufera",
+                "text": "La bufera infernal, che mai non resta,\nmena li spirti con la sua rapina;\nvoltando e percotendo li molesta.",
+                "xy": [
+                  0.23,
+                  0.23
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cerchio-iii",
+          "prompt": "Quale contrasto rappresenta l’immersione di queste anime nel fango maleodorante?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Ai piaceri sensoriali si sostituiscono sensazioni ripugnanti."
+            },
+            {
+              "id": "opzione2",
+              "text": "All’abbondanza si sostituisce un desiderio impossibile da soddisfare."
+            },
+            {
+              "id": "opzione3",
+              "text": "Alla ricchezza accumulata si sostituisce la miseria più assoluta."
+            }
+          ],
+          "correctChoiceId": "opzione1",
+          "title": "Cerchio III",
+          "acceptedAnswers": [
+            "Golosi",
+            "Gola",
+            "Peccatori di gola"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/il-viaggio-di-dante/discesa/iii.webp",
+              "alt": "Scena del cerchio III"
+            }
+          ],
+          "art": {
+            "people": [
+              [
+                "Ciacco"
+              ]
+            ],
+            "hotspots": [
+              {
+                "label": "L’anima che si solleva",
+                "text": "Ed elli a me: «La tua città, ch’è piena\nd’invidia sì che già trabocca il sacco,\nseco mi tenne in la vita serena.",
+                "xy": [
+                  0.58,
+                  0.39
+                ]
+              },
+              {
+                "label": "Il guardiano",
+                "text": "Cerbero, fiera crudele e diversa,\ncon tre gole caninamente latra\nsovra la gente che quivi è sommersa.",
+                "xy": [
+                  0.22,
+                  0.22
+                ]
+              },
+              {
+                "label": "La pioggia",
+                "text": "Grandine grossa, acqua tinta e neve\nper l’aere tenebroso si riversa;\npute la terra che questo riceve.",
+                "xy": [
+                  0.84,
+                  0.81
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cerchio-viii",
+          "prompt": "La punta della fiamma si muove come una lingua che parla. Quale colpa richiama questa immagine?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Aver utilizzato la parola per seminare discordia."
+            },
+            {
+              "id": "opzione2",
+              "text": "Aver pronunciato false testimonianze."
+            },
+            {
+              "id": "opzione3",
+              "text": "Aver utilizzato l’ingegno e la parola per suggerire inganni."
+            }
+          ],
+          "correctChoiceId": "opzione3",
+          "title": "Cerchio VIII",
+          "acceptedAnswers": [
+            "Fraudolenti",
+            "Consiglieri fraudolenti",
+            "Fraudatori"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/il-viaggio-di-dante/discesa/viii.webp",
+              "alt": "Scena del cerchio VIII"
+            }
+          ],
+          "art": {
+            "people": [
+              [
+                "Ulisse",
+                "Odisseo"
+              ]
+            ],
+            "hotspots": [
+              {
+                "label": "La fiamma biforcuta",
+                "text": "Considerate la vostra semenza:\nfatti non foste a viver come bruti,\nma per seguir virtute e canoscenza».",
+                "xy": [
+                  0.62,
+                  0.49
+                ]
+              },
+              {
+                "label": "La distesa delle fiamme",
+                "text": "di tante fiamme tutta risplendea\nl’ottava bolgia, sì com’io m’accorsi\ntosto che fui là ’ve ’l fondo parea.",
+                "xy": [
+                  0.26,
+                  0.39
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cerchio-ix",
+          "prompt": "Perché Dante colloca queste anime nel ghiaccio, nel punto più profondo dell’Inferno?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Per rappresentare l’incapacità di reagire davanti alle ingiustizie."
+            },
+            {
+              "id": "opzione2",
+              "text": "Per rappresentare la freddezza di chi ha spezzato i legami di fiducia e d’affetto."
+            },
+            {
+              "id": "opzione3",
+              "text": "Per rappresentare l’ostinazione di chi ha rifiutato il pentimento fino alla morte."
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "title": "Cerchio IX",
+          "acceptedAnswers": [
+            "Traditori",
+            "Traditrici",
+            "Tradimento"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/il-viaggio-di-dante/discesa/ix.webp",
+              "alt": "Scena del cerchio IX"
+            }
+          ],
+          "art": {
+            "people": [
+              [
+                "Conte Ugolino",
+                "Ugolino",
+                "Ugolino della Gherardesca",
+                "Conte Ugolino della Gherardesca"
+              ]
+            ],
+            "hotspots": [
+              {
+                "label": "Il dannato che solleva il capo",
+                "text": "già cieco, a brancolar sovra ciascuno,\ne due dì li chiamai, poi che fur morti.\nPoscia, più che ’l dolor, poté ’l digiuno».",
+                "xy": [
+                  0.3,
+                  0.36
+                ]
+              },
+              {
+                "label": "Il ghiaccio",
+                "text": "e vidimi davante e sotto i piedi\nun lago che per gelo avea di vetro\ne non d’acqua sembiante.",
+                "xy": [
+                  0.78,
+                  0.76
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "subgameIntroText": "Visita i quattro cerchi senza nome. Ogni scena offre versi da esplorare e tre risposte da compilare prima della conferma finale.",
+      "artGame": "inferno",
+      "simultaneousRounds": true,
+      "assets": [
+        {
+          "kind": "image",
+          "src": "/arte-mito/il-viaggio-di-dante/discesa/d-00-v2.webp",
+          "alt": "Voragine infernale"
+        }
+      ]
+    },
+    {
+      "id": "am-emoji",
+      "type": "progressive_clue_rounds",
+      "title": "Enigmi per immagini",
+      "prompt": "Prendi carta e penna per i primi due enigmi. Poi riconosci i miti dagli emoji.",
+      "zoneId": "gli-enigmi",
+      "quizSubType": "am-emoji",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 3,
+      "rounds": [
+        {
+          "id": "em1",
+          "title": "Disegno su carta",
+          "prompt": "Qual è il titolo del dipinto?",
+          "acceptedAnswers": [
+            "L’urlo",
+            "Urlo",
+            "L’urlo di Munch",
+            "Il grido",
+            "The Scream"
+          ],
+          "clues": [
+            "Metti il foglio in verticale. Dal bordo inferiore traccia due linee che si avvicinano verso l’alto a sinistra.",
+            "Vicino al punto in cui si incontrano disegna due piccole sagome in piedi.",
+            "Riempi il cielo di lunghe onde parallele.",
+            "Al centro, in primo piano, disegna una figura esile con la testa ovale e le mani sulle guance.",
+            "Aggiungi due occhi spalancati e una grande bocca a forma di O."
+          ],
+          "solutionLabel": "L’urlo · Edvard Munch",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/enigmi-per-immagini/em1-01.webp",
+              "alt": "L’urlo · Edvard Munch"
+            }
+          ]
+        },
+        {
+          "id": "em2",
+          "title": "Disegno su carta",
+          "prompt": "Qual è il titolo del dipinto?",
+          "acceptedAnswers": [
+            "Il figlio dell’uomo",
+            "Figlio dell’uomo",
+            "Il figlio dell’uomo di Magritte",
+            "The Son of Man"
+          ],
+          "clues": [
+            "Al centro del foglio disegna un uomo di fronte, con le braccia lungo i fianchi. Lascia il viso vuoto.",
+            "Aggiungi un cappotto abbottonato, colletto e cravatta.",
+            "Dietro di lui disegna un muretto e, più lontano, il mare e il cielo.",
+            "Mettigli un cappello a cupola con una tesa stretta.",
+            "Coprigli il viso con una mela sospesa, con il picciolo e una foglia."
+          ],
+          "solutionLabel": "Il figlio dell’uomo · René Magritte",
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/enigmi-per-immagini/em2-01.webp",
+              "alt": "Il figlio dell’uomo · René Magritte"
+            }
+          ]
+        },
+        {
+          "id": "em3",
+          "title": "Mito in emoji",
+          "prompt": "Quale mito raccontano questi simboli?",
+          "acceptedAnswers": [
+            "Icaro",
+            "Dedalo e Icaro",
+            "Il volo di Icaro",
+            "La caduta di Icaro"
+          ],
+          "clues": [
+            "🪶",
+            "☀️",
+            "🌊"
+          ],
+          "solutionLabel": "Icaro"
+        },
+        {
+          "id": "em4",
+          "title": "Mito in emoji",
+          "prompt": "Quale mito raccontano questi simboli?",
+          "acceptedAnswers": [
+            "Prometeo",
+            "Il mito di Prometeo",
+            "Prometeo incatenato",
+            "Il supplizio di Prometeo"
+          ],
+          "clues": [
+            "🔥",
+            "⛓️",
+            "🦅"
+          ],
+          "solutionLabel": "Prometeo"
+        }
+      ],
+      "subgameIntroText": "Prendi carta e penna per i primi due indovinelli. Negli ultimi due riconoscerai miti dagli emoji.",
+      "initialVisibleClues": 1,
+      "artHintCost": 1
+    },
+    {
+      "id": "am-cultura",
+      "type": "multi_round_quiz",
+      "title": "Cultura generale",
+      "prompt": "Nove domande fra arte, mitologia e letteratura.",
+      "zoneId": "gli-enigmi",
+      "quizSubType": "general_culture",
+      "creditReward": 0,
+      "contentVersion": 2,
+      "contentStatus": "ready",
+      "minimumCorrectRounds": 7,
+      "rounds": [
+        {
+          "id": "a1",
+          "prompt": "Quale solido geometrico si può idealmente inscrivere nella rotonda del Pantheon di Roma, dal pavimento alla sommità della cupola?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Sfera"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/a1-01.webp",
+              "alt": "Esterno del Pantheon"
+            }
+          ],
+          "explanation": "L’altezza interna coincide con il diametro della rotonda.",
+          "art": {
+            "hintAssets": [
+              {
+                "kind": "image",
+                "src": "/arte-mito/gli-enigmi/cultura-generale/a1-02.svg",
+                "alt": "Sezione della rotonda"
+              }
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "prompt": "Secondo il mito, che cosa si formò in cielo quando Era allontanò da sé Eracle neonato?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Via Lattea"
+          ],
+          "solutionAssets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/m1-01.webp",
+              "alt": "Origine della Via Lattea di Tintoretto"
+            }
+          ],
+          "art": {
+            "hint": "Eracle stava bevendo il latte di Era."
+          }
+        },
+        {
+          "id": "l1",
+          "prompt": "In quale romanzo un’osservazione della moglie sul naso del protagonista scatena una crisi d’identità?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Uno, nessuno e centomila",
+            "Uno nessuno centomila"
+          ],
+          "art": {
+            "hint": "Il protagonista si chiama Vitangelo Moscarda."
+          },
+          "explanation": "Il romanzo è di Luigi Pirandello."
+        },
+        {
+          "id": "a2",
+          "prompt": "In quale occasione la Gioconda arrivò per la prima volta in Francia?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "opzione1",
+              "text": "Fu inviata come dono diplomatico dopo la morte di Leonardo."
+            },
+            {
+              "id": "opzione2",
+              "text": "Leonardo la portò con sé quando si trasferì in Francia, invitato alla corte del re."
+            },
+            {
+              "id": "opzione3",
+              "text": "Fu requisita durante la campagna d’Italia di Napoleone."
+            },
+            {
+              "id": "opzione4",
+              "text": "Fu venduta da un collezionista italiano alla corte francese."
+            }
+          ],
+          "correctChoiceId": "opzione2",
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/a2-01.webp",
+              "alt": "La Gioconda"
+            }
+          ],
+          "explanation": "Leonardo si trasferì in Francia nel 1516 su invito di Francesco I."
+        },
+        {
+          "id": "m2",
+          "prompt": "Quale dono permise ad Atena di prevalere su Poseidone nella contesa per Atene?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Ulivo",
+            "Olivo",
+            "Albero d’ulivo",
+            "Albero di olivo"
+          ],
+          "art": {
+            "hint": "Un suo ramo è simbolo di pace."
+          }
+        },
+        {
+          "id": "l2",
+          "prompt": "In quale romanzo il naufragio di una barca carica di lupini segna l’inizio della rovina di una famiglia?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "I Malavoglia",
+            "Malavoglia"
+          ],
+          "art": {
+            "hint": "La barca si chiama Provvidenza."
+          },
+          "explanation": "Il romanzo è di Giovanni Verga."
+        },
+        {
+          "id": "a4",
+          "prompt": "Quale scultore ha rappresentato David durante lo scontro con Golia?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Gian Lorenzo Bernini",
+            "Gianlorenzo Bernini",
+            "Bernini"
+          ],
+          "assets": [
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/a4-01.webp",
+              "alt": "Scultura 1"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/a4-02.webp",
+              "alt": "Scultura 2"
+            },
+            {
+              "kind": "image",
+              "src": "/arte-mito/gli-enigmi/cultura-generale/a4-03.webp",
+              "alt": "Scultura 3"
+            }
+          ],
+          "explanation": "Donatello raffigura David dopo lo scontro, Michelangelo prima e Bernini durante il lancio.",
+          "art": {
+            "hint": "Donatello, Bernini e Michelangelo."
+          }
+        },
+        {
+          "id": "m3",
+          "prompt": "Quale personaggio degli Inferi è condannato a soffrire la fame e la sete pur avendo cibo e acqua a portata di mano?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Tantalo",
+            "Supplizio di Tantalo"
+          ],
+          "art": {
+            "hint": "Quando si china, l’acqua si ritira. Quando tende la mano, i rami si sollevano."
+          }
+        },
+        {
+          "id": "l4",
+          "prompt": "Quale gesto del padre morente tormenta Zeno, lasciandolo incerto sul significato?",
+          "mode": "free_text",
+          "acceptedAnswers": [
+            "Schiaffo",
+            "Sberla",
+            "Ceffone",
+            "Lo schiaffeggia",
+            "Gli dà uno schiaffo"
+          ],
+          "explanation": "Zeno resta incerto se il gesto sia stato volontario."
+        }
+      ],
+      "subgameIntroText": "Nove domande fra arte, mitologia e letteratura. Per superare la prova ne servono sette corrette.",
+      "artHintCost": 1
+    }
+  ],
+  "finalGift": ""
+}

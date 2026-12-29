@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80" viewBox="0 0 96 80">
+<defs><pattern id="filo" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="4" height="5" fill="#bd8a55"/><path d="M1 0v5M3 0v5" stroke="#efd09b" stroke-width=".65"/></pattern></defs>
+<path d="M9 54Q19 64 51 62Q71 60 88 47Q80 66 66 70Q39 76 20 68Z" fill="#825135" stroke="#3b241b" stroke-width="2"/>
+<path d="M14 59Q36 74 73 60" fill="none" stroke="#d4ab72" stroke-width="2.4" stroke-dasharray="2 1" stroke-linecap="round"/>
+<path d="M48 62L46 13" stroke="#654529" stroke-width="4"/><path d="M47 16Q33 28 23 49Q42 47 65 51Q58 27 47 16Z" fill="url(#filo)" stroke="#654529" stroke-width="1.6"/>
+<path d="M30 43Q47 37 60 44M27 47Q40 44 61 48" fill="none" stroke="#e3ba81" stroke-width="1.2" stroke-dasharray="2 1"/></svg>

@@ -4,15 +4,19 @@ import ChallengeAssetGallery from './ChallengeAssetGallery.jsx'
 import ProgressiveClueBoard from './ProgressiveClueBoard.jsx'
 import DupeRoundChoices from './DupeRoundChoices.jsx'
 import CultureRoundQuestion from './CultureRoundQuestion.jsx'
+import ReorderableList from './ReorderableList.jsx'
+import { ImagePointRoundInput, ImagePointSolution, RestorationRoundInput, ShadowRoundInput } from './ArtRoundInput.jsx'
+import { ArtWorkbench } from './ArtGameControls.jsx'
 import './round-games.css'
-import { evaluateVisualRound } from '../../../lib/visualChallengeRules.js'
+import { evaluateVisualRound, reconcileVisualTimelineOrder } from '../../../lib/visualChallengeRules.js'
+import { hasAllArtSlots, shadowTourFinished } from '../../../lib/artGames.js'
 
 const buttonClass = 'rounded-full border border-cyan-300/40 px-5 py-3 text-cyan-100 disabled:opacity-50'
 
 /** Round confirmations lock drafts; the existing session pays only at completion. */
 export default function SequentialRoundChallenge({ challenge, draftAnswer, challengeState,
   onDraftAnswerChange, onChallengeStateChange, onSubmit, disabled, roundFeedback, onRoundFeedback, onRoundFeedbackClose,
-  isResolved = false, onReview }) {
+  isResolved = false, onReview, onBuyArtHint, credits, isMusicEnabled }) {
   // Locked rounds persist for review. They must not reopen an intermediate
   // dialog after the parent has already evaluated the entire challenge.
   if (isResolved) {
@@ -31,45 +35,141 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const field = palette ? 'memoryPaletteSelections' : progressive ? 'progressiveClueAnswers' : 'multiRoundAnswers'
   const answers = draftAnswer[field] ?? {}
   const locked = draftAnswer.lockedRounds?.[round.id]
-  const value = locked ? locked.answer : answers[round.id] ?? (palette ? [] : '')
+  const multipleSelect = round.mode === 'multiple_select'
+  const textFields = round.mode === 'text_fields'
+  const classification = round.mode === 'classification'
+  const ordering = round.mode === 'ordering'
+  const restoration = round.mode === 'restoration'
+  const imagePoint = round.mode === 'image_point'
+  const shadow = challenge.artGame === 'shadows'
+  const answer = locked ? locked.answer : answers[round.id]
+  const value = ordering
+    ? reconcileVisualTimelineOrder(Array.isArray(answer) ? answer : draftAnswer.roundChoiceOrders?.[round.id] ?? [], round.choices.map((choice) => choice.id))
+    : palette || multipleSelect || textFields || classification || restoration || imagePoint
+    ? (Array.isArray(answer) ? answer : [])
+    : (typeof answer === 'string' ? answer : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
   const result = locked ? evaluateVisualRound(challenge, round, locked.answer, locked.visibleCount) : null
+  const artRoom = challenge.id.startsWith('am-')
+  const completePassage = challenge.quizSubType === 'am-completa-testo' && round.prompt.includes('____')
+  const [beforeBlank, afterBlank] = completePassage ? round.prompt.split('____') : []
+  const finalScore = artRoom && locked && index === rounds.length - 1
+    ? rounds.filter((entry) => {
+        const confirmed = draftAnswer.lockedRounds[entry.id]
+        return confirmed && evaluateVisualRound(challenge, entry, confirmed.answer, confirmed.visibleCount).isCorrect
+      }).length
+    : null
   const choices = palette ? round.colors.map((color) => ({ id: color.id, colorHex: color.hex })) : round.choices ?? []
   const ids = draftAnswer.roundChoiceOrders?.[round.id] ?? choices.map((c) => c.id)
-  const orderedChoices = ids.map((id) => choices.find((c) => c.id === id)).filter(Boolean)
-  const hasAnswer = palette ? value.length === round.correctColorIds.length : Boolean(value.trim())
+  const orderedChoices = [...new Set([...ids, ...choices.map((choice) => choice.id)])]
+    .map((id) => choices.find((choice) => choice.id === id)).filter(Boolean)
+  const selectionLimit = multipleSelect ? round.correctChoiceIds.length : 0
+  const hasAnswer = restoration ? hasAllArtSlots(value, choices.map(({ id }) => id), round.correctOrder.length)
+    : imagePoint ? value.length === 2 && value.every(Number.isFinite)
+    : classification
+    ? round.answerFields.every((_, i) => choices.some((choice) => choice.id === value[i]))
+    : textFields
+    ? round.answerFields.every((_, i) => Boolean(value[i]?.trim()))
+    : ordering ? value.length === choices.length
+    : Array.isArray(value)
+      ? value.length === (palette ? round.correctColorIds.length : selectionLimit)
+      : Boolean(value.trim())
 
   function change(value) {
     if (disabled || locked) return
     onDraftAnswerChange({ [field]: { ...answers, [round.id]: value } })
   }
 
+  function selectChoice(choiceId) {
+    if (multipleSelect) {
+      change(value.includes(choiceId) ? value.filter((id) => id !== choiceId) : [...value, choiceId])
+    } else {
+      change(palette ? [choiceId] : choiceId)
+    }
+  }
+
+  function moveChoice(sourceIndex, targetIndex) {
+    const nextOrder = [...value]
+    const [moved] = nextOrder.splice(sourceIndex, 1)
+    nextOrder.splice(targetIndex, 0, moved)
+    change(nextOrder)
+  }
+
   function confirm(event) {
     event.preventDefault()
-    if (disabled || locked || !hasAnswer) return
+    if (disabled || locked || !hasAnswer || (shadow && !shadowTourFinished(challengeState, round.id))) return
     onRoundFeedback?.(evaluateVisualRound(challenge, round, value, visible).isCorrect)
     onDraftAnswerChange({ lockedRounds: {
       ...draftAnswer.lockedRounds, [round.id]: { answer: value, visibleCount: visible },
     } })
   }
 
-  const question = challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
-    value={value} disabled={disabled} onChange={change} /> : (
-    <div className="space-y-5">
-      {!progressive && round.title ? <h4 className="text-lg font-semibold text-white">{round.title}</h4> : null}
-      {!progressive ? <p className="text-lg text-white">{round.prompt || 'Quale brand riconosci?'}</p> : null}
-      {round.questionNote ? <p className="text-sm text-slate-300">{round.questionNote}</p> : null}
-      {!dupe ? <ChallengeAssetGallery key={`${round.id}-answer`} assets={round.displaySeconds ? round.answerAssets : round.assets} /> : null}
+  function revealClue() {
+    if (disabled || locked || (challenge.artHintCost && !onBuyArtHint?.(challenge.artHintCost, 'Acquisto indizio'))) return
+    onChallengeStateChange({ progressiveClueVisibleCounts: {
+      ...challengeState.progressiveClueVisibleCounts, [round.id]: visible + 1,
+    } })
+  }
+
+  const illustratedArtRound = artRoom && !dupe && !shadow && !imagePoint && !round.displaySeconds && Boolean(round.assets?.length)
+  const evidence = <>
+    {!dupe && !shadow && !imagePoint && <ChallengeAssetGallery key={`${round.id}-answer`}
+      assets={round.displaySeconds ? round.answerAssets : round.assets}
+      compact={illustratedArtRound} imageClassName={illustratedArtRound ? 'h-[min(44dvh,26rem)] object-contain' : ''} />}
+    {round.answerAssets?.length > 0 && !round.displaySeconds && <details className="text-sm text-cyan-100">
+      <summary className="min-h-8 cursor-pointer">Confronta le altre versioni</summary>
+      <ChallengeAssetGallery compact assets={round.answerAssets} />
+    </details>}
+  </>
+  const submitRow = <div className="round-submit-row">
+    <p role="status">{hasAnswer ? dupe ? `Hai scelto ${choices.find((choice) => choice.id === value)?.text} come originale.` : 'Risposta pronta per la conferma.' : dupe ? 'Seleziona la versione che ritieni originale.' : 'Scegli o scrivi una risposta per continuare.'}<small>La risposta confermata è definitiva.</small></p>
+    <button className="round-confirm" disabled={disabled || !hasAnswer} type="submit">Conferma risposta <span aria-hidden="true">→</span></button>
+  </div>
+  const response = <>
       {progressive ? <ProgressiveClueBoard challenge={challenge} round={round} visible={visible} value={value} disabled={disabled}
-        onChange={change} onReveal={() => onChallengeStateChange({ progressiveClueVisibleCounts: {
-          ...challengeState.progressiveClueVisibleCounts, [round.id]: visible + 1,
-        } })} /> : dupe ? <DupeRoundChoices challenge={challenge} round={round} value={value} disabled={disabled} onChange={change} /> : palette || round.mode !== 'free_text' ? (
-        <fieldset disabled={disabled} className="round-options" aria-label="Scegli la risposta">
+        hintUnavailable={challenge.artHintCost > credits}
+        onChange={change} onReveal={revealClue} /> : shadow ? <ShadowRoundInput key={round.id} {...{ challenge, round, draftAnswer, challengeState,
+          onChallengeStateChange, onDraftAnswerChange, onBuyArtHint, isMusicEnabled, credits, value, disabled }}
+          onChange={change} /> : restoration ? <RestorationRoundInput key={round.id} round={round} value={value}
+          order={orderedChoices.map(({ id }) => id)} onChange={change} disabled={disabled} />
+        : imagePoint ? <ImagePointRoundInput key={round.id} round={round} value={value} onChange={change} disabled={disabled} actions={submitRow} />
+        : dupe ? <DupeRoundChoices challenge={challenge} round={round} value={value} disabled={disabled} onChange={change} /> : textFields ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {round.answerFields.map((entry, index) => <label key={entry.id} className="round-answer-label block">
+            {entry.label}
+            <input className="round-text-input mt-2" autoComplete="off" disabled={disabled} value={value[index] ?? ''}
+              onChange={(event) => change(round.answerFields.map((_, i) => i === index ? event.target.value : value[i] ?? ''))} />
+          </label>)}
+        </div>
+      ) : classification ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {round.answerFields.map((entry, index) => <fieldset key={entry.id} disabled={disabled} className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+            <legend className="px-2 font-semibold text-white">{entry.label}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {choices.map((choice) => <label key={choice.id} className={`round-option !rounded-lg !p-2 ${value[index] === choice.id ? 'is-selected' : ''}`}>
+                <input type="radio" name={`${challenge.id}-${round.id}-${entry.id}`} checked={value[index] === choice.id}
+                  onChange={() => change(round.answerFields.map((_, i) => i === index ? choice.id : value[i] ?? ''))} />
+                <span className="text-sm">{choice.text}</span>
+              </label>)}
+            </div>
+          </fieldset>)}
+        </div>
+      ) : ordering ? (
+        <ReorderableList items={value.map((id) => ({ id, label: choices.find((choice) => choice.id === id).text }))}
+          disabled={disabled} onMove={moveChoice} />
+      ) : palette || round.mode !== 'free_text' ? (
+        <fieldset disabled={disabled} className={multipleSelect || choices.some((choice) => choice.assets?.length) ? 'round-options sm:grid-cols-2' : 'round-options'}
+          aria-label={multipleSelect ? `Scegli ${selectionLimit} simboli` : 'Scegli la risposta'}>
           {orderedChoices.map((choice, i) => {
-            const selected = palette ? value.includes(choice.id) : value === choice.id
+            const selected = palette || multipleSelect ? value.includes(choice.id) : value === choice.id
             return <label key={choice.id} className={`round-option ${selected ? 'is-selected' : ''}`}>
-              <input type="radio" name={`${challenge.id}-${round.id}`} checked={selected}
-                onChange={() => change(palette ? [choice.id] : choice.id)} />
+              <input type={multipleSelect ? 'checkbox' : 'radio'} name={`${challenge.id}-${round.id}`} checked={selected}
+                disabled={multipleSelect && !selected && value.length >= selectionLimit}
+                onChange={() => selectChoice(choice.id)} />
+              {choice.imageSrc ? <img src={choice.imageSrc} alt="" className="h-14 w-14 shrink-0 rounded-lg bg-slate-950/60 object-contain" /> : null}
+              {choice.assets?.length ? <span className="flex shrink-0 gap-1">
+                {choice.assets.map((asset) => <img key={asset.id} src={asset.src} alt="" className="h-14 w-14 rounded-lg bg-slate-950/60 object-contain" />)}
+              </span> : null}
               {choice.colorHex ? <span className="h-16 flex-1 rounded border border-white/25" style={{ backgroundColor: choice.colorHex }} /> : null}
               <span className="text-white">{choice.colorHex ? String.fromCharCode(65 + i) : choice.text}</span>
             </label>
@@ -79,28 +179,44 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
         <input className="round-text-input mt-2"
           autoComplete="off" disabled={disabled} value={value} onChange={(e) => change(e.target.value)} />
       </label>}
-      {!progressive ? <div className="round-submit-row">
-        <p role="status">{hasAnswer ? dupe ? `Hai scelto ${choices.find((choice) => choice.id === value)?.text} come originale.` : 'Risposta pronta per la conferma.' : dupe ? 'Seleziona il prodotto che ritieni originale.' : 'Scegli o scrivi una risposta per continuare.'}<small>La risposta confermata è definitiva.</small></p>
-        <button className="round-confirm" disabled={disabled || !hasAnswer} type="submit">Conferma risposta <span aria-hidden="true">→</span></button>
-      </div> : null}
+      {!progressive && !shadow && !imagePoint && submitRow}
+  </>
+
+  const question = challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
+    value={value} disabled={disabled} onChange={change} hintRevealed={visible > 1}
+    hintUnavailable={challenge.artHintCost > credits} onRevealHint={revealClue} /> : (
+    <div className={`space-y-5 ${artRoom ? 'lg:space-y-3' : ''} ${artRoom && !illustratedArtRound && !dupe && !progressive && !shadow && !imagePoint && !restoration ? 'max-w-3xl' : ''}`}>
+      {!progressive && round.title ? <h4 className="text-lg font-semibold text-white">{round.title}</h4> : null}
+      {!progressive ? <p className="whitespace-pre-line text-lg text-white">
+        {completePassage ? <>{beforeBlank}<span aria-label="parole mancanti">____</span>{afterBlank}</> : round.prompt || 'Quale brand riconosci?'}
+      </p> : null}
+      {round.questionNote ? <p className="text-sm text-slate-300">{round.questionNote}</p> : null}
+      {illustratedArtRound ? <ArtWorkbench artwork={<div className="space-y-3">{evidence}</div>}>{response}</ArtWorkbench> : <>{evidence}{response}</>}
     </div>
   )
+  const visualSolution = restoration ? <RestorationRoundInput round={round} value={round.correctOrder} readonly />
+    : imagePoint ? <ImagePointSolution key={round.id} round={round} value={value} />
+    : artRoom && round.solutionAssets?.length ? <ChallengeAssetGallery key={`${round.id}-solution`}
+      compact assets={round.solutionAssets} imageClassName="h-[min(40dvh,23rem)] object-contain" /> : null
 
-  return <form className="sequential-game space-y-5" onSubmit={locked ? (event) => event.preventDefault() : confirm}>
+  return <form className={`sequential-game space-y-5 ${artRoom ? 'lg:space-y-3' : ''}`} onSubmit={locked ? (event) => event.preventDefault() : confirm}>
     <header className="round-game-header">
-      <div><p className="round-eyebrow">{progressive ? 'Vetrina segreta' : dupe ? 'Occhio all’originale' : 'La tua sfida'}</p>
+      <div>{!artRoom && <p className="round-eyebrow">{progressive ? 'Vetrina segreta' : dupe ? 'Occhio all’originale' : 'La tua sfida'}</p>}
         <h3 className="text-xl font-semibold text-white sm:text-2xl">{challenge.title || challenge.prompt}</h3>
         <p className="round-game-description">{challenge.prompt}</p></div>
       <div className="round-goal"><strong>{challenge.minimumCorrectRounds}<span> / {rounds.length}</span></strong><small>corrette per superare la prova</small></div>
     </header>
-    <div className="round-progress"><span>Round <strong>{index + 1}</strong> di {rounds.length}</span>
+    <div className={`round-progress ${artRoom ? 'lg:!pb-2' : ''}`}><span>Round <strong>{index + 1}</strong> di {rounds.length}</span>
       <ol aria-label="Avanzamento dei round">{rounds.map((entry, i) => <li key={entry.id} aria-current={i === index ? 'step' : undefined} className={i === index ? 'is-current' : draftAnswer.lockedRounds?.[entry.id] ? 'is-complete' : ''}><span className="sr-only">Round {i + 1}{draftAnswer.lockedRounds?.[entry.id] ? ', confermato' : ''}</span></li>)}</ol>
     </div>
     {locked ? <ResultModal isOpen={!roundFeedback?.hidden} feedback={{
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
       message: `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
-    }} showMetrics={false} disabled={disabled}
+      solutionLines: result.fieldResults?.map(({ label, expected, isCorrect }) =>
+        `${label}: ${expected} (${isCorrect ? 'corretto' : 'errato'})`),
+    }} showMetrics={false} focusSolution={artRoom} disabled={disabled}
+      visualSolution={visualSolution}
       characterComment={roundFeedback?.characterComment}
       spiderImageSrc={roundFeedback?.spiderImageSrc}
       flyingInsectImageSrcs={roundFeedback?.flyingInsectImageSrcs}
@@ -111,7 +227,15 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
         if (index < rounds.length - 1) onDraftAnswerChange({ roundCursor: index + 1 })
         else onSubmit(event, { continueToNext: true })
       }}>
-      <div className="mt-4"><ChallengeAssetGallery key={`${round.id}-solution`} assets={round.solutionAssets} /></div>
+      {completePassage ? <blockquote className="mt-4 whitespace-pre-line text-slate-100">
+        {beforeBlank}<mark className="rounded bg-amber-200 px-1 text-slate-950">{result.solution}</mark>{afterBlank}
+      </blockquote> : null}
+      {finalScore !== null ? <p className="mt-4 font-semibold text-slate-100">
+        {finalScore >= challenge.minimumCorrectRounds ? 'Prova superata' : 'Prova non superata'} · {finalScore}/{rounds.length} risposte corrette
+      </p> : null}
+      {!artRoom && round.solutionAssets?.length > 0 && <div className="mt-4">
+        <ChallengeAssetGallery key={`${round.id}-solution`} assets={round.solutionAssets} />
+      </div>}
     </ResultModal> : round.displaySeconds ? <TimedObservation key={round.id} round={round} challengeState={challengeState}
       onChallengeStateChange={onChallengeStateChange} disabled={disabled}>{question}</TimedObservation> : question}
   </form>

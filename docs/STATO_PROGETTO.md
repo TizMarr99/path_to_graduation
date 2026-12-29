@@ -1,5 +1,67 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · giochi di fase 2
+
+**Implementato il 28 dicembre 2026.** La sala ha 7 zone, 18 giochi e 65 elementi editoriali. Ogni gioco pesa un punto. La soglia del 75% corrisponde a **14/18**. Il catalogo usa le opere selezionate e contiene Tela del ritorno, Discesa nell’Inferno, Ombre rubate, Gabinetto delle illusioni, Restauro, Cartellino in due fasi e Filo di Arianna. Sono attivi anche i nuovi quesiti di Galleria, dèi, Storie, Biblioteca ed Enigmi. [Regole editoriali](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) · [Contratti di gioco e salvataggi](GUIDA_SVILUPPO.md#arte-mitologia-e-letteratura)
+
+**Decisioni per il collaudo.** Indizi di Indovina il mito, Enigmi per immagini e Cultura generale, e ogni riaccensione di Ombre, costano 1 credito. Le tolleranze delle interazioni sui dipinti e delle illusioni sono iniziali. Resta da calibrare la riconoscibilità delle sagome in cinque secondi, specialmente da telefono. Restano da definire il sottofondo, gli altri effetti, la paura di sala e il premio.
+
+**Verificato localmente.** Build, lint e 49 test Node superati. Resta l’avviso Vite sulle dimensioni del bundle. Chromium con RPC simulate ha percorso Tela e Inferno a 1366×768 e 360×800, compresi ricaricamento delle risposte, correzione, vittoria a 14/18 e riapertura di un unico archivio. Verificati anche la conferma in due fasi del Cartellino, il timer e le due riaccensioni di Ombre, la vista congelata delle Illusioni, il Restauro con due tocchi e un indizio di Cultura generale conservato dopo il ricaricamento. La prova con una persona e il collaudo con Supabase reale restano aperti.
+
+**Rifinitura su telefono.** Tela e Cartellino mostrano una scheda per volta con una selezione numerata e lo stato delle risposte. Sul telaio le miniature precedono la mappa, con tappe selezionabili anche dai pulsanti sottostanti. L’Inferno offre comandi testuali per i versi e riporta il focus al titolo quando si cambia scena. Nel Gabinetto i tre cursori principali rimangono vicini all’opera e le inclinazioni si aprono su richiesta. In Ombre il comando di conferma appare insieme alla risposta dopo l’osservazione. Lo zoom delle gallerie è un dialogo nativo con chiusura tramite Escape e ripristino del focus. Le schermate riusano palette, pulsanti e schede della stanza precedente e le utility Tailwind esistenti. Chromium con dati sintetici ha verificato i flussi rivisti anche a 320 px.
+
+**Rifinitura desktop del 29 dicembre 2026.** Il layout condiviso affianca immagini e controlli quando il pannello di gioco raggiunge 40 rem. L’Inferno, la Tela e Arianna tengono mappe, versi, frammenti e medaglioni a portata dei rispettivi comandi. Restauro, Galleria e le interazioni sul dipinto affiancano il materiale alla risposta. Illusioni conserva la stessa posizione del quadro tra regolazione e scelta. Il telo delle Ombre usa i media già preparati per la luce e viene portato interamente in vista prima di avviare i cinque secondi. I risultati con immagini mostrano in parallelo soluzione e media, con spazio per i comandi globali. Il layout compatto usa i componenti condivisi e le utility Tailwind esistenti.
+
+**Collaudo desktop.** Chromium con RPC simulate ha verificato a 1024×600 e 1366×768 le interazioni dei giochi rivisti, inclusi timer, piazzamenti, salvataggi e risultati. A 1920×1080 verificata l’apertura di tutti i 18 giochi, senza errori JavaScript né overflow orizzontale. A 360 px riprovati Tela, Inferno, Cartellino e Illusioni.
+
+**Da completare.** Collaudo su telefono reale per la taratura di Ombre, Illusioni e dei tocchi sui dipinti. Prova con Supabase di test dallo sblocco dopo cura-corpo alla riapertura dell’archivio. Integrazione delle battute di Virgilio e Minosse. Scelta di sottofondo, effetti agli errori, paura e regalo. La schermata di vittoria è ancora provvisoria.
+
+## Arte, Mitologia e Letteratura · media e prototipo precedente
+
+La consegna dei media comprendeva 121 file e quattro opere recuperate. Erano già selezionati la nuova mappa dell’Inferno, i rendering del Discobolo, i materiali sovrapponibili delle tre griglie di Arianna e gli arazzi rifiniti per la Tela del ritorno. Il filo di Arianna era già integrato con tre labirinti e soglia 2/3 sul gruppo esistente `am-pezzo-mito`. [Selezioni e prove a 360 px](media/verifica-rifinitura/README.md) · [Inventario e fonti](MEDIA_ARTE_MITO.md)
+
+**Veduta e mappa della sala.** Un atrio ottagonale in pietra e marmo sostituisce lo sfondo del prototipo. La mappa dall’alto mostra sette ambienti distinti e usa gli stessi ID di zona. Virgilio e Minosse occupano i ruoli di guardiano e inquisitore con ritratti frontali a colori ispirati alle incisioni di Doré. Le battute dedicate restano da scrivere. [Veduta e navigazione](MEDIA_ARTE_MITO.md#sala-e-navigazione)
+
+**Verifica di Arianna.** Build, lint e 40 test Node superati. Verificati 8 percorsi per Orfeo, 8 per Perseo e 16 per Teseo, con una sola sequenza corretta per ciascun labirinto. Chromium a 360 px ha verificato ispezione prima della scelta, riavvolgimento, incontro a schermo intero, ripresa da una bozza serializzata e punteggio. Il test browser usa dati locali e il renderer registrato, senza collegarsi a Supabase.
+
+### Configurazione storica da 20 giochi
+
+**Progettazione editoriale dei [quattro giochi](CONTESTO_CHAT.md#ordine-di-lavoro-consigliato).** Dopo `bfb9baa` sono stati definiti Il filo di Arianna, La tela del ritorno, La discesa nell’Inferno e Le ombre rubate. I conteggi qui sotto descrivono il prototipo che precedeva l’integrazione.
+
+La sala `arte-mito-letteratura` ha 7 zone, 20 giochi giocabili e 20 prove a punteggio, con soglia 15/20. Opere e autori ha quattro round (due titoli e due autori), Il filo di Arianna e Le cronache di Omero appartengono alle Storie. Lo Sguardo e Indovina il mito hanno tre round e soglia 2/3. La Galleria include Il cartellino sabotato in una schermata unica con tre opere e tre errori distinti. La zona degli dèi contiene quattro ritratti con doppio nome e tre domande con coppie illustrate di simboli. Dante comprende Geografia e contrappasso (4 round), Dai versi al personaggio (3 round) ed Episodi (3 sequenze da riordinare), con punteggi indipendenti. Gli enigmi è l'ultima zona; Cultura generale contiene 10 domande, con soglia 7/10. [Specifica e dati di prova](PASSAGGIO_ARTE_MITO.md)
+
+**Verifica della revisione precedente.** Chromium desktop e mobile con tredici risultati iniziali simulati, cinque sottogiochi completati fino alla soglia 12/17, ripresa dei round dopo refresh e un unico archivio. Build, lint e 40 test Node superati. Il collaudo browser delle meccaniche riviste resta da eseguire.
+
+**Verifica della revisione intermedia.** Build, lint e 40 test Node superati. Le asserzioni di Arte e Mitologia coprivano i conteggi ridotti, la scelta delle coppie, la conferma unica dei cartellini e la soglia 12/18. Resta il warning sulla dimensione del bundle.
+
+**Verifica della revisione precedente.** Build, lint e tutti i 40 test Node superati. Controllati il cartellino a tre opere con selezioni distinte, l'ordine dei tre giochi di Dante, le sequenze esatte/errate, la resa del riordino ripreso e la soglia 13/19. Il collaudo di navigazione nel browser e la Preview restano da eseguire. Resta il warning sul bundle.
+
+**Configurazione precedente.** Diciannove prove, 79 round ed elementi, soglia 14/19. Build, lint e 40 test Node superati. Una verifica breve con sessioni React simulate ha attraversato Cartellino → Un dio, due nomi, Simboli → Il pezzo mancante del mito, Episodi → Arte e miti in emoji e Cultura generale → conclusione della stanza. Verificati conferma unica, ripresa del riordino e soglia di vittoria. Nessuna sessione browser estesa e nessun servizio remoto.
+
+**Omero.** Venti prove, 83 round ed elementi, soglia 15/20. Build, lint e 40 test Node superati. Verificate classificazione 5/6, ripresa delle selezioni, soglia 3/4, passaggio da Omero alla Biblioteca e soglia della sala. Resta il collaudo visivo nel browser.
+
+**Fase 2 editoriale, sei zone consolidate.** Le [scelte del form](CONTENUTI_ARTE_MITO.md) aggiornano la fase 1 di `5f28863`. Coperti 77 posti in 17 giochi, senza eccedenze. In Galleria O1 è la Venere di Milo, IN4 resta Dora Maar con il quesito rivisto e Degas va in riserva. Prima della separazione dell’Odissea, Omero prevedeva 6/6 nel primo round e 3/4 complessivo. La Biblioteca conserva due terne da 2/3 e l’80% arrotondato per eccesso nei completamenti, con B6 a 4/5. Cultura generale richiede 9/12 con 10 aperte e 2 scelte singole. Revisione solo documentale, locale. Il prototipo resta a 83 elementi con i vecchi schieramenti a 5/6 e dieci domande di Cultura generale.
+
+**Dante, previsto dal 24 dicembre 2026.** [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) sostituirà le tre prove con un solo round. Quattro cerchi esplorabili, versi sulle figure, riconoscimenti aperti e domanda a scelta singola sul contrappasso senza anticipare i personaggi. Prima della separazione dell’Odissea il piano contava 7 zone, 18 giochi e 78 elementi. Soglie da ricalibrare. Il prototipo giocabile resta invariato.
+
+**Odissea, prevista dal 24 dicembre 2026.** [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) diventa un gioco autonomo al posto del quarto round delle Cronache, che conservano i tre round dell’Iliade. Sei scene da riconoscere e riordinare, con punteggi separati e soglia da calibrare. Prima del Filo di Arianna il piano contava 7 zone, 19 giochi e 78 elementi. Revisione solo documentale.
+
+**Restauro, previsto dal 24 dicembre 2026.** [Il laboratorio di restauro](CONTENUTI_ARTE_MITO.md#il-laboratorio-di-restauro) sostituirà i tre ritagli. Conteggi invariati. Confermate La danza e La camera di Vincent. R3 assegnato ad Amore e Psiche di Canova. D4 eliminato. Revisione solo documentale.
+
+**Bottega del pittore, prevista dal 24 dicembre 2026.** Approvati [la lanterna di Goya e il righello di Leonardo](CONTENUTI_ARTE_MITO.md#la-bottega-del-pittore) al posto delle scelte singole M1 e IN3. Tolleranze da calibrare sulle immagini definitive. Revisione solo documentale.
+
+**Il filo di Arianna, previsto dal 24 dicembre 2026.** [I tre labirinti](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna) sostituiscono i quattro round del Pezzo mancante del mito. Prima delle illusioni il piano contava 7 zone, 19 giochi e 77 elementi. Calibrare la difficoltà alla stesura dei quiz. Prototipo invariato.
+
+**Il gabinetto delle illusioni, previsto dal 24 dicembre 2026.** [Gioco autonomo](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) su Holbein, Arcimboldo e Dalí. Dentro l’opera mantiene Seurat. Soglia 4/6. Vista e figura insieme sbloccano la seconda prova. Restano da calibrare le tolleranze. Il piano passa a 7 zone, 20 giochi e 80 elementi. Solo documentazione, prototipo invariato.
+
+**Enigmi per immagini, previsto dal 24 dicembre 2026.** [Il pittore cieco e i miti in emoji](CONTENUTI_ARTE_MITO.md#enigmi-per-immagini) sostituiranno i quattro round in emoji. Soglia 3/4 e conteggi invariati. Solo documentazione.
+
+**Le ombre rubate, previste dal 24 dicembre 2026.** [Due round di memoria visiva](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) su Discobolo e Pensatore chiudono Lo sguardo. Prospettiva più nota riservata alla soluzione. Prima dei tagli il piano contava 7 zone, 21 giochi e 82 elementi. Solo documentazione, prototipo invariato.
+
+**Tagli editoriali del 24 dicembre 2026.** Rimossi dal [piano](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) i tre round delle Cronache di Omero sull’Iliade, i sei della Timeline delle opere e il posto vacante D4. Restano quattro Dupe e la Tela del ritorno autonoma. Prima della fusione dei giochi museali il piano contava 7 zone, 19 giochi e 72 elementi. Prototipo invariato.
+
+**Fusione e tagli del 24 dicembre 2026.** Il [Cartellino sabotato](CONTENUTI_ARTE_MITO.md#il-cartellino-sabotato) integra Opera e museo e passa da tre a cinque opere. Due fasi con cinque individuazioni e cinque correzioni a scelta singola, soglia 7/10. Cultura generale scende da dodici a nove quesiti (rimossi A3, M4, L3). Piano editoriale aggiornato a 7 zone, 18 giochi e 65 elementi. Solo documentazione, prototipo invariato.
+
 ## Manutenzione del gioco personale — 30 novembre 2026
 
 Le stanze sbloccate mantengono l’accesso quando finiscono tentativi o vite. La mappa indica il limite e lascia consultare i giochi risolti nella sessione. L’introduzione della sala resta al primo ingresso. Anche il messaggio dell’aiutante compare al primo ingresso nel relativo gruppo. Dopo «Inizia la prova» il gioco registra la visita e apre direttamente la prova ai rientri successivi. Nei salvataggi precedenti il gruppo in corso e quelli con risultati sono considerati già visitati. Il risultato offre **Chiudi** per rivedere le risposte in sola lettura e **Continua** per avanzare. Nei salvataggi precedenti si mostrano le scelte disponibili.
@@ -146,7 +208,7 @@ Queste funzioni richiedono comunque verifica interattiva e servizi configurati. 
 | --- | --- | --- |
 | Alta | Schema base Supabase, RPC principali, grant e policy non versionati integralmente | Un database di test vuoto può essere inizializzato e supporta login, salvataggio, admin e archivi |
 | Alta | `.env.example` non elencava la service role richiesta dagli handler e conteneva un valore dall'aspetto di chiave Resend | Esempio con soli placeholder e tutte le variabili; sistemato nella documentazione/configurazione di questo intervento. Se quel valore era una credenziale reale, resta da revocarlo presso il provider |
-| Media | Sale `arte-mito-letteratura` e `crittografia-logica` presenti come slot dell'hub, senza JSON caricati | Contenuti, sfide, asset, sblocco e verifica di navigazione aggiunti |
+| Media | `crittografia-logica` resta uno slot; `arte-mito-letteratura` dispone soltanto del prototipo descritto sopra | Inserire e collaudare domande e media definitivi |
 | Media | Corridoio/finale previsto nel design senza route dedicata attuale | Definire e implementare finale, utilizzo artefatti ed esito complessivo |
 | Media | Nessun endpoint email specifico per cura-corpo | Decidere se serve e, in caso positivo, implementare premio, trigger, template e tracking |
 | Media | Nessuno script test o suite di test di gioco identificata | Copertura mirata per scoring, serializzazione/ripresa e transizioni critiche |
