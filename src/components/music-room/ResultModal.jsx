@@ -20,6 +20,7 @@ function ResultModal({
   isOpen,
   feedback,
   mode = 'fresh',
+  rewardNotice,
   awardedCredits,
   creditReward,
   onClose,
@@ -134,6 +135,7 @@ function ResultModal({
           {feedback.title}
         </h2>
 
+        {rewardNotice}
         {hasSolutionContent || visualSolution ? (
           <div className={visualSolution ? 'mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : 'mt-5'}>
             {hasSolutionContent && (

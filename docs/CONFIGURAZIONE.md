@@ -85,10 +85,11 @@ Client: `src/lib/emailApi.js`. Trigger: `src/components/PrizeEmailNotice.jsx`, d
 | `/api/mail/music-prize-2` | Premio concerto |
 | `/api/mail/serie-film-artifact` | Artefatto serie-film |
 | `/api/mail/serie-film-prize` | Premi aggiuntivi serie-film |
+| `/api/mail/arte-mito-premi` | Viaggi e Filo di Arianna ottenuti alla conclusione di Arte, Mitologia e Letteratura |
 
 Gli handler verificano snapshot e condizioni premio, controllano il tracking, scelgono `TEST_EMAIL` oppure `access_codes.email`, inviano con Resend e aggiornano `email_state`. Template HTML inline nei quattro file. Un invio già registrato può produrre 409. Non ci sono handler dedicati a cura-corpo.
 
-I quattro invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130005149_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
+Gli invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130005149_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Prima di pubblicare la mail di Arte, applicare `20261228000000_art_room_prize_email.sql`, che abilita la chiave `arte_mito_premi`. `TEST_EMAIL` deve essere vuota nell’ambiente in cui la mail deve arrivare al destinatario del profilo, e `VITE_BASE_URL` deve puntare alla Mostra per caricare l’immagine. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
 
 ## Diagnosi
 

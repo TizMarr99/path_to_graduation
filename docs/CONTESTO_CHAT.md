@@ -8,10 +8,10 @@ Il Filo di Arianna è già giocabile con i tre labirinti e l’incontro col Mino
 
 Il catalogo di fase 2 è giocabile da desktop e telefono, con soglia 14/18. Build, lint e 49 test Node sono passati. Le prove in Chromium hanno usato salvataggi simulati. [Verifiche e limiti](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2) · [Salvataggi e regole](GUIDA_SVILUPPO.md#arte-mitologia-e-letteratura)
 
+I viaggi e il Filo si rivelano nel risultato della prova che raggiunge la soglia. Il riepilogo raccoglie i premi alla fine della sala. [Premi, mail e audio](PREMI_ARTE_MITO.md)
+
 - Provare la sala su un telefono reale e calibrare sagome, illusioni e selezione dei dettagli nei dipinti.
-- Usare un profilo Supabase di test per verificare sblocco dopo cura-corpo, ripresa di una partita, conclusione e riapertura dell’archivio.
-- Integrare le battute di Virgilio e Minosse. Definire sottofondo, effetti agli errori e paura della sala.
-- Scegliere il regalo e completare la schermata di vittoria.
+- Usare un profilo Supabase di test per verificare sblocco dopo cura-corpo, ripresa di una partita, rivelazione dei premi, conclusione e riapertura dell’archivio.
 
 ## Archivio · passaggio editoriale dei quattro giochi
 

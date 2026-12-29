@@ -118,7 +118,7 @@ export default function TelaChallenge({ challenge, draftAnswer, onDraftAnswerCha
   </section>
 }
 
-export function TelaSolution({ challenge, passed, fresh, submittedOrder }) {
+export function TelaSolution({ challenge, passed, fresh, submittedOrder, isMusicEnabled }) {
   const [unwoven, setUnwoven] = useState(!fresh || !submittedOrder?.length)
   useEffect(() => {
     if (unwoven) return
@@ -130,6 +130,7 @@ export function TelaSolution({ challenge, passed, fresh, submittedOrder }) {
       <TelaMap slots={unwoven ? challenge.correctOrder : submittedOrder.map((id, index) => id === challenge.correctOrder[index] ? id : '')}
         night arrived={unwoven && passed} />
     </div>
+    {unwoven && passed && fresh && isMusicEnabled ? <audio autoPlay src="/arte-mito/audio/scafo-ulisse.mp3" /> : null}
     <details className="text-sm text-cyan-100">
       <summary className="min-h-11 cursor-pointer py-3">Rivedi i sei frammenti</summary>
       <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">

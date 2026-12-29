@@ -4,17 +4,18 @@
   "title": "Sala dell’Arte, della Mitologia e della Letteratura",
   "ghost": "La Custode della Galleria",
   "description": "Una sala tra opere d’arte, miti e testi letterari.",
-  "introHeadline": "Una galleria ancora in allestimento",
-  "introLead": "Sette zone tra arte, miti e letteratura. Per superare la sala, risolvi almeno tre quarti delle prove.",
+  "introHeadline": "La galleria delle ombre",
+  "introLead": "Sette zone e diciotto prove tra opere, miti e letteratura. Per superare la sala, risolvi almeno quattordici prove.",
   "backgroundImage": "/arte-mito/sala/veduta.webp",
   "ambientAudioSrc": "",
   "mapImage": "/arte-mito/sala/mappa.webp",
   "wrongAnswerImageSrcs": [],
-  "fear": null,
-  "rewardArtifact": {
-    "type": "hint",
-    "label": "Frammento della Galleria (provvisorio)",
-    "description": "Ricompensa narrativa provvisoria."
+  "fear": {
+    "id": "sentenza-di-minosse",
+    "name": "La sentenza di Minosse",
+    "icon": "🐍",
+    "description": "Un varco di pietra si chiude mentre Minosse pronuncia la sua sentenza.",
+    "sfxSrc": "/arte-mito/audio/errore-minosse.mp3"
   },
   "mapHotspots": [
     {
