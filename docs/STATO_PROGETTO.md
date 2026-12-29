@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 
-Il risultato della prova rivela le mete appena vinte. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La quattordicesima prova superata fa apparire il Filo di Arianna e illumina il portale nell’hub. Se è stato ottenuto un premio, la mail di riepilogo parte alla chiusura dell’intera sala dopo il salvataggio. Satie accompagna la sala e le clip di scena sono collegate. [Soglie, invio e colonna sonora](PREMI_ARTE_MITO.md)
+Il risultato della prova rivela le mete appena vinte. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La quattordicesima prova superata fa apparire il Filo di Arianna e illumina il portale nell’hub. Se è stato ottenuto un premio, la mail di riepilogo parte alla chiusura dell’intera sala dopo il salvataggio. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, invio e colonna sonora](PREMI_ARTE_MITO.md)
 
 ## Arte, Mitologia e Letteratura · giochi di fase 2
 

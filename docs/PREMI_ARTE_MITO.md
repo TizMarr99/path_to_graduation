@@ -28,22 +28,24 @@ Clip CC0 ricavate dalle anteprime ad alta qualità con il [download di anteprime
 | `errore-minosse.mp3` | 1,84 s | Collegato al feedback d’errore della sala | [Stone door close · patchytherat](https://freesound.org/people/patchytherat/sounds/530987/) |
 | `rintocco-arianna.mp3` | 2,24 s | Collegato alla prima rivelazione del Filo con audio attivo | [Bell ringing once · Fenodyrie](https://freesound.org/people/Fenodyrie/sounds/583949/) |
 | `respiro-minotauro.mp3` | 2,70 s | Incontro col Minotauro nel Filo di Arianna | [hfoon · harleto](https://freesound.org/people/harleto/sounds/202073/) |
-| `vento-inferno.ogg` | 20,00 s | Loop con dissolvenza nella giunzione per Dante, in attesa di Liszt | [Subterranean Howling Wind Loop · KolbyRFX](https://freesound.org/people/KolbyRFX/sounds/852822/) |
+| `vento-inferno.ogg` | 20,00 s | Loop con dissolvenza nella giunzione, dopo il preludio di Liszt | [Subterranean Howling Wind Loop · KolbyRFX](https://freesound.org/people/KolbyRFX/sounds/852822/) |
 | `scafo-ulisse.mp3` | 10,00 s | Arrivo di Ulisse nella soluzione della Tela del ritorno | [ship_creak · Walter_Odington](https://freesound.org/people/Walter_Odington/sounds/31574/) |
 
 Lo [scatto delle lampade](../public/arte-mito/lo-sguardo/ombre/s-03.wav) è collegato alle Ombre rubate.
 
 ## Colonna sonora
 
-Inserire eventuali MP3 in `src/assets/arte-mito/` con i nomi indicati. Il gioco usa i file presenti nella build. Le tracce dedicate prendono il posto del sottofondo durante la prova. Satie accompagna provvisoriamente la sala finché non viene fornito Buckley.
+Le copie di gioco sono in `src/assets/arte-mito/`. Le tracce dedicate prendono il posto del sottofondo durante la prova. Il preludio di Liszt suona una volta, poi il vento continua in loop. Il comando della musica e la mappa possono mettere in pausa la sequenza, che riprende dallo stesso punto. I [crediti audio](../public/arte-mito/crediti-audio.txt) sono accessibili dalla mappa.
 
-| Quando | File | Brano e fonte |
+| Quando | File e durata | Brano e fonte |
 | --- | --- | --- |
-| Atrio, mappa e prove senza brano dedicato | `buckley-dragons-lullaby.mp3` | *A Dragon’s Lullaby*, Scott Buckley, remaster 2023, CC BY 4.0. [Pagina dell’autore, MP3 Full Mix](https://www.scottbuckley.com.au/library/a-dragons-lullaby-2023/) |
-| Dentro l’opera e Gabinetto delle illusioni | `satie-gymnopedie-1.mp3` | *Gymnopédie n. 1*, Erik Satie, registrazione di Teknopazzo, CC0. Presente, convertita in MP3. [Registrazione originale](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg) |
-| Labirinto di Orfeo ed Euridice | `gluck-danza-spiriti-beati.mp3` | *Danza degli spiriti beati*, Christoph Willibald Gluck. [Versioni e licenze su IMSLP](https://imslp.org/wiki/Orfeo_ed_Euridice_(Gluck,_Christoph_Willibald)#Dance_of_the_Blessed_Spirits) |
-| La discesa nell’Inferno | `liszt-dante.mp3` | *Après une lecture du Dante*, Franz Liszt, registrazione di Roberto Poli, CC BY-SA 3.0. [IMSLP, registrazione n. 7](https://imslp.org/wiki/Ann%C3%A9es_de_p%C3%A8lerinage_II,_S.161_(Liszt,_Franz)#Recordings) |
+| Atrio, mappa e prove senza brano dedicato | `buckley-dragons-lullaby.mp3` · loop di 1:48 | *A Dragon’s Lullaby*, Scott Buckley, remaster 2023, CC BY 4.0. [Pagina dell’autore](https://www.scottbuckley.com.au/library/a-dragons-lullaby-2023/) |
+| Dentro l’opera e Gabinetto delle illusioni | `satie-gymnopedie-1.mp3` | *Gymnopédie n. 1*, Erik Satie, registrazione di Teknopazzo, CC0. [Registrazione originale](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg) |
+| Labirinto di Orfeo ed Euridice | `gluck-danza-spiriti-beati.mp3` · loop di 1:07 | *Danza degli spiriti beati*, Christoph Willibald Gluck, esecuzione sintetizzata per sei flauti dolci di David Edward Kemp, CC BY 4.0. [IMSLP #664614](https://imslp.org/wiki/File:PMLP703785-Danse_Elysees_-_Score.mp3) |
+| Ingresso nella Discesa nell’Inferno | `liszt-dante.mp3` · 27 s | *Après une lecture du Dante*, Franz Liszt, registrazione di Roberto Poli, OnClassical, CC BY-SA 3.0. [IMSLP #77127](https://imslp.org/wiki/File:PMLP09970-onclassical_poli_liszt_annees_de_pelerinage_ii_7.mp3) |
 
 ## Verifica
+
+Verifica della colonna sonora in Chrome con un banco di prova locale e i file reali. Confermati i brani selezionati per i giochi, il passaggio da Liszt al vento in loop e la ripresa del vento dopo la pausa.
 
 Build, lint e 51 test Node superati dopo il merge. I test coprono le soglie del catalogo attivo e l’invio con Supabase e Resend simulati. In Chromium a 360 px, con un profilo simulato, la Tela ha mostrato la soluzione e i premi di Napoli e del Filo di Arianna nello stesso risultato. Dal link diretto alla prova, «Continua» ha aperto il riepilogo a 14/18. Sono stati verificati anche il passaggio all’archivio in sola consultazione e la richiesta email dopo il salvataggio simulato. Il collaudo con Supabase e la consegna effettiva restano da fare.

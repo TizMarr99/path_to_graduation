@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Plays a looping background audio track.
+ * Plays a looping background track, with an optional opening cue.
  *
- * @param {{ src?: string, startTime?: number, endTime?: number|null, volume?: number }} config
+ * @param {{ src?: string, loopAfterSrc?: string, startTime?: number, endTime?: number|null, volume?: number }} config
  *   - src       — public path to the audio file
+ *   - loopAfterSrc — audio to loop after playing the opening cue once
  *   - startTime — playback start position in seconds (default 0)
  *   - endTime   — loop wrap-back point in seconds; null = native loop to end (default null)
  *   - volume    — 0–1 (default 0.15)
  * @param {boolean} isPlaying — whether the track should currently be playing
  */
 export function useBackgroundAudio(
-  { src, startTime = 0, endTime = null, volume = 0.15 } = {},
+  { src, loopAfterSrc, startTime = 0, endTime = null, volume = 0.15 } = {},
   isPlaying = false,
 ) {
   const startTimeRef = useRef(startTime)
   const endTimeRef = useRef(endTime)
   const audioRef = useRef(null)
+  const playbackRequestedRef = useRef(false)
   const [isPageVisible, setIsPageVisible] = useState(
     () => (typeof document === 'undefined' ? true : document.visibilityState === 'visible'),
   )
@@ -52,22 +54,34 @@ export function useBackgroundAudio(
 
     const audio = new Audio(src)
     audio.volume = volume
-    // Use native loop only when no segment end is configured.
-    audio.loop = endTime === null
+    audio.loop = !loopAfterSrc && endTime === null
 
     function handleTimeUpdate() {
       const end = endTimeRef.current
-      if (end !== null && audio.currentTime >= end) {
+      if (!loopAfterSrc && end !== null && audio.currentTime >= end) {
         audio.currentTime = startTimeRef.current
       }
     }
 
+    function playFollowingLoop() {
+      if (!loopAfterSrc || audio.loop) return
+      audio.loop = true
+      audio.src = loopAfterSrc
+      if (playbackRequestedRef.current && document.visibilityState === 'visible') {
+        void audio.play().catch(() => {})
+      }
+    }
+
     audio.addEventListener('timeupdate', handleTimeUpdate)
+    audio.addEventListener('ended', playFollowingLoop)
+    audio.addEventListener('error', playFollowingLoop)
     audioRef.current = audio
 
     return () => {
       audio.pause()
       audio.removeEventListener('timeupdate', handleTimeUpdate)
+      audio.removeEventListener('ended', playFollowingLoop)
+      audio.removeEventListener('error', playFollowingLoop)
       audio.src = ''
       audioRef.current = null
     }
@@ -75,20 +89,21 @@ export function useBackgroundAudio(
     // separate effect; endTime is read via ref so the handler stays current
     // without recreating the element.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src])
+  }, [loopAfterSrc, src])
 
-  // Play / pause reactively. Restarts from startTime on each play transition.
+  // Keep the opening cue or its following loop in place across pauses.
   useEffect(() => {
+    playbackRequestedRef.current = isPlaying && isPageVisible
     const audio = audioRef.current
     if (!audio) return
 
-    if (isPlaying && isPageVisible) {
-      audio.currentTime = startTimeRef.current
+    if (playbackRequestedRef.current) {
+      if (!loopAfterSrc) audio.currentTime = startTimeRef.current
       void audio.play().catch(() => {})
     } else {
       audio.pause()
     }
-  }, [isPageVisible, isPlaying, src])
+  }, [isPageVisible, isPlaying, loopAfterSrc, src])
 
   // Keep volume in sync without recreating the element.
   useEffect(() => {

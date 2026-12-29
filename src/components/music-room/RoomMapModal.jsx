@@ -1,4 +1,4 @@
-import { ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import { ART_ROOM_ID, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
 
 function RoomMapModal({
   isOpen,
@@ -34,6 +34,11 @@ function RoomMapModal({
               {category.title}
             </h2>
           </div>
+          {category.id === ART_ROOM_ID ? (
+            <a href="/arte-mito/crediti-audio.txt" target="_blank" rel="noreferrer" className="text-xs text-stone-300 underline underline-offset-2 hover:text-white">
+              Crediti audio
+            </a>
+          ) : null}
           <button
             className="shrink-0 rounded-full border border-slate-700 bg-slate-950/85 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-slate-100 transition hover:border-cyan-300/45 hover:text-cyan-100"
             onClick={onClose}

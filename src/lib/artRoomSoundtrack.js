@@ -6,17 +6,22 @@ const tracks = import.meta.glob('../assets/arte-mito/*.mp3', {
 
 const track = (name) => tracks[`../assets/arte-mito/${name}.mp3`] ?? ''
 const satie = track('satie-gymnopedie-1')
+const gluck = track('gluck-danza-spiriti-beati')
+const liszt = track('liszt-dante')
+const infernoWind = '/arte-mito/audio/vento-inferno.ogg'
 
 export const artRoomAmbientSrc = track('buckley-dragons-lullaby') || satie
 
 export function getArtRoomGameMusic(challenge, draft) {
   if (challenge?.id === 'am-illusioni' || challenge?.id === 'am-artisti') {
-    return satie === artRoomAmbientSrc ? '' : satie
+    return satie && satie !== artRoomAmbientSrc ? { src: satie } : null
   }
   if (challenge?.id === 'am-pezzo-mito') {
     const round = challenge.rounds?.[draft?.roundCursor ?? 0]
-    return round?.id === 'filo-orfeo' ? track('gluck-danza-spiriti-beati') : ''
+    return round?.id === 'filo-orfeo' && gluck ? { src: gluck } : null
   }
-  if (challenge?.id === 'am-dante') return track('liszt-dante') || '/arte-mito/audio/vento-inferno.ogg'
-  return ''
+  if (challenge?.id === 'am-dante') {
+    return liszt ? { src: liszt, loopAfterSrc: infernoWind } : { src: infernoWind }
+  }
+  return null
 }

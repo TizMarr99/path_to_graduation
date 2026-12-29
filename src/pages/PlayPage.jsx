@@ -964,7 +964,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   }, [hesitationScopeKey, hasFeedback, isComplete, currentChallenge, isCurrentChallengeResolved, archivedRoomReadOnly, shouldShowSubgameIntro, showComment])
 
   const ambientAudioSrc = (isArtRoom && artRoomAmbientSrc) || category.ambientAudioSrc || '/audio/bg_music_room.mp3'
-  const roundMusicSrc = (isArtRoom && getArtRoomGameMusic(currentChallenge, draftAnswer)) || currentChallenge?.roundMusicSrc
+  const artGameMusic = isArtRoom ? getArtRoomGameMusic(currentChallenge, draftAnswer) : null
+  const roundMusicSrc = artGameMusic?.src || currentChallenge?.roundMusicSrc
   const shouldPlayRoundMusic =
     isImmersiveRoom &&
     isMusicEnabled &&
@@ -984,7 +985,11 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
     !shouldPlayRoundMusic
 
   useBackgroundAudio({ src: ambientAudioSrc, volume: isFearActive ? 0.015 : 0.15 }, shouldPlayAmbientAudio)
-  useBackgroundAudio({ src: roundMusicSrc, volume: isFearActive ? 0.018 : 0.18 }, shouldPlayRoundMusic)
+  useBackgroundAudio({
+    src: roundMusicSrc,
+    loopAfterSrc: artGameMusic?.loopAfterSrc,
+    volume: isFearActive ? 0.018 : 0.18,
+  }, shouldPlayRoundMusic)
 
   // Immersive room intro narrative gate (shown once)
   if (shouldShowRoomIntro) {
