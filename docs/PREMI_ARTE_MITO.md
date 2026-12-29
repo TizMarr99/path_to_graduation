@@ -46,4 +46,4 @@ Inserire eventuali MP3 in `src/assets/arte-mito/` con i nomi indicati. Il gioco 
 
 ## Verifica
 
-Build, lint e 51 test Node superati sul ramo. I test coprono le soglie del catalogo attivo, la rivelazione al passaggio di soglia e il riepilogo con Supabase e Resend simulati. Il collaudo della rivelazione nel browser e la consegna effettiva restano da fare.
+Build, lint e 51 test Node superati dopo il merge. I test coprono le soglie del catalogo attivo e l’invio con Supabase e Resend simulati. In Chromium a 360 px, con un profilo simulato, la Tela ha mostrato la soluzione e i premi di Napoli e del Filo di Arianna nello stesso risultato. Dal link diretto alla prova, «Continua» ha aperto il riepilogo a 14/18. Sono stati verificati anche il passaggio all’archivio in sola consultazione e la richiesta email dopo il salvataggio simulato. Il collaudo con Supabase e la consegna effettiva restano da fare.

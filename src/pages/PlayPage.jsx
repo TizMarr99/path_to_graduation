@@ -644,6 +644,10 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   ])
 
   function handleContinue(submittedFeedback = null) {
+    const finishingArtRoom = isArtRoom &&
+      (allChallengesResolved || (submittedFeedback && resolvedChallengeCount === totalChallenges - 1))
+    if (finishingArtRoom) onReviewRoomEnd(false)
+
     stopWrongAnswerEffect()
     setNewArtAwards(null)
     setIsRoomMapVisible(false)
