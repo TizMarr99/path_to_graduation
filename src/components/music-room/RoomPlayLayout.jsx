@@ -1,3 +1,5 @@
+import './gallery.css'
+
 function FearVisualOverlay({ fearId, isActive }) {
   if (!isActive) {
     return null
@@ -35,6 +37,7 @@ function RoomPlayLayout({
   onMapClick,
   infoDisabled,
   infoDisabledReason,
+  hideHint,
   hintDisabled,
   hintDisabledReason,
   mapDisabled,
@@ -46,13 +49,15 @@ function RoomPlayLayout({
   const fear = category.fear
 
   return (
-    <section className="relative flex min-h-full flex-col overflow-hidden text-amber-50">
+    <section data-gallery={compactDesktop || undefined} className="relative flex min-h-full flex-col overflow-hidden text-amber-50">
       {backgroundImage ? (
         <img alt={category.title} className="absolute inset-0 h-full w-full object-cover" src={backgroundImage} />
       ) : null}
+      {compactDesktop ? <div className="gallery-light" /> : <>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.85)_0%,rgba(2,6,23,0.50)_35%,rgba(2,6,23,0.88)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(251,191,36,0.10),_transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(34,211,238,0.08),_transparent_30%)]" />
       <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:72px_72px]" />
+      </>}
       <FearVisualOverlay fearId={fear?.id} isActive={isFearActive} />
 
       <div className={['relative z-20 flex flex-1 flex-col', isFearActive ? 'horror-shake' : ''].join(' ')}>
@@ -111,7 +116,7 @@ function RoomPlayLayout({
             i
           </button>
 
-          <button
+          {!hideHint && <button
             aria-label="Apri indizio"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-300/30 bg-amber-400/10 text-base font-bold text-amber-50 transition hover:border-amber-200/55 hover:bg-amber-400/18 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={hintDisabled}
@@ -120,7 +125,7 @@ function RoomPlayLayout({
             type="button"
           >
             💡
-          </button>
+          </button>}
           <div className="flex flex-1 flex-wrap items-center gap-2 text-sm text-slate-300">
             <span className="inline-flex items-center rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-emerald-100">
               ✓ {sessionCorrectCount}

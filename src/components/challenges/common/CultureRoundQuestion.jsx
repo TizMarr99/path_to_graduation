@@ -25,7 +25,7 @@ export default function CultureRoundQuestion({ challenge, round, choices, value,
         {round.art.hint && <p>{round.art.hint}</p>}
         <ChallengeAssetGallery compact assets={round.art.hintAssets} />
       </div> : <button className="round-reveal" type="button" disabled={disabled || hintUnavailable} onClick={onRevealHint}>
-        Acquista un indizio · {challenge.artHintCost} cr
+        Acquista un indizio · {challenge.artHintCost} 🪙
       </button> : null}
       {open ? <label className="round-answer-label block">La tua risposta
         <input className="round-text-input mt-2" autoComplete="off" placeholder="Scrivi la tua risposta…" disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />

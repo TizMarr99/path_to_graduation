@@ -7,6 +7,7 @@ import CultureRoundQuestion from './CultureRoundQuestion.jsx'
 import ReorderableList from './ReorderableList.jsx'
 import { ImagePointRoundInput, ImagePointSolution, RestorationRoundInput, ShadowRoundInput } from './ArtRoundInput.jsx'
 import { ArtWorkbench } from './ArtGameControls.jsx'
+import { literaryRounds } from './literaryRounds.js'
 import './round-games.css'
 import { evaluateVisualRound, reconcileVisualTimelineOrder } from '../../../lib/visualChallengeRules.js'
 import { hasAllArtSlots, shadowTourFinished } from '../../../lib/artGames.js'
@@ -104,8 +105,9 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     } })
   }
 
+  const clueCost = progressive && artRoom ? challenge.artHintCost * visible : challenge.artHintCost
   function revealClue() {
-    if (disabled || locked || (challenge.artHintCost && !onBuyArtHint?.(challenge.artHintCost, 'Acquisto indizio'))) return
+    if (disabled || locked || (clueCost && !onBuyArtHint?.(clueCost, 'Acquisto indizio'))) return
     onChallengeStateChange({ progressiveClueVisibleCounts: {
       ...challengeState.progressiveClueVisibleCounts, [round.id]: visible + 1,
     } })
@@ -122,12 +124,16 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     </details>}
   </>
   const submitRow = <div className="round-submit-row">
-    <p role="status">{hasAnswer ? dupe ? `Hai scelto ${choices.find((choice) => choice.id === value)?.text} come originale.` : 'Risposta pronta per la conferma.' : dupe ? 'Seleziona la versione che ritieni originale.' : 'Scegli o scrivi una risposta per continuare.'}<small>La risposta confermata è definitiva.</small></p>
+    {artRoom ? <p role="status">{hasAnswer ? 'La conferma è definitiva.' : dupe ? 'Scegli l’originale.'
+      : restoration ? 'Completa il restauro.' : imagePoint ? 'Indica la posizione sul dipinto.'
+      : textFields ? 'Completa entrambi i nomi.' : round.mode === 'free_text' ? 'Scrivi la risposta.'
+      : multipleSelect ? `Scegli ${selectionLimit} risposte.` : 'Scegli una risposta.'}</p> :
+    <p role="status">{hasAnswer ? dupe ? `Hai scelto ${choices.find((choice) => choice.id === value)?.text} come originale.` : 'Risposta pronta per la conferma.' : dupe ? 'Seleziona la versione che ritieni originale.' : 'Scegli o scrivi una risposta per continuare.'}<small>La risposta confermata è definitiva.</small></p>}
     <button className="round-confirm" disabled={disabled || !hasAnswer} type="submit">Conferma risposta <span aria-hidden="true">→</span></button>
   </div>
   const response = <>
       {progressive ? <ProgressiveClueBoard challenge={challenge} round={round} visible={visible} value={value} disabled={disabled}
-        hintUnavailable={challenge.artHintCost > credits}
+        clueCost={clueCost} hintUnavailable={clueCost > credits}
         onChange={change} onReveal={revealClue} /> : shadow ? <ShadowRoundInput key={round.id} {...{ challenge, round, draftAnswer, challengeState,
           onChallengeStateChange, onDraftAnswerChange, onBuyArtHint, isMusicEnabled, credits, value, disabled }}
           onChange={change} /> : restoration ? <RestorationRoundInput key={round.id} round={round} value={value}
@@ -182,7 +188,11 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       {!progressive && !shadow && !imagePoint && submitRow}
   </>
 
-  const question = challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
+  const LiteraryRound = literaryRounds[challenge.quizSubType]
+  const question = LiteraryRound ? <>
+    <LiteraryRound key={round.id} round={round} choices={orderedChoices} value={value} disabled={disabled} onChange={change} />
+    {submitRow}
+  </> : challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
     value={value} disabled={disabled} onChange={change} hintRevealed={visible > 1}
     hintUnavailable={challenge.artHintCost > credits} onRevealHint={revealClue} /> : (
     <div className={`space-y-5 ${artRoom ? 'lg:space-y-3' : ''} ${artRoom && !illustratedArtRound && !dupe && !progressive && !shadow && !imagePoint && !restoration ? 'max-w-3xl' : ''}`}>
@@ -212,7 +222,8 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     {locked ? <ResultModal isOpen={!roundFeedback?.hidden} feedback={{
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
-      message: `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
+      message: artRoom ? result.solution : `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
+      explanation: artRoom ? round.explanation : null,
       solutionLines: result.fieldResults?.map(({ label, expected, isCorrect }) =>
         `${label}: ${expected} (${isCorrect ? 'corretto' : 'errato'})`),
     }} showMetrics={false} focusSolution={artRoom} disabled={disabled}

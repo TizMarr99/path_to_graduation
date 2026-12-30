@@ -1,5 +1,5 @@
 /** Presentation only: revealed clues and answers remain in the session draft. */
-export default function ProgressiveClueBoard({ challenge, round, visible, value, disabled, hintUnavailable, onChange, onReveal }) {
+export default function ProgressiveClueBoard({ challenge, round, visible, value, disabled, clueCost, hintUnavailable, onChange, onReveal }) {
   const emoji = challenge.quizSubType === 'brand_emoji'
   const myth = challenge.quizSubType === 'mito_indizi'
   const imageRiddle = challenge.quizSubType === 'am-emoji'
@@ -25,13 +25,13 @@ export default function ProgressiveClueBoard({ challenge, round, visible, value,
         <button className="round-reveal" type="button" disabled={disabled || complete || hintUnavailable} onClick={onReveal}>
           <span aria-hidden="true">{complete ? '✓' : '+'}</span>
           {complete ? 'Tutti gli indizi rivelati' : emoji ? 'Rivela un’altra emoji' : 'Rivela un altro indizio'}
-          {!complete && challenge.artHintCost ? ` · ${challenge.artHintCost} cr` : ''}
+          {!complete && clueCost ? <span>{clueCost} 🪙</span> : ''}
         </button>
         {!complete && hintUnavailable ? <p>Crediti insufficienti.</p> : null}
       </div>
     </section>
     <section className="clue-answer-panel" aria-label="Rispondi al rebus">
-      <span className="round-eyebrow">Il nome dietro le tracce</span>
+      {!artRoom && <span className="round-eyebrow">Il nome dietro le tracce</span>}
       <h4>{round.prompt || (myth ? 'Chi è il protagonista del mito?' : 'Quale brand si nasconde?')}</h4>
       <p>{!artRoom && 'Collega gli indizi e scrivi il nome del brand. '}Puoi rispondere anche subito.</p>
       <label className="round-answer-label" htmlFor={`${challenge.id}-brand-answer`}>La tua risposta</label>

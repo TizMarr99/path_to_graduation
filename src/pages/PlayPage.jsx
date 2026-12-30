@@ -324,7 +324,7 @@ function SubgameNavigator({ currentSubgameId, lockedSubgameIds = [], onSelect, r
 
   return (
     <nav aria-label="Sottogiochi della zona"
-      className={`space-y-2 rounded-[1.4rem] border border-slate-800 bg-slate-900/60 px-4 py-4 ${compactDesktop ? 'lg:space-y-0 lg:py-2.5' : ''}`}>
+      className={`space-y-2 rounded-[1.4rem] border border-slate-800 bg-slate-900/60 px-4 py-4 ${compactDesktop ? 'art-index lg:space-y-0 lg:py-2.5' : ''}`}>
       <p className={`text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-slate-300/75 ${compactDesktop ? 'lg:sr-only' : ''}`}>
         Sottogiochi della zona
       </p>
@@ -1243,6 +1243,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             credits={credits}
             infoDisabled={infoDisabled}
             infoDisabledReason={infoDisabledReason}
+            hideHint={isArtRoom && !hasHint}
             hintDisabled={hintDisabled}
             hintDisabledReason={hintDisabledReason}
             isFearActive={isFearActive}
@@ -1282,7 +1283,7 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
                     ref={challengeMediaRef}
                   >
                     {currentChallengeLocked ? <DailyLimitOverlay /> : null}
-                    <div className={`overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6 ${isArtRoom ? 'lg:py-4' : ''}`}>
+                    <div className={isArtRoom ? "art-stage" : `overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 px-4 py-5 shadow-[0_0_60px_rgba(15,23,42,0.2)] backdrop-blur-xl sm:px-5 sm:py-6`}>
                       {!isArtRoom && <div className="mb-4">
                         <span className="inline-flex items-center rounded-full border border-amber-300/20 bg-amber-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-amber-100">
                           {challengeTypeLabels[currentChallenge.type] ?? currentChallenge.type}

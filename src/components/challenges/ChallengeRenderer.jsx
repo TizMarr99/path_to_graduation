@@ -27,6 +27,18 @@ function ChallengeRenderer({
 }) {
   if (isResolved) {
     const answers = savedFeedback?.playerAnswers ?? describePlayerAnswers(challenge, savedDraft)
+    if (challenge.id.startsWith('am-')) return <section className="gallery-record">
+      <h2>{challenge.title}</h2>
+      <h3>Le tue risposte</h3>
+      {answers.length ? <dl>{answers.map(({ label, answer }, i) => {
+        const image = challenge.rounds?.[i]?.assets?.find(asset => asset.kind === 'image')
+        return <div key={i}>
+          <dt>{image && <img alt="" src={image.src} />}{label}</dt>
+          <dd>{answer}</dd>
+        </div>
+      })}</dl> : <p>Risposte non disponibili in questo salvataggio.</p>}
+      <button type="button" className="round-confirm" onClick={onReview}>Rivedi risultato</button>
+    </section>
     return (
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-white">{challenge.title}</h2>

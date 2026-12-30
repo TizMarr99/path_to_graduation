@@ -62,6 +62,7 @@ function ResultModal({
   return createPortal(
     <div
       aria-modal="true"
+      data-art-result={focusSolution ? (feedback.isCorrect ? 'correct' : 'error') : undefined}
       className={`fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/92 px-4 py-6 ${visualSolution ? 'lg:pb-20' : ''}`}
       role="dialog"
     >
@@ -86,6 +87,7 @@ function ResultModal({
 
       <div
         className={[
+          focusSolution ? 'gallery-sheet' : '',
           'relative z-10 max-h-[90dvh] overflow-y-auto flex w-full max-w-2xl flex-col rounded-[2rem] border p-6 shadow-[0_0_90px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:p-7',
           visualSolution ? 'lg:max-h-[calc(100dvh-6.5rem)] lg:max-w-5xl' : '',
           spiderImageSrc || flyingInsectImageSrcs?.length ? '!bg-slate-950' : '',
@@ -94,7 +96,11 @@ function ResultModal({
             : `border-rose-300/25 bg-rose-500/10 ${visualSolution ? '' : 'sm:-translate-x-8 lg:-translate-x-12'}`,
         ].join(' ')}
       >
-        {characterComment && character ? (
+        {focusSolution && characterComment && character ? <figure className="gallery-voice">
+          {character.imageSrc && <img alt="" src={character.imageSrc} />}
+          <div><figcaption>{character.name}</figcaption>
+            <blockquote>«{characterComment.text}»</blockquote></div>
+        </figure> : characterComment && character ? (
           <div className="mb-5 flex items-start gap-4">
             {character.imageSrc ? (
               <div
@@ -138,7 +144,15 @@ function ResultModal({
         {rewardNotice}
         {hasSolutionContent || visualSolution ? (
           <div className={visualSolution ? 'mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : 'mt-5'}>
-            {hasSolutionContent && (
+            {hasSolutionContent && focusSolution ? (
+              <div className="gallery-answer">
+                {feedback.message && <p>{feedback.message}</p>}
+                {feedback.explanation && <p>{feedback.explanation}</p>}
+                {feedback.solutionLines?.length > 0 && <ol>
+                  {feedback.solutionLines.map((line, i) => <li key={i}>{line}</li>)}
+                </ol>}
+              </div>
+            ) : hasSolutionContent && (
               <div className={`w-full rounded-[1.5rem] border px-5 py-5 ${panelTone}`}>
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-200/75">Soluzione</p>
                 {feedback.message && <p className="mt-3 text-sm leading-6 text-slate-100/90">{feedback.message}</p>}
