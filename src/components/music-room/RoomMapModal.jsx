@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { ART_POSTCARDS_PATH, ART_ROOM_ID, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import { ART_ROOM_ID } from '../../lib/artRoomRewards'
+import ArtMapDialog from './ArtMapDialog.jsx'
 
 function RoomMapModal({
   isOpen,
@@ -15,8 +15,21 @@ function RoomMapModal({
     return null
   }
 
-  const hotspots = category.mapHotspots ?? []
+  if (category.id === ART_ROOM_ID) {
+    return (
+      <ArtMapDialog
+        category={category}
+        currentZoneId={currentZoneId}
+        activeZoneIds={activeZoneIds}
+        interactionDisabled={interactionDisabled}
+        prizeProgress={prizeProgress}
+        onClose={onClose}
+        onSelectZone={onSelectZone}
+      />
+    )
+  }
 
+  const hotspots = category.mapHotspots ?? []
 
   return (
     <div
@@ -35,11 +48,6 @@ function RoomMapModal({
               {category.title}
             </h2>
           </div>
-          {category.id === ART_ROOM_ID ? (
-            <a href="/arte-mito/crediti-audio.txt" target="_blank" rel="noreferrer" className="text-xs text-stone-300 underline underline-offset-2 hover:text-white">
-              Crediti audio
-            </a>
-          ) : null}
           <button
             className="shrink-0 rounded-full border border-slate-700 bg-slate-950/85 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-slate-100 transition hover:border-cyan-300/45 hover:text-cyan-100"
             onClick={onClose}
@@ -92,23 +100,6 @@ function RoomMapModal({
           </div>
 
           <div className="flex min-h-0 flex-col rounded-[1rem] bg-white/[0.04] p-3 sm:p-4">
-            {prizeProgress?.length ? (
-              <details className="mb-3 shrink-0 rounded-lg border border-amber-300/25 bg-amber-950/30 px-3 py-2 text-sm text-amber-50">
-                <summary className="cursor-pointer font-semibold">Soglie dei premi</summary>
-                <ul className="mt-2 space-y-1 text-xs">
-                  {prizeProgress.map((result) => (
-                    <li key={result.id}>
-                      {category.subPrizes.find(({ id }) => id === result.id)?.label} · {result.passed}/{result.total} prove · {result.won
-                        ? `${ART_ROOM_TRIPS.find(({ id }) => id === result.id)?.city ?? 'Viaggio'} conquistata`
-                        : `soglia ${result.required}/${result.total}`}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : null}
-            {category.id === ART_ROOM_ID ? (
-              <Link to={ART_POSTCARDS_PATH} className="mb-3 block shrink-0 text-sm font-semibold text-amber-200 underline underline-offset-4 hover:text-white">Le tue mete</Link>
-            ) : null}
             <p className="mb-3 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-cyan-200/80">
               Scegli una zona
             </p>

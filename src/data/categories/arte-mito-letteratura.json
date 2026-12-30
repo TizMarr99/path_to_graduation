@@ -13,8 +13,9 @@
   "fear": {
     "id": "sentenza-di-minosse",
     "name": "La sentenza di Minosse",
-    "icon": "🐍",
-    "description": "Un varco di pietra si chiude mentre Minosse pronuncia la sua sentenza.",
+    "icon": "🕷️",
+    "description": "I ragni invadono la sala mentre Minosse pronuncia la sua sentenza.",
+    "spiderImageSrc": "/33fd094fd495745cf38c4fe89a92a1e8.gif",
     "sfxSrc": "/arte-mito/audio/errore-minosse.mp3"
   },
   "mapHotspots": [
@@ -268,18 +269,18 @@
   "introNarrative": {
     "guardian": {
       "name": "Virgilio",
-      "message": "Di là ti levavano le figure da sotto gli occhi. Qui t’ingannano anche appese al muro. Vieni. Ho già condotto un vivo per scale peggiori."
+      "message": "Sono Virgilio. Ho già fatto da guida a Dante. Con te vorrei fermarmi un po’ di più. Guarda quel quadro. Dove ti cade l’occhio?"
     },
     "inquisitor": {
       "name": "Minosse",
-      "message": "Guarda com’entri. Il poeta ti mostra la via, a me tocca il conto. Bada a quel che consegni. La mia coda non ha mai fatto un giro di cortesia."
+      "message": "Sono Minosse. Qui giudico io. Per passare devi superare quattordici prove su diciotto. Virgilio, ti vedo. Lascia che risponda lei."
     }
   },
   "characterComments": {
     "onCorrect": [
       {
         "speaker": "guardian",
-        "text": "Ben veduto. Tieni a mente il particolare che t’ha fatto decidere."
+        "text": "Ben visto. Quel dettaglio fa tutta la differenza."
       },
       {
         "speaker": "guardian",
@@ -287,89 +288,89 @@
       },
       {
         "speaker": "guardian",
-        "text": "Questa è buona. Rifai a mente il cammino, ché vale più d’una risposta imparata."
+        "text": "Hai fatto bene a fidarti del tuo occhio."
       },
       {
         "speaker": "guardian",
-        "text": "Sì. Se Minosse ha da ridire, lo dica a me."
+        "text": "Sì. Hai visto la faccia di Minosse?"
       },
       {
         "speaker": "guardian",
-        "text": "Questa portala con te. Più giù avrai meno luce e lo stesso paio d’occhi."
+        "text": "Esatto. Da qui in poi fai strada tu."
       }
     ],
     "onWrong": [
       {
         "speaker": "inquisitor",
-        "text": "Se bastasse dirlo con fermezza, avrei i cerchi vuoti."
+        "text": "Se bastasse la sicurezza, avrei i cerchi vuoti."
       },
       {
         "speaker": "inquisitor",
-        "text": "Nemmeno un giro di coda. La risposta cade da sé."
+        "text": "No. Rileggi la domanda. Adesso lo vedi?"
       },
       {
         "speaker": "inquisitor",
-        "text": "Stavo per chiederti ragione. Poi ho riletto la risposta."
+        "text": "Virgilio ha appena distolto lo sguardo. Ha capito anche lui."
       },
       {
         "speaker": "inquisitor",
-        "text": "Ne ho sentite di più false. Quelle almeno tentavano d’ingannarmi."
+        "text": "Questa la segno nella colonna degli errori."
       },
       {
         "speaker": "inquisitor",
-        "text": "Leggi la soluzione. Lo stesso errore due volte comincia a sembrare una scelta."
+        "text": "Guarda la soluzione. La prossima volta ti voglio più attenta."
       },
       {
         "speaker": "inquisitor",
-        "text": "Il poeta ti mostri dov’hai perso la via. Io ho già finito di contare."
+        "text": "No, poeta. Non puoi rispondere tu al posto suo."
       },
       {
         "speaker": "inquisitor",
-        "text": "No. Se hai un’arringa pronta, serbala per il poeta. A lui piacciono i discorsi lunghi."
+        "text": "Risposta sbagliata. Vuoi fare appello? Il giudice sono sempre io."
       },
       {
         "speaker": "inquisitor",
-        "text": "Ho l’Inferno pieno d’errori. Per il tuo ho trovato posto a occhi chiusi."
+        "text": "Peccato. Per un momento ci avevo creduto anch’io."
       }
     ],
     "onHintUsed": [
       {
         "speaker": "guardian",
-        "text": "Se due risposte ti paiono buone, cerca dove si dividono."
+        "text": "Se sei in dubbio, prova a escludere una possibilità alla volta."
       },
       {
         "speaker": "guardian",
-        "text": "Il lume basta per un passo. Dopo, vedrai un poco più in là."
+        "text": "Anche Dante ogni tanto mi chiedeva una mano."
       },
       {
         "speaker": "guardian",
-        "text": "Rileggi la domanda con questo in mano. Può cambiare ciò che ti pareva certo."
+        "text": "Rileggi la domanda. C’è una parola che adesso ti dice qualcosa in più?"
       },
       {
         "speaker": "guardian",
-        "text": "Torna a guardare quel che credevi d’aver già visto. Lì serve l’indizio."
+        "text": "Prenditi un momento. Che cosa cambia con questo indizio?"
       }
     ],
     "onHesitation": [
       {
         "speaker": "inquisitor",
-        "text": "Ti lascio pensare. È il privilegio dei vivi, qui dentro."
+        "text": "Fai pure con calma. Io ho l’eternità."
       },
       {
         "speaker": "inquisitor",
-        "text": "Quando avrai finito di giudicare le risposte, tocca a me."
+        "text": "Quando hai finito di pensarci, tocca a me."
       },
       {
         "speaker": "inquisitor",
-        "text": "Se aspetti che una risposta si confessi, mettiti comoda."
+        "text": "Se aspetti che la risposta si confessi, mettiti comoda."
       },
       {
         "speaker": "inquisitor",
-        "text": "Alla mia soglia anche i morti si decidono a parlare."
+        "text": "Poeta, la lasciamo pensare?"
       },
       {
         "speaker": "inquisitor",
-        "text": "La coda è ferma. Bada che non è un invito a imitarla."
+        "text": "Ho già contato tutte le crepe del soffitto. Due volte."
       }
     ]
   },
