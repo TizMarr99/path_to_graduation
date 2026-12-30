@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { ArtText, ArtWorkbench, artButton, artColumns, artMarker } from './ArtGameControls.jsx'
 import { artPointFromEvent, assignArtSlot, positionStyle, shadowTourFinished } from '../../../lib/artGames.js'
 
-const shadowDuration = 5000
+const emptyLamps = []
+const shadowDuration = 3000
+const shadowStep = shadowDuration / 4
+const lampPositions = ['left-[1%] top-[48%]', 'left-[14%] bottom-[1%]', 'right-[14%] bottom-[1%]', 'right-[1%] top-[48%]']
+const lampDirections = ['sinistra laterale', 'sinistra frontale', 'destra frontale', 'destra laterale']
 
 function preloadImage(asset) {
   const img = new Image()
@@ -16,18 +20,22 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
   const [lamp, setLamp] = useState(null)
+  const [selectedLamp, setSelectedLamp] = useState(null)
   const [now, setNow] = useState(Date.now)
   const pending = useRef(false)
+  const purchasePending = useRef(false)
   const generation = useRef(0)
   const stage = useRef(null)
-  const paid = draftAnswer.artTools?.[round.id]?.lamps ?? []
+  const paid = draftAnswer.artTools?.[round.id]?.lamps ?? emptyLamps
   const assets = round.assets
   const remaining = deadline - now
-  const active = remaining > 0 ? Math.max(0, Math.min(3, Math.floor((shadowDuration - remaining) / 1250))) : null
+  const active = remaining > 0 ? Math.max(0, Math.min(3, Math.floor((shadowDuration - remaining) / shadowStep))) : null
   const finished = shadowTourFinished(challengeState, round.id, now)
   const shown = active ?? (finished ? lamp : null)
 
   useEffect(() => () => { generation.current += 1 }, [])
+
+  useEffect(() => { purchasePending.current = false }, [paid])
 
   useEffect(() => {
     if (deadline > Date.now()) stage.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
@@ -35,7 +43,7 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
 
   useEffect(() => {
     if (!deadline || active === null) return
-    const next = deadline - shadowDuration + (active + 1) * 1250
+    const next = deadline - shadowDuration + (active + 1) * shadowStep
     const timer = setTimeout(() => setNow(Date.now()), Math.max(0, next - Date.now()))
     return () => clearTimeout(timer)
   }, [active, deadline])
@@ -73,23 +81,46 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
 
   function chooseLamp(index) {
     if (!finished || disabled) return
-    if (!paid.includes(index)) {
-      if (paid.length >= 2 || !onBuyArtHint?.(challenge.artHintCost, 'Riaccensione lampada')) return
-      onDraftAnswerChange({ artTools: { ...draftAnswer.artTools, [round.id]: { lamps: [...paid, index] } } })
+    setSelectedLamp(index)
+    if (paid.includes(index)) setLamp(lamp === index ? null : index)
+  }
+
+  function buyLamp() {
+    if (purchasePending.current || disabled || selectedLamp === null || paid.includes(selectedLamp) || paid.length >= 2 || credits < challenge.artHintCost) return
+    purchasePending.current = true
+    if (!onBuyArtHint?.(challenge.artHintCost, 'Riaccensione lampada')) {
+      purchasePending.current = false
+      return
     }
-    setLamp(lamp === index ? null : index)
+    onDraftAnswerChange({ artTools: { ...draftAnswer.artTools, [round.id]: { lamps: [...paid, selectedLamp] } } })
+    setLamp(selectedLamp)
   }
 
   return <ArtWorkbench artwork={
-    <figure ref={stage} className="relative mx-auto grid aspect-square w-[min(100%,48dvh)] max-w-md place-items-center overflow-hidden rounded-xl bg-black">
+    <div ref={stage} className="relative mx-auto w-full max-w-md pb-14">
+    <figure className="relative mx-auto grid aspect-square w-[min(80%,48dvh)] place-items-center overflow-hidden rounded-xl bg-black">
       <img src="/arte-mito/lo-sguardo/ombre/s-01.webp" alt=""
         className={`absolute inset-0 size-full object-cover transition-opacity duration-150 motion-reduce:transition-none ${shown === null ? 'opacity-20' : 'opacity-70'}`} />
       <img src="/arte-mito/lo-sguardo/ombre/s-02.webp" alt=""
         className={`absolute inset-0 size-full object-fill transition-opacity duration-150 motion-reduce:transition-none ${shown === null ? 'opacity-0' : 'opacity-35'}`} />
-      {assets.map((asset, index) => <img key={asset.id} src={asset.src} alt={shown === index ? `Sagoma illuminata dalla lampada ${index + 1}` : ''}
+      {assets.map((asset, index) => <img key={asset.src} src={asset.src} alt={shown === index ? `Sagoma illuminata dalla lampada ${index + 1}` : ''}
         className={`absolute inset-0 size-full object-contain transition-opacity duration-150 motion-reduce:transition-none ${shown === index ? 'opacity-100' : 'opacity-0'}`} />)}
       {shown === null && <span className="z-10 text-sm text-slate-400">Telo al buio</span>}
-    </figure>}>
+    </figure>
+    <div role="group" aria-label="Lampade intorno al telo">
+      {assets.map((asset, index) => {
+        const owned = paid.includes(index)
+        const unavailable = finished && !owned && (paid.length >= 2 || credits < challenge.artHintCost)
+        return <button key={asset.src} type="button" title={`Lampada ${index + 1}, ${lampDirections[index]}`}
+          aria-label={`Lampada ${index + 1}, ${lampDirections[index]}${owned ? ', acquistata' : unavailable ? ', non acquistabile' : ''}`}
+          aria-pressed={finished ? selectedLamp === index : undefined}
+          disabled={!finished || disabled || unavailable} onClick={() => chooseLamp(index)}
+          className={`absolute ${lampPositions[index]} grid size-11 place-items-center rounded-full border text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 ${shown === index ? 'border-amber-100 bg-amber-200 text-slate-950 shadow-[0_0_24px_#fde68a]' : selectedLamp === index ? 'border-cyan-200 bg-cyan-950 text-cyan-100' : 'border-slate-500 bg-slate-900 text-slate-200'} ${unavailable ? 'opacity-30' : ''}`}>
+          <span aria-hidden="true">? {index + 1}</span>
+        </button>
+      })}
+    </div>
+    </div>}>
     {!deadline && <button className="round-confirm" type="button" disabled={disabled || loading} onClick={start}>
       {loading ? 'Caricamento delle sagome…' : error ? 'Riprova il caricamento' : 'Accendi le luci'}
     </button>}
@@ -97,18 +128,22 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
     {active !== null && <div className="space-y-2">
       <p role="status" className="text-sm text-slate-300">Lampada {active + 1} di 4</p>
       <div className="grid max-w-48 grid-cols-4 gap-1" aria-hidden="true">
-        {assets.map((asset, index) => <span key={asset.id}
+        {assets.map((asset, index) => <span key={asset.src}
           className={`h-1 rounded-full ${index === active ? 'bg-amber-200' : index < active ? 'bg-cyan-200/60' : 'bg-slate-700'}`} />)}
       </div>
     </div>}
     {finished && <>
       <ArtText label="Titolo della scultura" value={value} onChange={onChange} disabled={disabled} />
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Lampade da riaccendere">
-        {assets.map((asset, index) => <button key={asset.id} type="button" className={artButton} aria-pressed={lamp === index}
-          disabled={disabled || (!paid.includes(index) && (paid.length >= 2 || credits < challenge.artHintCost))}
-          onClick={() => chooseLamp(index)}>
-          Lampada {index + 1}{paid.includes(index) ? ' · acquistata' : ` · ${challenge.artHintCost} cr`}
-        </button>)}
+      <div className="space-y-2 text-sm text-slate-200" aria-live="polite">
+        <p>Seleziona una lampada attorno al telo. Acquistane al massimo due: le viste acquistate restano disponibili fino alla conferma.</p>
+        <p>{paid.length}/2 lampade acquistate ? {challenge.artHintCost} credito per lampada</p>
+        {selectedLamp !== null && (paid.includes(selectedLamp)
+          ? <p>Lampada {selectedLamp + 1} acquistata: toccala di nuovo per {lamp === selectedLamp ? 'spegnerla' : 'riaccenderla'}.</p>
+          : <button type="button" className={artButton} disabled={disabled || paid.length >= 2 || credits < challenge.artHintCost} onClick={buyLamp}>
+              Acquista lampada {selectedLamp + 1} ? {challenge.artHintCost} credito
+            </button>)}
+        {paid.length >= 2 ? <p>Hai raggiunto il limite: le altre lampade sono bloccate.</p>
+          : credits < challenge.artHintCost && <p>Crediti insufficienti per acquistare un'altra lampada.</p>}
       </div>
       <div className="round-submit-row">
         <button className="round-confirm" type="submit" disabled={disabled || !value.trim()}>Conferma risposta</button>

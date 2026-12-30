@@ -825,7 +825,7 @@
       "id": "am-ombre-rubate",
       "type": "multi_round_quiz",
       "title": "Le ombre rubate",
-      "prompt": "Osserva la scultura dietro il telo. Hai cinque secondi di luce, poi puoi scrivere il titolo con calma.",
+      "prompt": "Osserva le quattro ombre in tre secondi. Poi scrivi il titolo con calma: puoi acquistare fino a due lampade e riaccenderle liberamente prima di confermare.",
       "zoneId": "lo-sguardo",
       "quizSubType": "am-ombre-rubate",
       "creditReward": 0,

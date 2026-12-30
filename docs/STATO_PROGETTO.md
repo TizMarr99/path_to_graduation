@@ -1,5 +1,11 @@
 # Stato del progetto e lavoro rimanente
 
+## Ombre rubate ? revisione locale del 30 dicembre 2026
+
+**Implementato su `codex/arte-ombre`.** Il passaggio gratuito dura tre secondi, suddivisi tra quattro viste. Le lampade sono disposte attorno al telo nell?ordine delle immagini; dopo la visione si seleziona una lampada e si conferma separatamente l?acquisto di 1 credito. Al massimo due viste per opera restano riaccendibili senza timer fino alla risposta; le altre sono bloccate. Scadenze e acquisti gi? salvati mantengono il loro formato e le scadenze in corso non vengono riscritte.
+
+**Verifica.** Build, lint e 52 test Node superati; resta l?avviso Vite sulle dimensioni del bundle. L?accesso al browser di verifica non era disponibile: disposizione, interazioni, ripresa e riconoscibilit? delle sagome richiedono ancora un collaudo desktop e mobile, in particolare su telefono reale.
+
 ## Arte, Mitologia e Letteratura · prima revisione visiva del 30 dicembre 2026
 
 **Implementato in locale su `codex/arte-regia`.** La sala ha una cornice propria. Le divinità si osservano sopra i due campi dei nomi, i legami si scelgono sui rami di un albero e titoli e versi si scrivono sulla pagina. Il Cartellino mostra un’opera per volta e propone le correzioni solo per i dati falsi individuati. Conserva la soglia 7/10. Anche le bozze precedenti usano la nuova regola alla consegna. I risultati già salvati restano invariati.

@@ -43,6 +43,8 @@ Sei frammenti mescolati per cinque posti, scambiabili con due tocchi, senza rota
 
 ### Le ombre rubate
 
+**Revisione del 30 dicembre 2026.** Il passaggio iniziale dura tre secondi; le viste acquistate restano consultabili senza timer. L?acquisto richiede selezione e conferma esplicita, fino a due lampade per opera, a 1 credito ciascuna. Le specifiche storiche seguenti descrivono il progetto precedente.
+
 **Approvato il 24 dicembre 2026, da implementare.** Gioco autonomo a chiusura di Lo sguardo. Due round, uno sul *Discobolo* di Mirone e uno sul *Pensatore* di Rodin. Dietro un telo, una scultura si riconosce dalle ombre proiettate da lampade disposte a semicerchio. **Escludere la prospettiva più celebre da tutte le lampade, anche a pagamento.** Riservarla alla rivelazione dell’opera dopo la conferma.
 
 **Sequenza approvata.** «Accendi le luci» avvia un solo passaggio gratuito per opera. Quattro lampade si accendono automaticamente da sinistra a destra, ciascuna per 1,25 secondi. Il tempo parte quando la prima sagoma è visibile. Le tre dissolvenze di circa 150 ms sono comprese nei cinque secondi complessivi, senza intervalli al buio. La scultura resta ferma. Un lieve scatto meccanico e il fascio nella polvere accompagnano ogni accensione. Dopo la quarta vista torna il buio.
