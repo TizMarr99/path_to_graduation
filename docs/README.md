@@ -6,6 +6,7 @@ Per lo stato corrente e i risultati del collaudo di Arte, Mitologia e Letteratur
 
 | Esigenza | Documento |
 | --- | --- |
+| Affidare e verificare la revisione artistica della sala | [Piano di lavoro per le chat](PIANO_REVISIONE_ARTE_MITO.md) |
 | Riprendere la produzione dei media di Arte, Mitologia e Letteratura | [Rifinitura artistica](media/rifinitura-arte-mito.md) · [Inventario, anteprime e recuperi](MEDIA_ARTE_MITO.md) |
 | Riprendere il lavoro sui 18 giochi di Arte, Mitologia e Letteratura | [Stato e verifiche](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2) · [Passaggio di consegne](CONTESTO_CHAT.md#arte-e-mito--ripresa-dellintegrazione) |
 | Rivedere cartoline, mail del Filo e colonna sonora | [Premi di Arte, Mitologia e Letteratura](PREMI_ARTE_MITO.md) |
