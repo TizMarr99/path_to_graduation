@@ -1,11 +1,10 @@
 import process from 'node:process'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
-import { ART_POSTCARDS_PATH, ART_ROOM_ARTIFACT } from '../../src/lib/artRoomRewards.js'
+import { ART_POSTCARDS_PATH, ART_ROOM_ARTIFACT, ART_ROOM_EMAIL_KEY } from '../../src/lib/artRoomRewards.js'
 import { hasSavedArtRoomArtifact } from '../../src/lib/artRoomProgress.js'
 import { prizeEmailSender, recordPrizeEmail } from '../../server/prizeEmail.js'
 
-const EMAIL_KEY = 'arte_mito_premi'
 const DEFAULT_SITE = 'https://la-mostra-delle-ombre.vercel.app'
 
 function renderArtArtifactMail(site) {
@@ -62,7 +61,7 @@ export default async function handler(req, res) {
     const { data: progress, error: progressError } = await supabase.from('player_progress')
       .select('email_state').eq('access_code_id', playerId).single()
     if (progressError) return res.status(500).json({ userMessage: 'Impossibile leggere lo stato di invio della mail.' })
-    if (progress?.email_state?.[EMAIL_KEY]?.sent_at) return res.status(409).json({ userMessage: 'La mail premio è già stata inviata.' })
+    if (progress?.email_state?.[ART_ROOM_EMAIL_KEY]?.sent_at) return res.status(409).json({ userMessage: 'La mail premio è già stata inviata.' })
 
     let recipient = process.env.TEST_EMAIL?.trim()
     if (!recipient) {
@@ -78,10 +77,10 @@ export default async function handler(req, res) {
       from: prizeEmailSender(),
       to: [recipient],
       ...renderArtArtifactMail(site.origin),
-    }, { idempotencyKey: `${EMAIL_KEY}/${playerId}` })
+    }, { idempotencyKey: `${ART_ROOM_EMAIL_KEY}/${playerId}` })
 
     if (emailError) return res.status(502).json({ userMessage: 'Il servizio email non ha accettato l’invio. Riprova.' })
-    const sentAt = await recordPrizeEmail(supabase, playerId, EMAIL_KEY, email?.id, recipient)
+    const sentAt = await recordPrizeEmail(supabase, playerId, ART_ROOM_EMAIL_KEY, email?.id, recipient)
     return res.status(200).json({ success: true, sentAt })
   } catch {
     return res.status(500).json({ userMessage: 'Impossibile confermare la mail premio. Riprova.' })

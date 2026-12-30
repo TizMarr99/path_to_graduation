@@ -19,7 +19,7 @@ Il medaglione in [PNG trasparente](../public/arte-mito/sala/filo-di-arianna.png)
 
 La mail del Filo parte appena Supabase conferma il salvataggio della quattordicesima prova superata. Il server controlla la sessione salvata o il suo riepilogo definitivo e usa l’indirizzo del profilo o l’override `TEST_EMAIL`. Il link **Rivedi le tue mete** apre `/mete`, anche dopo il login da un altro dispositivo. Le cartoline restano nel gioco e diventano visibili nel link man mano che si conquistano. Gli archivi creati prima dell’introduzione dei premi non attivano invii retroattivi.
 
-L’invio del Filo è previsto una volta per profilo, con la chiave di tracking già prevista `arte_mito_premi`. La chiave di idempotenza Resend consente il recupero se l’invio è accettato prima che il tracking venga scritto. Applicare la migration di tracking nell’ambiente che esegue l’handler e impostare `VITE_BASE_URL` sul sito da aprire dalla mail. Per la configurazione del mittente e del destinatario, vedere [Configurazione email](CONFIGURAZIONE.md#email).
+L’invio del Filo è previsto una volta per profilo, con la chiave di tracking `arte_mito_premi`. Quando il salvataggio contiene la conferma di invio, il gioco apre la raccolta senza richiedere un’altra mail. La chiave di idempotenza Resend consente il recupero se l’invio è accettato prima che il tracking venga scritto. La migration è applicata su Supabase Test e produzione. `VITE_BASE_URL` indica il sito da aprire dalla mail. Per la configurazione del mittente e del destinatario, vedere [Configurazione email](CONFIGURAZIONE.md#email).
 
 ## Clip audio
 
@@ -50,4 +50,8 @@ Le copie di gioco sono in `src/assets/arte-mito/`. Le tracce dedicate prendono i
 
 Verifica della colonna sonora in Chrome con un banco di prova locale e i file reali. Confermati i brani selezionati per i giochi, il passaggio da Liszt al vento in loop e la ripresa del vento dopo la pausa.
 
-Build, lint e 51 test Node superati dopo il merge. I test coprono le soglie del catalogo attivo e l’invio con Supabase e Resend simulati. In Chromium a 360 px, con un profilo simulato, la Tela ha mostrato la soluzione e i premi di Napoli e del Filo di Arianna nello stesso risultato. Dal link diretto alla prova, «Continua» ha aperto il riepilogo a 14/18. Sono stati verificati anche il passaggio all’archivio in sola consultazione e la richiesta email dopo il salvataggio simulato. Il collaudo con Supabase e la consegna effettiva restano da fare.
+Build, lint e 52 test Node superati. I test coprono le soglie del catalogo, la raccolta durante e dopo la partita e la richiesta email con servizi simulati.
+
+Con un profilo fittizio su Supabase Test e Chrome a 360 px sono stati verificati lo sblocco dal portale, il salvataggio dell’ultima tappa della Tela e la ripresa dopo il ricaricamento. Da 13 a 14 esiti corretti la Tela ha rivelato Napoli e il Filo subito, con una sola richiesta email dopo la conferma del salvataggio. Gli altri esiti sono stati precompilati per il collaudo. Supabase ha conservato un archivio con tutti i 18 esiti e le tre mete. Sulla Preview Vercel, il link `/mete` ha portato alla raccolta dopo il login e la sala ha riaperto il riepilogo archiviato.
+
+Per la consegna si è usato l’handler in locale, con il profilo salvato su Supabase Test e Resend reale. Una sola mail di prova è arrivata in Gmail ed è stata registrata su Supabase Test tramite la RPC di tracking. La Preview usa Supabase Test e manca delle chiavi server per inviare direttamente. In produzione `TEST_EMAIL` risulta vuota in Vercel.

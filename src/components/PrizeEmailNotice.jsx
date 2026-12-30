@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePlayerState } from '../hooks/usePlayerState'
+import { ART_ROOM_EMAIL_KEY } from '../lib/artRoomRewards'
 import {
   sendMusicPrizeMail1, sendMusicPrizeMail2,
   sendSerieFilmArtifactMail, sendSerieFilmPrizeMail,
@@ -60,7 +61,7 @@ export default function PrizeEmailNotice() {
       accessCode={accessCode}
       musicWon={playerState.roomProgress.musica?.prizeWon === true}
       seriesWon={playerState.roomProgress['serie-film']?.prizeWon === true}
-      artWon={savedArtArtifactWon}
+      artWon={savedArtArtifactWon && !playerState.emailState?.[ART_ROOM_EMAIL_KEY]?.sent_at}
       waitingForSave={isSyncing || Boolean(syncError) || Boolean(playerState._roomArchives?.length)}
     />
   )

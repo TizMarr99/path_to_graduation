@@ -1,5 +1,6 @@
 export const ART_ROOM_ID = 'arte-mito-letteratura'
 export const ART_POSTCARDS_PATH = '/mete'
+export const ART_ROOM_EMAIL_KEY = 'arte_mito_premi'
 
 export const ART_ROOM_ARTIFACT = {
   type: 'hint',

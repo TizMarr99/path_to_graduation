@@ -4,13 +4,15 @@
 
 Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La raccolta **Le tue mete** si trova a `/mete`. La quattordicesima prova superata fa apparire il Filo di Arianna, illumina il portale nell’hub e fa partire, dopo il salvataggio, la sola mail dell’artefatto con il link alla raccolta. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, cartoline, invio e colonna sonora](PREMI_ARTE_MITO.md)
 
+**Collaudo dei premi.** Supabase Test riattivato. Verificati sblocco, ripresa della Tela, soglia globale, cartoline e riapertura di un archivio con un profilo fittizio. La Preview Vercel apre la raccolta dopo il login dal link della mail. La migration di tracking è applicata in Test e produzione. Una sola mail di prova è arrivata in Gmail tramite Resend. Il mittente è stato provato dall’handler locale perché la Preview manca delle chiavi server. In produzione `TEST_EMAIL` è vuota. [Dettagli della verifica](PREMI_ARTE_MITO.md#verifica)
+
 ## Arte, Mitologia e Letteratura · giochi di fase 2
 
 **Implementato il 28 dicembre 2026.** La sala ha 7 zone, 18 giochi e 65 elementi editoriali. Ogni gioco pesa un punto. La soglia del 75% corrisponde a **14/18**. Il catalogo usa le opere selezionate e contiene Tela del ritorno, Discesa nell’Inferno, Ombre rubate, Gabinetto delle illusioni, Restauro, Cartellino in due fasi e Filo di Arianna. Sono attivi anche i nuovi quesiti di Galleria, dèi, Storie, Biblioteca ed Enigmi. [Regole editoriali](CONTENUTI_ARTE_MITO.md#struttura-di-riferimento) · [Contratti di gioco e salvataggi](GUIDA_SVILUPPO.md#arte-mitologia-e-letteratura)
 
 **Decisioni per il collaudo.** Indizi di Indovina il mito, Enigmi per immagini e Cultura generale, e ogni riaccensione di Ombre, costano 1 credito. Le tolleranze delle interazioni sui dipinti e delle illusioni sono iniziali. Resta da calibrare la riconoscibilità delle sagome in cinque secondi, specialmente da telefono.
 
-**Verificato localmente.** Build, lint e 49 test Node superati. Resta l’avviso Vite sulle dimensioni del bundle. Chromium con RPC simulate ha percorso Tela e Inferno a 1366×768 e 360×800, compresi ricaricamento delle risposte, correzione, vittoria a 14/18 e riapertura di un unico archivio. Verificati anche la conferma in due fasi del Cartellino, il timer e le due riaccensioni di Ombre, la vista congelata delle Illusioni, il Restauro con due tocchi e un indizio di Cultura generale conservato dopo il ricaricamento. La prova con una persona e il collaudo con Supabase reale restano aperti.
+**Verificato localmente.** Build, lint e 52 test Node superati. Resta l’avviso Vite sulle dimensioni del bundle. Chromium con RPC simulate ha percorso Tela e Inferno a 1366×768 e 360×800, compresi ricaricamento delle risposte, correzione, vittoria a 14/18 e riapertura di un unico archivio. Verificati anche la conferma in due fasi del Cartellino, il timer e le due riaccensioni di Ombre, la vista congelata delle Illusioni, il Restauro con due tocchi e un indizio di Cultura generale conservato dopo il ricaricamento.
 
 **Rifinitura su telefono.** Tela e Cartellino mostrano una scheda per volta con una selezione numerata e lo stato delle risposte. Sul telaio le miniature precedono la mappa, con tappe selezionabili anche dai pulsanti sottostanti. L’Inferno offre comandi testuali per i versi e riporta il focus al titolo quando si cambia scena. Nel Gabinetto i tre cursori principali rimangono vicini all’opera e le inclinazioni si aprono su richiesta. In Ombre il comando di conferma appare insieme alla risposta dopo l’osservazione. Lo zoom delle gallerie è un dialogo nativo con chiusura tramite Escape e ripristino del focus. Le schermate riusano palette, pulsanti e schede della stanza precedente e le utility Tailwind esistenti. Chromium con dati sintetici ha verificato i flussi rivisti anche a 320 px.
 
@@ -18,7 +20,7 @@ Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è 
 
 **Collaudo desktop.** Chromium con RPC simulate ha verificato a 1024×600 e 1366×768 le interazioni dei giochi rivisti, inclusi timer, piazzamenti, salvataggi e risultati. A 1920×1080 verificata l’apertura di tutti i 18 giochi, senza errori JavaScript né overflow orizzontale. A 360 px riprovati Tela, Inferno, Cartellino e Illusioni.
 
-**Da completare.** Collaudo su telefono reale per la taratura di Ombre, Illusioni e dei tocchi sui dipinti. Prova con Supabase di test dallo sblocco dopo cura-corpo alla rivelazione dei premi e alla riapertura dell’archivio.
+**Da completare.** Collaudo su telefono reale per la taratura di Ombre, Illusioni e dei tocchi sui dipinti. La pubblicazione della sala in produzione è ancora da fare.
 
 ## Arte, Mitologia e Letteratura · media e prototipo precedente
 

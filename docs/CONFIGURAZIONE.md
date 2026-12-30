@@ -91,6 +91,8 @@ Gli handler verificano snapshot e condizioni premio, controllano il tracking, sc
 
 Gli invii usano il mittente configurato in `RESEND_FROM_EMAIL` e una chiave di idempotenza Resend per giocatore e premio. La migration `20261130005149_editable_content_and_email_tracking.sql` registra ogni mail con la RPC server `record_prize_email`, senza cambiare la revisione dei salvataggi. Prima di pubblicare la mail di Arte, applicare `20261228000000_art_room_prize_email.sql`, che abilita la chiave `arte_mito_premi`. `TEST_EMAIL` deve essere vuota nell’ambiente in cui la mail deve arrivare al destinatario del profilo, e `VITE_BASE_URL` deve puntare alla Mostra per caricare l’immagine. Gli invii mancanti possono ripartire al prossimo accesso o con **Riprova invio**. La registrazione conferma l’accettazione da parte di Resend. Per sapere se la mail è arrivata oppure è stata respinta, controllare l’evento nel pannello Resend.
 
+La migration del Filo è applicata ai progetti Supabase Test e produzione. In produzione Vercel restituisce `TEST_EMAIL` vuota. La Preview è collegata a Supabase Test. Per inviare da Preview servono `SUPABASE_SERVICE_ROLE_KEY` del progetto Test e `RESEND_API_KEY`, entrambe tra le variabili server. La consegna controllata è stata collaudata tramite l’handler locale. [Verifica dei premi di Arte](PREMI_ARTE_MITO.md#verifica)
+
 ## Diagnosi
 
 - Login: configurazione pubblica, presenza RPC, codice di test valido.
