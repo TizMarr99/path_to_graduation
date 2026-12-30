@@ -51,6 +51,14 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
         ({ button }) => button('Ripristina vista').props.onClick(),
       ], ({ draft }) => assert.deepEqual(draft.artTools.il1.view, initialIllusionView))
     })
+    await t.test('arrow buttons change the view by one step without numeric inputs', () => {
+      run({}, [({ nodes }) => {
+        const control = nodes.find((node) => node.props.control?.key === 'rotation')
+        const rendered = elements(control.type(control.props))
+        assert.equal(rendered.some((node) => node.type === 'input' && node.props.type === 'number'), false)
+        rendered.find((node) => node.type === 'button' && node.props['aria-label'] === 'Aumenta rotazione').props.onClick()
+      }], ({ draft }) => assert.equal(draft.artTools.il1.view.rotation, initialIllusionView.rotation + 1))
+    })
     await t.test('an incorrect first decision locks the round immediately', () => {
       run({ artTools: { il1: { view: initialView } } }, [
         ({ button }) => button('Scegli la figura').props.onClick(),

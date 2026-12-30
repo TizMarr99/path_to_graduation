@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArtChoices, ArtGameHeader, ArtWorkbench, artButton, artMarker } from '../common/ArtGameControls.jsx'
 import { artPointFromEvent, artViewControls, initialArtView, initialIllusionView, isIllusionDiscovered, positionStyle } from '../../../lib/artGames.js'
 
@@ -30,21 +30,17 @@ function IllusionImage({ round, view }) {
 }
 
 function ViewControl({ control, value, disabled, onChange }) {
-  const { key: name, label, unit, bounds } = control
-  const [text, setText] = useState(String(value))
-  useEffect(() => { setText(String(value)) }, [value])
-  function update(raw) {
-    setText(raw)
-    if (raw !== '' && raw !== '-' && Number.isFinite(Number(raw)) && Number(raw) >= bounds[0] && Number(raw) <= bounds[1]) onChange(Number(raw))
-  }
+  const { key: name, label, bounds } = control
+  const shift = (delta) => onChange(Math.max(bounds[0], Math.min(bounds[1], value + delta)))
   return <div className="min-w-0 text-sm text-cyan-100">
-    <label htmlFor={`illusion-${name}`}>{label} ({unit})</label>
+    <label htmlFor={`illusion-${name}`}>{label}</label>
     <div className="flex items-center gap-2">
-      <input aria-label={`${label}, cursore`} className="min-h-8 min-w-0 flex-1 accent-cyan-300" type="range" min={bounds[0]} max={bounds[1]}
+      <button type="button" className={`${artButton} !min-h-11 !px-3`} aria-label={`Riduci ${label.toLowerCase()}`}
+        disabled={disabled || value <= bounds[0]} onClick={() => shift(-1)}><span aria-hidden="true">&#8592;</span></button>
+      <input id={`illusion-${name}`} className="min-h-11 min-w-0 flex-1 accent-cyan-300" type="range" min={bounds[0]} max={bounds[1]} step="1"
         value={value} disabled={disabled} onChange={(event) => onChange(Number(event.target.value))} />
-      <input id={`illusion-${name}`} className="w-20 rounded-lg border border-slate-500 bg-slate-950 px-2 py-1 text-slate-100" type="number"
-        min={bounds[0]} max={bounds[1]} step="1" value={text} disabled={disabled} onChange={(event) => update(event.target.value)}
-        onBlur={() => { const number = Number(text); if (text !== '' && Number.isFinite(number)) { const clamped = Math.max(bounds[0], Math.min(bounds[1], number)); setText(String(clamped)); onChange(clamped) } else setText(String(value)) }} />
+      <button type="button" className={`${artButton} !min-h-11 !px-3`} aria-label={`Aumenta ${label.toLowerCase()}`}
+        disabled={disabled || value >= bounds[1]} onClick={() => shift(1)}><span aria-hidden="true">&#8594;</span></button>
     </div>
   </div>
 }
@@ -154,7 +150,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
           <button type="button" className={artButton} disabled={disabled} onClick={() => save({ frozen: null })}>Modifica la vista</button>
         </div>
       </> : <>
-        <p className="text-sm text-slate-200">Regola la vista, poi scegli la figura. Puoi usare i cursori oppure scrivere i valori e usare le frecce.</p>
+        <p className="text-sm text-slate-200">Regola la vista, poi scegli la figura. Usa i cursori o le frecce per regolare la vista con precisione.</p>
         <div className="grid gap-3">{artViewControls.slice(0, 3).map(renderControl)}</div>
         <details className="text-sm text-cyan-100">
           <summary className="min-h-11 cursor-pointer py-3">Regola l’inclinazione</summary>
