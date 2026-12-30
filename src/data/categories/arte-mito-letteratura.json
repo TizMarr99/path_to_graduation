@@ -1139,7 +1139,7 @@
       "id": "am-illusioni",
       "type": "multi_round_quiz",
       "title": "Il gabinetto delle illusioni",
-      "prompt": "Ogni opera nasconde un’altra immagine. Usa gli strumenti per trovare la vista che la rivela.",
+      "prompt": "Esplora ogni opera e trova la vista che rivela una figura nascosta.",
       "zoneId": "la-galleria",
       "quizSubType": "am-illusioni",
       "creditReward": 0,
@@ -1149,23 +1149,23 @@
       "rounds": [
         {
           "id": "il1",
-          "prompt": "Che cosa vedi?",
+          "prompt": "Quale figura riconosci nella vista che hai scelto?",
           "mode": "multiple_choice",
           "choices": [
             {
-              "id": "opzione1",
-              "text": "Una clessidra incrinata"
+              "id": "nuova-opzione1",
+              "text": "Un elmo visto di lato"
             },
             {
               "id": "opzione2",
-              "text": "Un teschio"
+              "text": "Un teschio umano"
             },
             {
-              "id": "opzione3",
-              "text": "Un animale accovacciato"
+              "id": "nuova-opzione3",
+              "text": "Una maschera scolpita"
             },
             {
-              "id": "opzione4",
+              "id": "nuova-opzione4",
               "text": "Un volto di profilo"
             }
           ],
@@ -1173,6 +1173,20 @@
           "solutionLabel": "Gli ambasciatori · Hans Holbein il Giovane",
           "explanation": "La vista obliqua rivela il teschio. Il prestigio non salva dalla morte.",
           "art": {
+            "legacyChoices": [
+              {
+                "id": "opzione1",
+                "text": "Una clessidra incrinata"
+              },
+              {
+                "id": "opzione3",
+                "text": "Un animale accovacciato"
+              },
+              {
+                "id": "opzione4",
+                "text": "Un volto di profilo"
+              }
+            ],
             "pivot": [
               0.45833,
               0.88757
@@ -1228,20 +1242,20 @@
         },
         {
           "id": "il2",
-          "prompt": "Che cosa vedi?",
+          "prompt": "Quale figura riconosci nella vista che hai scelto?",
           "mode": "multiple_choice",
           "choices": [
             {
-              "id": "opzione1",
-              "text": "Una figura di animale"
+              "id": "nuova-opzione1",
+              "text": "Un animale accovacciato"
             },
             {
-              "id": "opzione2",
-              "text": "Un paesaggio con alberi"
+              "id": "nuova-opzione2",
+              "text": "Un elmo con pennacchio"
             },
             {
-              "id": "opzione3",
-              "text": "Una maschera teatrale"
+              "id": "nuova-opzione3",
+              "text": "Una maschera cerimoniale"
             },
             {
               "id": "opzione4",
@@ -1252,6 +1266,20 @@
           "solutionLabel": "L’ortolano · Giuseppe Arcimboldo",
           "explanation": "Ruota la ciotola: i due elementi accostati al bordo diventano gli occhi.",
           "art": {
+            "legacyChoices": [
+              {
+                "id": "opzione1",
+                "text": "Una figura di animale"
+              },
+              {
+                "id": "opzione2",
+                "text": "Un paesaggio con alberi"
+              },
+              {
+                "id": "opzione3",
+                "text": "Una maschera teatrale"
+              }
+            ],
             "validView": {
               "rotation": [
                 165,
@@ -1298,7 +1326,7 @@
         },
         {
           "id": "il3",
-          "prompt": "Che cosa vedi?",
+          "prompt": "Quale figura riconosci nella vista che hai scelto?",
           "mode": "multiple_choice",
           "choices": [
             {
@@ -1306,22 +1334,36 @@
               "text": "Un busto maschile"
             },
             {
-              "id": "opzione2",
-              "text": "Una figura a cavallo"
+              "id": "nuova-opzione2",
+              "text": "Due figure sotto un arco"
             },
             {
-              "id": "opzione3",
-              "text": "Un teschio animale"
+              "id": "nuova-opzione3",
+              "text": "Un volto maschile di profilo"
             },
             {
-              "id": "opzione4",
-              "text": "Una donna di profilo"
+              "id": "nuova-opzione4",
+              "text": "Un busto femminile"
             }
           ],
           "correctChoiceId": "opzione1",
           "solutionLabel": "Mercato degli schiavi con il busto di Voltaire · Salvador Dalí",
           "explanation": "Da lontano emerge il busto. Le teste delle due donne ne formano gli occhi.",
           "art": {
+            "legacyChoices": [
+              {
+                "id": "opzione2",
+                "text": "Una figura a cavallo"
+              },
+              {
+                "id": "opzione3",
+                "text": "Un teschio animale"
+              },
+              {
+                "id": "opzione4",
+                "text": "Una donna di profilo"
+              }
+            ],
             "validView": {
               "distance": [
                 40,

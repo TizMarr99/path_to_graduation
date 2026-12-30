@@ -1,15 +1,51 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArtChoices, ArtGameHeader, ArtWorkbench, artButton, artMarker } from '../common/ArtGameControls.jsx'
 import { artPointFromEvent, artViewControls, initialArtView, isIllusionDiscovered, positionStyle } from '../../../lib/artGames.js'
 
-function IllusionImage({ round, view }) {
+function ViewImage({ round, view, enlarged = false }) {
   const [x, y] = round.art.pivot ?? [.5, .5]
-  return <div className="grid min-h-36 place-items-center overflow-hidden rounded-xl bg-slate-950">
-    <img className="max-h-[34dvh] w-auto max-w-full sm:max-h-[min(48dvh,28rem)]" src={round.assets[0].src} alt={round.assets[0].alt}
-      style={{
-        transformOrigin: `${x * 100}% ${y * 100}%`,
-        transform: `perspective(750px) rotateY(${-view.angle}deg) rotateX(${view.tiltX}deg) rotateY(${view.tiltY}deg) rotateZ(${view.rotation}deg) scale(${view.distance / 100})`,
-      }} />
+  return <img className={enlarged ? 'max-h-[70dvh] w-auto max-w-full' : 'max-h-[34dvh] w-auto max-w-full sm:max-h-[min(48dvh,28rem)]'}
+    src={round.assets[0].src} alt={round.assets[0].alt} style={{
+      transformOrigin: `${x * 100}% ${y * 100}%`,
+      transform: `perspective(750px) rotateY(${-view.angle}deg) rotateX(${view.tiltX}deg) rotateY(${view.tiltY}deg) rotateZ(${view.rotation}deg) scale(${view.distance / 100})`,
+    }} />
+}
+
+function IllusionZoom({ round, view, children }) {
+  const dialog = useRef(null)
+  return <>
+    <button type="button" className={children ? "block w-full text-center focus-visible:outline-2 focus-visible:outline-cyan-200" : `${artButton} mt-2`} onClick={() => dialog.current?.showModal()}>{children ?? "Ingrandisci l’opera"}</button>
+    <dialog ref={dialog} aria-label="Opera ingrandita" className="m-auto max-h-[92dvh] w-11/12 max-w-5xl rounded-2xl bg-slate-950 p-4 text-slate-100 backdrop:bg-slate-950/85">
+      <div className="flex justify-end"><button type="button" className={artButton} onClick={() => dialog.current?.close()}>Chiudi</button></div>
+      <div className="grid min-h-48 place-items-center overflow-hidden"><ViewImage round={round} view={view} enlarged /></div>
+    </dialog>
+  </>
+}
+
+function IllusionImage({ round, view }) {
+  return <IllusionZoom round={round} view={view}>
+    <span className="grid min-h-36 place-items-center overflow-hidden rounded-xl bg-slate-950"><ViewImage round={round} view={view} /></span>
+    <span className="mt-2 inline-block text-sm text-cyan-100">Ingrandisci l’opera</span>
+  </IllusionZoom>
+}
+
+function ViewControl({ control, value, disabled, onChange }) {
+  const { key: name, label, unit, bounds } = control
+  const [text, setText] = useState(String(value))
+  useEffect(() => { setText(String(value)) }, [value])
+  function update(raw) {
+    setText(raw)
+    if (raw !== '' && raw !== '-' && Number.isFinite(Number(raw)) && Number(raw) >= bounds[0] && Number(raw) <= bounds[1]) onChange(Number(raw))
+  }
+  return <div className="min-w-0 text-sm text-cyan-100">
+    <label htmlFor={`illusion-${name}`}>{label} ({unit})</label>
+    <div className="flex items-center gap-2">
+      <input aria-label={`${label}, cursore`} className="min-h-8 min-w-0 flex-1 accent-cyan-300" type="range" min={bounds[0]} max={bounds[1]}
+        value={value} disabled={disabled} onChange={(event) => onChange(Number(event.target.value))} />
+      <input id={`illusion-${name}`} className="w-20 rounded-lg border border-slate-500 bg-slate-950 px-2 py-1 text-slate-100" type="number"
+        min={bounds[0]} max={bounds[1]} step="1" value={text} disabled={disabled} onChange={(event) => update(event.target.value)}
+        onBlur={() => { const number = Number(text); if (text !== '' && Number.isFinite(number)) { const clamped = Math.max(bounds[0], Math.min(bounds[1], number)); setText(String(clamped)); onChange(clamped) } else setText(String(value)) }} />
+    </div>
   </div>
 }
 
@@ -37,6 +73,7 @@ function IllusionDetails({ round, points, onChange, disabled, onConfirm }) {
       {points.map((point, index) => <span key={index} className={`${artMarker} pointer-events-none`} style={positionStyle(point)}>{index + 1}</span>)}
       <span className={`${artMarker} pointer-events-none hidden !size-4 group-focus-visible:grid`} style={positionStyle(cursor)}>+</span>
     </button>}>
+    <IllusionZoom round={round} view={initialArtView} />
     <p className="font-semibold text-slate-100">{round.art.second.prompt}</p>
     <div className="flex flex-wrap items-center gap-3">
       <p role="status">{points.length}/2 dettagli selezionati</p>
@@ -54,9 +91,13 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
   const round = challenge.rounds[index]
   const tools = draftAnswer.artTools?.[round.id] ?? {}
   const view = tools.view ?? initialArtView
-  const choices = round.choices
+  const legacyChoices = round.art.legacyChoices ?? []
+  const selectedLegacy = legacyChoices.find(({ id }) => id === tools.choice)
+  const choices = selectedLegacy ? [...round.choices, selectedLegacy] : round.choices
   const second = round.art.second
-  const order = draftAnswer.roundChoiceOrders?.[round.id]
+  const storedOrder = draftAnswer.roundChoiceOrders?.[round.id]
+  const order = storedOrder?.map((id) => legacyChoices.some((choice) => choice.id === id) ? `nuova-${id}` : id)
+  const secondOrder = storedOrder?.map((id) => id.startsWith('nuova-') ? id.slice(6) : id)
   const locked = draftAnswer.lockedRounds?.[round.id]
   const secondValue = tools.second ?? (second.areas ? [] : '')
   const discovered = tools.discovery && isIllusionDiscovered(round, tools.discovery)
@@ -73,22 +114,13 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
 
   function confirmDiscovery() {
     const discovery = { view: tools.frozen, choice: tools.choice }
-    if (isIllusionDiscovered(round, discovery)) {
-      save({ discovery })
-    } else if (tools.failedOnce) {
-      finish(discovery)
-    } else {
-      save({ failedOnce: true, frozen: null, choice: '' })
-    }
+    if (isIllusionDiscovered(round, discovery)) save({ discovery })
+    else finish(discovery)
   }
 
-  function renderControl({ key, label, unit, bounds }) {
-    return <label key={key} className="grid min-w-0 text-sm text-cyan-100">
-      <span>{label} · {view[key]}{unit}</span>
-      <input className="min-h-8 w-full accent-cyan-300" type="range" min={bounds[0]} max={bounds[1]}
-        value={view[key]} disabled={disabled}
-        onChange={(event) => save({ view: { ...view, [key]: Number(event.target.value) } })} />
-    </label>
+  function renderControl(control) {
+    return <ViewControl key={control.key} control={control} value={view[control.key]} disabled={disabled}
+      onChange={(value) => save({ view: { ...view, [control.key]: value } })} />
   }
 
   function confirmSecond() {
@@ -98,6 +130,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
   return <section className="round-gallery-game space-y-4 lg:space-y-3">
     <ArtGameHeader challenge={challenge} goal="4/6 punti per superare la prova" />
     <p className="round-progress">Opera {index + 1} di {challenge.rounds.length}</p>
+    <p className="text-sm text-slate-200">Per ogni opera: 1 punto se vista e figura sono corrette insieme; poi 1 punto per la seconda risposta. La conferma della scoperta è definitiva.</p>
     {locked ? <div className="round-submit-row">
       <p role="status">Risposta registrata</p>
       <button type="button" className="round-confirm" disabled={disabled} onClick={(event) => {
@@ -108,24 +141,27 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
       onChange={(value) => save({ second: value })} onConfirm={confirmSecond} disabled={disabled} />
       : <ArtWorkbench artwork={<IllusionImage round={round} view={discovered ? initialArtView : tools.frozen ?? view} />}>
       {discovered ? <>
-        <ArtChoices name={`${round.id}-second`} label={second.prompt} choices={second.choices} order={order} value={secondValue}
+        <ArtChoices name={`${round.id}-second`} label={second.prompt} choices={second.choices} order={secondOrder} value={secondValue}
           onChange={(value) => save({ second: value })} disabled={disabled} />
         <button type="button" className="round-confirm" disabled={disabled || !secondValue}
           onClick={confirmSecond}>Conferma la seconda risposta</button>
       </> : tools.frozen ? <>
         <p className="text-sm text-cyan-100">Vista bloccata</p>
-        <ArtChoices name={round.id} label="Che cosa vedi?" choices={choices} order={order}
+        <ArtChoices name={round.id} label={round.prompt} choices={choices} order={order}
           value={tools.choice} disabled={disabled} onChange={(choice) => save({ choice })} />
-        <button type="button" className="round-confirm" disabled={disabled || !tools.choice} onClick={confirmDiscovery}>Conferma la scoperta</button>
+        <div className="round-submit-row">
+          <button type="button" className="round-confirm" disabled={disabled || !tools.choice} onClick={confirmDiscovery}>Conferma vista e figura</button>
+          <button type="button" className={artButton} disabled={disabled} onClick={() => save({ frozen: null })}>Modifica la vista</button>
+        </div>
       </> : <>
-        {tools.failedOnce && <p role="status" className="text-amber-100">Puoi modificare la vista e fare un secondo tentativo.</p>}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 @min-[21rem]:grid-cols-3">{artViewControls.slice(0, 3).map(renderControl)}</div>
+        <p className="text-sm text-slate-200">Regola la vista, poi scegli la figura. Puoi usare i cursori oppure scrivere i valori e usare le frecce.</p>
+        <div className="grid gap-3">{artViewControls.slice(0, 3).map(renderControl)}</div>
         <details className="text-sm text-cyan-100">
           <summary className="min-h-11 cursor-pointer py-3">Regola l’inclinazione</summary>
           <div className="grid grid-cols-2 gap-3">{artViewControls.slice(3).map(renderControl)}</div>
         </details>
         <div className="round-submit-row">
-          <button type="button" className="round-confirm lg:!w-auto" disabled={disabled} onClick={() => save({ frozen: view })}>Ho trovato l’illusione</button>
+          <button type="button" className="round-confirm lg:!w-auto" disabled={disabled} onClick={() => save({ frozen: view })}>Scegli la figura</button>
           <button type="button" className={artButton} disabled={disabled} onClick={() => save({ view: initialArtView })}>Ripristina vista</button>
         </div>
       </>}

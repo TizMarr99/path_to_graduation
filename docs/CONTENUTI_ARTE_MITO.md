@@ -122,6 +122,8 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 
 ### Il gabinetto delle illusioni
 
+**Revisione del 30 dicembre 2026.** La scoperta richiede un’unica conferma definitiva: vista e figura esatte insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma; la soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente, incluso il secondo tentativo ora rimosso.
+
 **Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Collocazione proposta in Galleria. Dentro l’opera conserva i sei round, incluso Seurat in IN2. Il righello di Leonardo resta in IN3 e la lanterna di Goya in M1.
 
 **Scoperta.** «Quest’opera nasconde una seconda immagine. Trova il modo di rivelarla.» Mostrare il quadro senza titolo o indicazioni sul trucco. In ogni round offrire gli stessi strumenti combinabili e ripristinabili, senza timer. Rotazione da 0° a 360°, angolazione da −85° a +85°, distanza e inclinazione verticale e orizzontale. Mostrare i parametri. «Ho trovato l’illusione» blocca e salva i parametri del tentativo prima di mostrare «Che cosa vedi?» con quattro alternative plausibili a scelta singola. Mantenere il blocco anche alla ripresa. Alla conferma verificare insieme la vista salvata e l’opzione selezionata tramite la sua chiave, senza testo libero né IA. Nessun segnale di vicinanza alla soluzione. Indizio facoltativo a pagamento sullo strumento utile.
