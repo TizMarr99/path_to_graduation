@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArtChoices, ArtGameHeader, ArtWorkbench, artButton, artMarker } from '../common/ArtGameControls.jsx'
-import { artPointFromEvent, artViewControls, initialArtView, isIllusionDiscovered, positionStyle } from '../../../lib/artGames.js'
+import { artPointFromEvent, artViewControls, initialArtView, initialIllusionView, isIllusionDiscovered, positionStyle } from '../../../lib/artGames.js'
 
 function ViewImage({ round, view, enlarged = false }) {
   const [x, y] = round.art.pivot ?? [.5, .5]
@@ -90,7 +90,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
   const index = Math.min(draftAnswer.roundCursor ?? 0, challenge.rounds.length - 1)
   const round = challenge.rounds[index]
   const tools = draftAnswer.artTools?.[round.id] ?? {}
-  const view = tools.view ?? initialArtView
+  const view = tools.view ?? initialIllusionView
   const legacyChoices = round.art.legacyChoices ?? []
   const selectedLegacy = legacyChoices.find(({ id }) => id === tools.choice)
   const choices = selectedLegacy ? [...round.choices, selectedLegacy] : round.choices
@@ -162,7 +162,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
         </details>
         <div className="round-submit-row">
           <button type="button" className="round-confirm lg:!w-auto" disabled={disabled} onClick={() => save({ frozen: view })}>Scegli la figura</button>
-          <button type="button" className={artButton} disabled={disabled} onClick={() => save({ view: initialArtView })}>Ripristina vista</button>
+          <button type="button" className={artButton} disabled={disabled} onClick={() => save({ view: initialIllusionView })}>Ripristina vista</button>
         </div>
       </>}
     </ArtWorkbench>}

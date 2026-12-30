@@ -123,6 +123,9 @@ const viewBounds = {
 
 export const initialArtView = { rotation: 0, angle: 0, distance: 100, tiltX: 0, tiltY: 0 }
 
+// The exploration starts from a distorted view; the original is still used for detail questions.
+export const initialIllusionView = { rotation: 90, angle: 75, distance: 65, tiltX: 20, tiltY: 0 }
+
 export const artViewControls = [
   ['rotation', 'Rotazione', '°'], ['angle', 'Angolazione', '°'], ['distance', 'Dimensione', '%'],
   ['tiltX', 'Inclinazione verticale', '°'], ['tiltY', 'Inclinazione orizzontale', '°'],

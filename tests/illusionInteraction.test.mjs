@@ -19,7 +19,7 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { default: Illusions } = await server.ssrLoadModule('/src/components/challenges/templates/IllusionsChallenge.jsx')
-    const { isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
+    const { initialIllusionView, isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
     const { describePlayerAnswers } = await server.ssrLoadModule('/src/lib/challengeReview.js')
     const round = challenge.rounds[0]
     function run(initial, steps, verify) {
@@ -37,7 +37,19 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
       renderToStaticMarkup(createElement(Harness))
     }
     await t.test('initial views do not award discovery for any figure', () => {
-      for (const item of challenge.rounds) assert.equal(isIllusionDiscovered(item, { view: initialView, choice: item.correctChoiceId }), false)
+      for (const item of challenge.rounds) {
+        assert.equal(isIllusionDiscovered(item, { view: initialView, choice: item.correctChoiceId }), false)
+        assert.equal(isIllusionDiscovered(item, { view: initialIllusionView, choice: item.correctChoiceId }), false)
+      }
+    })
+    await t.test('new rounds and reset use the distorted starting view while saved views are preserved', () => {
+      run({}, [], ({ nodes }) => {
+        const controls = nodes.filter((node) => node.props.control)
+        for (const control of controls) assert.equal(control.props.value, initialIllusionView[control.props.control.key])
+      })
+      run({ artTools: { il1: { view: correctView } } }, [
+        ({ button }) => button('Ripristina vista').props.onClick(),
+      ], ({ draft }) => assert.deepEqual(draft.artTools.il1.view, initialIllusionView))
     })
     await t.test('an incorrect first decision locks the round immediately', () => {
       run({ artTools: { il1: { view: initialView } } }, [
