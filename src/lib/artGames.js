@@ -50,6 +50,10 @@ export function hasAllArtSlots(slots, pieceIds, count) {
   return slots?.length === count && new Set(slots).size === count && slots.every((id) => pieceIds.includes(id))
 }
 
+export function identifiedLabels(rounds, locks) {
+  return rounds.filter((round) => locks[round.id]?.answer === round.correctChoiceId)
+}
+
 export function canSubmitArtGame(challenge, draft) {
   const { artGame, rounds } = challenge
   const answers = draft.multiRoundAnswers ?? {}
@@ -64,8 +68,8 @@ export function canSubmitArtGame(challenge, draft) {
     })
   }
   if (artGame === 'labels') {
-    return rounds.every((round) => isChoice(round.choices, draft.lockedRounds?.[round.id]?.answer) &&
-      isChoice(round.art.corrections, answers[round.id]))
+    return rounds.every((round) => isChoice(round.choices, draft.lockedRounds?.[round.id]?.answer)) &&
+      identifiedLabels(rounds, draft.lockedRounds).every((round) => isChoice(round.art.corrections, answers[round.id]))
   }
   return rounds.every((round) => Boolean(draft.lockedRounds?.[round.id]))
 }
@@ -185,12 +189,15 @@ export function evaluateArtGame(challenge, draft) {
     }
   }
   if (artGame === 'labels') {
-    const identified = rounds.filter((round) => locks[round.id]?.answer === round.correctChoiceId).length
-    const corrected = rounds.filter((round) => answers[round.id] === round.art.correctCorrectionId).length
+    const eligible = identifiedLabels(rounds, locks)
+    const identified = eligible.length
+    const corrected = eligible.filter((round) => answers[round.id] === round.art.correctCorrectionId).length
     const total = identified + corrected
     return {
       isCorrect: total >= 7, scoreEarned: total, maxScore: 10,
-      message: `Errori individuati ${identified}/5. Correzioni esatte ${corrected}/5. Totale ${total}/10 (minimo 7).`,
+      message: identified
+        ? `Errori individuati ${identified}/5. Correzioni esatte ${corrected}/${identified}. Totale ${total}/10 (minimo 7).`
+        : 'Nessun errore individuato. Totale 0/10 (minimo 7).',
       solutionLines: rounds.map((round, index) =>
         `Opera ${index + 1} · ${round.art.field}: ${solution(round.art.correctCorrectionId, round.art.corrections)}. ${round.explanation}`),
     }

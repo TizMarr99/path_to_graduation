@@ -42,8 +42,9 @@ export function describePlayerAnswers(challenge, draft) {
     return challenge.rounds.map((round, index) => {
       const wrongField = draft.lockedRounds?.[round.id]?.answer
       const correction = draft.multiRoundAnswers?.[round.id]
-      return { label: `Opera ${index + 1}`,
-        answer: `${round.choices.find(({ id }) => id === wrongField)?.text ?? '—'} → ${round.art.corrections.find(({ id }) => id === correction)?.text ?? '—'}` }
+      const field = round.choices.find(({ id }) => id === wrongField)?.text ?? '—'
+      const replacement = round.art.corrections.find(({ id }) => id === correction)?.text
+      return { label: `Opera ${index + 1}`, answer: replacement ? `${field} → ${replacement}` : field }
     })
   }
   if (challenge.artGame === 'illusions') {

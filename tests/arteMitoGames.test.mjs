@@ -123,15 +123,28 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
       for (const [index, round] of labels.rounds.entries()) {
         assert.equal(draft.roundChoiceOrders[round.id].length, 4)
         assert.ok(draft.roundChoiceOrders[round.id].every((id) => id.startsWith('correzione')))
-        draft.lockedRounds[round.id] = { answer: index < 2 ? round.correctChoiceId : 'campo1' }
+        draft.lockedRounds[round.id] = { answer: index < 4 ? round.correctChoiceId : 'campo1' }
         draft.multiRoundAnswers[round.id] = round.art.correctCorrectionId
       }
-      assert.equal(canSubmit(labels, draft), true)
+      // Ignore a correction from an older draft if the wrong field was marked.
+      assert.equal(evaluate(labels, draft).scoreEarned, 8)
+      delete draft.multiRoundAnswers.c5
+      delete draft.multiRoundAnswers.c4
+      assert.equal(canSubmit(labels, draft), false)
+      draft.multiRoundAnswers.c4 = labels.rounds[3].art.corrections.find(
+        ({ id }) => id !== labels.rounds[3].art.correctCorrectionId).id
+      assert.equal(canSubmit(labels, JSON.parse(JSON.stringify(draft))), true)
       assert.equal(evaluate(labels, draft).scoreEarned, 7)
       assert.equal(evaluate(labels, draft).isCorrect, true)
       const wrong = labels.rounds[0].art.corrections.find(({ id }) => id !== labels.rounds[0].art.correctCorrectionId)
       draft.multiRoundAnswers.c1 = wrong.id
       assert.equal(evaluate(labels, draft).isCorrect, false)
+      draft.multiRoundAnswers = {}
+      for (const round of labels.rounds) {
+        draft.lockedRounds[round.id] = { answer: round.choices.find(({ id }) => id !== round.correctChoiceId).id }
+      }
+      assert.equal(canSubmit(labels, draft), true)
+      assert.equal(evaluate(labels, draft).scoreEarned, 0)
       delete draft.lockedRounds.c5
       assert.equal(canSubmit(labels, draft), false)
     })

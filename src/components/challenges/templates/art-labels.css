@@ -1,0 +1,176 @@
+.museum-wall {
+  color: #f9edd4;
+  background: radial-gradient(ellipse at 32% 5%, #714139 0%, #49242a 41%, #24191b 90%);
+  border-block: 1px solid #ae8350;
+  padding: .8rem clamp(.55rem, 3%, 2rem);
+}
+.museum-wall header p, .museum-wall footer span { color: #ead2b7; }
+.museum-wall button { cursor: pointer; }
+.museum-wall button:focus-visible { outline: 2px solid #ffdc94; outline-offset: 3px; }
+
+.museum-exhibit {
+  display: grid;
+  align-items: center;
+  gap: .75rem;
+  padding-block: 1rem;
+}
+.museum-frame figure { overflow: visible; }
+.museum-frame img {
+  width: auto;
+  max-width: calc(100% - 1rem);
+  max-height: clamp(8rem, 18dvh, 15rem);
+  margin: auto;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #e0bc79, 0 0 0 4px #47301f, 0 0 0 5px #c0995c,
+    0 0 0 7px #80562f, 0 8px 14px 6px #16091285;
+}
+.museum-frame button span {
+  margin-top: .5rem;
+  padding-block: .35rem;
+  text-align: center;
+  color: #e6ca9e;
+}
+.museum-label {
+  width: min(100%, 22rem);
+  margin: auto;
+  padding: .7rem;
+  background: linear-gradient(110deg, #fff8df, #ebdbbc);
+  color: #372016;
+  box-shadow: 0 2px #b69a72, 0 .4rem .8rem #190c0b80;
+}
+.museum-label-heading, .museum-label small {
+  display: block;
+  font: 600 .65rem/1.5 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #774c32;
+}
+.museum-label-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem;
+  border-bottom: 2px solid #593620;
+  padding: 0 .4rem .4rem;
+}
+.museum-label label {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 2.8rem;
+  cursor: pointer;
+  font: 1.075rem/1.2 Georgia, serif;
+  padding: .45rem;
+}
+.museum-label input {
+  flex: none;
+  appearance: none;
+  width: .9rem;
+  height: .9rem;
+  border: 1px solid #947046;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.museum-label input:checked {
+  background: #87212c;
+  box-shadow: inset 0 0 0 2px #f7e6c6;
+  border-color: #87212c;
+}
+@media (forced-colors: active) {
+  .museum-label input { appearance: auto; }
+}
+.museum-label label + label { border-top: 1px solid #b398724f; }
+.museum-label label:hover { background: #d3b88a3d; }
+.museum-label label:focus-within { outline: 1px dashed #87212c; }
+.museum-label label:has(:checked) {
+  color: #741623;
+  background: #a23c2415;
+  box-shadow: inset 3px 0 #87212c;
+}
+
+.museum-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.2rem, 1cqi, .6rem);
+  margin: .25rem auto 1rem;
+}
+.museum-strip button {
+  position: relative;
+  min-width: 0;
+  width: 3.75rem;
+  min-height: 2.75rem;
+  font: 2rem/1 Georgia, serif;
+  color: #ebca94;
+}
+.museum-strip button:is(:first-child, :last-child) { width: 2.25rem; }
+.museum-strip img, .museum-review img {
+  width: 100%;
+  height: 2.75rem;
+  object-fit: cover;
+  opacity: .7;
+}
+.museum-strip button:is([aria-current], :hover) img, .museum-review img {
+  opacity: 1;
+  outline: 1px solid #efc87f;
+  outline-offset: 1px;
+}
+.museum-strip [aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -.5rem;
+  border-bottom: 2px solid currentColor;
+}
+.museum-strip span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #24191b;
+  background: #f3d9ac;
+  font: bold .75rem/1rem system-ui;
+  width: 1rem;
+}
+.museum-review {
+  max-width: 38rem;
+  margin: .65rem auto;
+}
+.museum-review button {
+  display: grid;
+  grid-template-columns: min(18%, 4.5rem) 1fr auto;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem .25rem;
+  border-top: 1px solid #d5b58250;
+  font-family: Georgia, serif;
+}
+.museum-review small { color: #f6dbab; text-decoration: underline; }
+.museum-review button:hover { background: #fff1; }
+.museum-wall footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  padding-top: .65rem;
+  border-top: 1px solid #d5b58250;
+  font-size: .85rem;
+}
+.museum-wall footer button {
+  background: #f8d59b;
+  color: #351c15;
+  padding: .5rem 1rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.museum-wall footer button:hover:enabled { background: #ffebc5; }
+.museum-wall footer button:disabled { opacity: .5; cursor: default; }
+@container (max-width: 38rem) {
+  .museum-exhibit { gap: .45rem; padding-block: .8rem .45rem; }
+  .museum-label { padding-block: .4rem; }
+}
+@container (min-width: 38rem) {
+  .museum-exhibit { grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr); gap: 1.5rem; }
+  .museum-frame img { max-height: clamp(13rem, 36dvh, 26rem); }
+}

@@ -92,9 +92,9 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 **Fusione approvata il 24 dicembre 2026.** Cinque opere con titolo, autore e museo. Consegna «Ogni cartellino contiene un solo errore. Seleziona il dato sbagliato per ciascuna opera». Un gioco, cinque cartellini e due fasi. Soglia **7/10**.
 
 1. **Individuazione.** Selezionare un campo per ogni opera. Le scelte restano modificabili fino alla conferma collettiva, che blocca tutte e cinque le risposte prima di mostrare le alternative. Un punto per ogni campo individuato.
-2. **Correzione.** Scegliere per ogni opera il dato corretto fra quattro alternative plausibili. Un punto per ogni correzione esatta. Mostrare le soluzioni e le spiegazioni dopo la conferma finale.
+2. **Correzione.** Scegliere per ogni errore individuato il dato corretto fra quattro alternative plausibili. Un punto per ogni correzione esatta. Mostrare le soluzioni e le spiegazioni dopo la conferma finale.
 
-**Punteggio indipendente.** Nella seconda fase indicare a tutti il campo effettivamente alterato, anche se la prima scelta era errata. Conservare alla ripresa le risposte già bloccate e l’ordine delle alternative.
+**Revisione del 30 dicembre 2026.** Si sfoglia un’opera per volta e si controllano insieme le cinque selezioni prima di bloccarle. Nella seconda fase compaiono solo le opere di cui si è individuato l’errore, con i due dati autentici sotto l’immagine. Se nessuna scelta è corretta si va direttamente alla consegna. Per raggiungere 7/10 occorrono almeno quattro individuazioni. Conservare alla ripresa le risposte già bloccate e l’ordine delle alternative.
 
 **Regola interna.** Un titolo, due autori e due musei alterati. Consentire le ripetizioni senza vincoli sulla distribuzione. Non rivelare le quote nella consegna, negli indizi o accanto alla conferma. In fase di implementazione rimuovere il blocco del prototipo sulle ripetizioni e preservare la compatibilità dei salvataggi.
 
