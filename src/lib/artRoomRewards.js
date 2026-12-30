@@ -1,4 +1,5 @@
 export const ART_ROOM_ID = 'arte-mito-letteratura'
+export const ART_POSTCARDS_PATH = '/mete'
 
 export const ART_ROOM_ARTIFACT = {
   type: 'hint',
@@ -14,6 +15,10 @@ export const ART_ROOM_TRIPS = [
     city: 'Roma',
     title: 'Roma, a caccia di Caravaggio',
     description: 'Una giornata insieme tra le tele di Caravaggio e le sculture di Bernini. Scegliamo un’opera a testa e portiamo l’altra a vederla.',
+    postcard: {
+      caption: 'A caccia di Caravaggio', image: '/arte-mito/cartoline/roma.webp', accent: '#86392f',
+      note: 'A Roma scegliamo un’opera a testa e portiamo l’altra a vederla. Io comincerei da un Caravaggio in una chiesa in ombra. Poi mi racconti cosa hai visto tu.',
+    },
     zones: ['lo-sguardo', 'la-galleria'],
   },
   {
@@ -22,6 +27,10 @@ export const ART_ROOM_TRIPS = [
     city: 'Napoli',
     title: 'Napoli, sulle tracce della sirena',
     description: 'Una giornata insieme dedicata a Partenope e ai miti custoditi al Museo Archeologico. Poi andiamo verso il mare, da dove comincia la storia della sirena.',
+    postcard: {
+      caption: 'Sulle tracce di Partenope', image: '/arte-mito/cartoline/napoli.webp', accent: '#1e6177',
+      note: 'Prima cerchiamo le tracce di Partenope tra i miti del Museo Archeologico. Poi scendiamo al mare e scegliamo un posto da cui guardare il golfo insieme.',
+    },
     zones: ['gli-dei', 'le-storie'],
   },
   {
@@ -30,6 +39,10 @@ export const ART_ROOM_TRIPS = [
     city: 'Firenze',
     title: 'Firenze, a passeggio con Dante',
     description: 'Una giornata insieme per ritrovare Dante tra i vicoli del centro. Portiamo con noi un libro a testa e ci leggiamo una pagina nel posto che ci piace di più.',
+    postcard: {
+      caption: 'A passeggio con Dante', image: '/arte-mito/cartoline/firenze.webp', accent: '#626041',
+      note: 'A Firenze prendiamo le strade di Dante senza fretta. Portiamo un libro a testa e ci leggiamo una pagina nel primo posto che ci fa venir voglia di fermarci.',
+    },
     zones: ['la-biblioteca', 'il-viaggio-di-dante'],
   },
 ]
@@ -71,7 +84,7 @@ export function buildArtRoomOutcome(category, score) {
   }
 }
 
-export function getArtRoomEmailAwards(outcome) {
+export function getArtRoomAwards(outcome) {
   const prizes = Array.isArray(outcome?.prizes) ? outcome.prizes : []
   const trips = ART_ROOM_TRIPS.filter(({ id }) => prizes.some((prize) =>
     prize?.id === id && prize.won === true,
@@ -79,14 +92,9 @@ export function getArtRoomEmailAwards(outcome) {
   return { trips, artifactWon: outcome?.artifactWon === true }
 }
 
-export function hasArtRoomEmailAwards(outcome) {
-  const { trips, artifactWon } = getArtRoomEmailAwards(outcome)
-  return artifactWon || trips.length > 0
-}
-
 export function getNewArtRoomAwards(previousOutcome, nextOutcome) {
-  const previous = getArtRoomEmailAwards(previousOutcome)
-  const next = getArtRoomEmailAwards(nextOutcome)
+  const previous = getArtRoomAwards(previousOutcome)
+  const next = getArtRoomAwards(nextOutcome)
   const trips = next.trips.filter((trip) => !previous.trips.includes(trip))
   const artifactWon = next.artifactWon && !previous.artifactWon
   return artifactWon || trips.length ? { trips, artifactWon } : null

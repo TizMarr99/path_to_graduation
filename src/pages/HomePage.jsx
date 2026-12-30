@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import VipIntroVideo from '../components/home/VipIntroVideo.jsx'
 import VipLoginScreen from '../components/home/VipLoginScreen.jsx'
 import VipNarrative from '../components/home/VipNarrative.jsx'
 import { useBackgroundAudio } from '../hooks/useBackgroundAudio'
 import { usePlayerState } from '../hooks/usePlayerState'
+import { ART_POSTCARDS_PATH } from '../lib/artRoomRewards'
 
 const LOGIN_FADE_DURATION_MS = 700
 const VIDEO_FADE_DURATION_MS = 700
@@ -14,6 +15,7 @@ const AMANDA_BOX_EXIT_DURATION_MS = 380
 
 function HomePage() {
   const navigate = useNavigate()
+  const returnToPostcards = useLocation().state?.returnTo === ART_POSTCARDS_PATH
   const {
     authError,
     clearAuthFeedback,
@@ -72,7 +74,7 @@ function HomePage() {
       if (shouldShowHomeIntro()) {
         startIntroFlow()
       } else {
-        navigate(getResumePath())
+        navigate(returnToPostcards ? ART_POSTCARDS_PATH : getResumePath(), { replace: returnToPostcards })
       }
       return
     }
@@ -88,7 +90,7 @@ function HomePage() {
       return
     }
 
-    navigate(result.resumePath)
+    navigate(returnToPostcards ? ART_POSTCARDS_PATH : result.resumePath, { replace: returnToPostcards })
   }
 
   function handleVideoEnded() {
@@ -122,7 +124,7 @@ function HomePage() {
   }
 
   function handleGoToMap() {
-    navigate('/shadows')
+    navigate(returnToPostcards ? ART_POSTCARDS_PATH : '/shadows', { replace: returnToPostcards })
   }
 
   return (

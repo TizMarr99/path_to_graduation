@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ART_ROOM_ARTIFACT, ART_ROOM_TRIPS, hasArtRoomEmailAwards } from '../../lib/artRoomRewards'
+import { ART_POSTCARDS_PATH, ART_ROOM_ARTIFACT, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import ArtPostcard from './ArtPostcard.jsx'
 
 export default function ArtRoomResult({ outcome, onReview }) {
   const headingRef = useRef(null)
@@ -25,12 +26,12 @@ export default function ArtRoomResult({ outcome, onReview }) {
         {ART_ROOM_TRIPS.map((trip) => {
           const result = outcome.prizes.find(({ id }) => id === trip.id)
           if (!result) return null
+          if (result.won) return <li key={trip.id}><ArtPostcard trip={trip} /></li>
           return (
-            <li key={trip.id} className={`rounded-2xl border p-4 ${result.won ? 'border-amber-300/45 bg-amber-200/10' : 'border-stone-700 bg-stone-900'}`}>
+            <li key={trip.id} className="rounded-2xl border border-stone-700 bg-stone-900 p-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-amber-200">{trip.theme}</p>
-              <h3 className="mt-2 font-serif text-2xl text-white">{result.won ? trip.city : 'Meta da scoprire'}</h3>
+              <h3 className="mt-2 font-serif text-2xl text-white">Meta da scoprire</h3>
               <p className="mt-2 text-sm text-stone-300">{result.passed}/{result.total} prove · soglia {result.required}/{result.total}</p>
-              <p className="mt-3 text-sm leading-6 text-amber-50">{result.won ? trip.description : 'Soglia del premio non raggiunta.'}</p>
             </li>
           )
         })}
@@ -47,10 +48,9 @@ export default function ArtRoomResult({ outcome, onReview }) {
         </div>
       ) : null}
 
-      {hasArtRoomEmailAwards(outcome) ? <p className="mt-5 text-sm text-stone-300">Il riepilogo ti aspetta nella mail premio dopo il salvataggio.</p> : null}
-
       <div className="mt-7 flex flex-wrap gap-3">
         <Link to="/shadows" className="rounded-full bg-amber-200 px-5 py-3 text-sm font-semibold text-stone-950 hover:bg-amber-100">Torna alla Mostra</Link>
+        <Link to={ART_POSTCARDS_PATH} className="rounded-full border border-stone-600 px-5 py-3 text-sm font-semibold hover:border-amber-200">Le tue mete</Link>
         {onReview ? <button type="button" className="rounded-full border border-stone-600 px-5 py-3 text-sm font-semibold hover:border-amber-200" onClick={onReview}>Rivedi le prove</button> : null}
       </div>
     </section>

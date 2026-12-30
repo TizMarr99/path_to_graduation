@@ -8,7 +8,7 @@ Per lo stato corrente e i risultati del collaudo di Arte, Mitologia e Letteratur
 | --- | --- |
 | Riprendere la produzione dei media di Arte, Mitologia e Letteratura | [Rifinitura artistica](media/rifinitura-arte-mito.md) · [Inventario, anteprime e recuperi](MEDIA_ARTE_MITO.md) |
 | Riprendere il lavoro sui 18 giochi di Arte, Mitologia e Letteratura | [Stato e verifiche](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2) · [Passaggio di consegne](CONTESTO_CHAT.md#arte-e-mito--ripresa-dellintegrazione) |
-| Rivedere i tre viaggi, la mail, il Filo di Arianna e le clip audio | [Premi di Arte, Mitologia e Letteratura](PREMI_ARTE_MITO.md) |
+| Rivedere cartoline, mail del Filo e colonna sonora | [Premi di Arte, Mitologia e Letteratura](PREMI_ARTE_MITO.md) |
 | Rivedere domande e media di Arte, Mitologia e Letteratura | [Ripresa dell’integrazione](CONTESTO_CHAT.md#arte-e-mito--ripresa-dellintegrazione) · [Fase 2](CONTENUTI_ARTE_MITO.md) · [Le ombre rubate](CONTENUTI_ARTE_MITO.md#le-ombre-rubate) · [Il gabinetto delle illusioni](CONTENUTI_ARTE_MITO.md#il-gabinetto-delle-illusioni) · [Il filo di Arianna](CONTENUTI_ARTE_MITO.md#il-filo-di-arianna) · [La tela del ritorno](CONTENUTI_ARTE_MITO.md#la-tela-del-ritorno) · [La discesa nell’Inferno](CONTENUTI_ARTE_MITO.md#la-discesa-nellinferno) |
 | Comprendere moduli, route, stato e scoring | [Architettura](ARCHITETTURA.md) |
 | Sapere cosa è pronto e cosa manca | [Stato e backlog](STATO_PROGETTO.md) |

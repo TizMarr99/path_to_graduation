@@ -1,4 +1,5 @@
-import { ART_ROOM_ID, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import { Link } from 'react-router-dom'
+import { ART_POSTCARDS_PATH, ART_ROOM_ID, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
 
 function RoomMapModal({
   isOpen,
@@ -104,6 +105,9 @@ function RoomMapModal({
                   ))}
                 </ul>
               </details>
+            ) : null}
+            {category.id === ART_ROOM_ID ? (
+              <Link to={ART_POSTCARDS_PATH} className="mb-3 block shrink-0 text-sm font-semibold text-amber-200 underline underline-offset-4 hover:text-white">Le tue mete</Link>
             ) : null}
             <p className="mb-3 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-cyan-200/80">
               Scegli una zona

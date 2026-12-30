@@ -1,5 +1,6 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { createPlayerSaveQueue } from '../lib/playerSaveQueue.js'
+import { hasSavedArtRoomArtifact } from '../lib/artRoomProgress.js'
 import {
   appGetRoomArchive,
   appGetSnapshot,
@@ -207,6 +208,7 @@ export function PlayerStateProvider({ children }) {
   const [isHydrating, setIsHydrating] = useState(true)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
   const [isSyncing, setIsSyncing] = useState(false)
+  const [savedArtArtifactWon, setSavedArtArtifactWon] = useState(false)
   const [isMusicEnabled, setIsMusicEnabledState] = useState(loadStoredMusicEnabled)
   const [authError, setAuthError] = useState('')
   const [syncError, setSyncError] = useState('')
@@ -225,6 +227,7 @@ export function PlayerStateProvider({ children }) {
       }
       playerStateRef.current = current
       setPlayerState(current)
+      setSavedArtArtifactWon(hasSavedArtRoomArtifact(snapshot.progress))
     },
   }))
 
@@ -256,6 +259,7 @@ export function PlayerStateProvider({ children }) {
     persistence.reset(nextCode, normalized.playerState.stateRevision)
 
     setPlayerState(normalized.playerState)
+    setSavedArtArtifactWon(hasSavedArtRoomArtifact(snapshot?.progress))
     setRole(normalized.role)
     setAccessCodeId(normalized.accessCodeId)
     setAccessCode(nextCode)
@@ -281,6 +285,7 @@ export function PlayerStateProvider({ children }) {
     persistence.reset('', 0)
 
     setPlayerState(defaultPlayerState)
+    setSavedArtArtifactWon(false)
     setRole('')
     setAccessCodeId('')
     setAccessCode('')
@@ -985,6 +990,7 @@ export function PlayerStateProvider({ children }) {
     isLoggingIn,
     isMusicEnabled,
     isSyncing,
+    savedArtArtifactWon,
     loadRoomArchive,
     login,
     logout,

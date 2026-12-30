@@ -73,6 +73,6 @@ export function sendSerieFilmPrizeMail(accessCode) {
   return sendPrizeMail('serie-film-prize', accessCode);
 }
 
-export function sendArtRoomPrizeMail(accessCode) {
+export function sendArtRoomArtifactMail(accessCode) {
   return sendPrizeMail('arte-mito-premi', accessCode);
 }

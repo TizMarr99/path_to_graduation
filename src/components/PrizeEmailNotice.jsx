@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePlayerState } from '../hooks/usePlayerState'
-import { ART_ROOM_ID, hasArtRoomEmailAwards } from '../lib/artRoomRewards'
 import {
   sendMusicPrizeMail1, sendMusicPrizeMail2,
   sendSerieFilmArtifactMail, sendSerieFilmPrizeMail,
-  sendArtRoomPrizeMail,
+  sendArtRoomArtifactMail,
 } from '../lib/emailApi'
 
 function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, artWon, waitingForSave }) {
@@ -18,7 +17,7 @@ function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, artWon, waitingFo
     const eligible = [
       ...(musicWon ? [sendMusicPrizeMail1, sendMusicPrizeMail2] : []),
       ...(seriesWon ? [sendSerieFilmArtifactMail, sendSerieFilmPrizeMail] : []),
-      ...(artWon ? [sendArtRoomPrizeMail] : []),
+      ...(artWon ? [sendArtRoomArtifactMail] : []),
     ].filter((send) => !completed.current.has(send))
     if (!eligible.length) return
     inFlight.current = true
@@ -53,7 +52,7 @@ function PrizeEmailDelivery({ accessCode, musicWon, seriesWon, artWon, waitingFo
 }
 
 export default function PrizeEmailNotice() {
-  const { accessCode, isAuthenticated, isHydrating, isSyncing, playerState, syncError } = usePlayerState()
+  const { accessCode, isAuthenticated, isHydrating, isSyncing, playerState, savedArtArtifactWon, syncError } = usePlayerState()
   if (!isAuthenticated || isHydrating) return null
   return (
     <PrizeEmailDelivery
@@ -61,7 +60,7 @@ export default function PrizeEmailNotice() {
       accessCode={accessCode}
       musicWon={playerState.roomProgress.musica?.prizeWon === true}
       seriesWon={playerState.roomProgress['serie-film']?.prizeWon === true}
-      artWon={hasArtRoomEmailAwards(playerState.roomProgress[ART_ROOM_ID]?.lastOutcomeSummary?.artRoomRewards)}
+      artWon={savedArtArtifactWon}
       waitingForSave={isSyncing || Boolean(syncError) || Boolean(playerState._roomArchives?.length)}
     />
   )

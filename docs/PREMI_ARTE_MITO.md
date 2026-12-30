@@ -1,6 +1,6 @@
 # Premi di Arte, Mitologia e Letteratura
 
-Ogni viaggio è un regalo indipendente. La meta si rivela nel risultato della prova che fa raggiungere la soglia della materia. La mappa conserva le mete conquistate e il riepilogo finale le raccoglie. Le prove degli Enigmi contribuiscono al risultato globale perché mescolano le materie.
+Ogni viaggio è un regalo indipendente. La cartolina si gira già nel risultato della prova che fa raggiungere la soglia della materia. Il fronte mostra la veduta della città e il retro contiene un messaggio per Francesca. **Le tue mete** raccoglie le cartoline conquistate a `/mete`, dalla mappa e dal riepilogo finale. Le prove degli Enigmi contribuiscono al risultato globale perché mescolano le materie.
 
 | Materia | Premio | Zone | Soglia |
 | --- | --- | --- | --- |
@@ -11,13 +11,15 @@ Ogni viaggio è un regalo indipendente. La meta si rivela nel risultato della pr
 
 Le soglie dei viaggi sono due terzi dei gruppi della materia, arrotondati per eccesso. La soglia globale resta al 75% dei gruppi con peso uguale. La quattordicesima prova superata rivela il Filo e illumina il portale della sala nell’hub. Si possono completare le prove rimaste. I premi si ricavano dai risultati delle prove salvate e il riepilogo definitivo resta consultabile dall’archivio. Il prototipo da 20 giochi sopravvive nei soli archivi già salvati.
 
+Le [illustrazioni delle cartoline](../public/arte-mito/cartoline/) sono state generate con ImageGen come litografie italiane da viaggio, senza scritte. Napoli alterna il golfo al rilievo di Partenope, Roma mostra il Colosseo in chiaroscuro e Firenze accosta la cupola del Duomo a un libro aperto. Testi, cornice e francobollo sono nell’interfaccia, così il retro si legge anche da telefono.
+
 Il medaglione in [PNG trasparente](../public/arte-mito/sala/filo-di-arianna.png) è stato generato con ImageGen. Soggetto del prompt, un medaglione greco di bronzo con labirinto inciso e filo di lana rosso avvolto attorno al bordo, isolato su fondo trasparente.
 
 ## Invio della mail
 
-Alla fine della sala, dopo il salvataggio, parte un riepilogo se è stato ottenuto almeno un viaggio o il Filo. La mail contiene solo gli esiti ottenuti. Il server li legge dal risultato persistito e usa l’indirizzo del profilo o l’override `TEST_EMAIL`. Gli archivi creati prima dell’introduzione dei premi non attivano invii retroattivi.
+La mail del Filo parte appena Supabase conferma il salvataggio della quattordicesima prova superata. Il server controlla la sessione salvata o il suo riepilogo definitivo e usa l’indirizzo del profilo o l’override `TEST_EMAIL`. Il link **Rivedi le tue mete** apre `/mete`, anche dopo il login da un altro dispositivo. Le cartoline restano nel gioco e diventano visibili nel link man mano che si conquistano. Gli archivi creati prima dell’introduzione dei premi non attivano invii retroattivi.
 
-Il riepilogo è previsto una volta per profilo, anche dopo la riapertura di una prova da parte dell’admin. L’endpoint conserva la ricevuta e la chiave di idempotenza Resend per consentire il recupero se l’invio è accettato prima che il tracking venga scritto. Applicare la migration di tracking prima del deploy. Per la configurazione del mittente e del destinatario, vedere [Configurazione email](CONFIGURAZIONE.md#email).
+L’invio del Filo è previsto una volta per profilo, con la chiave di tracking già prevista `arte_mito_premi`. La chiave di idempotenza Resend consente il recupero se l’invio è accettato prima che il tracking venga scritto. Applicare la migration di tracking nell’ambiente che esegue l’handler e impostare `VITE_BASE_URL` sul sito da aprire dalla mail. Per la configurazione del mittente e del destinatario, vedere [Configurazione email](CONFIGURAZIONE.md#email).
 
 ## Clip audio
 

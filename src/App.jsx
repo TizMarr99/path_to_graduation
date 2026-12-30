@@ -3,6 +3,8 @@ import GlobalMusicToggle from './components/GlobalMusicToggle.jsx'
 import GlobalFullscreenToggle from './components/GlobalFullscreenToggle.jsx'
 import PlayerSyncNotice from './components/PlayerSyncNotice.jsx'
 import { usePlayerState } from './hooks/usePlayerState'
+import { ART_POSTCARDS_PATH, ART_ROOM_ID } from './lib/artRoomRewards'
+import ArtPostcardsPage from './pages/ArtPostcardsPage.jsx'
 import BridgePage from './pages/BridgePage.jsx'
 import DevPage from './pages/DevPage.jsx'
 import PrizeEmailNotice from './components/PrizeEmailNotice.jsx'
@@ -11,11 +13,12 @@ import PlayPage from './pages/PlayPage.jsx'
 import ShadowHallPage from './pages/ShadowHallPage.jsx'
 
 function AppShell() {
-  const { isAuthenticated, role } = usePlayerState()
+  const { isAuthenticated, isCategoryUnlocked, role } = usePlayerState()
   const isPlayRoute = useLocation().pathname.startsWith('/play/')
   const navItems = [
     { to: '/', label: 'Home', end: true },
     ...(isAuthenticated ? [{ to: '/shadows', label: 'Sala Ombre' }] : []),
+    ...(isAuthenticated && isCategoryUnlocked(ART_ROOM_ID) ? [{ to: ART_POSTCARDS_PATH, label: 'Le tue mete' }] : []),
     ...(role === 'admin' ? [{ to: '/dev', label: 'Dev' }] : []),
   ]
 
@@ -69,7 +72,7 @@ function RouteLoadingState() {
   )
 }
 
-function ProtectedRoute({ children, requireAdmin = false }) {
+function ProtectedRoute({ children, requireAdmin = false, returnTo }) {
   const { isAuthenticated, isHydrating, role } = usePlayerState()
 
   if (isHydrating) {
@@ -77,7 +80,7 @@ function ProtectedRoute({ children, requireAdmin = false }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate replace to="/" />
+    return <Navigate replace to="/" state={returnTo ? { returnTo } : undefined} />
   }
 
   if (requireAdmin && role !== 'admin') {
@@ -116,6 +119,11 @@ function App() {
         />
         <Route element={<AppShell />}>
           <Route path="/map" element={<Navigate replace to="/shadows" />} />
+          <Route path={ART_POSTCARDS_PATH} element={(
+            <ProtectedRoute returnTo={ART_POSTCARDS_PATH}>
+              <ArtPostcardsPage />
+            </ProtectedRoute>
+          )} />
           <Route
             path="/dev"
             element={(

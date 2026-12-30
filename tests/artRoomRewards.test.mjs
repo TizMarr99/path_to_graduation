@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { ART_ROOM_ID, buildArtRoomOutcome, buildArtRoomPrizes, getNewArtRoomAwards } from '../src/lib/artRoomRewards.js'
+import { ART_ROOM_ID, buildArtRoomOutcome, buildArtRoomPrizes, getArtRoomAwards, getNewArtRoomAwards } from '../src/lib/artRoomRewards.js'
+import { getArtRoomProgress } from '../src/lib/artRoomProgress.js'
 import { computeWeightedRoomScore } from '../src/lib/challengeRewards.js'
 import sendArtRoomPrize from '../api/mail/arte-mito-premi.js'
 
 const rawRoom = JSON.parse(readFileSync(new URL('../src/data/categories/arte-mito-letteratura.json', import.meta.url)))
+const activeSessionWithGroups = (ids) => ({
+  categoryId: ART_ROOM_ID,
+  challengeResults: Object.fromEntries(rawRoom.weightedScoring.scoreGroups
+    .filter(({ id }) => ids.includes(id))
+    .flatMap(({ challengeIds }) => challengeIds.map((id) => [id, { isCorrect: true }]))),
+})
 test('each threshold triggers its own reward once in the active eighteen-game catalog', () => {
   const room = { ...rawRoom, subPrizes: buildArtRoomPrizes(rawRoom) }
   const groups = room.weightedScoring.scoreGroups
@@ -43,7 +50,15 @@ test('each threshold triggers its own reward once in the active eighteen-game ca
   assert.equal(getNewArtRoomAwards(result, result), null)
 })
 
-test('mail includes earned trips independently of global victory and records one delivery', async (t) => {
+test('earned postcards remain readable in active play and from a completed archive', () => {
+  const { groupIds, threshold } = buildArtRoomPrizes(rawRoom).find(({ id }) => id === 'mitologia-napoli').condition
+  const progress = getArtRoomProgress({}, activeSessionWithGroups(groupIds.slice(0, threshold)))
+  assert.deepEqual(getArtRoomAwards(progress).trips.map(({ id }) => id), ['mitologia-napoli'])
+  assert.equal(progress.artifactWon, false)
+  assert.deepEqual(getArtRoomProgress({ [ART_ROOM_ID]: { lastOutcomeSummary: { artRoomRewards: progress } } }, null), progress)
+})
+
+test('mail sends only the artifact after a saved fourteenth win and records one delivery', async (t) => {
   const env = {
     VITE_SUPABASE_URL: 'https://art-prizes-test.invalid',
     SUPABASE_SERVICE_ROLE_KEY: 'synthetic-only',
@@ -61,7 +76,8 @@ test('mail includes earned trips independently of global victory and records one
     }
   })
 
-  let outcome = { artifactWon: false, prizes: [{ id: 'arte-roma', won: true }, { id: 'letteratura-firenze', won: false }] }
+  const groups = rawRoom.weightedScoring.scoreGroups
+  let activeSession = activeSessionWithGroups(groups.slice(0, 13).map(({ id }) => id))
   let sentState = {}
   const sentMessages = []
   let failTracking = true
@@ -72,9 +88,7 @@ test('mail includes earned trips independently of global victory and records one
       assert.deepEqual(await request.json(), { p_code: 'test-code' })
       return Response.json({
         access_code_id: 'dummy-player',
-        progress: { room_progress: { [ART_ROOM_ID]: {
-          prizeWon: false, lastOutcomeSummary: { artRoomRewards: outcome },
-        } } },
+        progress: { room_progress: {}, active_session: activeSession },
       })
     }
     if (route.endsWith('/player_progress')) return Response.json({ email_state: sentState })
@@ -104,6 +118,9 @@ test('mail includes earned trips independently of global victory and records one
     return response.code
   }
 
+  assert.equal(await send(), 403)
+  assert.equal(sentMessages.length, 0)
+  activeSession = activeSessionWithGroups(groups.slice(0, 14).map(({ id }) => id))
   assert.equal(await send(), 500)
   failTracking = false
   assert.equal(await send(), 200)
@@ -111,10 +128,12 @@ test('mail includes earned trips independently of global victory and records one
   const [{ body, key }] = sentMessages
   assert.equal(key, 'arte_mito_premi/dummy-player')
   assert.deepEqual(body.to, ['test-recipient@example.invalid'])
-  assert.match(body.html, /Roma, a caccia di Caravaggio/)
-  assert.doesNotMatch(body.html, /Napoli|Firenze|Medaglione di bronzo/)
+  assert.equal(body.subject, 'Il tuo Filo di Arianna')
+  assert.match(body.html, /Medaglione di bronzo/)
+  assert.match(body.html, /href="https:\/\/test-mostra\.example\.invalid\/mete"/)
+  assert.doesNotMatch(body.html, /Roma|Napoli|Firenze/)
   assert.equal(await send(), 409)
-  outcome = null
+  activeSession = null
   assert.equal(await send(), 403)
   assert.equal(sentMessages.length, 2)
 })

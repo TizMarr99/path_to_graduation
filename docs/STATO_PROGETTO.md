@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 
-Il risultato della prova rivela le mete appena vinte. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La quattordicesima prova superata fa apparire il Filo di Arianna e illumina il portale nell’hub. Se è stato ottenuto un premio, la mail di riepilogo parte alla chiusura dell’intera sala dopo il salvataggio. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, invio e colonna sonora](PREMI_ARTE_MITO.md)
+Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La raccolta **Le tue mete** si trova a `/mete`. La quattordicesima prova superata fa apparire il Filo di Arianna, illumina il portale nell’hub e fa partire, dopo il salvataggio, la sola mail dell’artefatto con il link alla raccolta. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, cartoline, invio e colonna sonora](PREMI_ARTE_MITO.md)
 
 ## Arte, Mitologia e Letteratura · giochi di fase 2
 
@@ -18,7 +18,7 @@ Il risultato della prova rivela le mete appena vinte. Roma è il premio per Arte
 
 **Collaudo desktop.** Chromium con RPC simulate ha verificato a 1024×600 e 1366×768 le interazioni dei giochi rivisti, inclusi timer, piazzamenti, salvataggi e risultati. A 1920×1080 verificata l’apertura di tutti i 18 giochi, senza errori JavaScript né overflow orizzontale. A 360 px riprovati Tela, Inferno, Cartellino e Illusioni.
 
-**Da completare.** Collaudo su telefono reale per la taratura di Ombre, Illusioni e dei tocchi sui dipinti. Prova con Supabase di test dallo sblocco dopo cura-corpo alla rivelazione dei premi e alla riapertura dell’archivio. I brani ancora da fornire sono elencati nella [colonna sonora](PREMI_ARTE_MITO.md#colonna-sonora).
+**Da completare.** Collaudo su telefono reale per la taratura di Ombre, Illusioni e dei tocchi sui dipinti. Prova con Supabase di test dallo sblocco dopo cura-corpo alla rivelazione dei premi e alla riapertura dell’archivio.
 
 ## Arte, Mitologia e Letteratura · media e prototipo precedente
 
