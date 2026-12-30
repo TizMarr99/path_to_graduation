@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ART_POSTCARDS_PATH, ART_ROOM_ARTIFACT, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import { ART_ROOM_ARTIFACT, ART_ROOM_TRIPS } from '../../lib/artRoomRewards'
+import ArtPostcardsLink from './ArtPostcardsLink.jsx'
 import ArtPostcard from './ArtPostcard.jsx'
 
 export default function ArtRoomResult({ outcome, onReview }) {
@@ -50,7 +51,7 @@ export default function ArtRoomResult({ outcome, onReview }) {
 
       <div className="mt-7 flex flex-wrap gap-3">
         <Link to="/shadows" className="rounded-full bg-amber-200 px-5 py-3 text-sm font-semibold text-stone-950 hover:bg-amber-100">Torna alla Mostra</Link>
-        <Link to={ART_POSTCARDS_PATH} className="rounded-full border border-stone-600 px-5 py-3 text-sm font-semibold hover:border-amber-200">Le tue mete</Link>
+        <ArtPostcardsLink unlocked={outcome.prizes.some((prize) => prize.won)} />
         {onReview ? <button type="button" className="rounded-full border border-stone-600 px-5 py-3 text-sm font-semibold hover:border-amber-200" onClick={onReview}>Rivedi le prove</button> : null}
       </div>
     </section>

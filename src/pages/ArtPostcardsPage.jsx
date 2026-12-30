@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import ArtPostcard from '../components/music-room/ArtPostcard.jsx'
 import { usePlayerState } from '../hooks/usePlayerState'
 import { ART_ROOM_ID, getArtRoomAwards } from '../lib/artRoomRewards'
@@ -7,6 +7,7 @@ import { getArtRoomProgress } from '../lib/artRoomProgress'
 export default function ArtPostcardsPage() {
   const { playerState } = usePlayerState()
   const { trips } = getArtRoomAwards(getArtRoomProgress(playerState.roomProgress, playerState.activeSession))
+  if (!trips.length) return <Navigate replace to="/shadows" />
   const canVisitRoom = playerState.unlockedCategoryIds.includes(ART_ROOM_ID)
 
   return (
@@ -16,11 +17,9 @@ export default function ArtPostcardsPage() {
         <p className="mt-2 text-stone-300">Le cartoline dei viaggi conquistati nella Sala dell’Arte, della Mitologia e della Letteratura.</p>
       </header>
 
-      {trips.length ? (
-        <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {trips.map((trip) => <li key={trip.id}><ArtPostcard trip={trip} /></li>)}
-        </ul>
-      ) : <p className="text-amber-50">La prima cartolina apparirà qui quando raggiungerai la soglia di una materia.</p>}
+      <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {trips.map((trip) => <li key={trip.id}><ArtPostcard trip={trip} /></li>)}
+      </ul>
 
       <div className="mt-7 flex flex-wrap gap-3">
         {canVisitRoom ? <Link className="rounded-full bg-amber-200 px-5 py-3 text-sm font-semibold text-stone-950 hover:bg-amber-100" to={`/play/${ART_ROOM_ID}`}>Torna alla Galleria</Link> : null}
