@@ -14,7 +14,8 @@ import ShadowHallPage from './pages/ShadowHallPage.jsx'
 
 function AppShell() {
   const { isAuthenticated, role } = usePlayerState()
-  const isPlayRoute = useLocation().pathname.startsWith('/play/')
+  const { pathname } = useLocation()
+  const isPlayRoute = pathname.startsWith('/play/')
   const navItems = [
     { to: '/', label: 'Home', end: true },
     ...(isAuthenticated ? [{ to: '/shadows', label: 'Sala Ombre' }] : []),
@@ -22,7 +23,7 @@ function AppShell() {
   ]
 
   return (
-    <div className={`${isPlayRoute ? 'flex h-dvh flex-col' : 'min-h-screen'} bg-[radial-gradient(circle_at_top,_rgba(8,145,178,0.18),_transparent_30%),linear-gradient(180deg,_#020617_0%,_#111827_45%,_#020617_100%)] text-slate-100`}>
+    <div data-gallery-shell={pathname === '/play/arte-mito-letteratura' || undefined} className={`${isPlayRoute ? 'flex h-dvh flex-col' : 'min-h-screen'} bg-[radial-gradient(circle_at_top,_rgba(8,145,178,0.18),_transparent_30%),linear-gradient(180deg,_#020617_0%,_#111827_45%,_#020617_100%)] text-slate-100`}>
       <header className="shrink-0 border-b border-cyan-400/15 bg-slate-950/70 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-300/80">
@@ -92,7 +93,7 @@ function ProtectedRoute({ children, requireAdmin = false, returnTo }) {
 function App() {
   return (
     <BrowserRouter>
-      <div role="group" aria-label="Schermo e musica" className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[120] flex items-center gap-2">
+      <div role="group" aria-label="Schermo e musica" className="global-toggles fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[120] flex items-center gap-2">
         <GlobalFullscreenToggle />
         <GlobalMusicToggle />
       </div>

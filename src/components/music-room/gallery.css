@@ -10,7 +10,7 @@
   background: linear-gradient(#1b100bc9, #310d093b 48%, #160e0bda);
 }
 [data-gallery] header:first-child:has(h1),
-[data-gallery] div:has(> button[aria-label="Apri informazioni sulla prova"]) {
+[data-gallery] .room-actions {
   background: #180f0bd9;
   border-color: #efc78645;
 }
@@ -147,8 +147,58 @@
 @media (max-width:640px) {
   .art-index { padding:0; }
   .art-index button { flex:1 0 45%; justify-content:space-between; padding:.6rem .45rem; font-size:.62rem; letter-spacing:.06em; }
-  .art-stage .round-goal { max-width:6rem; }
-  .art-stage .round-game-header { flex-direction:row; }
+  .art-stage .round-goal { max-width:none; padding:0; }
+  .art-stage .round-goal strong { white-space:nowrap; font-size:1.2rem; }
+  .art-stage .round-game-header { align-items:flex-start; gap:.3rem; }
   .art-stage .clue-workspace { gap:.35rem; }
 }
 
+
+[data-gallery-shell] { background:#180f0b; }
+[data-gallery-shell] > header { background:#1b100d; border-color:#cd9f6244; }
+[data-gallery-shell] > header > div { padding-block:.38rem; }
+[data-gallery-shell] > header a { background:none; border:none; color:#f1ddba; border-radius:0; }
+[data-gallery-shell] > header a:hover { text-decoration:underline; }
+.gallery-floor { padding-block:.8rem; }
+.gallery-hint { font-size:.9rem; color:#ffda92; padding:.6rem; border-bottom:1px solid; }
+.gallery-hint:hover:enabled { color:white; }
+.gallery-hint:disabled { opacity:.65; }
+[data-gallery] .room-actions { flex-wrap:wrap; }
+[data-gallery] .room-actions > div { flex-basis:15rem; }
+[data-gallery] .room-actions button:first-child { color:#ffda92; border-color:#ffda9270; background:none; }
+[data-art-result] { z-index:125; }
+@media (min-width: 641px) and (max-height: 850px) {
+  .art-stage { padding-block:.9rem; }
+  .art-stage .poetry-page { font-size:1.23rem; padding-block:1rem .25rem; line-height:1.4; }
+  .art-stage .poetry-title { margin-bottom:.45em; }
+  .art-stage .round-submit-row { justify-content:center; gap:1.75rem; }
+  .art-stage .round-game-header h3 { font-size:1.8rem; }
+  .art-stage .round-game-header .round-goal { display:flex; gap:.65rem; align-items:center; }
+  .art-stage .round-goal strong { white-space:nowrap; }
+}
+@media (max-width:640px) {
+  [data-gallery-shell] > header p, [data-gallery] header:has(h1) p { display:none; }
+  [data-gallery-shell] > header > div { padding:.1rem .45rem; }
+  [data-gallery-shell] > header a { padding-inline:.65rem; }
+
+  [data-gallery] .room-actions { padding-bottom:1rem; }
+  [data-gallery] header:has(h1) { gap:.2rem; padding:.5rem .85rem; }
+  [data-gallery] header:has(h1) :is(button,span.inline-flex) { padding-inline:.5rem; }
+  [data-gallery] h1 { font-size:1rem; }
+  .gallery-floor { padding:.6rem; }
+  .art-stage .round-submit-row { flex-direction:column; gap:.5rem; }
+}
+.art-stage .culture-confirmation { margin-top:.85rem; padding:0; border:0; }
+.art-stage .culture-photo { height:clamp(15rem,42dvh,26rem); }
+.art-stage .culture-answer, .art-stage .culture-evidence { padding-block:.35rem; }
+.art-stage .pantheon-solids { margin-top:.65rem; }
+.art-stage .culture-answer h4 { font-size:clamp(1.25rem,2cqi,1.6rem); }
+@media (min-width: 860px) {
+  body:has([data-gallery-shell]) .global-toggles { bottom:auto; top:.3rem; }
+  [data-gallery-shell] > header > div { padding-right:15rem; min-height:3.5rem; }
+  [data-gallery] .room-actions { padding-right:1.75rem; }
+}
+@media (max-width: 859px) {
+  [data-gallery-shell] main { margin-bottom:calc(3.4rem + max(1rem,env(safe-area-inset-bottom))); }
+  [data-gallery] .room-actions { padding-right:1rem; }
+}

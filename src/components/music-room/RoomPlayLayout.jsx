@@ -37,6 +37,7 @@ function RoomPlayLayout({
   onMapClick,
   infoDisabled,
   infoDisabledReason,
+  roundHint,
   hideHint,
   hintDisabled,
   hintDisabledReason,
@@ -96,7 +97,7 @@ function RoomPlayLayout({
         </header>
 
         {/* Main content */}
-        <div className={`flex flex-1 items-center justify-center px-4 py-8 sm:px-6 ${compactDesktop ? 'lg:py-4' : ''}`}>
+        <div className={`flex flex-1 items-center justify-center px-4 py-8 sm:px-6 ${compactDesktop ? 'gallery-floor' : ''}`}>
           <div className="w-full max-w-5xl xl:max-w-6xl">
             {banner ? <div className="mb-4">{banner}</div> : null}
             {children}
@@ -104,7 +105,7 @@ function RoomPlayLayout({
         </div>
 
         {/* Bottom bar: hint circle + progress */}
-        <div className="flex items-center gap-3 border-t border-white/10 bg-slate-950/55 px-5 pb-20 pt-3 backdrop-blur-xl sm:py-3 sm:pl-7 sm:pr-60">
+        <div className="room-actions flex items-center gap-3 border-t border-white/10 bg-slate-950/55 px-5 pb-20 pt-3 backdrop-blur-xl sm:py-3 sm:pl-7 sm:pr-60">
           <button
             aria-label="Apri informazioni sulla prova"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-400/10 text-sm font-bold text-cyan-100 transition hover:border-cyan-200/55 hover:bg-cyan-400/18 disabled:cursor-not-allowed disabled:opacity-60"
@@ -116,6 +117,7 @@ function RoomPlayLayout({
             i
           </button>
 
+          {roundHint}
           {!hideHint && <button
             aria-label="Apri indizio"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-300/30 bg-amber-400/10 text-base font-bold text-amber-50 transition hover:border-amber-200/55 hover:bg-amber-400/18 disabled:cursor-not-allowed disabled:opacity-60"

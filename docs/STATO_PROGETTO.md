@@ -1,5 +1,17 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · prima revisione visiva del 30 dicembre 2026
+
+**Implementato in locale su `codex/arte-regia`.** La sala ha una cornice propria. Le divinità si osservano sopra i due campi dei nomi, i legami si scelgono sui rami di un albero e titoli e versi si scrivono sulla pagina. Il Cartellino mostra un’opera per volta e propone le correzioni solo per i dati falsi individuati. Conserva la soglia 7/10. Anche le bozze precedenti usano la nuova regola alla consegna. I risultati già salvati restano invariati.
+
+**Navigazione e risposte.** La mappa scorre e contiene il collegamento alla raccolta. Prima della prima cartolina il comando spiega come sbloccarla e l’accesso diretto a `/mete` rimanda alla Mostra. Rivisti dialoghi, riepiloghi e istruzioni di conferma. In caso di errore, i ragni e il suono restano attivi fino alla chiusura del risultato, nel rispetto delle impostazioni audio.
+
+**Indizi.** In Indovina il mito ed Enigmi per immagini la prima traccia è gratuita. Le successive costano 1, 2, 3 e 4 crediti secondo il numero di tracce disponibili. Il prezzo riparte a ogni round. In Cultura generale e Miti nei dipinti il singolo aiuto costa 1 credito e si compra nella barra inferiore. Il Pantheon presenta quattro modelli geometrici e conserva il nome del solido nella risposta. Nei dipinti la soluzione inizia dal nome del personaggio. I titoli già accettati restano validi.
+
+**Verificato localmente.** Build, lint e 52 test Node superati. Controlli mirati in Chromium con dati sintetici su mappa, Cartellino, dèi, poesia, indizi, Pantheon e risposta errata. Durata del loop verificata con audio simulato. Nessuna verifica su servizi remoti o telefono fisico.
+
+**Prossimi interventi.** Ritratti di Virgilio e Minosse, restauro, ombre, strumenti sul dipinto, revisione editoriale della Galleria e Gabinetto delle illusioni. Riservare sessioni dedicate al Filo e alla sua musica, al Telaio con la mappa, infine a Dante. Le descrizioni precedenti sono storiche.
+
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 
 Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La raccolta **Le tue mete** si trova a `/mete`. La quattordicesima prova superata fa apparire il Filo di Arianna, illumina il portale nell’hub e fa partire, dopo il salvataggio, la sola mail dell’artefatto con il link alla raccolta. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, cartoline, invio e colonna sonora](PREMI_ARTE_MITO.md)

@@ -2707,7 +2707,8 @@
       "id": "am-miti-dipinti",
       "type": "multi_round_quiz",
       "title": "Miti nei dipinti",
-      "prompt": "Osserva i dipinti e riconosci i protagonisti.",
+      "prompt": "Scrivi il nome del personaggio. Non serve conoscere il titolo del quadro.",
+      "artHintCost": 1,
       "zoneId": "le-storie",
       "quizSubType": "am-miti-dipinti",
       "creditReward": 0,
@@ -2724,8 +2725,9 @@
             "La caduta di Fetonte",
             "Phaethon"
           ],
-          "solutionLabel": "La caduta di Fetonte · Peter Paul Rubens",
-          "explanation": "Le redini sfuggono a Fetonte e i cavalli si imbizzarriscono.",
+          "solutionLabel": "Fetonte",
+          "art": { "hint": "È il figlio del Sole. Chiese al padre di guidare il carro per un solo giorno. Il suo nome comincia per F." },
+          "explanation": "Nella Caduta di Fetonte di Rubens le redini sfuggono al giovane e i cavalli si imbizzarriscono.",
           "assets": [
             {
               "kind": "image",
@@ -2736,14 +2738,16 @@
         },
         {
           "id": "t2",
-          "prompt": "Chi è la giovane trasportata dal toro?",
+          "prompt": "Un toro bianco nuota verso Creta. Chi è la giovane aggrappata al suo dorso?",
           "mode": "free_text",
           "acceptedAnswers": [
             "Europa",
             "Il ratto di Europa",
             "Il rapimento di Europa"
           ],
-          "solutionLabel": "Il ratto di Europa · Tiziano",
+          "solutionLabel": "Europa",
+          "art": { "hint": "Il toro è Zeus. La principessa che porta con sé dà il nome a un continente." },
+          "explanation": "Nel Ratto di Europa, Tiziano dipinge Zeus già in mare con la principessa fenicia.",
           "assets": [
             {
               "kind": "image",
@@ -2754,14 +2758,16 @@
         },
         {
           "id": "t3",
-          "prompt": "Come si chiama la giovane che sta per essere salvata?",
+          "prompt": "Cerca il mostro che emerge dal mare. Come si chiama la giovane legata alla roccia che Perseo sta per liberare?",
           "mode": "free_text",
           "acceptedAnswers": [
             "Andromeda",
             "Perseo libera Andromeda",
             "Perseo e Andromeda"
           ],
-          "solutionLabel": "Perseo libera Andromeda · Piero di Cosimo",
+          "solutionLabel": "Andromeda",
+          "art": { "hint": "È la figlia di Cassiopea. Una costellazione e una galassia portano il suo nome." },
+          "explanation": "Piero di Cosimo racconta più momenti del salvataggio in Perseo libera Andromeda.",
           "assets": [
             {
               "kind": "image",
@@ -3398,7 +3404,7 @@
       "rounds": [
         {
           "id": "a1",
-          "prompt": "Quale solido geometrico si può idealmente inscrivere nella rotonda del Pantheon di Roma, dal pavimento alla sommità della cupola?",
+          "prompt": "Quale solido si inscrive nella rotonda, dal pavimento alla sommità della cupola?",
           "mode": "free_text",
           "acceptedAnswers": [
             "Sfera"

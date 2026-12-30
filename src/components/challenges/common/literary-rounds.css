@@ -25,7 +25,7 @@
 .divine-portrait-stage .divine-portrait-image {
   margin: auto;
   width: auto;
-  max-height: clamp(16rem, 49dvh, 34rem);
+  max-height: clamp(15rem, 39dvh, 34rem);
   border-radius: 0;
   box-shadow: 0 0 0 2px #32120a, 0 0 0 3px #efa951, 0 6px 24px #150705aa;
 }

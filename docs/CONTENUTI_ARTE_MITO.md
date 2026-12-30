@@ -4,6 +4,8 @@ Branch `codex/arte-mito-giochi`. **Sette zone con 18 giochi e 65 elementi previs
 
 Le sezioni seguenti documentano la progettazione editoriale. Per sapere quali interazioni sono in gioco e come sono state provate, partire dallo [stato della fase 2](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2).
 
+**Revisione del 30 dicembre 2026.** Per il prezzo degli indizi, il Cartellino, i personaggi nei dipinti e la modalità di risposta sul Pantheon prevale la [prima revisione visiva](STATO_PROGETTO.md#arte-mitologia-e-letteratura--prima-revisione-visiva-del-30-dicembre-2026).
+
 **Decisioni del 24 dicembre 2026.** [La discesa nell’Inferno](#la-discesa-nellinferno) sostituisce le tre prove di Dante. [La tela del ritorno](#la-tela-del-ritorno) diventa un gioco autonomo al posto di Omero 4. Restano da rifinire i quesiti e ricalibrare le soglie. [Struttura complessiva](#struttura-di-riferimento) · [Criteri da conservare](#come-proseguire).
 
 Le tabelle riportano le scelte dell’autore. Le note di revisione restano valide salvo le eccezioni esplicite del form. Le alternative non selezionate restano in riserva. Le sigle CG-M e CG-L nel form indicano le righe M e L di Cultura generale.
@@ -429,7 +431,7 @@ Tredici round confermati. Le sigle distinguono le materie senza imporre l’ordi
 
 ### Enigmi per immagini
 
-**Approvato il 24 dicembre 2026, da implementare.** Sostituisce Arte e miti in emoji mantenendo l’ID `am-emoji`, quattro round e soglia 3/4. Due disegni su carta e due miti in emoji. Categoria e primo indizio gratuiti. Ogni indizio successivo si acquista singolarmente e si aggiunge ai precedenti. Consentire la risposta aperta in ogni momento. Ogni soluzione corretta vale un punto anche dopo gli acquisti. Prezzi da definire.
+**Approvato il 24 dicembre 2026, da implementare.** Sostituisce Arte e miti in emoji mantenendo l’ID `am-emoji`, quattro round e soglia 3/4. Due disegni su carta e due miti in emoji. Categoria e primo indizio gratuiti. Ogni indizio successivo si acquista singolarmente e si aggiunge ai precedenti. Consentire la risposta aperta in ogni momento. Ogni soluzione corretta vale un punto anche dopo gli acquisti. Le tracce acquistate costano in sequenza 1, 2, 3 e 4 crediti per round.
 
 **Il pittore cieco.** Prima dei disegni invitare a prendere carta e penna. Valutare solo il titolo. Dopo la conferma mostrare il dipinto intero per il confronto con lo schizzo. Mostrare una sola istruzione nuova per volta e lasciare visibili le precedenti. Nessuna valutazione dello schizzo. Per i miti chiedere «Quale mito raccontano questi simboli?». Ignorare maiuscole, articoli iniziali e varianti degli apostrofi.
 
@@ -448,7 +450,7 @@ Tre quesiti per materia, **otto risposte aperte e una scelta singola** (A2). Alt
 
 | Arte | Domanda | Soluzione e modalità | Media e valutazione |
 | --- | --- | --- | --- |
-| A1 | Quale solido geometrico si può idealmente inscrivere nella rotonda del Pantheon di Roma, dal pavimento alla sommità della cupola? | [Sfera](https://www.pantheonroma.com/it/il-pantheon/), aperta. | Esterno. Sezione senza sfera disegnata come aiuto. Nel feedback spiegare che l’altezza interna coincide con il diametro. |
+| A1 | Quale solido geometrico si può idealmente inscrivere nella rotonda del Pantheon di Roma, dal pavimento alla sommità della cupola? | [Sfera](https://www.pantheonroma.com/it/il-pantheon/), scelta fra quattro solidi illustrati. | Esterno. Sezione senza sfera disegnata come aiuto. Nel feedback spiegare che l’altezza interna coincide con il diametro. |
 | A2 | In quale occasione la Gioconda arrivò per la prima volta in Francia? | [Leonardo la portò con sé quando si trasferì in Francia su invito di Francesco I](https://mini-site.louvre.fr/trimestriel/2021/Vol-de-La-Joconde/8/), scelta singola. | Dipinto intero visibile subito. Chiedere la circostanza del viaggio. Riservare il nome del re e l’anno 1516 al feedback. Distinguere il primo arrivo in Francia dal successivo ingresso nelle collezioni reali. |
 | A4 | Quale scultore ha rappresentato David durante lo scontro con Golia? | [Gian Lorenzo Bernini](https://galleriaborghese.beniculturali.it/en/wp-content/uploads/Facciamo-che-ero-...-David-stampa.pdf#page=3), aperta. Accettare anche Bernini e Gianlorenzo Bernini. | Confermato. Mostrare subito le tre sculture affiancate e ingrandibili, senza nomi. Indizio acquistabile con i soli nomi Michelangelo, Bernini e Donatello in ordine indipendente dalle immagini, senza associarli alle opere. Spiegare prima, durante e dopo solo nel feedback. |
 

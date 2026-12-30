@@ -1116,6 +1116,11 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
       : ''
   const hasHint = Boolean(currentChallenge.hint)
   const canAffordHint = credits >= (currentChallenge.hintCost ?? 0)
+  const hintRound = isArtRoom && ['am-cultura', 'am-miti-dipinti'].includes(currentChallenge.id)
+    ? currentChallenge.rounds[draftAnswer.roundCursor ?? 0] : null
+  const canRevealRoundHint = (hintRound?.art?.hint || hintRound?.art?.hintAssets?.length)
+    && !draftAnswer.lockedRounds?.[hintRound.id] && !isCurrentChallengeResolved && !shouldShowSubgameIntro
+    && !(challengeState.progressiveClueVisibleCounts?.[hintRound.id] > 1)
   const hintDisabled =
     !canUseHint ||
     !hasHint ||
@@ -1243,6 +1248,17 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
             credits={credits}
             infoDisabled={infoDisabled}
             infoDisabledReason={infoDisabledReason}
+            roundHint={canRevealRoundHint ? (
+              <button type="button" className="gallery-hint" disabled={controlsDisabled || credits < currentChallenge.artHintCost}
+                onClick={() => {
+                  if (!buyArtHint(currentChallenge.artHintCost, 'Acquisto indizio')) return
+                  updateChallengeState({ progressiveClueVisibleCounts: {
+                    ...challengeState.progressiveClueVisibleCounts, [hintRound.id]: 2,
+                  } })
+                }}>
+                {credits < currentChallenge.artHintCost ? 'Crediti insufficienti' : 'Acquista un indizio'} · {currentChallenge.artHintCost} 🪙
+              </button>
+            ) : null}
             hideHint={isArtRoom && !hasHint}
             hintDisabled={hintDisabled}
             hintDisabledReason={hintDisabledReason}

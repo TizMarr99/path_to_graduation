@@ -185,6 +185,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
         <input className="round-text-input mt-2"
           autoComplete="off" disabled={disabled} value={value} onChange={(e) => change(e.target.value)} />
       </label>}
+      {challenge.id === 'am-miti-dipinti' && visible > 1 && <p role="status" className="font-serif text-lg italic text-amber-100">{round.art?.hint}</p>}
       {!progressive && !shadow && !imagePoint && submitRow}
   </>
 
@@ -193,8 +194,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     <LiteraryRound key={round.id} round={round} choices={orderedChoices} value={value} disabled={disabled} onChange={change} />
     {submitRow}
   </> : challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
-    value={value} disabled={disabled} onChange={change} hintRevealed={visible > 1}
-    hintUnavailable={challenge.artHintCost > credits} onRevealHint={revealClue} /> : (
+    value={value} disabled={disabled} onChange={change} hintRevealed={visible > 1} /> : (
     <div className={`space-y-5 ${artRoom ? 'lg:space-y-3' : ''} ${artRoom && !illustratedArtRound && !dupe && !progressive && !shadow && !imagePoint && !restoration ? 'max-w-3xl' : ''}`}>
       {!progressive && round.title ? <h4 className="text-lg font-semibold text-white">{round.title}</h4> : null}
       {!progressive ? <p className="whitespace-pre-line text-lg text-white">
