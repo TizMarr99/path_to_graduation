@@ -73,6 +73,15 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
       solution: round.choices.filter((choice) => expected.has(choice.id)).map((choice) => choice.text).join(' · '),
     }
   }
+  const previous = round.art?.previousQuestion
+  if (previous?.choices.some(({ id }) => id === answer)) {
+    return {
+      isCorrect: answer === previous.correctChoiceId,
+      solution: previous.choices.find(({ id }) => id === previous.correctChoiceId)?.text,
+      previousQuestion: true,
+      explanation: previous.explanation,
+    }
+  }
   const aliases = [...(round.acceptedAnswers ?? [])]
   for (const brand of round.recognizedBrands ?? []) {
     for (const alias of round.acceptedAnswers ?? []) aliases.push(`${brand} ${alias}`, `${alias} ${brand}`)

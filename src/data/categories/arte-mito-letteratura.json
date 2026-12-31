@@ -941,32 +941,56 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/la-galleria/dentro-opera/in1.webp",
+              "src": "/arte-mito/la-galleria/dentro-opera/in1-onda.webp",
               "alt": "Dipinto da osservare"
             }
           ],
           "id": "in1",
-          "prompt": "Chi ha dipinto Canestra di frutta?",
+          "prompt": "Tra le onde e le barche, che cosa riconosci nella piccola sagoma triangolare all’orizzonte?",
           "mode": "multiple_choice",
           "choices": [
             {
-              "id": "opzione1",
-              "text": "Giuseppe Arcimboldo"
+              "id": "vela",
+              "text": "Una vela lontana"
             },
             {
-              "id": "opzione2",
-              "text": "Caravaggio"
+              "id": "fuji",
+              "text": "Il monte Fuji"
             },
             {
-              "id": "opzione3",
-              "text": "Annibale Carracci"
+              "id": "isola",
+              "text": "Un isolotto roccioso"
             },
             {
-              "id": "opzione4",
-              "text": "Lorenzo Lotto"
+              "id": "scoglio",
+              "text": "La punta di una scogliera"
             }
           ],
-          "correctChoiceId": "opzione2"
+          "correctChoiceId": "fuji",
+          "explanation": "Nella Grande onda di Kanagawa, Hokusai fa sembrare il Fuji più piccolo della schiuma che si alza in primo piano.",
+          "art": {
+            "previousQuestion": {
+              "choices": [
+                {
+                  "id": "opzione1",
+                  "text": "Giuseppe Arcimboldo"
+                },
+                {
+                  "id": "opzione2",
+                  "text": "Caravaggio"
+                },
+                {
+                  "id": "opzione3",
+                  "text": "Annibale Carracci"
+                },
+                {
+                  "id": "opzione4",
+                  "text": "Lorenzo Lotto"
+                }
+              ],
+              "correctChoiceId": "opzione2"
+            }
+          }
         },
         {
           "assets": [
@@ -977,28 +1001,52 @@
             }
           ],
           "id": "in2",
-          "prompt": "A quale movimento appartiene Una domenica pomeriggio all’isola della Grande Jatte?",
+          "prompt": "Segui il guinzaglio della donna con l’ombrellino nero, all’estrema destra. Che animale porta con sé?",
           "mode": "multiple_choice",
           "choices": [
             {
-              "id": "opzione1",
-              "text": "Impressionismo"
+              "id": "cane",
+              "text": "Un cagnolino"
             },
             {
-              "id": "opzione2",
-              "text": "Simbolismo"
+              "id": "coniglio",
+              "text": "Un coniglio"
             },
             {
-              "id": "opzione3",
-              "text": "Postimpressionismo sintetista"
+              "id": "volpe",
+              "text": "Una volpe"
             },
             {
-              "id": "opzione4",
-              "text": "Neoimpressionismo"
+              "id": "scimmia",
+              "text": "Una scimmietta"
             }
           ],
-          "correctChoiceId": "opzione4",
-          "explanation": "Il puntinismo è la tecnica. Il movimento di Seurat è il Neoimpressionismo."
+          "correctChoiceId": "scimmia",
+          "explanation": "Nella Grande Jatte di Seurat la donna tiene al guinzaglio una scimmietta. Il cane nero corre poco più a sinistra.",
+          "art": {
+            "previousQuestion": {
+              "choices": [
+                {
+                  "id": "opzione1",
+                  "text": "Impressionismo"
+                },
+                {
+                  "id": "opzione2",
+                  "text": "Simbolismo"
+                },
+                {
+                  "id": "opzione3",
+                  "text": "Postimpressionismo sintetista"
+                },
+                {
+                  "id": "opzione4",
+                  "text": "Neoimpressionismo"
+                }
+              ],
+              "correctChoiceId": "opzione4",
+              "explanation": "Il puntinismo è la tecnica. Il movimento di Seurat è il Neoimpressionismo."
+            }
+          }
         },
         {
           "assets": [
@@ -1031,75 +1079,115 @@
             }
           ],
           "id": "in4",
-          "prompt": "Che cosa suggerisce il modo in cui sono disegnati gli occhi e il naso di Dora Maar?",
+          "prompt": "Nel ritratto di Dora Maar, quali tratti del viso sembrano visti da due angolazioni diverse?",
           "mode": "multiple_choice",
           "choices": [
             {
-              "id": "opzione1",
-              "text": "Una figura che cambia espressione mentre posa."
+              "id": "mento",
+              "text": "Il mento di profilo e la bocca perfettamente frontale"
             },
             {
-              "id": "opzione2",
-              "text": "Due figure distinte riflesse da uno specchio."
+              "id": "naso",
+              "text": "Il naso di fronte e un solo occhio visibile"
             },
             {
-              "id": "opzione3",
-              "text": "Una stessa figura osservata da angolazioni diverse nello stesso istante."
+              "id": "occhi",
+              "text": "Entrambi gli occhi visibili di fronte e il naso disegnato di profilo"
             },
             {
-              "id": "opzione4",
-              "text": "Una figura che si riflette in una superficie curva."
+              "id": "orecchie",
+              "text": "Il profilo della fronte e le due orecchie visibili di fronte"
             }
           ],
-          "correctChoiceId": "opzione3"
+          "correctChoiceId": "occhi",
+          "explanation": "Picasso mostra entrambi gli occhi, ma il contorno del naso sporge come in una vista di profilo.",
+          "art": {
+            "previousQuestion": {
+              "choices": [
+                {
+                  "id": "opzione1",
+                  "text": "Una figura che cambia espressione mentre posa."
+                },
+                {
+                  "id": "opzione2",
+                  "text": "Due figure distinte riflesse da uno specchio."
+                },
+                {
+                  "id": "opzione3",
+                  "text": "Una stessa figura osservata da angolazioni diverse nello stesso istante."
+                },
+                {
+                  "id": "opzione4",
+                  "text": "Una figura che si riflette in una superficie curva."
+                }
+              ],
+              "correctChoiceId": "opzione3"
+            }
+          }
         },
         {
           "assets": [
             {
               "kind": "image",
               "src": "/arte-mito/la-galleria/dentro-opera/in5-01.webp",
-              "alt": "Facciata della cattedrale di Rouen"
-            }
-          ],
-          "id": "in5",
-          "prompt": "Perché Monet dipinge più volte la cattedrale di Rouen?",
-          "mode": "multiple_choice",
-          "choices": [
-            {
-              "id": "opzione1",
-              "text": "Per documentare i restauri della facciata."
-            },
-            {
-              "id": "opzione2",
-              "text": "Per provare diverse ricostruzioni della facciata medievale."
-            },
-            {
-              "id": "opzione3",
-              "text": "Per riprodurre le vedute che si aprono dalle diverse vie della città."
-            },
-            {
-              "id": "opzione4",
-              "text": "Per studiare gli effetti della luce e dell’atmosfera sulla percezione della facciata."
-            }
-          ],
-          "correctChoiceId": "opzione4",
-          "answerAssets": [
-            {
-              "kind": "image",
-              "src": "/arte-mito/la-galleria/dentro-opera/in5-01.webp",
-              "alt": "Versione 1"
+              "alt": "Prima versione della facciata di Rouen",
+              "caption": "Prima versione"
             },
             {
               "kind": "image",
               "src": "/arte-mito/la-galleria/dentro-opera/in5-02.webp",
-              "alt": "Versione 2"
+              "alt": "Seconda versione della facciata di Rouen",
+              "caption": "Seconda versione"
             },
             {
               "kind": "image",
               "src": "/arte-mito/la-galleria/dentro-opera/in5-03.webp",
-              "alt": "Versione 3"
+              "alt": "Terza versione della facciata di Rouen",
+              "caption": "Terza versione"
             }
-          ]
+          ],
+          "id": "in5",
+          "prompt": "Guarda il portale centrale. In quale versione l’ombra all’ingresso risalta di più contro la pietra illuminata?",
+          "mode": "multiple_choice",
+          "choices": [
+            {
+              "id": "prima",
+              "text": "Prima versione"
+            },
+            {
+              "id": "seconda",
+              "text": "Seconda versione"
+            },
+            {
+              "id": "terza",
+              "text": "Terza versione"
+            }
+          ],
+          "correctChoiceId": "terza",
+          "explanation": "Nella terza versione l’ingresso è profondamente in ombra e gli archi attorno sono molto più chiari. È la luce a cambiare la lettura del portale.",
+          "art": {
+            "previousQuestion": {
+              "choices": [
+                {
+                  "id": "opzione1",
+                  "text": "Per documentare i restauri della facciata."
+                },
+                {
+                  "id": "opzione2",
+                  "text": "Per provare diverse ricostruzioni della facciata medievale."
+                },
+                {
+                  "id": "opzione3",
+                  "text": "Per riprodurre le vedute che si aprono dalle diverse vie della città."
+                },
+                {
+                  "id": "opzione4",
+                  "text": "Per studiare gli effetti della luce e dell’atmosfera sulla percezione della facciata."
+                }
+              ],
+              "correctChoiceId": "opzione4"
+            }
+          }
         },
         {
           "assets": [

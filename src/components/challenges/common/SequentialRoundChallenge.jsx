@@ -72,6 +72,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     : textFields
     ? round.answerFields.every((_, i) => Boolean(value[i]?.trim()))
     : ordering ? value.length === choices.length
+    : round.art?.previousQuestion ? choices.some(({ id }) => id === value)
     : Array.isArray(value)
       ? value.length === (palette ? round.correctColorIds.length : selectionLimit)
       : Boolean(value.trim())
@@ -113,8 +114,12 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     } })
   }
 
-  const illustratedArtRound = artRoom && !dupe && !shadow && !imagePoint && !round.displaySeconds && Boolean(round.assets?.length)
-  const evidence = <>
+  const rouen = challenge.id === 'am-artisti' && round.id === 'in5'
+  const illustratedArtRound = !rouen && artRoom && !dupe && !shadow && !imagePoint && !round.displaySeconds && Boolean(round.assets?.length)
+  const evidence = rouen ? <div className="rouen-triptych" aria-label="Tre versioni della cattedrale di Rouen">
+    {round.assets.map((asset) =>
+      <ChallengeAssetGallery key={asset.id} compact assets={[asset]} imageClassName="rouen-image" />)}
+  </div> : <>
     {!dupe && !shadow && !imagePoint && <ChallengeAssetGallery key={`${round.id}-answer`}
       assets={round.displaySeconds ? round.answerAssets : round.assets}
       compact={illustratedArtRound} imageClassName={illustratedArtRound ? 'h-[min(44dvh,26rem)] object-contain' : ''} />}
@@ -195,7 +200,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     {submitRow}
   </> : challenge.quizSubType === 'general_culture' ? <CultureRoundQuestion challenge={challenge} round={round} choices={orderedChoices}
     value={value} disabled={disabled} onChange={change} hintRevealed={visible > 1} /> : (
-    <div className={`space-y-5 ${artRoom ? 'lg:space-y-3' : ''} ${artRoom && !illustratedArtRound && !dupe && !progressive && !shadow && !imagePoint && !restoration ? 'max-w-3xl' : ''}`}>
+    <div className={`space-y-5 ${rouen ? 'rouen-study' : ''} ${artRoom ? 'lg:space-y-3' : ''} ${artRoom && !illustratedArtRound && !dupe && !progressive && !shadow && !imagePoint && !restoration && !rouen ? 'max-w-3xl' : ''}`}>
       {!progressive && round.title ? <h4 className="text-lg font-semibold text-white">{round.title}</h4> : null}
       {!progressive ? <p className="whitespace-pre-line text-lg text-white">
         {completePassage ? <>{beforeBlank}<span aria-label="parole mancanti">____</span>{afterBlank}</> : round.prompt || 'Quale brand riconosci?'}
@@ -204,7 +209,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       {illustratedArtRound ? <ArtWorkbench artwork={<div className="space-y-3">{evidence}</div>}>{response}</ArtWorkbench> : <>{evidence}{response}</>}
     </div>
   )
-  const visualSolution = restoration ? <RestorationRoundInput round={round} value={round.correctOrder} readonly />
+  const visualSolution = result?.previousQuestion ? null : restoration ? <RestorationRoundInput round={round} value={round.correctOrder} readonly />
     : imagePoint ? <ImagePointSolution key={round.id} round={round} value={value} />
     : artRoom && round.solutionAssets?.length ? <ChallengeAssetGallery key={`${round.id}-solution`}
       compact assets={round.solutionAssets} imageClassName="h-[min(40dvh,23rem)] object-contain" /> : null
@@ -223,7 +228,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
       message: artRoom ? result.solution : `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
-      explanation: artRoom ? round.explanation : null,
+      explanation: artRoom ? (result.previousQuestion ? result.explanation : round.explanation) : null,
       solutionLines: result.fieldResults?.map(({ label, expected, isCorrect }) =>
         `${label}: ${expected} (${isCorrect ? 'corretto' : 'errato'})`),
     }} showMetrics={false} focusSolution={artRoom} disabled={disabled}

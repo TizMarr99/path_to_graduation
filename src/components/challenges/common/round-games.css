@@ -146,3 +146,36 @@
 @media (prefers-reduced-motion: reduce) {
   .sequential-game *, .sequential-game *::before, .sequential-game *::after, .round-gallery-game * { transition: none !important; }
 }
+
+.rouen-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.35rem, 1.65cqi, 1.25rem);
+  padding-block: .65rem;
+  border-block: 1px solid #d5ab7270;
+}
+
+.rouen-triptych .rouen-image {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 29cqi, 16rem);
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.rouen-triptych figure > div > p {
+  margin: 0;
+  color: #ffd498;
+  font: .9rem Georgia, serif;
+  text-align: center;
+}
+
+.rouen-triptych figure > div > button > span {
+  text-align: center;
+  font-size: .65rem;
+  color: #e7d5c6;
+}
+
+@container (min-width: 39rem) {
+  .rouen-study .round-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

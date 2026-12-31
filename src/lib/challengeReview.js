@@ -100,7 +100,10 @@ export function describePlayerAnswers(challenge, draft) {
       const previousRounds = Object.keys(value ?? {}).filter((id) => !knownIds.has(id))
       const lines = challenge.rounds.flatMap((round, index) => {
         const choices = new Map()
-        if (round.mode !== 'free_text') collectLabels(round.choices ?? round.colors, choices)
+        if (round.mode !== 'free_text') {
+          collectLabels(round.choices ?? round.colors, choices)
+          collectLabels(round.art?.previousQuestion?.choices, choices)
+        }
         const response = challenge.simultaneousRounds
           ? value?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer
           : draft.lockedRounds?.[round.id]?.answer ?? value?.[round.id]

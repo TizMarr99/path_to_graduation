@@ -376,6 +376,7 @@ export interface ArtRoundContent {
   correctCorrectionId?: string
   pivot?: ArtPoint
   observation?: { prompt: string; area: ArtArea; rotation?: 180; choices: ChoiceItem[]; correctChoiceId: string }
+  previousQuestion?: { choices: ChoiceItem[]; correctChoiceId: string; explanation?: string }
   legacyChoices?: ChoiceItem[]
   validView?: Partial<Record<keyof ArtView, [number, number]>>
   second?: { prompt: string; choices: ChoiceItem[]; correctChoiceId: string } |
