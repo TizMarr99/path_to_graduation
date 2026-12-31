@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArtText, ArtWorkbench, artButton, artColumns, artMarker } from './ArtGameControls.jsx'
 import { artPointFromEvent, assignArtSlot, positionStyle, shadowTourFinished } from '../../../lib/artGames.js'
+import './shadow-round.css'
 
 const emptyLamps = []
 const shadowDuration = 3000
 const shadowStep = shadowDuration / 4
-const lampPositions = ['left-[1%] top-[48%]', 'left-[14%] bottom-[1%]', 'right-[14%] bottom-[1%]', 'right-[1%] top-[48%]']
 const lampDirections = ['sinistra laterale', 'sinistra frontale', 'destra frontale', 'destra laterale']
 
 function preloadImage(asset) {
@@ -97,17 +97,17 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
   }
 
   return <ArtWorkbench artwork={
-    <div ref={stage} className="relative mx-auto w-full max-w-md pb-14">
-    <figure className="relative mx-auto grid aspect-square w-[min(80%,48dvh)] place-items-center overflow-hidden rounded-xl bg-black">
+    <div ref={stage} className="shadow-scene" data-lit={shown !== null}>
+    <figure className="shadow-screen">
       <img src="/arte-mito/lo-sguardo/ombre/s-01.webp" alt=""
         className={`absolute inset-0 size-full object-cover transition-opacity duration-150 motion-reduce:transition-none ${shown === null ? 'opacity-20' : 'opacity-70'}`} />
       <img src="/arte-mito/lo-sguardo/ombre/s-02.webp" alt=""
         className={`absolute inset-0 size-full object-fill transition-opacity duration-150 motion-reduce:transition-none ${shown === null ? 'opacity-0' : 'opacity-35'}`} />
       {assets.map((asset, index) => <img key={asset.src} src={asset.src} alt={shown === index ? `Sagoma illuminata dalla lampada ${index + 1}` : ''}
         className={`absolute inset-0 size-full object-contain transition-opacity duration-150 motion-reduce:transition-none ${shown === index ? 'opacity-100' : 'opacity-0'}`} />)}
-      {shown === null && <span className="z-10 text-sm text-slate-400">Telo al buio</span>}
+      {shown === null && <span className="shadow-screen-caption">Telo in attesa di luce</span>}
     </figure>
-    <div role="group" aria-label="Lampade intorno al telo">
+    <div className="shadow-lamps" role="group" aria-label="Lampade intorno al telo">
       {assets.map((asset, index) => {
         const owned = paid.includes(index)
         const unavailable = finished && !owned && (paid.length >= 2 || credits < challenge.artHintCost)
@@ -115,11 +115,14 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
           aria-label={`Lampada ${index + 1}, ${lampDirections[index]}${owned ? ', acquistata' : unavailable ? ', non acquistabile' : ''}`}
           aria-pressed={finished ? selectedLamp === index : undefined}
           disabled={!finished || disabled || unavailable} onClick={() => chooseLamp(index)}
-          className={`absolute ${lampPositions[index]} grid size-11 place-items-center rounded-full border text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 ${shown === index ? 'border-amber-100 bg-amber-200 text-slate-950 shadow-[0_0_24px_#fde68a]' : selectedLamp === index ? 'border-cyan-200 bg-cyan-950 text-cyan-100' : 'border-slate-500 bg-slate-900 text-slate-200'} ${unavailable ? 'opacity-30' : ''}`}>
-          <span aria-hidden="true">? {index + 1}</span>
+          className={`shadow-lamp shadow-lamp-${index + 1} ${shown === index ? 'is-lit' : ''} ${selectedLamp === index ? 'is-selected' : ''} ${owned ? 'is-owned' : ''} ${unavailable ? 'is-unavailable' : ''}`}>
+          <span className="shadow-lamp-icon" aria-hidden="true"><i /></span>
+          <span className="shadow-lamp-number">{index + 1}</span>
+          <span className="shadow-lamp-direction">{lampDirections[index]}</span>
         </button>
       })}
     </div>
+    <p className="shadow-scene-key">{shown === null ? 'Quattro direzioni · una sagoma alla volta' : `Luce ${shown + 1} · ${lampDirections[shown]}`}</p>
     </div>}>
     {!deadline && <button className="round-confirm" type="button" disabled={disabled || loading} onClick={start}>
       {loading ? 'Caricamento delle sagome…' : error ? 'Riprova il caricamento' : 'Accendi le luci'}
@@ -135,12 +138,12 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
     {finished && <>
       <ArtText label="Titolo della scultura" value={value} onChange={onChange} disabled={disabled} />
       <div className="space-y-2 text-sm text-slate-200" aria-live="polite">
-        <p>Seleziona una lampada attorno al telo. Acquistane al massimo due: le viste acquistate restano disponibili fino alla conferma.</p>
-        <p>{paid.length}/2 lampade acquistate ? {challenge.artHintCost} credito per lampada</p>
+      <p>Scegli una direzione. Le lampade acquistate si riaccendono liberamente fino alla conferma.</p>
+        <p>{paid.length} di 2 lampade acquistate · {challenge.artHintCost} credito ciascuna</p>
         {selectedLamp !== null && (paid.includes(selectedLamp)
           ? <p>Lampada {selectedLamp + 1} acquistata: toccala di nuovo per {lamp === selectedLamp ? 'spegnerla' : 'riaccenderla'}.</p>
           : <button type="button" className={artButton} disabled={disabled || paid.length >= 2 || credits < challenge.artHintCost} onClick={buyLamp}>
-              Acquista lampada {selectedLamp + 1} ? {challenge.artHintCost} credito
+              Acquista lampada {selectedLamp + 1} · {challenge.artHintCost} credito
             </button>)}
         {paid.length >= 2 ? <p>Hai raggiunto il limite: le altre lampade sono bloccate.</p>
           : credits < challenge.artHintCost && <p>Crediti insufficienti per acquistare un'altra lampada.</p>}
