@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArtText, ArtWorkbench, artButton, artColumns, artMarker } from './ArtGameControls.jsx'
 import { artPointFromEvent, assignArtSlot, positionStyle, shadowTourFinished } from '../../../lib/artGames.js'
 import './shadow-round.css'
+import './image-point-round.css'
 
 const emptyLamps = []
 const shadowDuration = 3000
@@ -199,16 +200,21 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
   const [start, setStart] = useState(null)
   const image = round.assets[0]
   const point = value.length === 2 ? value : null
+  const drag = useRef(false)
 
   function place(event) {
-    if (event.detail === 0) return
-    const next = artPointFromEvent(event)
+    const next = event.detail === 0 ? [.5, .5] : artPointFromEvent(event)
     if (!guideMode) onChange(next)
     else if (!start) setStart(next)
     else {
       setGuides([...guides, [start, next]])
       setStart(null)
     }
+  }
+
+  function movePoint(event) {
+    if (!drag.current || guideMode || disabled) return
+    onChange(artPointFromEvent(event))
   }
 
   const ruler = round.art.tool === 'ruler'
@@ -222,8 +228,10 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
         onClick={() => { setGuides([]); setStart(null) }}>Cancella le linee</button>
       {guideMode && <p role="status" className="self-center text-sm">{start ? 'Indica il secondo punto.' : 'Indica il primo punto.'}</p>}
     </div>}
-    <button className="relative mx-auto block w-fit max-w-full overflow-hidden rounded-xl @min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1" type="button" disabled={disabled}
-      onClick={place} aria-label={guideMode ? 'Traccia una linea sul dipinto' : 'Scegli un punto sul dipinto'}>
+      <button className={`image-point-canvas relative mx-auto block w-fit max-w-full overflow-hidden rounded-xl @min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1 ${guideMode ? 'is-guide-mode' : ''}`} type="button" disabled={disabled}
+      onClick={place} onPointerDown={(event) => { if (!guideMode && event.button === 0) { drag.current = true; event.currentTarget.setPointerCapture(event.pointerId); onChange(artPointFromEvent(event)) } }}
+      onPointerMove={movePoint} onPointerUp={() => { drag.current = false }} onPointerCancel={() => { drag.current = false }}
+      aria-label={guideMode ? 'Traccia una linea: tocca o fai clic su due punti del dipinto' : 'Scegli o trascina il punto sul dipinto'}>
       <img className="max-h-[55dvh] w-auto max-w-full" src={image.src} alt={image.alt} />
       {guides.length > 0 && <svg className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
         {guides.map(([[x, y], [toX, toY]], index) => <line key={index}
@@ -235,8 +243,9 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
         ? <span className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle at ${point[0] * 100}% ${point[1] * 100}%, #ffd077a0, transparent 30%)` }} />
         : <span className={`${artMarker} pointer-events-none !size-5`} style={positionStyle(point)}>+</span>)}
     </button>
-    <div className={`space-y-3 @min-[40rem]:col-start-2 ${ruler ? '@min-[40rem]:row-start-2' : '@min-[40rem]:row-start-1'}`}>
-      <details className="text-sm text-cyan-100">
+    <div className={`image-point-controls space-y-3 @min-[40rem]:col-start-2 ${ruler ? '@min-[40rem]:row-start-2' : '@min-[40rem]:row-start-1'}`}>
+      <p className="image-point-instruction" role="status">{guideMode ? (start ? 'Linea: scegli il secondo punto.' : 'Linea: scegli il primo punto.') : 'Tocca o trascina il punto sul dipinto.'}</p>
+      <details className="image-point-sliders text-sm">
         <summary className="min-h-8 cursor-pointer">Regola il punto con i cursori</summary>
         {['Orizzontale', 'Verticale'].map((label, index) => <label key={label} className="flex gap-3">
           {label}<input className="min-w-0 flex-1 accent-cyan-300" type="range" min="0" max="1" step=".01" disabled={disabled} value={point?.[index] ?? .5}

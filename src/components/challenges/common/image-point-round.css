@@ -1,0 +1,33 @@
+.image-point-canvas {
+  border: 1px solid #d6c48f55;
+  background: #101923;
+  box-shadow: 0 1rem 2.5rem #02081566, 0 0 0 .35rem #d6c48f0d;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.image-point-canvas:focus-visible { outline: 3px solid #e6ca82; outline-offset: 4px; }
+.image-point-canvas.is-guide-mode { cursor: cell; }
+.image-point-instruction {
+  border-left: 2px solid #d6c48f;
+  border-radius: .25rem .75rem .75rem .25rem;
+  background: linear-gradient(90deg, #d6c48f18, #d6c48f05);
+  padding: .7rem .85rem;
+  color: #f0dfb0;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.image-point-controls > .flex { gap: .65rem; }
+.image-point-controls button { min-height: 2.6rem; }
+.image-point-sliders {
+  border: 1px solid #d6c48f35;
+  border-radius: .9rem;
+  background: #10192399;
+  padding: .65rem .8rem;
+  color: #e8dcc0;
+}
+.image-point-sliders summary { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.image-point-sliders summary::after { content: '＋'; color: #e6ca82; }
+.image-point-sliders[open] summary::after { content: '−'; }
+.image-point-sliders label { align-items: center; min-height: 2.5rem; color: #d7d0c0; font-size: .75rem; }
+.image-point-sliders input { accent-color: #d6b96f; }
