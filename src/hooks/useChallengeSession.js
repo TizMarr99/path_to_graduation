@@ -90,6 +90,12 @@ function resolveInitialDraftAnswer(challenge, persistedDraftAnswer = null) {
     ...(nextUnconfirmedIndex >= 0 ? {
       roundCursor: Math.min(persistedDraftAnswer.roundCursor ?? 0, nextUnconfirmedIndex),
     } : {}),
+    ...(challenge.artGame === 'illusions' ? {
+      artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, {
+        ...initialDraft.artTools[id],
+        ...persistedDraftAnswer.artTools?.[id],
+      }])),
+    } : {}),
     visualTimelineOrderIds: challenge.type === 'visual_timeline'
       ? reconcileVisualTimelineOrder(persistedDraftAnswer.visualTimelineOrderIds, challenge.initialOrder)
       : initialDraft.visualTimelineOrderIds,

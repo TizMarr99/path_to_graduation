@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { ArtChoices, ArtGameHeader, ArtWorkbench, artButton, artMarker } from '../common/ArtGameControls.jsx'
-import { artPointFromEvent, artViewControls, initialArtView, initialIllusionView, isIllusionDiscovered, positionStyle } from '../../../lib/artGames.js'
+import { artPointFromEvent, artViewControls, initialArtView, createIllusionStartingView, isIllusionDiscovered, positionStyle, wrapArtRotation } from '../../../lib/artGames.js'
+
+import './illusion-controls.css'
 
 function ViewImage({ round, view, enlarged = false }) {
   const [x, y] = round.art.pivot ?? [.5, .5]
@@ -24,39 +26,39 @@ function IllusionZoom({ round, view, children }) {
 
 function IllusionImage({ round, view }) {
   return <IllusionZoom round={round} view={view}>
-    <span className="grid min-h-36 place-items-center overflow-hidden rounded-xl bg-slate-950"><ViewImage round={round} view={view} /></span>
+    <span className="grid min-h-36 place-items-center overflow-hidden illusion-frame"><ViewImage round={round} view={view} /></span>
     <span className="mt-2 inline-block text-sm text-cyan-100">Ingrandisci l’opera</span>
   </IllusionZoom>
 }
 
-function ViewControl({ control, disabled, onChange }) {
-  const { key: name, label } = control
-  function reset(event) {
-    event.currentTarget.value = '0'
-    event.currentTarget.dataset.previous = '0'
-  }
-  function move(event) {
+function ViewControl({ control, value, min, max, disabled, onChange }) {
+  const { key: name, label, unit } = control
+  const [entry, setEntry] = useState(null)
+  const controlId = `illusion-${name}`
+  const step = (direction) => onChange(Math.max(min, Math.min(max, value + direction)))
+
+  function changeNumber(event) {
     const input = event.currentTarget
-    const next = Number(input.value)
-    const previous = Number(input.dataset.previous ?? 0)
-    input.dataset.previous = String(next)
-    if (next !== previous) onChange(next - previous)
+    setEntry(input.value)
+    if (Number.isInteger(input.valueAsNumber) && input.validity.valid) onChange(input.valueAsNumber)
   }
-  function keyMove(event) {
-    const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key]
-    if (direction) { event.preventDefault(); onChange(direction) }
-    else if (['Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) event.preventDefault()
-  }
-  return <div className="min-w-0 text-sm text-cyan-100">
-    <label htmlFor={`illusion-${name}`}>{label}</label>
-    <div className="flex items-center gap-2">
-      <button type="button" className={`${artButton} !min-h-11 !px-3`} aria-label={`Riduci ${label.toLowerCase()}`}
-        disabled={disabled} onClick={() => onChange(-1)}><span aria-hidden="true">&#8592;</span></button>
-      <input id={`illusion-${name}`} className="min-h-11 min-w-0 flex-1 accent-cyan-300" type="range" min="-100" max="100" step="1"
-        defaultValue="0" aria-valuetext="Comando relativo" disabled={disabled} onChange={move} onKeyDown={keyMove}
-        onPointerUp={reset} onPointerCancel={reset} onBlur={reset} />
-      <button type="button" className={`${artButton} !min-h-11 !px-3`} aria-label={`Aumenta ${label.toLowerCase()}`}
-        disabled={disabled} onClick={() => onChange(1)}><span aria-hidden="true">&#8594;</span></button>
+
+  return <div className="illusion-control">
+    <label htmlFor={controlId}>{label}</label>
+    <div className="illusion-control-row">
+      <button type="button" aria-label={`Riduci ${label.toLowerCase()}`}
+        disabled={disabled || value <= min} onClick={() => step(-1)}>−</button>
+      <input id={controlId} type="range" min={min} max={max} step="1" value={value}
+        aria-valuetext={`${value}${unit} dalla vista iniziale`} disabled={disabled}
+        onChange={(event) => onChange(Number(event.currentTarget.value))} />
+      <button type="button" aria-label={`Aumenta ${label.toLowerCase()}`}
+        disabled={disabled || value >= max} onClick={() => step(1)}>+</button>
+      <div className="illusion-number">
+        <input aria-label={`${label} rispetto alla vista iniziale`} type="number" min={min} max={max} step="1"
+          value={entry ?? value} disabled={disabled} onChange={changeNumber} onBlur={() => setEntry(null)}
+          onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur() }} />
+        <span aria-hidden="true">{unit}</span>
+      </div>
     </div>
   </div>
 }
@@ -102,7 +104,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
   const index = Math.min(draftAnswer.roundCursor ?? 0, challenge.rounds.length - 1)
   const round = challenge.rounds[index]
   const tools = draftAnswer.artTools?.[round.id] ?? {}
-  const startingView = tools.initialView ?? initialIllusionView
+  const startingView = tools.initialView ?? createIllusionStartingView(round.id, () => .5)
   const view = tools.view ?? startingView
   const legacyChoices = round.art.legacyChoices ?? []
   const selectedLegacy = legacyChoices.find(({ id }) => id === tools.choice)
@@ -117,7 +119,7 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
 
   function save(patch) {
     if (disabled || locked) return
-    onDraftAnswerChange({ artTools: { ...draftAnswer.artTools, [round.id]: { ...tools, ...patch } } })
+    onDraftAnswerChange({ artTools: { ...draftAnswer.artTools, [round.id]: { ...tools, initialView: startingView, ...patch } } })
   }
 
   function finish(answer) {
@@ -132,15 +134,25 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
   }
 
   function renderControl(control) {
-    return <ViewControl key={control.key} control={control} disabled={disabled}
-      onChange={(delta) => save({ view: { ...view, [control.key]: Math.max(control.bounds[0], Math.min(control.bounds[1], view[control.key] + delta)) } })} />
+    const { key, bounds } = control
+    const start = startingView[key]
+    const rotation = key === 'rotation'
+    // Keep the full circle accessible while placing zero at the starting pose.
+    const delta = view[key] - start
+    const value = rotation ? wrapArtRotation(delta + 180) - 180 : delta
+    const [min, max] = rotation ? [-180, 179] : bounds.map((limit) => limit - start)
+    return <ViewControl key={`${round.id}-${key}`} control={control} disabled={disabled} value={value} min={min} max={max}
+      onChange={(offset) => {
+        const absolute = start + offset
+        save({ view: { ...view, [key]: rotation ? wrapArtRotation(absolute) : absolute } })
+      }} />
   }
 
   function confirmSecond() {
     finish({ ...tools.discovery, second: secondValue })
   }
 
-  return <section className="round-gallery-game space-y-4 lg:space-y-3">
+  return <section className="round-gallery-game illusion-room space-y-4 lg:space-y-3">
     <ArtGameHeader challenge={challenge} goal="4/6 punti per superare la prova" />
     <p className="round-progress">Opera {index + 1} di {challenge.rounds.length}</p>
     <p className="text-sm text-slate-200">Per ogni opera: 1 punto se vista e figura sono corrette insieme; poi 1 punto per la seconda risposta. La conferma della scoperta è definitiva.</p>
@@ -167,15 +179,15 @@ export default function IllusionsChallenge({ challenge, draftAnswer, onDraftAnsw
           <button type="button" className={artButton} disabled={disabled} onClick={() => save({ frozen: null })}>Modifica la vista</button>
         </div>
       </> : <>
-        <p className="text-sm text-slate-200">Regola la vista, poi scegli la figura. Trascina un comando per muovere la vista: al rilascio torna al centro. Usa le frecce per piccoli spostamenti.</p>
-        <div className="grid gap-3">{artViewControls.slice(0, 3).map(renderControl)}</div>
+        <p className="text-sm text-slate-200">Cambia il modo in cui guardi il quadro. I valori partono da zero e indicano quanto ti sei spostata dalla vista iniziale.</p>
+        <div className="illusion-instrument">{artViewControls.slice(0, 3).map(renderControl)}</div>
         <details className="text-sm text-cyan-100">
           <summary className="min-h-11 cursor-pointer py-3">Regola l’inclinazione</summary>
-          <div className="grid grid-cols-2 gap-3">{artViewControls.slice(3).map(renderControl)}</div>
+          <div className="illusion-instrument">{artViewControls.slice(3).map(renderControl)}</div>
         </details>
         <div className="round-submit-row">
           <button type="button" className="round-confirm lg:!w-auto" disabled={disabled} onClick={() => save({ frozen: view })}>Scegli la figura</button>
-          <button type="button" className={artButton} disabled={disabled} onClick={() => save({ view: startingView })}>Ripristina vista</button>
+          <button type="button" className={artButton} disabled={disabled} onClick={() => save({ view: startingView })}>Torna alla vista iniziale</button>
         </div>
       </>}
     </ArtWorkbench>}

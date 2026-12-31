@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { createElement, isValidElement, useState } from 'react'
@@ -19,10 +19,11 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { default: Illusions } = await server.ssrLoadModule('/src/components/challenges/templates/IllusionsChallenge.jsx')
-    const { initialIllusionView, isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
+    const { createIllusionStartingView, isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
     const { describePlayerAnswers } = await server.ssrLoadModule('/src/lib/challengeReview.js')
     const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
     const round = challenge.rounds[0]
+    const startingFallback = createIllusionStartingView(round.id, () => .5)
     function run(initial, steps, verify) {
       let draft = structuredClone(initial)
       function Harness() {
@@ -40,44 +41,37 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
     await t.test('initial views do not award discovery for any figure', () => {
       for (const item of challenge.rounds) {
         assert.equal(isIllusionDiscovered(item, { view: initialView, choice: item.correctChoiceId }), false)
-        assert.equal(isIllusionDiscovered(item, { view: initialIllusionView, choice: item.correctChoiceId }), false)
+        assert.equal(isIllusionDiscovered(item, { view: createIllusionStartingView(item.id, () => .5), choice: item.correctChoiceId }), false)
       }
     })
     await t.test('new rounds and reset use the distorted starting view while saved views are preserved', () => {
       run({}, [], ({ nodes }) => {
         const image = nodes.find((node) => node.props.artwork)?.props.artwork
-        assert.deepEqual(image.props.view, initialIllusionView)
+        assert.deepEqual(image.props.view, startingFallback)
       })
       run({ artTools: { il1: { view: correctView } } }, [
-        ({ button }) => button('Ripristina vista').props.onClick(),
-      ], ({ draft }) => assert.deepEqual(draft.artTools.il1.view, initialIllusionView))
+        ({ button }) => button('Torna alla vista iniziale').props.onClick(),
+      ], ({ draft }) => assert.deepEqual(draft.artTools.il1.view, startingFallback))
     })
-    await t.test('arrow buttons change the view by one step without numeric inputs', () => {
-      run({}, [({ nodes }) => {
-        const control = nodes.find((node) => node.props.control?.key === 'rotation')
-        const rendered = elements(control.type(control.props))
-        assert.equal(rendered.some((node) => node.type === 'input' && node.props.type === 'number'), false)
-        rendered.find((node) => node.type === 'button' && node.props['aria-label'] === 'Aumenta rotazione').props.onClick()
-      }], ({ draft }) => assert.equal(draft.artTools.il1.view.rotation, initialIllusionView.rotation + 1))
-    })
-    await t.test('relative drags return to center and persist the real view', () => {
+    await t.test('the relative zero persists and offsets convert to the real view', () => {
       const draft = createInitialDraftAnswerForChallenge(challenge)
       const starting = structuredClone(draft.artTools.il1.initialView)
-      for (const item of challenge.rounds) assert.equal(isIllusionDiscovered(item, { view: draft.artTools[item.id].initialView, choice: item.correctChoiceId }), false)
+      for (const item of challenge.rounds) {
+        assert.equal(isIllusionDiscovered(item, { view: draft.artTools[item.id].initialView, choice: item.correctChoiceId }), false)
+      }
+      const rotationControl = (nodes) => nodes.find((node) => node.props.control?.key === 'rotation')
       let saved
       run(draft, [({ nodes }) => {
-        const control = nodes.find((node) => node.props.control?.key === 'rotation')
-        const slider = elements(control.type(control.props)).find((node) => node.type === 'input')
-        const input = { value: '12', dataset: {} }
-        slider.props.onChange({ currentTarget: input })
-        slider.props.onPointerUp({ currentTarget: input })
-        assert.equal(input.value, '0')
+        const control = rotationControl(nodes)
+        assert.equal(control.props.value, 0)
+        control.props.onChange(12)
       }], ({ draft: next }) => { saved = structuredClone(next) })
       assert.equal(saved.artTools.il1.view.rotation, starting.rotation + 12)
       const resumed = JSON.parse(JSON.stringify(saved))
       run(resumed, [], ({ nodes }) => {
         const image = nodes.find((node) => node.props.artwork)?.props.artwork
         assert.deepEqual(image.props.view, saved.artTools.il1.view)
+        assert.equal(rotationControl(nodes).props.value, 12)
       })
       assert.deepEqual(resumed.artTools.il1.initialView, starting)
       assert.equal(isIllusionDiscovered(round, { view: correctView, choice: round.correctChoiceId }), true)

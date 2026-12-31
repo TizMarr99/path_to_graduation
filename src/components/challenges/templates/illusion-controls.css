@@ -1,0 +1,59 @@
+/* The optics bench sits beside the framed reproduction. */
+.art-stage:has(.illusion-room) {
+  background: radial-gradient(ellipse at 32% 5%, #344d4c, #172c2f 52%, #152125);
+  border-color: #9eb5aa99;
+}
+
+.illusion-frame {
+  background: radial-gradient(ellipse, #1d3335, #101c20 74%);
+  border-block: 1px solid #9eb5aa78;
+}
+
+.illusion-instrument {
+  border-block: 1px solid #9eb5aa64;
+}
+
+.illusion-control {
+  display: grid;
+  gap: .3rem;
+  padding: .5rem 0;
+  color: #e2eee7;
+  font-size: .85rem;
+}
+
+.illusion-control + .illusion-control {
+  border-top: 1px solid #9eb5aa36;
+}
+
+.illusion-control-row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem 4.65rem;
+  gap: .45rem;
+  align-items: center;
+}
+
+.illusion-control-row button {
+  min-height: 2.75rem;
+  border: 1px solid #9eb5aa64;
+  font-size: 1.15rem;
+}
+
+.illusion-control-row button:hover:enabled { background: #d3eee629; }
+.illusion-control-row button:disabled { opacity: .4; }
+.illusion-control-row input[type=range] { width: 100%; min-height: 2.75rem; accent-color: #bdd9cd; }
+
+.illusion-number {
+  display: flex;
+  align-items: center;
+  padding-inline-end: .4rem;
+  background: #102124;
+  border-bottom: 1px solid #9eb5aa99;
+  font-variant-numeric: tabular-nums;
+}
+
+.illusion-number input { width: 100%; padding: .4rem; font-size: 1rem; }
+.illusion-number span { color: #bdd9cd; }
+.illusion-room button:focus-visible, .illusion-control input:focus-visible {
+  outline: 2px solid #dcf3e5;
+  outline-offset: 2px;
+}

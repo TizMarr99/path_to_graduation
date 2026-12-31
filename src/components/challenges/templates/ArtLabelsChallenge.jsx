@@ -82,10 +82,10 @@ export default function ArtLabelsChallenge({ challenge, draftAnswer, onDraftAnsw
       <div className="museum-exhibit">
         <div className="museum-frame">
           <ChallengeAssetGallery compact assets={round.assets} imageClassName="object-contain" />
-          {correction && <p className="text-center font-serif" aria-live="polite">
-            {round.choices.filter(({ id }) => id !== round.correctChoiceId).map(({ text }) => text.split(' · ')[1]).join(' · ')}
-          </p>}
         </div>
+        {correction && <p className="museum-verified text-center font-serif" aria-live="polite">
+          {round.choices.filter(({ id }) => id !== round.correctChoiceId).map(({ text }) => text.split(' · ')[1]).join(' · ')}
+        </p>}
         <LabelChoices round={round} correction={correction} order={draftAnswer.roundChoiceOrders?.[round.id]}
           value={answers[round.id]} disabled={disabled}
           onChange={(value) => onDraftAnswerChange({ multiRoundAnswers: { ...answers, [round.id]: value } })} />

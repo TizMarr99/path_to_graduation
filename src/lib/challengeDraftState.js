@@ -181,7 +181,7 @@ export function createInitialDraftAnswerForChallenge(challenge) {
       ...baseDraft,
       multiRoundAnswers: {},
       ...(challenge.artGame === 'illusions' ? {
-        artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, { initialView: createIllusionStartingView() }])),
+        artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, { initialView: createIllusionStartingView(id) }])),
       } : {}),
       ...(challenge.artGame === 'weaving' ? {
         artPieceOrder: shuffleIds(challenge.rounds.map(({ id }) => id)),

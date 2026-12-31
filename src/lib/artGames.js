@@ -123,13 +123,17 @@ const viewBounds = {
 
 export const initialArtView = { rotation: 0, angle: 0, distance: 100, tiltX: 0, tiltY: 0 }
 
-// The exploration starts from a distorted view; the original is still used for detail questions.
-export const initialIllusionView = { rotation: 90, angle: 75, distance: 65, tiltX: 20, tiltY: 0 }
-
-export function createIllusionStartingView(random = Math.random) {
+// Calibrate the starting pose to the visual clue in each painting.
+export function createIllusionStartingView(roundId, random = Math.random) {
   const between = (min, max) => min + Math.floor(random() * (max - min + 1))
-  const signed = (min, max) => (random() < .5 ? -1 : 1) * between(min, max)
-  return { rotation: between(45, 135), angle: signed(60, 75), distance: between(70, 90), tiltX: signed(15, 25), tiltY: signed(4, 15) }
+  const view = { ...initialArtView, distance: between(83, 92), tiltX: between(-5, 5), tiltY: between(-5, 5) }
+  if (roundId === 'il1') return { ...view, rotation: between(3, 10), angle: between(24, 43) }
+  if (roundId === 'il2') return { ...view, rotation: between(18, 45), angle: between(-8, 8) }
+  return { ...view, rotation: wrapArtRotation(between(-4, 4)), angle: between(-8, 8) }
+}
+
+export function wrapArtRotation(angle) {
+  return ((angle % 360) + 360) % 360
 }
 
 export const artViewControls = [

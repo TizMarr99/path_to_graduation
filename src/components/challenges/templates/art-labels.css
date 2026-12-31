@@ -171,6 +171,17 @@
   .museum-label { padding-block: .4rem; }
 }
 @container (min-width: 38rem) {
-  .museum-exhibit { grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr); gap: 1.5rem; }
+  .museum-exhibit {
+    grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0;
+    padding-bottom: 2rem;
+  }
+  .museum-frame { grid-area: 1 / 1; }
+  .museum-frame button { position: relative; }
+  .museum-frame button span { position: absolute; inset: 100% 0 auto; margin-top: .35rem; }
+  .museum-label { grid-area: 1 / 2; }
+  .museum-verified { grid-area: 2 / 1; margin-top: 2rem; }
+  .museum-exhibit:has(.museum-verified) { padding-bottom: 1rem; }
   .museum-frame img { max-height: clamp(13rem, 36dvh, 26rem); }
 }
