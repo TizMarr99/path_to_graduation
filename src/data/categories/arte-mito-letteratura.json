@@ -2941,13 +2941,14 @@
             "Phaethon"
           ],
           "solutionLabel": "Fetonte",
+          "questionNote": "Segui il carro e le redini: al centro, tra i cavalli imbizzarriti, un giovane precipita a testa in giù. Prova a dedurre il suo nome da ciò che è successo.",
           "art": { "hint": "È il figlio del Sole. Chiese al padre di guidare il carro per un solo giorno. Il suo nome comincia per F." },
           "explanation": "Nella Caduta di Fetonte di Rubens le redini sfuggono al giovane e i cavalli si imbizzarriscono.",
           "assets": [
             {
               "kind": "image",
               "src": "/arte-mito/le-storie/miti-nei-dipinti/t1-01.webp",
-              "alt": "Scena mitologica"
+              "alt": "Nel caos di cavalli e figure, un giovane precipita a testa in giù vicino al carro del Sole."
             }
           ]
         },
@@ -2961,13 +2962,14 @@
             "Il rapimento di Europa"
           ],
           "solutionLabel": "Europa",
-          "art": { "hint": "Il toro è Zeus. La principessa che porta con sé dà il nome a un continente." },
+          "questionNote": "Osserva il grande toro bianco nell’acqua e la giovane sul suo dorso. Cupido vola sopra di loro: che cosa ti suggeriscono questi indizi sulla scena? Cerca il nome della giovane.",
+          "art": { "hint": "Il toro bianco è Zeus, trasformato per avvicinare una principessa fenicia. Il suo nome è anche quello di un continente." },
           "explanation": "Nel Ratto di Europa, Tiziano dipinge Zeus già in mare con la principessa fenicia.",
           "assets": [
             {
               "kind": "image",
               "src": "/arte-mito/le-storie/miti-nei-dipinti/t2-01.webp",
-              "alt": "Scena mitologica"
+              "alt": "Una giovane cavalca un toro bianco nel mare; in alto vola una figura alata con arco."
             }
           ]
         },
@@ -2981,13 +2983,14 @@
             "Perseo e Andromeda"
           ],
           "solutionLabel": "Andromeda",
-          "art": { "hint": "È la figlia di Cassiopea. Una costellazione e una galassia portano il suo nome." },
+          "questionNote": "Cerca la giovane legata alla roccia sulla sinistra. Il mostro marino è al centro e un eroe armato arriva dall’alto: usa la scena del salvataggio per ricavare il nome della prigioniera.",
+          "art": { "hint": "È figlia della regina Cassiopea e viene offerta al mostro marino. Una costellazione e una galassia portano il suo nome." },
           "explanation": "Piero di Cosimo racconta più momenti del salvataggio in Perseo libera Andromeda.",
           "assets": [
             {
               "kind": "image",
               "src": "/arte-mito/le-storie/miti-nei-dipinti/t3-01.webp",
-              "alt": "Scena mitologica"
+              "alt": "Una giovane è legata alla roccia a sinistra; un mostro marino emerge al centro e un eroe armato vola in suo soccorso."
             }
           ]
         }
