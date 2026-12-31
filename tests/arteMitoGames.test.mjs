@@ -183,6 +183,18 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
       assert.equal(evaluate(illusions, draft).isCorrect, false)
     })
 
+    await t.test('Dora Maar richiede entrambi gli abbinamenti e conserva i risultati precedenti', () => {
+      const artists = game('am-artisti')
+      const round = artists.rounds.find(({ id }) => id === 'in4')
+      const check = (answer) => evaluateVisualRound(artists, round, answer).isCorrect
+      assert.equal(check(['di-fronte', 'verso-destra']), true)
+      assert.equal(check(['verso-destra', 'di-fronte']), false)
+      assert.equal(check(['di-fronte']), false)
+      assert.equal(check('occhi'), true)
+      assert.equal(check('opzione3'), true)
+      assert.equal(check('opzione2'), false)
+    })
+
     await t.test('Restauro, coordinate indipendenti dallo schermo, versi riallineati e doppio nome', () => {
       for (const round of game('am-ritaglio').rounds) {
         assert.equal(round.correctOrder.length, 10)

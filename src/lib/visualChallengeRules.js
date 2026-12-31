@@ -9,6 +9,18 @@ function matchesPassageAnswer(answer, aliases) {
 }
 
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
+  const history = round.art?.previousQuestion
+  const previous = (Array.isArray(history) ? history : [history]).find((entry) =>
+    entry?.choices.some(({ id }) => id === answer),
+  )
+  if (previous) {
+    return {
+      isCorrect: answer === previous.correctChoiceId,
+      solution: previous.choices.find(({ id }) => id === previous.correctChoiceId)?.text,
+      previousQuestion: true,
+      explanation: previous.explanation,
+    }
+  }
   if (round.maze) return evaluateMaze(round.maze, answer)
   if (round.mode === 'restoration') {
     const expected = round.art?.previousOrder && answer?.length === round.art.previousOrder.length ? round.art.previousOrder : round.correctOrder
@@ -72,15 +84,6 @@ export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) 
     return {
       isCorrect: expected.size > 0 && ids.length === expected.size && selection.size === expected.size && [...selection].every((id) => expected.has(id)),
       solution: round.choices.filter((choice) => expected.has(choice.id)).map((choice) => choice.text).join(' · '),
-    }
-  }
-  const previous = round.art?.previousQuestion
-  if (previous?.choices.some(({ id }) => id === answer)) {
-    return {
-      isCorrect: answer === previous.correctChoiceId,
-      solution: previous.choices.find(({ id }) => id === previous.correctChoiceId)?.text,
-      previousQuestion: true,
-      explanation: previous.explanation,
     }
   }
   const aliases = [...(round.acceptedAnswers ?? [])]

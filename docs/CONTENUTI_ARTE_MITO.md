@@ -74,14 +74,14 @@ Quattordici posti previsti. La Gioconda compare solo in Cultura generale A2. IN7
 
 ### Dentro l’opera · 4/6
 
-Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove previsti.
+Scelta singola, con punto di fuga in IN3 e abbinamenti in IN4. Zoom gratuito. Gli indizi sono indicati solo dove previsti.
 
 | Round | Quesito | Soluzione | Media |
 | --- | --- | --- | --- |
 | IN1 | Quale piccola sagoma triangolare si vede all’orizzonte nella *Grande onda di Kanagawa*? | Monte Fuji | [Stampa di Hokusai, riproduzione Open Access del Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/45434). |
 | IN2 | Che animale tiene al guinzaglio la donna con l’ombrellino nero nella *Grande Jatte*? | Una scimmietta | Dipinto intero ingrandibile. |
 | IN3 | [Indica il punto di fuga](#la-bottega-del-pittore) dell’*Ultima Cena* di Leonardo. | Convergenza in corrispondenza della testa di Cristo | Dipinto intero e righello virtuale. |
-| IN4 | Quali tratti del ritratto di Dora Maar sembrano osservati da due angolazioni diverse? | Entrambi gli occhi visti di fronte e il naso di profilo. | *Ritratto di Dora Maar* di Picasso, 1937. |
+| IN4 | Abbina ciascun tratto del volto al punto di vista da cui sembra disegnato. | Occhio a sinistra nel quadro, di fronte. Contorno del naso, di profilo verso destra. | *Ritratto di Dora Maar* di Picasso, 1937. I due abbinamenti vanno confermati insieme. |
 | IN5 | In quale versione di Rouen spicca di più il contrasto fra la pietra in luce e l’ombra del portale? | Terza versione | Tre versioni affiancate e ingrandibili. |
 | IN6 | Quale rapporto mette in discussione la pipa di Magritte? | Quello tra oggetto e rappresentazione. | *Il tradimento delle immagini*, scritta leggibile |
 

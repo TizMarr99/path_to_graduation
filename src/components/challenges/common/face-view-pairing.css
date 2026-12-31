@@ -1,0 +1,41 @@
+.art-stage:has(.face-view-pairing) {
+  background: linear-gradient(120deg, #342539, #1d202d);
+  border-color: #c4a0b575;
+}
+
+.face-view-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.face-view-choices fieldset { display: grid; align-content: start; gap: .45rem; min-width: 0; }
+.face-view-choices legend {
+  margin-bottom: .6rem;
+  color: #f2cfa0;
+  font: 1.15rem Georgia, serif;
+}
+
+.face-view-choices button {
+  min-height: 2.85rem;
+  padding: .55rem;
+  border: 1px solid #e0b8d168;
+  color: #fff1e0;
+  text-align: left;
+  font-size: .86rem;
+  line-height: 1.25;
+}
+
+.face-view-choices button:enabled { cursor: pointer; }
+.face-view-choices button:hover:enabled { background: #e0b8d11c; }
+.face-view-choices button[aria-pressed=true] {
+  border-color: #ffd28b;
+  background: #ffd28b22;
+}
+
+.face-view-choices button small {
+  display: block;
+  margin-top: .25rem;
+  color: #ead4e5;
+  font-size: .72rem;
+}

@@ -102,7 +102,7 @@ export function describePlayerAnswers(challenge, draft) {
         const choices = new Map()
         if (round.mode !== 'free_text') {
           collectLabels(round.choices ?? round.colors, choices)
-          collectLabels(round.art?.previousQuestion?.choices, choices)
+          collectLabels(round.art?.previousQuestion, choices)
         }
         const response = challenge.simultaneousRounds
           ? value?.[round.id] ?? draft.lockedRounds?.[round.id]?.answer

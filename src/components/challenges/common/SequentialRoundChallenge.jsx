@@ -5,6 +5,7 @@ import ProgressiveClueBoard from './ProgressiveClueBoard.jsx'
 import DupeRoundChoices from './DupeRoundChoices.jsx'
 import CultureRoundQuestion from './CultureRoundQuestion.jsx'
 import ReorderableList from './ReorderableList.jsx'
+import FaceViewPairing from './FaceViewPairing.jsx'
 import { ImagePointRoundInput, ImagePointSolution, RestorationRoundInput, ShadowRoundInput } from './ArtRoundInput.jsx'
 import { ArtWorkbench } from './ArtGameControls.jsx'
 import { literaryRounds } from './literaryRounds.js'
@@ -39,6 +40,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const multipleSelect = round.mode === 'multiple_select'
   const textFields = round.mode === 'text_fields'
   const classification = round.mode === 'classification'
+  const faceViews = classification && round.art?.faceViews
   const ordering = round.mode === 'ordering'
   const restoration = round.mode === 'restoration'
   const imagePoint = round.mode === 'image_point'
@@ -131,7 +133,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const submitRow = <div className="round-submit-row">
     {artRoom ? <p role="status">{hasAnswer ? 'La conferma è definitiva.' : dupe ? 'Scegli l’originale.'
       : restoration ? 'Completa il restauro.' : imagePoint ? 'Indica la posizione sul dipinto.'
-      : textFields ? 'Completa entrambi i nomi.' : round.mode === 'free_text' ? 'Scrivi la risposta.'
+      : faceViews ? 'Abbina entrambi i tratti.' : textFields ? 'Completa entrambi i nomi.' : round.mode === 'free_text' ? 'Scrivi la risposta.'
       : multipleSelect ? `Scegli ${selectionLimit} risposte.` : 'Scegli una risposta.'}</p> :
     <p role="status">{hasAnswer ? dupe ? `Hai scelto ${choices.find((choice) => choice.id === value)?.text} come originale.` : 'Risposta pronta per la conferma.' : dupe ? 'Seleziona la versione che ritieni originale.' : 'Scegli o scrivi una risposta per continuare.'}<small>La risposta confermata è definitiva.</small></p>}
     <button className="round-confirm" disabled={disabled || !hasAnswer} type="submit">Conferma risposta <span aria-hidden="true">→</span></button>
@@ -152,7 +154,8 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
               onChange={(event) => change(round.answerFields.map((_, i) => i === index ? event.target.value : value[i] ?? ''))} />
           </label>)}
         </div>
-      ) : classification ? (
+      ) : faceViews ? <FaceViewPairing key={round.id} fields={round.answerFields} directions={choices}
+        value={value} onChange={change} disabled={disabled} /> : classification ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {round.answerFields.map((entry, index) => <fieldset key={entry.id} disabled={disabled} className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
             <legend className="px-2 font-semibold text-white">{entry.label}</legend>
@@ -227,7 +230,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     {locked ? <ResultModal isOpen={!roundFeedback?.hidden} feedback={{
       isCorrect: result.isCorrect,
       title: result.isCorrect ? 'Risposta corretta' : 'Risposta sbagliata',
-      message: artRoom ? result.solution : `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
+      message: faceViews && !result.previousQuestion ? '' : artRoom ? result.solution : `Soluzione: ${result.solution}${round.explanation ? `. ${round.explanation}` : ''}`,
       explanation: artRoom ? (result.previousQuestion ? result.explanation : round.explanation) : null,
       solutionLines: result.fieldResults?.map(({ label, expected, isCorrect }) =>
         `${label}: ${expected} (${isCorrect ? 'corretto' : 'errato'})`),

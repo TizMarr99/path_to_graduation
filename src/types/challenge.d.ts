@@ -364,6 +364,12 @@ export interface ArtRoundTools {
   second?: string | ArtPoint[]
 }
 
+interface PreviousRoundQuestion {
+  choices: ChoiceItem[]
+  correctChoiceId: string
+  explanation?: string
+}
+
 export interface ArtRoundContent {
   minimumWords?: number
   hint?: string
@@ -380,7 +386,8 @@ export interface ArtRoundContent {
   observation?: { prompt: string; area: ArtArea; rotation?: 180; choices: ChoiceItem[]; correctChoiceId: string }
   restorationSize?: [number, number]
   previousOrder?: string[]
-  previousQuestion?: { choices: ChoiceItem[]; correctChoiceId: string; explanation?: string }
+  previousQuestion?: PreviousRoundQuestion | PreviousRoundQuestion[]
+  faceViews?: boolean
   legacyChoices?: ChoiceItem[]
   validView?: Partial<Record<keyof ArtView, [number, number]>>
   second?: { prompt: string; choices: ChoiceItem[]; correctChoiceId: string } |

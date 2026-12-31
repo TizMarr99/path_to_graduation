@@ -1258,55 +1258,91 @@
             {
               "kind": "image",
               "src": "/arte-mito/la-galleria/dentro-opera/in4.webp",
-              "alt": "Dipinto da osservare"
+              "alt": "Ritratto di Dora Maar di Pablo Picasso"
             }
           ],
           "id": "in4",
-          "prompt": "Nel ritratto di Dora Maar, quali tratti del viso sembrano visti da due angolazioni diverse?",
-          "mode": "multiple_choice",
+          "prompt": "Da dove sembra osservato ciascun tratto del volto di Dora Maar?",
+          "mode": "classification",
           "choices": [
             {
-              "id": "mento",
-              "text": "Il mento di profilo e la bocca perfettamente frontale"
+              "id": "verso-sinistra",
+              "text": "Di profilo verso sinistra"
+            },
+            {
+              "id": "di-fronte",
+              "text": "Di fronte"
+            },
+            {
+              "id": "verso-destra",
+              "text": "Di profilo verso destra"
+            }
+          ],
+          "explanation": "Guarda l’occhio a sinistra. Vedi la forma intera dell’occhio come in una vista frontale. Il contorno del naso sporge verso destra, come in un profilo. Picasso riunisce questi due punti di vista nello stesso volto.",
+          "art": {
+            "faceViews": true,
+            "previousQuestion": [
+              {
+                "choices": [
+                  {
+                    "id": "opzione1",
+                    "text": "Una figura che cambia espressione mentre posa."
+                  },
+                  {
+                    "id": "opzione2",
+                    "text": "Due figure distinte riflesse da uno specchio."
+                  },
+                  {
+                    "id": "opzione3",
+                    "text": "Una stessa figura osservata da angolazioni diverse nello stesso istante."
+                  },
+                  {
+                    "id": "opzione4",
+                    "text": "Una figura che si riflette in una superficie curva."
+                  }
+                ],
+                "correctChoiceId": "opzione3"
+              },
+              {
+                "choices": [
+                  {
+                    "id": "mento",
+                    "text": "Il mento di profilo e la bocca perfettamente frontale"
+                  },
+                  {
+                    "id": "naso",
+                    "text": "Il naso di fronte e un solo occhio visibile"
+                  },
+                  {
+                    "id": "occhi",
+                    "text": "Entrambi gli occhi visibili di fronte e il naso disegnato di profilo"
+                  },
+                  {
+                    "id": "orecchie",
+                    "text": "Il profilo della fronte e le due orecchie visibili di fronte"
+                  }
+                ],
+                "correctChoiceId": "occhi",
+                "explanation": "Picasso mostra entrambi gli occhi, ma il contorno del naso sporge come in una vista di profilo."
+              }
+            ]
+          },
+          "answerFields": [
+            {
+              "id": "occhio",
+              "label": "Occhio a sinistra nel quadro",
+              "acceptedAnswers": [
+                "di-fronte"
+              ]
             },
             {
               "id": "naso",
-              "text": "Il naso di fronte e un solo occhio visibile"
-            },
-            {
-              "id": "occhi",
-              "text": "Entrambi gli occhi visibili di fronte e il naso disegnato di profilo"
-            },
-            {
-              "id": "orecchie",
-              "text": "Il profilo della fronte e le due orecchie visibili di fronte"
+              "label": "Contorno del naso",
+              "acceptedAnswers": [
+                "verso-destra"
+              ]
             }
-          ],
-          "correctChoiceId": "occhi",
-          "explanation": "Picasso mostra entrambi gli occhi, ma il contorno del naso sporge come in una vista di profilo.",
-          "art": {
-            "previousQuestion": {
-              "choices": [
-                {
-                  "id": "opzione1",
-                  "text": "Una figura che cambia espressione mentre posa."
-                },
-                {
-                  "id": "opzione2",
-                  "text": "Due figure distinte riflesse da uno specchio."
-                },
-                {
-                  "id": "opzione3",
-                  "text": "Una stessa figura osservata da angolazioni diverse nello stesso istante."
-                },
-                {
-                  "id": "opzione4",
-                  "text": "Una figura che si riflette in una superficie curva."
-                }
-              ],
-              "correctChoiceId": "opzione3"
-            }
-          }
+          ]
         },
         {
           "assets": [
