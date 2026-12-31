@@ -255,6 +255,8 @@ Risposta aperta senza didascalia risolutiva. Titolo e artista nel feedback. Most
 | T2 | [Il ratto di Europa, Tiziano](https://www.gardnermuseum.org/rape-of-europa). Giovane in mare sul toro bianco. | Chi è la giovane trasportata dal toro? **Europa**. Accettare anche i titoli che la nominano. |
 | T3 | [Perseo libera Andromeda, Piero di Cosimo](https://www.uffizi.it/opere/perseo-libera-andromeda). Giovane legata e mostro marino nello stesso campo visivo. | Come si chiama la giovane che sta per essere salvata? **Andromeda**. Accettare anche Perseo e Andromeda. Il solo Perseo, già in L1, non risponde alla domanda. Nel feedback omettere i genitori dell'eroe. |
 
+La riproduzione resta ingrandibile gratuitamente. Per ogni round una breve guida gratuita orienta lo sguardo sui dettagli visibili senza dare il nome; l'indizio aggiuntivo si compra dalla barra inferiore per 1 credito e non modifica il punteggio. Il testo alternativo descrive gli elementi visibili senza dare la soluzione.
+
 **Riserve.** Orfeo ed Euridice di Corot lascia spazio a Fetonte per preservare la sorpresa del labirinto. Narciso resta in riserva.
 
 <details>
