@@ -122,7 +122,7 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 
 ### Il gabinetto delle illusioni
 
-**Revisione del 30 dicembre 2026.** I cursori non mostrano valori numerici e offrono frecce per regolazioni precise. La scoperta richiede un’unica conferma definitiva: vista e figura esatte insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma; la soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente, incluso il secondo tentativo ora rimosso.
+**Revisione del 30 dicembre 2026.** I cursori sono relativi: tornano al centro al rilascio, senza indicare la posizione effettiva; le frecce permettono regolazioni precise. Le viste iniziali variano e sono salvate nella bozza; il punteggio valuta la vista effettiva. La scoperta richiede un’unica conferma definitiva: vista e figura esatte insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma; la soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente, incluso il secondo tentativo ora rimosso.
 
 **Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Collocazione proposta in Galleria. Dentro l’opera conserva i sei round, incluso Seurat in IN2. Il righello di Leonardo resta in IN3 e la lanterna di Goya in M1.
 

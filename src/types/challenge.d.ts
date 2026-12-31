@@ -352,6 +352,7 @@ export interface ArtDiscovery {
 
 export interface ArtRoundTools {
   lamps?: number[]
+  initialView?: ArtView
   view?: ArtView
   frozen?: ArtView | null
   choice?: string

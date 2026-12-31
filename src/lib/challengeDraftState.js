@@ -1,3 +1,5 @@
+import { createIllusionStartingView } from './artGames.js'
+
 /**
  * @param {import('../types/challenge').ChallengeRuntimeState} [runtimeState]
  * @returns {import('../types/challenge').ChallengeRuntimeState}
@@ -178,6 +180,9 @@ export function createInitialDraftAnswerForChallenge(challenge) {
     return {
       ...baseDraft,
       multiRoundAnswers: {},
+      ...(challenge.artGame === 'illusions' ? {
+        artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, { initialView: createIllusionStartingView() }])),
+      } : {}),
       ...(challenge.artGame === 'weaving' ? {
         artPieceOrder: shuffleIds(challenge.rounds.map(({ id }) => id)),
         orderedItemIds: challenge.rounds.map(() => ''),

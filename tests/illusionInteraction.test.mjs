@@ -21,6 +21,7 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
     const { default: Illusions } = await server.ssrLoadModule('/src/components/challenges/templates/IllusionsChallenge.jsx')
     const { initialIllusionView, isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
     const { describePlayerAnswers } = await server.ssrLoadModule('/src/lib/challengeReview.js')
+    const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
     const round = challenge.rounds[0]
     function run(initial, steps, verify) {
       let draft = structuredClone(initial)
@@ -44,8 +45,8 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
     })
     await t.test('new rounds and reset use the distorted starting view while saved views are preserved', () => {
       run({}, [], ({ nodes }) => {
-        const controls = nodes.filter((node) => node.props.control)
-        for (const control of controls) assert.equal(control.props.value, initialIllusionView[control.props.control.key])
+        const image = nodes.find((node) => node.props.artwork)?.props.artwork
+        assert.deepEqual(image.props.view, initialIllusionView)
       })
       run({ artTools: { il1: { view: correctView } } }, [
         ({ button }) => button('Ripristina vista').props.onClick(),
@@ -58,6 +59,28 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
         assert.equal(rendered.some((node) => node.type === 'input' && node.props.type === 'number'), false)
         rendered.find((node) => node.type === 'button' && node.props['aria-label'] === 'Aumenta rotazione').props.onClick()
       }], ({ draft }) => assert.equal(draft.artTools.il1.view.rotation, initialIllusionView.rotation + 1))
+    })
+    await t.test('relative drags return to center and persist the real view', () => {
+      const draft = createInitialDraftAnswerForChallenge(challenge)
+      const starting = structuredClone(draft.artTools.il1.initialView)
+      for (const item of challenge.rounds) assert.equal(isIllusionDiscovered(item, { view: draft.artTools[item.id].initialView, choice: item.correctChoiceId }), false)
+      let saved
+      run(draft, [({ nodes }) => {
+        const control = nodes.find((node) => node.props.control?.key === 'rotation')
+        const slider = elements(control.type(control.props)).find((node) => node.type === 'input')
+        const input = { value: '12', dataset: {} }
+        slider.props.onChange({ currentTarget: input })
+        slider.props.onPointerUp({ currentTarget: input })
+        assert.equal(input.value, '0')
+      }], ({ draft: next }) => { saved = structuredClone(next) })
+      assert.equal(saved.artTools.il1.view.rotation, starting.rotation + 12)
+      const resumed = JSON.parse(JSON.stringify(saved))
+      run(resumed, [], ({ nodes }) => {
+        const image = nodes.find((node) => node.props.artwork)?.props.artwork
+        assert.deepEqual(image.props.view, saved.artTools.il1.view)
+      })
+      assert.deepEqual(resumed.artTools.il1.initialView, starting)
+      assert.equal(isIllusionDiscovered(round, { view: correctView, choice: round.correctChoiceId }), true)
     })
     await t.test('an incorrect first decision locks the round immediately', () => {
       run({ artTools: { il1: { view: initialView } } }, [

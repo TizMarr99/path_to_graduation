@@ -126,6 +126,12 @@ export const initialArtView = { rotation: 0, angle: 0, distance: 100, tiltX: 0, 
 // The exploration starts from a distorted view; the original is still used for detail questions.
 export const initialIllusionView = { rotation: 90, angle: 75, distance: 65, tiltX: 20, tiltY: 0 }
 
+export function createIllusionStartingView(random = Math.random) {
+  const between = (min, max) => min + Math.floor(random() * (max - min + 1))
+  const signed = (min, max) => (random() < .5 ? -1 : 1) * between(min, max)
+  return { rotation: between(45, 135), angle: signed(60, 75), distance: between(70, 90), tiltX: signed(15, 25), tiltY: signed(4, 15) }
+}
+
 export const artViewControls = [
   ['rotation', 'Rotazione', '°'], ['angle', 'Angolazione', '°'], ['distance', 'Dimensione', '%'],
   ['tiltX', 'Inclinazione verticale', '°'], ['tiltY', 'Inclinazione orizzontale', '°'],
