@@ -355,6 +355,7 @@ export interface ArtRoundTools {
   initialView?: ArtView
   view?: ArtView
   frozen?: ArtView | null
+  observationChoice?: string
   choice?: string
   failedOnce?: boolean
   discovery?: ArtDiscovery
@@ -374,6 +375,7 @@ export interface ArtRoundContent {
   corrections?: ChoiceItem[]
   correctCorrectionId?: string
   pivot?: ArtPoint
+  observation?: { prompt: string; area: ArtArea; rotation?: 180; choices: ChoiceItem[]; correctChoiceId: string }
   legacyChoices?: ChoiceItem[]
   validView?: Partial<Record<keyof ArtView, [number, number]>>
   second?: { prompt: string; choices: ChoiceItem[]; correctChoiceId: string } |

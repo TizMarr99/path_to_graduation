@@ -7,19 +7,18 @@ import { createServer } from 'vite'
 
 const room = JSON.parse(readFileSync(new URL('../src/data/categories/arte-mito-letteratura.json', import.meta.url)))
 const challenge = room.challenges.find((entry) => entry.id === 'am-illusioni')
-const initialView = { rotation: 0, angle: 0, distance: 100, tiltX: 0, tiltY: 0 }
-const correctView = { ...initialView, rotation: 23, angle: 83 }
+const correctView = { rotation: 23, angle: 83, distance: 100, tiltX: 0, tiltY: 0 }
 function elements(node) {
   if (Array.isArray(node)) return node.flatMap(elements)
   if (!isValidElement(node)) return []
   return [node, ...elements(node.props.children)]
 }
 
-test('illusion discovery locks a single decision and resumes existing drafts', async (t) => {
+test('illusion observation hides the question until the view is locked', async (t) => {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { default: Illusions } = await server.ssrLoadModule('/src/components/challenges/templates/IllusionsChallenge.jsx')
-    const { createIllusionStartingView, isIllusionDiscovered, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
+    const { createIllusionStartingView, scoreIllusion } = await server.ssrLoadModule('/src/lib/artGames.js')
     const { describePlayerAnswers } = await server.ssrLoadModule('/src/lib/challengeReview.js')
     const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
     const round = challenge.rounds[0]
@@ -38,11 +37,13 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
       }
       renderToStaticMarkup(createElement(Harness))
     }
-    await t.test('initial views do not award discovery for any figure', () => {
+    await t.test('the starting pose is visibly distorted before any question appears', () => {
       for (const item of challenge.rounds) {
-        assert.equal(isIllusionDiscovered(item, { view: initialView, choice: item.correctChoiceId }), false)
-        assert.equal(isIllusionDiscovered(item, { view: createIllusionStartingView(item.id, () => .5), choice: item.correctChoiceId }), false)
+        const pose = createIllusionStartingView(item.id, () => .5)
+        assert.ok(Math.abs(pose.angle) >= 42)
+        assert.ok(Math.min(pose.rotation, 360 - pose.rotation) >= 55)
       }
+      run({}, [], ({ choice }) => assert.equal(choice(), undefined))
     })
     await t.test('new rounds and reset use the distorted starting view while saved views are preserved', () => {
       run({}, [], ({ nodes }) => {
@@ -56,9 +57,6 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
     await t.test('the relative zero persists and offsets convert to the real view', () => {
       const draft = createInitialDraftAnswerForChallenge(challenge)
       const starting = structuredClone(draft.artTools.il1.initialView)
-      for (const item of challenge.rounds) {
-        assert.equal(isIllusionDiscovered(item, { view: draft.artTools[item.id].initialView, choice: item.correctChoiceId }), false)
-      }
       const rotationControl = (nodes) => nodes.find((node) => node.props.control?.key === 'rotation')
       let saved
       run(draft, [({ nodes }) => {
@@ -74,44 +72,38 @@ test('illusion discovery locks a single decision and resumes existing drafts', a
         assert.equal(rotationControl(nodes).props.value, 12)
       })
       assert.deepEqual(resumed.artTools.il1.initialView, starting)
-      assert.equal(isIllusionDiscovered(round, { view: correctView, choice: round.correctChoiceId }), true)
     })
-    await t.test('an incorrect first decision locks the round immediately', () => {
-      run({ artTools: { il1: { view: initialView } } }, [
-        ({ button }) => button('Scegli la figura').props.onClick(),
-        ({ choice }) => choice().props.onChange(round.correctChoiceId),
-        ({ button }) => button('Conferma vista e figura').props.onClick(),
+    await t.test('confirmation at the starting pose scores only the answer', () => {
+      const expected = round.art.observation.correctChoiceId
+      run({}, [
+        ({ button }) => button('Blocca e vai alla domanda').props.onClick(),
+        ({ choice }) => {
+          assert.equal(choice().props.label, round.art.observation.prompt)
+          choice().props.onChange(expected)
+        },
+        ({ button }) => button('Conferma risposta').props.onClick(),
       ], ({ draft, button }) => {
-        assert.ok(draft.lockedRounds.il1)
-        assert.equal(scoreIllusion(round, draft.lockedRounds.il1.answer), 0)
-        assert.equal(button('Scegli la figura'), undefined)
+        assert.equal(draft.lockedRounds.il1.answer, expected)
+        assert.equal(scoreIllusion(round, draft.lockedRounds.il1.answer), 1)
+        assert.equal(scoreIllusion(round, 'elmo'), 0)
+        assert.equal(button('Blocca e vai alla domanda'), undefined)
       })
     })
-    await t.test('a restored frozen view can be edited before its decision', () => {
-      run({ artTools: { il1: { view: correctView, frozen: correctView, choice: round.correctChoiceId, failedOnce: true } } }, [
-        ({ button }) => button('Modifica la vista').props.onClick(),
-      ], ({ draft, button }) => {
-        assert.equal(draft.artTools.il1.frozen, null)
-        assert.deepEqual(draft.artTools.il1.view, correctView)
-        assert.ok(button('Scegli la figura'))
-      })
+    await t.test('a restored frozen view opens only the covered artwork and the new question', () => {
+      run({ artTools: { il1: { view: correctView, frozen: correctView, choice: round.correctChoiceId } } }, [],
+        ({ nodes, button, choice }) => {
+          const artwork = nodes.find((node) => node.props.artwork)?.props.artwork
+          assert.equal(artwork.type.name, 'CoveredIllusion')
+          assert.equal(button('Torna alla vista iniziale'), undefined)
+          assert.equal(choice().props.value, '')
+        })
     })
-    await t.test('older selected alternatives remain visible and keep their original meaning', () => {
+    await t.test('older locked answers keep their original meaning and score', () => {
       const legacy = round.art.legacyChoices[0]
       const previous = describePlayerAnswers(challenge, { lockedRounds: { il1: { answer: { choice: legacy.id } } } })
       assert.equal(previous[0].answer, legacy.text)
-      run({ artTools: { il1: { view: initialView, frozen: initialView, choice: legacy.id } },
-        roundChoiceOrders: { il1: ['opzione1', 'opzione2', 'opzione3', 'opzione4'] } }, [],
-      ({ choice }) => {
-        assert.ok(choice().props.choices.some(({ id, text }) => id === legacy.id && text === legacy.text))
-        assert.equal(choice().props.order[0], 'nuova-opzione1')
-      })
-    })
-    await t.test('a correct discovery resumes the second question and keeps both points', () => {
-      const discovery = { view: correctView, choice: round.correctChoiceId }
-      run({ artTools: { il1: { discovery, second: round.art.second.correctChoiceId } } }, [
-        ({ button }) => button('Conferma la seconda risposta').props.onClick(),
-      ], ({ draft }) => assert.equal(scoreIllusion(round, draft.lockedRounds.il1.answer), 2))
+      const answer = { view: correctView, choice: round.correctChoiceId, second: round.art.second.correctChoiceId }
+      assert.equal(scoreIllusion(round, answer), 1)
     })
   } finally { await server.close() }
 })

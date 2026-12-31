@@ -42,9 +42,9 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 10–11 | Integrati. Mete nella mappa, raccolta accessibile dopo la prima conquista e mappa scorrevole. |
 | 12–13 | Aperti. Manipolazione diretta sul dipinto, linee riconoscibili e interfaccia più ariosa. |
 | 14–15 | Aperti. Rivedere domande su Monet e Picasso e la cesta di frutta in Dentro l'opera. |
-| 16 | Rivisto. Vista iniziale casuale e calibrata per opera. Cursori, frecce e numeri partono da zero rispetto alla vista di partenza. Da valutare la difficoltà con una prima partita. |
-| 17 | Rivisto. Le risposte del Gabinetto sono organizzate per opera, tra figura e seconda risposta. |
-| 18 | Rivisto. Zoom, alternative aggiornate e una sola conferma per la scoperta. |
+| 16 | Rivisto. Vista iniziale casuale e molto deformata. Cursori, frecce e numeri partono da zero rispetto alla vista di partenza. La prova si supera con due opere su tre. |
+| 17 | Rivisto. Le risposte del Gabinetto sono organizzate per opera. |
+| 18 | Rivisto. Si esplora con zoom. Dopo il blocco compaiono la domanda e la riproduzione con il dettaglio coperto. |
 | 19 | Integrato e molto apprezzato. Centratura del cartellino corretta rispetto al quadro, anche nella seconda fase. |
 | 20–21 | Integrati. Divinità e legami hanno presentazioni dedicate, da preservare e rifinire se necessario. |
 | 22–23 | Aperti e riservati a un lavoro verticale. Arianna e musica richiedono una visione complessiva. |

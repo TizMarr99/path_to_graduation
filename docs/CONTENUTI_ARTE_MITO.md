@@ -67,7 +67,7 @@ Quattordici posti previsti. La Gioconda compare solo in Cultura generale A2. IN7
 | Gioco | Selezione confermata |
 | --- | --- |
 | Dentro l’opera · 4/6 | IN1–IN6 confermate. Un’attribuzione, un movimento e quattro letture visive. |
-| [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) · 4/6 | Tre opere, due punti per opera. Gioco autonomo. |
+| [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) · 2/3 | Tre opere, una domanda di osservazione per opera. |
 | [Il cartellino sabotato](#il-cartellino-sabotato) · 7/10 | Cinque opere, con individuazione e correzione del dato falso. Integra Opera e museo. |
 
 **Timeline ritirata il 24 dicembre 2026.** In riserva Creazione di Adamo, Vocazione di san Matteo, Impressione, levar del sole, Il Quarto Stato e La persistenza della memoria.
@@ -124,25 +124,17 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 
 ### Il gabinetto delle illusioni
 
-**Revisione del 31 dicembre 2026.** La vista di partenza varia per opera e viene salvata nella bozza. Cursori, frecce e campi numerici indicano lo scostamento da quella vista. La valutazione usa le coordinate effettive. La scoperta richiede un’unica conferma definitiva. Vista e figura corrette insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma. La soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente.
+Ogni opera parte da una vista molto deformata, estratta a caso e conservata nella bozza. Si possono regolare rotazione, angolazione, distanza e inclinazione, anche dalla tastiera. Numeri e cursori mostrano lo scostamento dalla vista di partenza. L’esplorazione è libera, con zoom.
 
-**Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Collocazione proposta in Galleria. Dentro l’opera conserva i sei round, incluso Seurat in IN2. Il righello di Leonardo resta in IN3 e la lanterna di Goya in M1.
+**Blocca e vai alla domanda** chiude l’esplorazione e mostra la riproduzione fissa con il dettaglio oscurato. La domanda appare solo in questa fase. Ciascuna scelta corretta vale un’opera. La prova si supera con **2 opere su 3**.
 
-**Scoperta.** «Quest’opera nasconde una seconda immagine. Trova il modo di rivelarla.» Mostrare il quadro senza titolo o indicazioni sul trucco. In ogni round offrire gli stessi strumenti combinabili e ripristinabili, senza timer. Rotazione da 0° a 360°, angolazione da −85° a +85°, distanza e inclinazione verticale e orizzontale. Mostrare i parametri. «Ho trovato l’illusione» blocca e salva i parametri del tentativo prima di mostrare «Che cosa vedi?» con quattro alternative plausibili a scelta singola. Mantenere il blocco anche alla ripresa. Alla conferma verificare insieme la vista salvata e l’opzione selezionata tramite la sua chiave, senza testo libero né IA. Nessun segnale di vicinanza alla soluzione. Indizio facoltativo a pagamento sullo strumento utile.
+| Opera | Che cosa osservare |
+| --- | --- |
+| Gli ambasciatori · Holbein | Dalla vista di scorcio emerge il teschio. Nel quesito la forma in primo piano è coperta. |
+| L’ortolano · Arcimboldo | Capovolgendo la ciotola, una grossa radice chiara forma il naso. Nel quesito il dipinto è orientato come volto, con il naso coperto. |
+| Mercato degli schiavi con il busto di Voltaire · Dalí | Visto da lontano, il dipinto rivela un volto con gli occhi formati dalle teste delle due donne. Nel quesito si coprono gli occhi. |
 
-**Comprensione.** Dopo la scoperta, valutare il significato o la costruzione dell’illusione. Per le domande visive ripristinare il quadro iniziale e consentire la selezione diretta dei dettagli.
-
-| Opera | Trasformazione e risposta | Seconda prova |
-| --- | --- | --- |
-| [Gli ambasciatori · Holbein](https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors) | Vista obliqua da destra, un teschio | «Che cosa suggerisce questa presenza fra strumenti scientifici e oggetti preziosi?» Mescolare «Il sapere può vincere il tempo» · «Il prestigio non salva dalla morte» (corretta) · «La ricchezza ostacola la conoscenza» · «La scienza allontana dalla fede». |
-| [L’ortolano · Arcimboldo](https://musei.comune.cremona.it/it/musei/museo-civico-ala-ponzone/sala-cinquecento/ortolano) | Partire dalla ciotola di ortaggi. Ruotare di 180° per vedere il volto. | Indicare nella ciotola i due elementi che diventano gli occhi. Verificare le aree sulla riproduzione definitiva. |
-| [Mercato degli schiavi con il busto di Voltaire · Dalí](https://thedali.org/wp-content/uploads/2024/10/Website-Research-Text.pdf#page=9) | Allontanarsi per distinguere il busto. Chiedere di riconoscere un busto maschile senza esigere il nome. | Individuare le teste delle due donne che formano gli occhi. |
-
-**Un round per opera, due punti possibili.** Il primo richiede sia la figura corretta sia una vista valida. Solo allora si apre la seconda prova, senza didascalia, spiegazioni o dettagli evidenziati. In caso di errore, nascondere le opzioni e riattivare i comandi per un secondo tentativo senza dire quale parte è sbagliata. Bloccare di nuovo la vista prima di ripresentare le opzioni. Dopo due errori passare oltre con zero punti. Tenere le soluzioni per la fine del gioco.
-
-La seconda prova vale un punto. Per gli occhi servono due tocchi distinti, uno per zona in qualsiasi ordine, modificabili fino alla conferma. Un errore conserva il punto della scoperta. **Superamento a 4/6**, quindi servono almeno due illusioni risolte. Valgono sia 2 + 2 + 0 sia 2 + 1 + 1.
-
-**Da tarare sui media.** Usare intervalli per i parametri che incidono sulla leggibilità, ammettendo viste equivalenti. Verificare la prospettiva di Holbein da destra, la rotazione di Arcimboldo modulo 360° e la dimensione apparente del busto di Dalí su schermi diversi. Restano da testare tolleranze, aree degli occhi e resa su telefono. Rinviare costo dell’aiuto e verifica dei diritti.
+Per le bozze precedenti, le opere già confermate valgono un round superato se entrambi i passaggi del vecchio gioco erano corretti. Un’opera ancora aperta prosegue con il nuovo quesito. I risultati archiviati mantengono il proprio punteggio storico.
 
 ### La bottega del pittore
 
@@ -489,7 +481,7 @@ Sette zone e **18 giochi** nel piano attuale. I 64 elementi delle altre sei zone
 | Lo sguardo | Cosa manca nel quadro? | 2/3 | M1 con lanterna spostabile, M2 e M3 a scelta singola. |
 | Lo sguardo | [Le ombre rubate](#le-ombre-rubate) | 2/2 | Due sculture da identificare osservando sagome a tempo. Escludere la prospettiva più famosa. |
 | La galleria | Dentro l’opera | 4/6 | Sostituisce Artisti e movimenti. Un'opera → artista, un'opera → movimento e quattro letture visive (IN3–IN6). |
-| La galleria | [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) | 4/6 | Tre round di scoperta e interpretazione. |
+| La galleria | [Il gabinetto delle illusioni](#il-gabinetto-delle-illusioni) | 2/3 | Tre opere da esplorare, ciascuna con una domanda di osservazione. |
 | La galleria | [Il cartellino sabotato](#il-cartellino-sabotato) | 7/10 | Cinque errori da individuare e correggere fra quattro alternative. Distribuzione nascosta. |
 | Gli dèi | Un dio, due nomi | 3/4 | Richiedere entrambi i nomi. Evitare l'ulivo nel ritratto di Atena. |
 | Gli dèi | Legami divini | 3/4 | Recuperato come gioco autonomo al posto dei simboli. Quattro parentele a scelta multipla. |

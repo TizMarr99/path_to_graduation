@@ -4,7 +4,7 @@
 
 **Integrato in locale su `codex/arte-regia`.** In Ombre rubate il telo è circondato da quattro lampade orientate e la sequenza gratuita dura tre secondi. Dopo l’osservazione, si sceglie una lampada e si conferma l’acquisto di 1 credito. Due viste al massimo per opera, riaccendibili fino alla risposta. Scadenze e acquisti conservano il formato precedente.
 
-**Gabinetto delle illusioni.** La vista di partenza è estratta da intervalli calibrati per opera e conservata nella bozza. Cursori, frecce e campi numerici indicano lo spostamento da quella vista, che vale zero su ogni controllo. La valutazione continua a usare le coordinate effettive. Vista e figura corrette insieme valgono un punto e aprono la seconda domanda. Una conferma errata chiude il round. La soglia è 4/6. È possibile ingrandire il quadro e rivedere le risposte per opera.
+**Gabinetto delle illusioni.** La nuova vista di partenza è casuale e molto deformata. L’esplorazione con zoom dura quanto si vuole. Dopo il blocco, la vista esplorabile lascia il posto alla riproduzione con il dettaglio coperto e compare la domanda. La prova si supera con 2 opere su 3, in base alle risposte confermate. Nei controlli con dati simulati in Chromium, a 1366 e 360 px, verificate le tre maschere, la ripresa dopo il blocco e la vittoria con due risposte esatte.
 
 **Cartellino sabotato.** Su desktop il cartellino resta al fianco dell’opera, centrato sull’immagine. Il comando di zoom e i dati autentici della seconda fase rimangono sotto il quadro. Su telefono il cartellino rimane sotto l’opera.
 

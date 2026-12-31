@@ -1139,13 +1139,13 @@
       "id": "am-illusioni",
       "type": "multi_round_quiz",
       "title": "Il gabinetto delle illusioni",
-      "prompt": "Esplora ogni opera e trova la vista che rivela una figura nascosta.",
+      "prompt": "Esplora il dipinto finché riconosci l’illusione. Poi blocca la vista per scoprire la domanda.",
       "zoneId": "la-galleria",
       "quizSubType": "am-illusioni",
       "creditReward": 0,
       "contentVersion": 2,
       "contentStatus": "ready",
-      "minimumCorrectRounds": 4,
+      "minimumCorrectRounds": 2,
       "rounds": [
         {
           "id": "il1",
@@ -1171,8 +1171,36 @@
           ],
           "correctChoiceId": "opzione2",
           "solutionLabel": "Gli ambasciatori · Hans Holbein il Giovane",
-          "explanation": "La vista obliqua rivela il teschio. Il prestigio non salva dalla morte.",
+          "explanation": "Da destra, la forma allungata in primo piano diventa un teschio umano.",
           "art": {
+            "observation": {
+              "prompt": "Che cosa si nasconde nella forma obliqua coperta ai piedi dei due uomini?",
+              "area": [
+                0,
+                0.745,
+                1,
+                1
+              ],
+              "choices": [
+                {
+                  "id": "elmo",
+                  "text": "Un elmo di metallo"
+                },
+                {
+                  "id": "teschio",
+                  "text": "Un teschio umano"
+                },
+                {
+                  "id": "maschera",
+                  "text": "Una maschera di profilo"
+                },
+                {
+                  "id": "osso",
+                  "text": "Un osso di animale"
+                }
+              ],
+              "correctChoiceId": "teschio"
+            },
             "legacyChoices": [
               {
                 "id": "opzione1",
@@ -1264,8 +1292,37 @@
           ],
           "correctChoiceId": "opzione4",
           "solutionLabel": "L’ortolano · Giuseppe Arcimboldo",
-          "explanation": "Ruota la ciotola: i due elementi accostati al bordo diventano gli occhi.",
+          "explanation": "Capovolgendo la ciotola, la grossa radice chiara al centro diventa il naso.",
           "art": {
+            "observation": {
+              "prompt": "Quale ortaggio forma il naso del volto, ora coperto?",
+              "area": [
+                0.213,
+                0.335,
+                0.458,
+                0.566
+              ],
+              "choices": [
+                {
+                  "id": "cipolla",
+                  "text": "Una cipolla tonda"
+                },
+                {
+                  "id": "cetriolo",
+                  "text": "Un cetriolo scuro"
+                },
+                {
+                  "id": "radice",
+                  "text": "Una radice chiara e allungata"
+                },
+                {
+                  "id": "fungo",
+                  "text": "Un fungo dal cappello largo"
+                }
+              ],
+              "correctChoiceId": "radice",
+              "rotation": 180
+            },
             "legacyChoices": [
               {
                 "id": "opzione1",
@@ -1348,8 +1405,36 @@
           ],
           "correctChoiceId": "opzione1",
           "solutionLabel": "Mercato degli schiavi con il busto di Voltaire · Salvador Dalí",
-          "explanation": "Da lontano emerge il busto. Le teste delle due donne ne formano gli occhi.",
+          "explanation": "Da lontano emerge il busto di Voltaire. Le teste delle due donne ne formano gli occhi.",
           "art": {
+            "observation": {
+              "prompt": "Quali dettagli della scena formano gli occhi del volto che emerge da lontano?",
+              "area": [
+                0.347,
+                0.359,
+                0.458,
+                0.449
+              ],
+              "choices": [
+                {
+                  "id": "teste",
+                  "text": "Le teste delle due donne"
+                },
+                {
+                  "id": "archi",
+                  "text": "Le ombre sotto i due archi"
+                },
+                {
+                  "id": "fiori",
+                  "text": "Due mazzetti di fiori"
+                },
+                {
+                  "id": "vasi",
+                  "text": "I bordi di due vasi"
+                }
+              ],
+              "correctChoiceId": "teste"
+            },
             "legacyChoices": [
               {
                 "id": "opzione2",

@@ -123,13 +123,17 @@ const viewBounds = {
 
 export const initialArtView = { rotation: 0, angle: 0, distance: 100, tiltX: 0, tiltY: 0 }
 
-// Calibrate the starting pose to the visual clue in each painting.
+// Start with an oblique, rotated view while leaving the painting in frame.
 export function createIllusionStartingView(roundId, random = Math.random) {
   const between = (min, max) => min + Math.floor(random() * (max - min + 1))
-  const view = { ...initialArtView, distance: between(83, 92), tiltX: between(-5, 5), tiltY: between(-5, 5) }
-  if (roundId === 'il1') return { ...view, rotation: between(3, 10), angle: between(24, 43) }
-  if (roundId === 'il2') return { ...view, rotation: between(18, 45), angle: between(-8, 8) }
-  return { ...view, rotation: wrapArtRotation(between(-4, 4)), angle: between(-8, 8) }
+  const direction = random() < .5 ? -1 : 1
+  return {
+    rotation: wrapArtRotation(direction * between(55, 105)),
+    angle: direction * between(roundId === 'il1' ? 42 : 50, 67),
+    distance: between(78, 91),
+    tiltX: -direction * between(16, 29),
+    tiltY: direction * between(8, 17),
+  }
 }
 
 export function wrapArtRotation(angle) {
@@ -141,7 +145,7 @@ export const artViewControls = [
   ['tiltX', 'Inclinazione verticale', '°'], ['tiltY', 'Inclinazione orizzontale', '°'],
 ].map(([key, label, unit]) => ({ key, label, unit, bounds: viewBounds[key] }))
 
-export function isIllusionDiscovered(round, discovery) {
+function isLegacyIllusionDiscovered(round, discovery) {
   const view = discovery?.view
   if (discovery?.choice !== round.correctChoiceId || !view || !artViewControls.every(({ key, bounds }) =>
     Number.isFinite(view[key]) && view[key] >= bounds[0] && view[key] <= bounds[1])) return false
@@ -149,13 +153,15 @@ export function isIllusionDiscovered(round, discovery) {
 }
 
 export function scoreIllusion(round, answer) {
-  if (!isIllusionDiscovered(round, answer)) return 0
+  if (typeof answer === 'string') return Number(answer === round.art.observation?.correctChoiceId)
+  // Older submissions already recorded a pose and up to two answers.
+  if (!isLegacyIllusionDiscovered(round, answer)) return 0
   const task = round.art.second
   const points = answer.second
   const correct = task.areas
     ? Array.isArray(points) && points.length === 2 && task.areas.every((area) => points.some((point) => pointInArtArea(point, area)))
     : answer.second === task.correctChoiceId
-  return 1 + Number(correct)
+  return Number(correct)
 }
 
 export function evaluateArtGame(challenge, draft) {
@@ -217,8 +223,8 @@ export function evaluateArtGame(challenge, draft) {
   }
   const total = rounds.reduce((sum, round) => sum + scoreIllusion(round, locks[round.id]?.answer), 0)
   return {
-    isCorrect: total >= 4, scoreEarned: total, maxScore: 6,
-    message: `${total}/6 punti (minimo 4).`,
+    isCorrect: total >= challenge.minimumCorrectRounds, scoreEarned: total, maxScore: rounds.length,
+    message: `${total}/${rounds.length} opere superate.`,
     solutionLines: rounds.map((round) => `${round.solutionLabel} · ${round.explanation}`),
   }
 }

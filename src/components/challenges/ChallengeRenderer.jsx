@@ -33,11 +33,9 @@ function ChallengeRenderer({
       {answers.length ? <dl>{answers.map(({ label, answer }, i) => {
         const image = challenge.rounds?.[i]?.assets?.find(asset => asset.kind === 'image')
         if (challenge.artGame === 'illusions') {
-          const [discovery, ...second] = answer.split(/\n| \u00b7 /)
           return <div key={i}>
             <dt>{image && <img alt="" src={image.src} />}<span>{label}<br />{challenge.rounds?.[i]?.solutionLabel}</span></dt>
-            <dd><span className="block text-xs font-sans text-cyan-100">Figura scelta</span>{discovery || '—'}
-              <span className="mt-2 block text-xs font-sans text-cyan-100">Seconda risposta</span>{second.join(' · ') || 'Non raggiunta'}</dd>
+            <dd>{answer}</dd>
           </div>
         }
         return <div key={i}>

@@ -50,6 +50,9 @@ export function describePlayerAnswers(challenge, draft) {
   if (challenge.artGame === 'illusions') {
     return challenge.rounds.map((round, index) => {
       const response = draft.lockedRounds?.[round.id]?.answer
+      if (typeof response === 'string') {
+        return { label: `Opera ${index + 1}`, answer: round.art.observation?.choices.find(({ id }) => id === response)?.text ?? '—' }
+      }
       const discovery = [...round.choices, ...(round.art.legacyChoices ?? [])].find(({ id }) => id === response?.choice)?.text ?? '—'
       const second = round.art.second.choices?.find(({ id }) => id === response?.second)?.text
       return { label: `Opera ${index + 1}`, answer: [discovery, second ?? (Array.isArray(response?.second) ? 'Due dettagli selezionati' : '')].filter(Boolean).join(' · ') }

@@ -20,7 +20,7 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
     const { withArtArchiveCatalog } = await server.ssrLoadModule('/src/lib/artArchive.js')
     const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
     const { canSubmitVisualChallenge, evaluateVisualRound } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
-    const { countRoutePoints, countVerseWords, assignArtSlot, initialArtView, isIllusionDiscovered } =
+    const { countRoutePoints, countVerseWords, assignArtSlot, initialArtView, scoreIllusion } =
       await server.ssrLoadModule('/src/lib/artGames.js')
     const { canStepInMaze, mazeNeighbors, restoreMazePath, isMazeComplete, evaluateMaze } =
       await server.ssrLoadModule('/src/lib/ariadneMaze.js')
@@ -164,20 +164,20 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
       assert.ok(shadows.rounds.every((round) => round.assets.length === 4 && round.solutionAssets.length === 1))
     })
 
-    await t.test('Illusioni: vista e figura convalidate insieme e soglia 4/6', () => {
+    await t.test('Illusioni: risposte nuove e storiche contano come un’opera, con soglia 2/3', () => {
       const illusions = game('am-illusioni')
       const [holbein, arcimboldo, dali] = illusions.rounds
       const first = { view: { ...initialArtView, rotation: 23, angle: 83 }, choice: holbein.correctChoiceId }
-      assert.equal(isIllusionDiscovered(holbein, first), true)
-      assert.equal(isIllusionDiscovered(holbein, { ...first, view: initialArtView }), false)
+      assert.equal(scoreIllusion(holbein, { ...first, second: holbein.art.second.correctChoiceId }), 1)
+      assert.equal(scoreIllusion(holbein, { ...first, view: initialArtView }), 0)
       const draft = { lockedRounds: {
-        il1: { answer: { ...first, second: holbein.art.second.correctChoiceId } },
+        il1: { answer: holbein.art.observation.correctChoiceId },
         il2: { answer: { view: { ...initialArtView, rotation: 180 }, choice: arcimboldo.correctChoiceId,
           second: [[.5, .67], [.4, .67]] } },
         il3: { answer: { view: initialArtView, choice: dali.correctChoiceId } },
       } }
       assert.equal(canSubmit(illusions, draft), true)
-      assert.equal(evaluate(illusions, draft).scoreEarned, 4)
+      assert.equal(evaluate(illusions, draft).scoreEarned, 2)
       assert.equal(evaluate(illusions, draft).isCorrect, true)
       draft.lockedRounds.il2.answer.second = [[.4, .67], [.4, .67]]
       assert.equal(evaluate(illusions, draft).isCorrect, false)
