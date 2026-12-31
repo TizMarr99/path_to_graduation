@@ -2,11 +2,13 @@
 
 ## Arte, Mitologia e Letteratura · Galleria e Miti nei dipinti
 
-**Integrato in locale su `codex/arte-regia`.** Il restauro ha una griglia 2×5 con due falsi, riserva dinamica, trascinamento e alternativa con selezione. Le bozze a cinque posti si riprendono nelle due file dove erano già state collocate tessere autentiche. La lanterna e il punto di fuga si possono posizionare e trascinare sul dipinto. Per tracciare una linea, il righello segnala in successione i due punti da indicare.
+**Integrato su `codex/arte-regia`.** Il restauro ha una griglia 2×5 con due falsi, riserva dinamica, trascinamento e alternativa con selezione. Le bozze a cinque posti si riprendono nelle due file dove erano già state collocate tessere autentiche. La lanterna e il punto di fuga si possono posizionare e trascinare sul dipinto. Per tracciare una linea, il righello segnala in successione i due punti da indicare.
 
 In Dentro l’opera la *Grande onda* di Hokusai prende il posto della *Canestra di frutta*. La domanda su Seurat chiede di seguire il guinzaglio nella *Grande Jatte*. A Rouen si confrontano tre versioni e si osserva il portale. Nel ritratto di Picasso si abbinano due tratti del volto ai rispettivi punti di vista e si confermano insieme. I quesiti aggiornati mantengono gli ID dei round e le risposte già confermate vengono valutate secondo il quesito precedente. Nei Miti nei dipinti ogni domanda guida verso un dettaglio e l’indizio aiuta a ricavare il nome.
 
-**Verificato localmente.** In Chromium con dati simulati verificati il restauro a 1366 e 360 px, il righello e il trascinamento del punto di fuga, le nuove domande e l’acquisto dell’indizio nei Miti. Controllato anche che campo e conferma siano separati in Indovina il mito. Restano i ritratti dei due personaggi e il riscontro alla prima partita sui contenuti rivisti, prima dei tre lavori dedicati.
+**Verificato localmente.** In Chromium con dati simulati verificati il restauro a 1366 e 360 px, il righello e il trascinamento del punto di fuga, le nuove domande e l’acquisto dell’indizio nei Miti. Controllato anche che campo e conferma siano separati in Indovina il mito. Per Dora Maar, verificati modifica, ripresa dopo il ricaricamento e conferma dei due abbinamenti a 1366 e 360 px. Build, lint e 60 test Node superati sul codice integrato.
+
+**Aperti prima dei tre giochi principali.** Ritratti di Virgilio e Minosse e revisione della scelta delle opere nei Miti nei dipinti. Fetonte, Europa e Andromeda sono il catalogo attuale. I nuovi indizi aiutano a rispondere, ma la scelta va rivista per avere miti più familiari con un dettaglio decisivo leggibile nel quadro. I tre interventi dedicati riguardano il Filo di Arianna e la musica, il Telaio e la mappa, e la Discesa nell’Inferno.
 
 ## Arte, Mitologia e Letteratura · Ombre, Illusioni e Cartellino del 31 dicembre 2026
 
@@ -28,7 +30,7 @@ In Dentro l’opera la *Grande onda* di Hokusai prende il posto della *Canestra 
 
 **Verificato localmente.** Build, lint e 52 test Node superati. Controlli mirati in Chromium con dati sintetici su mappa, Cartellino, dèi, poesia, indizi, Pantheon e risposta errata. Durata del loop verificata con audio simulato. Nessuna verifica su servizi remoti o telefono fisico.
 
-**Prossimi interventi.** Ritratti di Virgilio e Minosse, restauro, ombre, strumenti sul dipinto, revisione editoriale della Galleria e Gabinetto delle illusioni. Riservare sessioni dedicate al Filo e alla sua musica, al Telaio con la mappa, infine a Dante. Le descrizioni precedenti sono storiche.
+Per i punti ancora aperti vale l’elenco in testa a questo documento.
 
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 

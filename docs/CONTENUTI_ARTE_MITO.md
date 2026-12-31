@@ -243,7 +243,9 @@ Chiedere il nome del protagonista. Primo indizio gratuito e sufficiente per un t
 
 Dafne sostituisce Sisifo, ora in riserva. In I4 conservare il ragno per l’ultimo indizio. In I4, se si aggiungessero immagini, evitare di mostrare l’ulivo donato da Atena nella contesa con Poseidone. Rivelerebbe CG mito 2.
 
-### Miti nei dipinti · 2/3 · selezione confermata
+### Miti nei dipinti · 2/3 · selezione in gioco
+
+**Revisione aperta.** La sezione documenta i tre quadri attualmente in gioco. La prossima selezione deve privilegiare episodi familiari e un gesto o un dettaglio riconoscibile anche in formato ridotto.
 
 Risposta aperta senza didascalia risolutiva. Titolo e artista nel feedback. Mostrare l'opera con zoom gratuito, evitando di tagliare gli elementi necessari.
 

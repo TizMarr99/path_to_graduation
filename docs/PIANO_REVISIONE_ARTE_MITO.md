@@ -1,8 +1,8 @@
 # Arte, Mitologia e Letteratura — piano per le prossime chat
 
-Questo documento traduce le osservazioni in [correzioni_arte-mito.md](../correzioni_arte-mito.md) in incarichi autonomi. Il file originale resta il riferimento per le intenzioni del proprietario. È un file locale non tracciato, quindi potrebbe non essere presente negli altri worktree. Prima di assegnare un incarico verificare che la chat possa leggerlo oppure riportarle qui i punti interessati.
+Questo documento traduce le osservazioni in [correzioni_arte-mito.md](../correzioni_arte-mito.md) in incarichi autonomi. Il file originale resta il riferimento per le intenzioni del proprietario.
 
-La prima revisione è integrata nel branch `codex/arte-regia`. Per il comportamento effettivamente implementato leggere la sezione più recente di [Stato progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--prima-revisione-visiva-del-30-dicembre-2026). I documenti di progettazione contengono anche decisioni storiche. Verificare sempre codice e dati prima di intervenire.
+Il lavoro integrato è nel branch `codex/arte-regia`. Per il comportamento effettivamente implementato leggere la sezione più recente di [Stato progetto](STATO_PROGETTO.md#arte-mitologia-e-letteratura--galleria-e-miti-nei-dipinti). I documenti di progettazione contengono anche decisioni storiche. Verificare sempre codice e dati prima di intervenire.
 
 ## Il risultato che cerchiamo
 
@@ -41,7 +41,7 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 8–9 | Integrati in regia. Lampade attorno al telo, acquisto esplicito, limite di due e tre secondi di osservazione gratuita. Da valutare la riconoscibilità delle sagome. |
 | 10–11 | Integrati. Mete nella mappa, raccolta accessibile dopo la prima conquista e mappa scorrevole. |
 | 12–13 | Integrati. Lanterna e punto si trascinano sul dipinto. Il righello distingue il primo e il secondo tocco. |
-| 14–15 | Rivisti. Confronto fra tre Monet, lettura del volto di Dora Maar, Hokusai al posto della Canestra e un dettaglio da trovare in Seurat. |
+| 14–15 | Rivisti. Confronto fra tre Monet, due abbinamenti tra tratti del volto e punti di vista in Dora Maar, Hokusai al posto della Canestra e un dettaglio da trovare in Seurat. |
 | 16 | Rivisto. Vista iniziale casuale e molto deformata. Cursori, frecce e numeri partono da zero rispetto alla vista di partenza. La prova si supera con due opere su tre. |
 | 17 | Rivisto. Le risposte del Gabinetto sono organizzate per opera. |
 | 18 | Rivisto. Si esplora con zoom. Dopo il blocco compaiono la domanda e la riproduzione con il dettaglio coperto. |
@@ -49,7 +49,7 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 20–21 | Integrati. Divinità e legami hanno presentazioni dedicate, da preservare e rifinire se necessario. |
 | 22–23 | Aperti e riservati a un lavoro verticale. Arianna e musica richiedono una visione complessiva. |
 | 24 | Costo progressivo e simbolo della moneta integrati. Controllato in Indovina il mito che il bordo del campo non si sovrapponga alla conferma a 1366 e 360 px. |
-| 25 | Rivisto. Tre guide visive e aiuti più espliciti permettono di risalire al personaggio. Da valutare alla prima partita. |
+| 25 | Aperto. Le guide e gli indizi sono già in gioco. Rivedere la scelta dei miti e delle opere. Cercare episodi familiari in cui il gesto o l’attributo decisivo si distingua nel quadro. |
 | 26–27 | Aperti e riservati a un lavoro verticale. Telaio immersivo, immagini e assegnazione direttamente sulla mappa. |
 | 28 | Integrato. Le due prove di poesia hanno pagine e campi inseriti nei versi. |
 | 29 | Aperto e riservato a un lavoro verticale. Dante richiede una nuova gerarchia della voragine e delle scene. |
@@ -76,9 +76,7 @@ Il proprietario contesta il secondo tentativo. Rimuoverlo o riprogettare il flus
 
 ### D — Galleria, contenuti e rifiniture
 
-Punti 14, 15, 19, 24 e 25. Rivedere le opzioni di Picasso e valutare una domanda su Monet più interessante. Per la cesta di frutta proporre un'interazione o un dettaglio che dia un motivo per osservare l'opera. Non cambiare domande solo per aumentare la difficoltà. I dettagli devono essere riconoscibili nell'immagine mostrata.
-
-Controllare la centratura del Cartellino come indicato sopra. Provare la selezione evidenziata nei giochi interessati e correggere eventuali bordi sopra i pulsanti. Verificare se gli indizi dei Miti nei dipinti permettono di rispondere senza conoscere già il quadro e se la soluzione mette il personaggio in primo piano.
+Dei punti 14, 15, 19, 24 e 25 resta aperta la scelta delle opere e dei miti del punto 25. Il criterio è riconoscere un episodio noto da un dettaglio visibile anche su telefono. Partire da ciò che si distingue nell’immagine e scrivere la domanda sul personaggio. Le guide gratuite indicano dove guardare. L’indizio a pagamento può aiutare a risalire al nome.
 
 ### E — Ritratti dei personaggi
 

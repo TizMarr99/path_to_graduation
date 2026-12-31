@@ -2,7 +2,7 @@
 
 Aggiornamento cura-corpo del **16 novembre 2026**: [implementazione dei dodici giochi, salvataggi e compatibilità](IMPLEMENTAZIONE_CORPO_MODA_FOTO.md). Questo aggiornamento sostituisce i conteggi storici della stanza riportati nei documenti del 24 ottobre.
 
-Per lo stato corrente e i risultati del collaudo di Arte, Mitologia e Letteratura, consulta lo [stato della fase 2](STATO_PROGETTO.md#arte-mitologia-e-letteratura--giochi-di-fase-2). Le analisi del 24 ottobre 2026 descrivono le versioni storiche delle sale.
+Per la revisione in corso di Arte, Mitologia e Letteratura, consulta lo [stato della revisione](STATO_PROGETTO.md#arte-mitologia-e-letteratura--galleria-e-miti-nei-dipinti) e il [piano dei punti aperti](PIANO_REVISIONE_ARTE_MITO.md). Le analisi del 24 ottobre 2026 descrivono le versioni storiche delle sale.
 
 | Esigenza | Documento |
 | --- | --- |
