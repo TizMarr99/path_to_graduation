@@ -3,6 +3,7 @@ import { ArtText, ArtWorkbench, artButton, artColumns, artMarker } from './ArtGa
 import { artPointFromEvent, assignArtSlot, positionStyle, shadowTourFinished } from '../../../lib/artGames.js'
 import './shadow-round.css'
 import './restoration-round.css'
+import './image-point-round.css'
 
 const emptyLamps = []
 const shadowDuration = 3000
@@ -158,44 +159,67 @@ export function RestorationRoundInput({ round, value, onChange, disabled, order,
   const [selected, setSelected] = useState('')
   const [dragged, setDragged] = useState('')
   const tiles = round.choices
-  const slots = value.length === 5 ? value : Array(5).fill('')
-  const tileSrc = (id) => tiles.find((choice) => choice.id === id)?.imageSrc
-  const tileNumber = (id) => order.indexOf(id) + 1
-  const reserve = order.filter((id) => !slots.includes(id))
+  const slots = value
+  const [width, height] = round.art?.restorationSize ?? [3, 2]
+  function picture(id) {
+    const tile = tiles.find((choice) => choice.id === id)
+    return <span aria-hidden="true" className={`restoration-fragment ${tile.mirror ? 'is-mirrored' : ''}`}
+      style={{ backgroundImage: `url("${tile.imageSrc}")`, backgroundSize: tile.imagePart ? undefined : '100% 100%', backgroundPosition: tile.imagePart === 'bottom' ? 'bottom' : 'top' }} />
+  }
+  const pieceOrder = order ?? tiles.map(({ id }) => id)
+  const tileNumber = (id) => pieceOrder.indexOf(id) + 1
+  const reserve = pieceOrder.filter((id) => !slots.includes(id))
+  function startDrag(event, id) {
+    event.dataTransfer.setData('text/plain', id)
+    event.dataTransfer.effectAllowed = 'move'
+    setDragged(id)
+  }
+
+  function returnToReserve(id) {
+    if (disabled || !slots.includes(id)) return
+    onChange(slots.map((placed) => placed === id ? '' : placed))
+    setDragged('')
+    setSelected('')
+  }
+
   function dropAt(index, id = dragged) {
-    if (disabled || !id) return
+    if (disabled || !tiles.some((tile) => tile.id === id)) return
     onChange(assignArtSlot(slots, index, id))
     setDragged('')
     setSelected('')
   }
   return <div className={readonly ? 'restoration-readonly' : 'restoration-layout'}>
-    {!readonly && <section className="restoration-reserve" aria-label="Frammenti ancora da collocare">
+    {!readonly && <section className="restoration-reserve" aria-label="Frammenti ancora da collocare"
+      onDragOver={(event) => { if (dragged && slots.includes(dragged)) event.preventDefault() }}
+      onDrop={(event) => { event.preventDefault(); if (dragged) returnToReserve(dragged) }}>
       <div className="restoration-heading">
         <h3>Frammenti</h3>
         <p role="status">{selected ? `Frammento ${tileNumber(selected)} selezionato. Scegli un posto.` : `${reserve.length} nella riserva · trascina o seleziona un frammento`}</p>
       </div>
+      {selected && slots.includes(selected) && <button type="button" className={`${artButton} mb-2`} disabled={disabled}
+        onClick={() => returnToReserve(selected)}>Rimetti in riserva</button>}
       <div className="restoration-pieces" role="group" aria-label="Riserva dei frammenti">
         {reserve.map((id) => <button key={id} type="button" className={`restoration-piece ${selected === id ? 'is-selected' : ''}`}
           aria-label={`Seleziona frammento ${tileNumber(id)}`} aria-pressed={selected === id} disabled={disabled}
-          draggable={!disabled} onDragStart={() => setDragged(id)} onDragEnd={() => setDragged('')}
+          draggable={!disabled} onDragStart={(event) => startDrag(event, id)} onDragEnd={() => setDragged('')}
           onClick={() => setSelected(selected === id ? '' : id)}>
-          <img src={tileSrc(id)} alt="" draggable="false" />
-          <span>Frammento {tileNumber(id)}</span>
+          {picture(id)}
+          <span className="restoration-piece-label">Frammento {tileNumber(id)}</span>
         </button>)}
       </div>
     </section>}
-    <div className={`restoration-board ${readonly ? 'is-readonly' : ''}`}
+    <div className={`restoration-board ${readonly ? 'is-readonly' : ''}`} style={{ aspectRatio: width / height, gridTemplateRows: `repeat(${slots.length / 5}, minmax(0, 1fr))`, maxWidth: `min(100%, ${45 * width / height}dvh)` }}
       role="group" aria-label={readonly ? 'Opera ricostruita' : 'Griglia di restauro'}>
       {slots.map((id, index) => {
         const art = id
-          ? <img src={tileSrc(id)} alt="" draggable="false" />
+          ? picture(id)
           : <span className="restoration-slot-number">{index + 1}</span>
         return readonly ? <div key={index}>{art}</div>
           : <button key={index} type="button" aria-label={`Posizione ${index + 1}${id ? `, frammento ${tileNumber(id)}` : ', libera'}`}
               className={`restoration-slot ${selected === id && id ? 'is-selected' : ''} ${dragged ? 'can-drop' : ''}`}
               disabled={disabled || (!selected && !id && !dragged)} draggable={Boolean(id) && !disabled}
-              onDragStart={() => id && setDragged(id)} onDragEnd={() => setDragged('')}
-              onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); dropAt(index) }}
+              onDragStart={(event) => id && startDrag(event, id)} onDragEnd={() => setDragged('')}
+              onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); dropAt(index, dragged || event.dataTransfer.getData('text/plain')) }}
               onClick={() => {
                 if (selected) { dropAt(index, selected); return }
                 if (dragged) { dropAt(index); return }
@@ -212,16 +236,22 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
   const [start, setStart] = useState(null)
   const image = round.assets[0]
   const point = value.length === 2 ? value : null
+  const drag = useRef(false)
 
   function place(event) {
-    if (event.detail === 0) return
-    const next = artPointFromEvent(event)
+    if (!guideMode && event.detail > 0) return
+    const next = event.detail === 0 ? [.5, .5] : artPointFromEvent(event)
     if (!guideMode) onChange(next)
     else if (!start) setStart(next)
     else {
       setGuides([...guides, [start, next]])
       setStart(null)
     }
+  }
+
+  function movePoint(event) {
+    if (!drag.current || guideMode || disabled) return
+    onChange(artPointFromEvent(event).map((axis) => Math.max(0, Math.min(1, axis))))
   }
 
   const ruler = round.art.tool === 'ruler'
@@ -235,9 +265,11 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
         onClick={() => { setGuides([]); setStart(null) }}>Cancella le linee</button>
       {guideMode && <p role="status" className="self-center text-sm">{start ? 'Indica il secondo punto.' : 'Indica il primo punto.'}</p>}
     </div>}
-    <button className="relative mx-auto block w-fit max-w-full overflow-hidden rounded-xl @min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1" type="button" disabled={disabled}
-      onClick={place} aria-label={guideMode ? 'Traccia una linea sul dipinto' : 'Scegli un punto sul dipinto'}>
-      <img className="max-h-[55dvh] w-auto max-w-full" src={image.src} alt={image.alt} />
+      <button className={`image-point-canvas relative mx-auto block w-fit max-w-full overflow-hidden rounded-xl @min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1 ${guideMode ? 'is-guide-mode' : ''}`} type="button" disabled={disabled}
+      onClick={place} onPointerDown={(event) => { if (!guideMode && event.button === 0) { drag.current = true; event.currentTarget.setPointerCapture(event.pointerId); onChange(artPointFromEvent(event)) } }}
+      onPointerMove={movePoint} onPointerUp={(event) => { movePoint(event); drag.current = false }} onPointerCancel={() => { drag.current = false }}
+      aria-label={guideMode ? 'Traccia una linea: tocca o fai clic su due punti del dipinto' : 'Scegli o trascina il punto sul dipinto'}>
+      <img className="max-h-[55dvh] w-auto max-w-full" src={image.src} alt={image.alt} draggable="false" />
       {guides.length > 0 && <svg className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
         {guides.map(([[x, y], [toX, toY]], index) => <line key={index}
           x1={x - 30 * (toX - x)} y1={y - 30 * (toY - y)} x2={x + 30 * (toX - x)} y2={y + 30 * (toY - y)}
@@ -248,8 +280,9 @@ export function ImagePointRoundInput({ round, value, onChange, disabled, actions
         ? <span className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle at ${point[0] * 100}% ${point[1] * 100}%, #ffd077a0, transparent 30%)` }} />
         : <span className={`${artMarker} pointer-events-none !size-5`} style={positionStyle(point)}>+</span>)}
     </button>
-    <div className={`space-y-3 @min-[40rem]:col-start-2 ${ruler ? '@min-[40rem]:row-start-2' : '@min-[40rem]:row-start-1'}`}>
-      <details className="text-sm text-cyan-100">
+    <div className={`image-point-controls space-y-3 @min-[40rem]:col-start-2 ${ruler ? '@min-[40rem]:row-start-2' : '@min-[40rem]:row-start-1'}`}>
+      <p className="image-point-instruction" role="status">{guideMode ? (start ? 'Linea: scegli il secondo punto.' : 'Linea: scegli il primo punto.') : 'Tocca o trascina il punto sul dipinto.'}</p>
+      <details className="image-point-sliders text-sm">
         <summary className="min-h-8 cursor-pointer">Regola il punto con i cursori</summary>
         {['Orizzontale', 'Verticale'].map((label, index) => <label key={label} className="flex gap-3">
           {label}<input className="min-w-0 flex-1 accent-cyan-300" type="range" min="0" max="1" step=".01" disabled={disabled} value={point?.[index] ?? .5}

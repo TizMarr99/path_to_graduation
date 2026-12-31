@@ -8,6 +8,17 @@ export function assignArtSlot(slots, index, piece) {
   return next
 }
 
+export function restorationSlots(round, answer) {
+  const count = round.correctOrder.length
+  if (Array.isArray(answer) && answer.length === count) return answer
+  const previous = round.art?.previousOrder
+  if (Array.isArray(answer) && answer.length === previous?.length) {
+    const top = answer.map((id) => previous.includes(id) ? id : '')
+    return [...top, ...top.map((id) => id ? `${id}-basso` : '')]
+  }
+  return Array(count).fill('')
+}
+
 export function countRoutePoints(order, expected) {
   // The longest ordered subsequence is the set of fragments that can stay in place.
   const lengths = order.map(() => 0)

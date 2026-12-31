@@ -185,9 +185,10 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
 
     await t.test('Restauro, coordinate indipendenti dallo schermo, versi riallineati e doppio nome', () => {
       for (const round of game('am-ritaglio').rounds) {
-        assert.equal(round.correctOrder.length, 5)
-        assert.equal(round.choices.length, 6)
+        assert.equal(round.correctOrder.length, 10)
+        assert.equal(round.choices.length, 12)
         assert.equal(evaluateVisualRound(game('am-ritaglio'), round, round.correctOrder).isCorrect, true)
+        assert.equal(evaluateVisualRound(game('am-ritaglio'), round, round.art.previousOrder).isCorrect, true)
         const falseTile = round.choices.find(({ id }) => !round.correctOrder.includes(id)).id
         assert.equal(evaluateVisualRound(game('am-ritaglio'), round, [falseTile, ...round.correctOrder.slice(1)]).isCorrect, false)
       }

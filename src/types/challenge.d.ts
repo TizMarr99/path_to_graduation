@@ -72,6 +72,8 @@ export interface ChoiceItem {
   description?: string
   colorHex?: string
   imageSrc?: string
+  imagePart?: 'top' | 'bottom'
+  mirror?: boolean
   assets?: ChallengeAsset[]
 }
 
@@ -376,6 +378,8 @@ export interface ArtRoundContent {
   correctCorrectionId?: string
   pivot?: ArtPoint
   observation?: { prompt: string; area: ArtArea; rotation?: 180; choices: ChoiceItem[]; correctChoiceId: string }
+  restorationSize?: [number, number]
+  previousOrder?: string[]
   previousQuestion?: { choices: ChoiceItem[]; correctChoiceId: string; explanation?: string }
   legacyChoices?: ChoiceItem[]
   validView?: Partial<Record<keyof ArtView, [number, number]>>

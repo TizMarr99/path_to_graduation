@@ -555,7 +555,7 @@
       "id": "am-ritaglio",
       "type": "multi_round_quiz",
       "title": "Il laboratorio di restauro",
-      "prompt": "Scegli un frammento, poi la sua posizione. Completa ogni opera lasciando fuori il falso.",
+      "prompt": "Trascina i frammenti sulla griglia o selezionali uno alla volta. Cerca i raccordi della figura.",
       "zoneId": "lo-sguardo",
       "quizSubType": "am-ritaglio",
       "creditReward": 0,
@@ -565,39 +565,82 @@
       "rounds": [
         {
           "id": "r1",
-          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "prompt": "Ricomponi l’opera in due file di cinque pezzi. Due frammenti restano fuori.",
           "mode": "restoration",
           "solutionLabel": "La danza · Henri Matisse",
           "choices": [
             {
-              "id": "r1-01",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-01.webp"
-            },
-            {
-              "id": "r1-02",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-02.webp"
-            },
-            {
-              "id": "r1-03",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-03.webp"
-            },
-            {
               "id": "r1-04",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-04.webp"
-            },
-            {
-              "id": "r1-05",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-05.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-04.webp",
+              "imagePart": "top"
             },
             {
               "id": "r1-06",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-06.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-06.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r1-01",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-01.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r1-05",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-05.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r1-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-03.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r1-04-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-04.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-06-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-06.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-01-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-01.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-05-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-05.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-03-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-03.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-02",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-02.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r1-falso-specchio",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r1-01.webp",
+              "imagePart": "top",
+              "mirror": true
             }
           ],
           "correctOrder": [
@@ -605,44 +648,105 @@
             "r1-06",
             "r1-01",
             "r1-05",
-            "r1-03"
-          ]
+            "r1-03",
+            "r1-04-basso",
+            "r1-06-basso",
+            "r1-01-basso",
+            "r1-05-basso",
+            "r1-03-basso"
+          ],
+          "art": {
+            "restorationSize": [
+              1800,
+              1210
+            ],
+            "previousOrder": [
+              "r1-04",
+              "r1-06",
+              "r1-01",
+              "r1-05",
+              "r1-03"
+            ]
+          }
         },
         {
           "id": "r2",
-          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "prompt": "Ricomponi l’opera in due file di cinque pezzi. Due frammenti restano fuori.",
           "mode": "restoration",
           "solutionLabel": "La camera di Vincent · Vincent van Gogh",
           "choices": [
             {
+              "id": "r2-05",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-05.webp",
+              "imagePart": "top"
+            },
+            {
               "id": "r2-01",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-01.webp"
-            },
-            {
-              "id": "r2-02",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-02.webp"
-            },
-            {
-              "id": "r2-03",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-03.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-01.webp",
+              "imagePart": "top"
             },
             {
               "id": "r2-04",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-04.webp"
-            },
-            {
-              "id": "r2-05",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-05.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-04.webp",
+              "imagePart": "top"
             },
             {
               "id": "r2-06",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-06.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-06.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r2-02",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-02.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r2-05-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-05.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r2-01-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-01.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r2-04-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-04.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r2-06-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-06.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r2-02-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-02.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r2-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-03.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r2-falso-specchio",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r2-04.webp",
+              "imagePart": "bottom",
+              "mirror": true
             }
           ],
           "correctOrder": [
@@ -650,44 +754,105 @@
             "r2-01",
             "r2-04",
             "r2-06",
-            "r2-02"
-          ]
+            "r2-02",
+            "r2-05-basso",
+            "r2-01-basso",
+            "r2-04-basso",
+            "r2-06-basso",
+            "r2-02-basso"
+          ],
+          "art": {
+            "restorationSize": [
+              1800,
+              1430
+            ],
+            "previousOrder": [
+              "r2-05",
+              "r2-01",
+              "r2-04",
+              "r2-06",
+              "r2-02"
+            ]
+          }
         },
         {
           "id": "r3",
-          "prompt": "Ricomponi l’immagine con cinque frammenti. Uno è falso.",
+          "prompt": "Ricomponi l’opera in due file di cinque pezzi. Due frammenti restano fuori.",
           "mode": "restoration",
           "solutionLabel": "Amore e Psiche · Antonio Canova",
           "choices": [
             {
-              "id": "r3-01",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-01.webp"
-            },
-            {
               "id": "r3-02",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-02.webp"
-            },
-            {
-              "id": "r3-03",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-03.webp"
-            },
-            {
-              "id": "r3-04",
-              "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-04.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-02.webp",
+              "imagePart": "top"
             },
             {
               "id": "r3-05",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-05.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-05.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r3-03",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-03.webp",
+              "imagePart": "top"
             },
             {
               "id": "r3-06",
               "text": "Frammento",
-              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-06.webp"
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-06.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r3-04",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-04.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r3-02-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-02.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r3-05-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-05.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r3-03-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-03.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r3-06-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-06.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r3-04-basso",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-04.webp",
+              "imagePart": "bottom"
+            },
+            {
+              "id": "r3-01",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-01.webp",
+              "imagePart": "top"
+            },
+            {
+              "id": "r3-falso-specchio",
+              "text": "Frammento",
+              "imageSrc": "/arte-mito/lo-sguardo/restauro/r3-03.webp",
+              "imagePart": "bottom",
+              "mirror": true
             }
           ],
           "correctOrder": [
@@ -695,11 +860,29 @@
             "r3-05",
             "r3-03",
             "r3-06",
-            "r3-04"
-          ]
+            "r3-04",
+            "r3-02-basso",
+            "r3-05-basso",
+            "r3-03-basso",
+            "r3-06-basso",
+            "r3-04-basso"
+          ],
+          "art": {
+            "restorationSize": [
+              700,
+              680
+            ],
+            "previousOrder": [
+              "r3-02",
+              "r3-05",
+              "r3-03",
+              "r3-06",
+              "r3-04"
+            ]
+          }
         }
       ],
-      "subgameIntroText": "Seleziona un frammento e poi uno dei cinque posti. Cerca i raccordi e lascia fuori il frammento falso."
+      "subgameIntroText": "Ricomponi le opere in due file di cinque pezzi. Due frammenti in ogni opera sono falsi."
     },
     {
       "id": "am-dettaglio",
@@ -2941,8 +3124,8 @@
             "Phaethon"
           ],
           "solutionLabel": "Fetonte",
-          "questionNote": "Segui il carro e le redini: al centro, tra i cavalli imbizzarriti, un giovane precipita a testa in giù. Prova a dedurre il suo nome da ciò che è successo.",
-          "art": { "hint": "È il figlio del Sole. Chiese al padre di guidare il carro per un solo giorno. Il suo nome comincia per F." },
+          "questionNote": "Cerca il giovane a testa in giù, tra le gambe dei cavalli imbizzarriti.",
+          "art": { "hint": "È il figlio del Sole. Gli avevano affidato il carro per un solo giorno. Completa il nome: F E T _ N T E." },
           "explanation": "Nella Caduta di Fetonte di Rubens le redini sfuggono al giovane e i cavalli si imbizzarriscono.",
           "assets": [
             {
@@ -2962,7 +3145,7 @@
             "Il rapimento di Europa"
           ],
           "solutionLabel": "Europa",
-          "questionNote": "Osserva il grande toro bianco nell’acqua e la giovane sul suo dorso. Cupido vola sopra di loro: che cosa ti suggeriscono questi indizi sulla scena? Cerca il nome della giovane.",
+          "questionNote": "Nell’acqua, segui la mano della giovane fino al corno del toro. In alto volano gli amorini.",
           "art": { "hint": "Il toro bianco è Zeus, trasformato per avvicinare una principessa fenicia. Il suo nome è anche quello di un continente." },
           "explanation": "Nel Ratto di Europa, Tiziano dipinge Zeus già in mare con la principessa fenicia.",
           "assets": [
@@ -2983,7 +3166,7 @@
             "Perseo e Andromeda"
           ],
           "solutionLabel": "Andromeda",
-          "questionNote": "Cerca la giovane legata alla roccia sulla sinistra. Il mostro marino è al centro e un eroe armato arriva dall’alto: usa la scena del salvataggio per ricavare il nome della prigioniera.",
+          "questionNote": "Cerca la giovane legata alla roccia a sinistra. Il mostro è al centro e l’eroe armato arriva dall’alto.",
           "art": { "hint": "È figlia della regina Cassiopea e viene offerta al mostro marino. Una costellazione e una galassia portano il suo nome." },
           "explanation": "Piero di Cosimo racconta più momenti del salvataggio in Perseo libera Andromeda.",
           "assets": [

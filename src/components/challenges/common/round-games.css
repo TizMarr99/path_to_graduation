@@ -179,3 +179,10 @@
 @container (min-width: 39rem) {
   .rouen-study .round-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.art-stage:has(.rouen-triptych) {
+  background: linear-gradient(110deg, #30333b, #24262d);
+  border-color: #bfbbb19e;
+}
+
+.rouen-triptych .rouen-image { filter: drop-shadow(0 3px 6px #101318aa); }

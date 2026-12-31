@@ -33,9 +33,7 @@ Consegna D1, D2, D3 e D5 «Quale delle due immagini riproduce il dipinto origina
 
 **Approvato il 24 dicembre 2026, da implementare.** Sostituisce Dal ritaglio all’opera nei tre posti R1–R3, con soglia 2/3. Preferire composizioni piane, leggibili anche su telefono, con linee che attraversano più pezzi come nel prototipo del vaso. Escludere La grande onda da questa prova. Passano in riserva i ritagli di Notte stellata (campanile), Giuditta I (volto e collare) e Guernica (figura con la lampada).
 
-Sei frammenti mescolati per cinque posti, scambiabili con due tocchi, senza rotazioni né timer. Un solo falso, identificabile dalla continuità del disegno anche senza conoscere il dipinto. Verificare i raccordi su telefono.
-
-**Preparazione dei pezzi.** Creare prima il dupe sull’immagine completa, modificando solo una zona fino al bordo previsto del taglio. Usare la stessa griglia di cinque tessere uguali su entrambe le versioni. Eliminare le quattro copie identiche prima della compressione. Restano cinque originali e una variante. La tessera falsa deve sembrare credibile da sola e tradirsi nel raccordo con quella accanto. Scartare le versioni riconoscibili per luce, contorno o qualità. Mostrare soltanto i sei pezzi mescolati, senza confronto A/B preliminare.
+La griglia ha due file da cinque. Dieci tessere ricompongono l’immagine e due restano fuori. Una deriva dalla variante manomessa già preparata. L’altra riprende a specchio una porzione di un frammento autentico, con raccordi incompatibili con i bordi vicini. I pezzi collocati escono dalla riserva. Si possono spostare, scambiare o rimettere in riserva con il trascinamento oppure selezionandoli.
 
 - **R1 confermato · [La danza — Matisse, Ermitage, 1910](https://www.hermitagemuseum.org/digital-collection/28411/?lng=en).** Il falso sposta l’avambraccio laterale e interrompe il profilo. Evitare le mani in primo piano, già separate nell’originale.
 - **R2 confermato · La camera di Vincent — Van Gogh.** Sfruttare le linee del letto e della finestra. Nel falso spostare il bordo del letto in modo che la diagonale si spezzi alla giunzione.
@@ -80,11 +78,11 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 
 | Round | Quesito | Soluzione | Media |
 | --- | --- | --- | --- |
-| IN1 | Chi ha dipinto *Canestra di frutta*? | Caravaggio | Dipinto intero |
-| IN2 | A quale movimento appartiene *Una domenica pomeriggio all’isola della Grande Jatte*? | Neoimpressionismo. Distinguere il movimento dalla tecnica del puntinismo. | Dipinto intero ingrandibile |
-| IN3 | [Indica il punto di fuga](#la-bottega-del-pittore) dell’*Ultima Cena* di Leonardo. | Convergenza in corrispondenza della testa di Cristo | Dipinto intero e righello virtuale |
-| IN4 | Che cosa suggerisce il modo in cui sono disegnati gli occhi e il naso di Dora Maar? | Una stessa figura osservata da angolazioni diverse nello stesso istante. | *Ritratto di Dora Maar* di Picasso, 1937. Evitare «fronte» e «profilo» nella domanda. |
-| IN5 | Perché Monet dipinge più volte la cattedrale di Rouen? | Per studiare gli effetti della luce e dell’atmosfera sulla percezione della facciata. | Una versione, tre affiancate su richiesta |
+| IN1 | Quale piccola sagoma triangolare si vede all’orizzonte nella *Grande onda di Kanagawa*? | Monte Fuji | [Stampa di Hokusai, riproduzione Open Access del Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/45434). |
+| IN2 | Che animale tiene al guinzaglio la donna con l’ombrellino nero nella *Grande Jatte*? | Una scimmietta | Dipinto intero ingrandibile. |
+| IN3 | [Indica il punto di fuga](#la-bottega-del-pittore) dell’*Ultima Cena* di Leonardo. | Convergenza in corrispondenza della testa di Cristo | Dipinto intero e righello virtuale. |
+| IN4 | Quali tratti del ritratto di Dora Maar sembrano osservati da due angolazioni diverse? | Entrambi gli occhi visti di fronte e il naso di profilo. | *Ritratto di Dora Maar* di Picasso, 1937. |
+| IN5 | In quale versione di Rouen spicca di più il contrasto fra la pietra in luce e l’ombra del portale? | Terza versione | Tre versioni affiancate e ingrandibili. |
 | IN6 | Quale rapporto mette in discussione la pipa di Magritte? | Quello tra oggetto e rappresentazione. | *Il tradimento delle immagini*, scritta leggibile |
 
 **Nota di equilibrio.** IN3 è più accessibile per la centralità di Cristo.
@@ -514,7 +512,7 @@ Privilegiare opere emblematiche del percorso liceale, innovazioni, simboli e let
 | --- | --- | --- | --- |
 | Dentro l’opera | Verso quale punto convergono le linee prospettiche dell'Ultima Cena di Leonardo? Testa di Cristo. | Nessuno | Dipinto completo, costoso |
 | Dentro l’opera | Perché Picasso accosta vista frontale e profilo? Rappresenta simultaneamente punti di vista diversi. | Ritratto di Dora Maar | Nessuno |
-| Dentro l’opera | Perché Monet dipinge più volte la cattedrale di Rouen? Studia gli effetti della luce e dell'atmosfera sulla percezione. | Una versione | Tre versioni affiancate |
+| Dentro l’opera | Confronta la luce e l’ombra del portale dipinto da Monet. | Tre versioni affiancate | Ingrandimento disponibile. |
 | Dentro l’opera | Quale rapporto mette in discussione la pipa di Magritte? Quello tra oggetto e rappresentazione. | Il tradimento delle immagini | Nessuno |
 | CG arte 1 | Quale solido si può inscrivere nella rotonda del Pantheon di Roma? Sfera. | Esterno | Sezione interna |
 | CG arte 2 | Quale struttura esterna di Notre-Dame ha permesso di alleggerire le pareti e aprire grandi vetrate? Archi rampanti. | Facciata | Vista laterale |

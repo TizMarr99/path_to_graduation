@@ -10,7 +10,7 @@ import { ArtWorkbench } from './ArtGameControls.jsx'
 import { literaryRounds } from './literaryRounds.js'
 import './round-games.css'
 import { evaluateVisualRound, reconcileVisualTimelineOrder } from '../../../lib/visualChallengeRules.js'
-import { hasAllArtSlots, shadowTourFinished } from '../../../lib/artGames.js'
+import { hasAllArtSlots, restorationSlots, shadowTourFinished } from '../../../lib/artGames.js'
 
 const buttonClass = 'rounded-full border border-cyan-300/40 px-5 py-3 text-cyan-100 disabled:opacity-50'
 
@@ -44,14 +44,15 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
   const imagePoint = round.mode === 'image_point'
   const shadow = challenge.artGame === 'shadows'
   const answer = locked ? locked.answer : answers[round.id]
-  const value = ordering
+  const value = restoration ? restorationSlots(round, answer) : ordering
     ? reconcileVisualTimelineOrder(Array.isArray(answer) ? answer : draftAnswer.roundChoiceOrders?.[round.id] ?? [], round.choices.map((choice) => choice.id))
-    : palette || multipleSelect || textFields || classification || restoration || imagePoint
+    : palette || multipleSelect || textFields || classification || imagePoint
     ? (Array.isArray(answer) ? answer : [])
     : (typeof answer === 'string' ? answer : '')
   const visible = challengeState.progressiveClueVisibleCounts?.[round.id] ?? challenge.initialVisibleClues ?? 1
   const result = locked ? evaluateVisualRound(challenge, round, locked.answer, locked.visibleCount) : null
   const artRoom = challenge.id.startsWith('am-')
+  const rouen = challenge.id === 'am-artisti' && round.id === 'in5'
   const completePassage = challenge.quizSubType === 'am-completa-testo' && round.prompt.includes('____')
   const [beforeBlank, afterBlank] = completePassage ? round.prompt.split('____') : []
   const finalScore = artRoom && locked && index === rounds.length - 1
@@ -62,7 +63,7 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     : null
   const choices = palette ? round.colors.map((color) => ({ id: color.id, colorHex: color.hex })) : round.choices ?? []
   const ids = draftAnswer.roundChoiceOrders?.[round.id] ?? choices.map((c) => c.id)
-  const orderedChoices = [...new Set([...ids, ...choices.map((choice) => choice.id)])]
+  const orderedChoices = rouen ? choices : [...new Set([...ids, ...choices.map((choice) => choice.id)])]
     .map((id) => choices.find((choice) => choice.id === id)).filter(Boolean)
   const selectionLimit = multipleSelect ? round.correctChoiceIds.length : 0
   const hasAnswer = restoration ? hasAllArtSlots(value, choices.map(({ id }) => id), round.correctOrder.length)
@@ -114,7 +115,6 @@ export default function SequentialRoundChallenge({ challenge, draftAnswer, chall
     } })
   }
 
-  const rouen = challenge.id === 'am-artisti' && round.id === 'in5'
   const illustratedArtRound = !rouen && artRoom && !dupe && !shadow && !imagePoint && !round.displaySeconds && Boolean(round.assets?.length)
   const evidence = rouen ? <div className="rouen-triptych" aria-label="Tre versioni della cattedrale di Rouen">
     {round.assets.map((asset) =>

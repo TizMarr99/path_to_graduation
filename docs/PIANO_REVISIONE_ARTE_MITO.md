@@ -35,21 +35,21 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 1 | Aperto. Ripensare i ritratti di Virgilio e Minosse, oggi percepiti come artificiali. |
 | 2 | Rivisto. Dialoghi più diretti, da valutare nel contesto. |
 | 3 | Rivisto. Riepilogo più compatto, da valutare anche con immagini e testi lunghi. |
-| 4 | Aperto. Restauro a griglia, trascinamento, pezzi riposizionabili, pezzi usati assenti dalla riserva e più falsi. |
+| 4 | Integrato. Griglia 2×5, due falsi per opera, trascinamento o selezione e riserva con soli pezzi liberi. |
 | 5–6 | Integrati. Ragni e suono in loop fino a quando si prosegue, rispettando le impostazioni audio. |
 | 7 | Rivisto. La consegna deve seguire il tipo di risposta effettivo, incluso il berretto frigio. |
 | 8–9 | Integrati in regia. Lampade attorno al telo, acquisto esplicito, limite di due e tre secondi di osservazione gratuita. Da valutare la riconoscibilità delle sagome. |
 | 10–11 | Integrati. Mete nella mappa, raccolta accessibile dopo la prima conquista e mappa scorrevole. |
-| 12–13 | Aperti. Manipolazione diretta sul dipinto, linee riconoscibili e interfaccia più ariosa. |
-| 14–15 | Aperti. Rivedere domande su Monet e Picasso e la cesta di frutta in Dentro l'opera. |
+| 12–13 | Integrati. Lanterna e punto si trascinano sul dipinto. Il righello distingue il primo e il secondo tocco. |
+| 14–15 | Rivisti. Confronto fra tre Monet, lettura del volto di Dora Maar, Hokusai al posto della Canestra e un dettaglio da trovare in Seurat. |
 | 16 | Rivisto. Vista iniziale casuale e molto deformata. Cursori, frecce e numeri partono da zero rispetto alla vista di partenza. La prova si supera con due opere su tre. |
 | 17 | Rivisto. Le risposte del Gabinetto sono organizzate per opera. |
 | 18 | Rivisto. Si esplora con zoom. Dopo il blocco compaiono la domanda e la riproduzione con il dettaglio coperto. |
 | 19 | Integrato e molto apprezzato. Centratura del cartellino corretta rispetto al quadro, anche nella seconda fase. |
 | 20–21 | Integrati. Divinità e legami hanno presentazioni dedicate, da preservare e rifinire se necessario. |
 | 22–23 | Aperti e riservati a un lavoro verticale. Arianna e musica richiedono una visione complessiva. |
-| 24 | Costo progressivo e simbolo della moneta integrati. Resta da controllare la possibile sovrapposizione del bordo selezionato al pulsante in Indovina il mito e prove simili. |
-| 25 | Parzialmente affrontato. Domande e indizi aiutano a riconoscere i personaggi. Valutare se i dipinti e gli indizi siano davvero accessibili a chi non li conosce. |
+| 24 | Costo progressivo e simbolo della moneta integrati. Controllato in Indovina il mito che il bordo del campo non si sovrapponga alla conferma a 1366 e 360 px. |
+| 25 | Rivisto. Tre guide visive e aiuti più espliciti permettono di risalire al personaggio. Da valutare alla prima partita. |
 | 26–27 | Aperti e riservati a un lavoro verticale. Telaio immersivo, immagini e assegnazione direttamente sulla mappa. |
 | 28 | Integrato. Le due prove di poesia hanno pagine e campi inseriti nei versi. |
 | 29 | Aperto e riservato a un lavoro verticale. Dante richiede una nuova gerarchia della voragine e delle scene. |

@@ -11,9 +11,10 @@ function matchesPassageAnswer(answer, aliases) {
 export function evaluateVisualRound(challenge, round, answer, visibleCount = 1) {
   if (round.maze) return evaluateMaze(round.maze, answer)
   if (round.mode === 'restoration') {
+    const expected = round.art?.previousOrder && answer?.length === round.art.previousOrder.length ? round.art.previousOrder : round.correctOrder
     return {
-      isCorrect: Array.isArray(answer) && answer.length === round.correctOrder.length &&
-        round.correctOrder.every((id, index) => id === answer[index]),
+      isCorrect: Array.isArray(answer) && answer.length === expected.length &&
+        expected.every((id, index) => id === answer[index]),
       solution: round.solutionLabel,
     }
   }

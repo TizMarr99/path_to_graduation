@@ -1,5 +1,13 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · Galleria e Miti nei dipinti
+
+**Integrato in locale su `codex/arte-regia`.** Il restauro ha una griglia 2×5 con due falsi, riserva dinamica, trascinamento e alternativa con selezione. Le bozze a cinque posti si riprendono nelle due file dove erano già state collocate tessere autentiche. La lanterna e il punto di fuga si possono posizionare e trascinare sul dipinto. Per tracciare una linea, il righello segnala in successione i due punti da indicare.
+
+In Dentro l’opera la *Grande onda* di Hokusai prende il posto della *Canestra di frutta*. La domanda su Seurat chiede di seguire il guinzaglio nella *Grande Jatte*. A Rouen si confrontano tre versioni e si osserva il portale. Nel ritratto di Picasso si confrontano naso e occhi. I quesiti aggiornati mantengono gli ID dei round e le risposte già confermate vengono valutate secondo il quesito precedente. Nei Miti nei dipinti ogni domanda guida verso un dettaglio e l’indizio aiuta a ricavare il nome.
+
+**Verificato localmente.** In Chromium con dati simulati verificati il restauro a 1366 e 360 px, il righello e il trascinamento del punto di fuga, le nuove domande e l’acquisto dell’indizio nei Miti. Controllato anche che campo e conferma siano separati in Indovina il mito. Restano i ritratti dei due personaggi e il riscontro alla prima partita sui contenuti rivisti, prima dei tre lavori dedicati.
+
 ## Arte, Mitologia e Letteratura · Ombre, Illusioni e Cartellino del 31 dicembre 2026
 
 **Integrato in locale su `codex/arte-regia`.** In Ombre rubate il telo è circondato da quattro lampade orientate e la sequenza gratuita dura tre secondi. Dopo l’osservazione, si sceglie una lampada e si conferma l’acquisto di 1 credito. Due viste al massimo per opera, riaccendibili fino alla risposta. Scadenze e acquisti conservano il formato precedente.
