@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArtText, ArtWorkbench, artButton, artColumns, artMarker } from './ArtGameControls.jsx'
 import { artPointFromEvent, assignArtSlot, positionStyle, shadowTourFinished } from '../../../lib/artGames.js'
 import './shadow-round.css'
+import './restoration-round.css'
 
 const emptyLamps = []
 const shadowDuration = 3000
@@ -155,38 +156,50 @@ export function ShadowRoundInput({ challenge, round, draftAnswer, challengeState
 
 export function RestorationRoundInput({ round, value, onChange, disabled, order, readonly = false }) {
   const [selected, setSelected] = useState('')
+  const [dragged, setDragged] = useState('')
   const tiles = round.choices
   const slots = value.length === 5 ? value : Array(5).fill('')
   const tileSrc = (id) => tiles.find((choice) => choice.id === id)?.imageSrc
   const tileNumber = (id) => order.indexOf(id) + 1
-  return <div className={readonly ? 'space-y-4' : artColumns}>
-    {!readonly && <div className="space-y-2 @min-[40rem]:col-start-2 @min-[40rem]:row-start-1">
-      <p className="text-sm text-slate-300" role="status">{selected ? `Frammento ${tileNumber(selected)} selezionato. Scegli un posto.` : 'Frammenti disponibili'}</p>
-      <div className="grid grid-cols-6 gap-1 @min-[40rem]:grid-cols-3" role="group" aria-label="Frammenti disponibili">
-        {order.map((id) => <button key={id} type="button" className={`${artButton} min-w-0 overflow-hidden !p-1`}
-          aria-label={`Frammento ${tileNumber(id)}`} aria-pressed={selected === id} disabled={disabled}
+  const reserve = order.filter((id) => !slots.includes(id))
+  function dropAt(index, id = dragged) {
+    if (disabled || !id) return
+    onChange(assignArtSlot(slots, index, id))
+    setDragged('')
+    setSelected('')
+  }
+  return <div className={readonly ? 'restoration-readonly' : 'restoration-layout'}>
+    {!readonly && <section className="restoration-reserve" aria-label="Frammenti ancora da collocare">
+      <div className="restoration-heading">
+        <h3>Frammenti</h3>
+        <p role="status">{selected ? `Frammento ${tileNumber(selected)} selezionato. Scegli un posto.` : `${reserve.length} nella riserva · trascina o seleziona un frammento`}</p>
+      </div>
+      <div className="restoration-pieces" role="group" aria-label="Riserva dei frammenti">
+        {reserve.map((id) => <button key={id} type="button" className={`restoration-piece ${selected === id ? 'is-selected' : ''}`}
+          aria-label={`Seleziona frammento ${tileNumber(id)}`} aria-pressed={selected === id} disabled={disabled}
+          draggable={!disabled} onDragStart={() => setDragged(id)} onDragEnd={() => setDragged('')}
           onClick={() => setSelected(selected === id ? '' : id)}>
-          <img src={tileSrc(id)} alt="" className="mx-auto h-28 w-full object-contain @min-[40rem]:h-[min(16dvh,8rem)]" />
-          <span className="text-xs">{tileNumber(id)}{slots.includes(id) && ' ✓'}</span>
+          <img src={tileSrc(id)} alt="" draggable="false" />
+          <span>Frammento {tileNumber(id)}</span>
         </button>)}
       </div>
-    </div>}
-    <div className={`mx-auto grid w-full max-w-3xl grid-cols-5 items-stretch ${readonly ? '' : '@min-[40rem]:col-start-1 @min-[40rem]:row-start-1'}`}
-      role="group" aria-label={readonly ? 'Opera ricostruita' : 'Ricostruzione dell’opera'}>
+    </section>}
+    <div className={`restoration-board ${readonly ? 'is-readonly' : ''}`}
+      role="group" aria-label={readonly ? 'Opera ricostruita' : 'Griglia di restauro'}>
       {slots.map((id, index) => {
         const art = id
-          ? <img src={tileSrc(id)} alt="" className="block h-auto w-full" />
-          : <span className="m-auto">{index + 1}</span>
+          ? <img src={tileSrc(id)} alt="" draggable="false" />
+          : <span className="restoration-slot-number">{index + 1}</span>
         return readonly ? <div key={index}>{art}</div>
           : <button key={index} type="button" aria-label={`Posizione ${index + 1}${id ? `, frammento ${tileNumber(id)}` : ', libera'}`}
-              className={`grid min-h-24 border-y border-slate-600 bg-slate-950 text-xs first:border-l last:border-r ${id ? '' : 'border-r'}`}
-              disabled={disabled || (!selected && !id)} onClick={() => {
-                if (!selected) {
-                  setSelected(id)
-                  return
-                }
-                onChange(assignArtSlot(slots, index, selected))
-                setSelected('')
+              className={`restoration-slot ${selected === id && id ? 'is-selected' : ''} ${dragged ? 'can-drop' : ''}`}
+              disabled={disabled || (!selected && !id && !dragged)} draggable={Boolean(id) && !disabled}
+              onDragStart={() => id && setDragged(id)} onDragEnd={() => setDragged('')}
+              onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); dropAt(index) }}
+              onClick={() => {
+                if (selected) { dropAt(index, selected); return }
+                if (dragged) { dropAt(index); return }
+                if (id) setSelected(id)
               }}>{art}</button>
       })}
     </div>
