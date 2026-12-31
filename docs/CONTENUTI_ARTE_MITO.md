@@ -43,6 +43,8 @@ Sei frammenti mescolati per cinque posti, scambiabili con due tocchi, senza rota
 
 ### Le ombre rubate
 
+**Revisione del 30 dicembre 2026.** Il passaggio iniziale dura tre secondi; le viste acquistate restano consultabili senza timer. L’acquisto richiede selezione e conferma esplicita, fino a due lampade per opera, a 1 credito ciascuna. Le specifiche storiche seguenti descrivono il progetto precedente.
+
 **Approvato il 24 dicembre 2026, da implementare.** Gioco autonomo a chiusura di Lo sguardo. Due round, uno sul *Discobolo* di Mirone e uno sul *Pensatore* di Rodin. Dietro un telo, una scultura si riconosce dalle ombre proiettate da lampade disposte a semicerchio. **Escludere la prospettiva più celebre da tutte le lampade, anche a pagamento.** Riservarla alla rivelazione dell’opera dopo la conferma.
 
 **Sequenza approvata.** «Accendi le luci» avvia un solo passaggio gratuito per opera. Quattro lampade si accendono automaticamente da sinistra a destra, ciascuna per 1,25 secondi. Il tempo parte quando la prima sagoma è visibile. Le tre dissolvenze di circa 150 ms sono comprese nei cinque secondi complessivi, senza intervalli al buio. La scultura resta ferma. Un lieve scatto meccanico e il fascio nella polvere accompagnano ogni accensione. Dopo la quarta vista torna il buio.
@@ -122,7 +124,7 @@ Scelta singola tranne IN3, zoom gratuito. Gli indizi sono indicati solo dove pre
 
 ### Il gabinetto delle illusioni
 
-**Revisione del 30 dicembre 2026.** I cursori sono relativi: tornano al centro al rilascio, senza indicare la posizione effettiva; le frecce permettono regolazioni precise. Le viste iniziali variano e sono salvate nella bozza; il punteggio valuta la vista effettiva. La scoperta richiede un’unica conferma definitiva: vista e figura esatte insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma; la soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente, incluso il secondo tentativo ora rimosso.
+**Revisione del 31 dicembre 2026.** La vista di partenza varia per opera e viene salvata nella bozza. Cursori, frecce e campi numerici indicano lo scostamento da quella vista. La valutazione usa le coordinate effettive. La scoperta richiede un’unica conferma definitiva. Vista e figura corrette insieme valgono un punto e aprono la seconda prova, che vale un altro punto. Una scelta errata termina il round. La vista può essere modificata prima della conferma. La soglia rimane 4/6. Le specifiche seguenti descrivono il progetto precedente.
 
 **Gioco autonomo approvato il 24 dicembre 2026, da implementare.** Collocazione proposta in Galleria. Dentro l’opera conserva i sei round, incluso Seurat in IN2. Il righello di Leonardo resta in IN3 e la lanterna di Goya in M1.
 

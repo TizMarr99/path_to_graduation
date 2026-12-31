@@ -1,10 +1,14 @@
 # Stato del progetto e lavoro rimanente
 
-## Gabinetto delle illusioni · revisione locale del 30 dicembre 2026
+## Arte, Mitologia e Letteratura · Ombre, Illusioni e Cartellino del 31 dicembre 2026
 
-**Implementato su `codex/arte-illusioni`.** Le nuove partite partono da viste deformate variabili, salvate nella bozza e ripristinabili con il relativo comando; le viste già salvate rimangono inalterate. Ogni cursore regola la vista in modo relativo e torna al centro al rilascio, senza mostrare la posizione effettiva; le frecce consentono spostamenti di un passo. La valutazione usa sempre la vista effettiva memorizzata. L’immagine si ingrandisce e conserva la vista scelta; nella seconda prova a punti lo zoom mostra l’originale. Vista e figura valgono insieme un punto e la seconda risposta ne vale un altro, con soglia 4/6. Si può modificare la vista prima di confermare; dopo una conferma errata il round termina, senza un nuovo tentativo automatico. Le bozze con vista bloccata o scoperta acquisita rimangono utilizzabili e le vecchie alternative sono riconoscibili nei salvataggi.
+**Integrato in locale su `codex/arte-regia`.** In Ombre rubate il telo è circondato da quattro lampade orientate e la sequenza gratuita dura tre secondi. Dopo l’osservazione, si sceglie una lampada e si conferma l’acquisto di 1 credito. Due viste al massimo per opera, riaccendibili fino alla risposta. Scadenze e acquisti conservano il formato precedente.
 
-**Verifica locale.** Una prova isolata in Chrome ha coperto vista desktop e finestra stretta, regolazione dei cursori, zoom con chiusura Escape e scoperta corretta fino alla seconda risposta. I test automatizzati coprono anche risposta errata e ripresa di bozze. Le proporzioni e la difficoltà delle illusioni richiedono ancora una verifica su telefono reale; l’anteprima non esercita i servizi remoti.
+**Gabinetto delle illusioni.** La vista di partenza è estratta da intervalli calibrati per opera e conservata nella bozza. Cursori, frecce e campi numerici indicano lo spostamento da quella vista, che vale zero su ogni controllo. La valutazione continua a usare le coordinate effettive. Vista e figura corrette insieme valgono un punto e aprono la seconda domanda. Una conferma errata chiude il round. La soglia è 4/6. È possibile ingrandire il quadro e rivedere le risposte per opera.
+
+**Cartellino sabotato.** Su desktop il cartellino resta al fianco dell’opera, centrato sull’immagine. Il comando di zoom e i dati autentici della seconda fase rimangono sotto il quadro. Su telefono il cartellino rimane sotto l’opera.
+
+**Verifica locale.** Build, lint e 60 test Node superati. In Chromium con dati simulati, a 1366 e 360 px, verificati i cinque allineamenti del Cartellino e l’allineamento dopo la conferma, il ripristino dello zero e la ripresa della vista, gli acquisti e il loro stato dopo il ricaricamento. Resta da valutare su telefono reale quanto siano riconoscibili le sagome nei tre secondi e quanto siano intuitive le regolazioni alle prime partite.
 
 ## Arte, Mitologia e Letteratura · prima revisione visiva del 30 dicembre 2026
 

@@ -38,14 +38,14 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 4 | Aperto. Restauro a griglia, trascinamento, pezzi riposizionabili, pezzi usati assenti dalla riserva e più falsi. |
 | 5–6 | Integrati. Ragni e suono in loop fino a quando si prosegue, rispettando le impostazioni audio. |
 | 7 | Rivisto. La consegna deve seguire il tipo di risposta effettivo, incluso il berretto frigio. |
-| 8–9 | Aperti. Acquisto e posizionamento delle lampade, limite di due e osservazione complessiva di tre secondi. |
+| 8–9 | Integrati in regia. Lampade attorno al telo, acquisto esplicito, limite di due e tre secondi di osservazione gratuita. Da valutare la riconoscibilità delle sagome. |
 | 10–11 | Integrati. Mete nella mappa, raccolta accessibile dopo la prima conquista e mappa scorrevole. |
 | 12–13 | Aperti. Manipolazione diretta sul dipinto, linee riconoscibili e interfaccia più ariosa. |
 | 14–15 | Aperti. Rivedere domande su Monet e Picasso e la cesta di frutta in Dentro l'opera. |
-| 16 | Aperto. Difficoltà e controlli del Gabinetto delle illusioni, uniformità tra round e chiarezza del punteggio. |
-| 17 | Riepilogo rivisto. Valutare nello specifico le risposte passate del Gabinetto, con dati reali di più round. |
-| 18 | Aperto. Zoom, formulazione, alternative e secondo tentativo nel Gabinetto. |
-| 19 | Integrato e molto apprezzato. Resta la centratura visiva del cartellino. |
+| 16 | Rivisto. Vista iniziale casuale e calibrata per opera. Cursori, frecce e numeri partono da zero rispetto alla vista di partenza. Da valutare la difficoltà con una prima partita. |
+| 17 | Rivisto. Le risposte del Gabinetto sono organizzate per opera, tra figura e seconda risposta. |
+| 18 | Rivisto. Zoom, alternative aggiornate e una sola conferma per la scoperta. |
+| 19 | Integrato e molto apprezzato. Centratura del cartellino corretta rispetto al quadro, anche nella seconda fase. |
 | 20–21 | Integrati. Divinità e legami hanno presentazioni dedicate, da preservare e rifinire se necessario. |
 | 22–23 | Aperti e riservati a un lavoro verticale. Arianna e musica richiedono una visione complessiva. |
 | 24 | Costo progressivo e simbolo della moneta integrati. Resta da controllare la possibile sovrapposizione del bordo selezionato al pulsante in Indovina il mito e prove simili. |
