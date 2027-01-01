@@ -6,8 +6,12 @@ const tracks = import.meta.glob('../assets/arte-mito/*.mp3', {
 
 const track = (name) => tracks[`../assets/arte-mito/${name}.mp3`] ?? ''
 const satie = track('satie-gymnopedie-1')
-const gluck = track('gluck-danza-spiriti-beati')
 const liszt = track('liszt-dante')
+const labyrinthMusic = {
+  'filo-orfeo': '/arte-mito/audio/filo.mp3',
+  'filo-perseo': '/arte-mito/audio/filo-perseo.mp3',
+  'filo-teseo': '/arte-mito/audio/filo-teseo.mp3',
+}
 const infernoWind = '/arte-mito/audio/vento-inferno.ogg'
 
 export const artRoomAmbientSrc = track('buckley-dragons-lullaby') || satie
@@ -18,7 +22,9 @@ export function getArtRoomGameMusic(challenge, draft) {
   }
   if (challenge?.id === 'am-pezzo-mito') {
     const round = challenge.rounds?.[draft?.roundCursor ?? 0]
-    return round?.id === 'filo-orfeo' && gluck ? { src: gluck } : null
+    const path = draft?.multiRoundAnswers?.[round?.id]
+    const atCenter = round?.maze?.encounter && path?.at(-1) === round.maze.encounter.cell
+    return { src: labyrinthMusic[round?.id], volume: 0.125, pause: Boolean(atCenter && !draft?.mazeEncounterSeen?.[round.id]) }
   }
   if (challenge?.id === 'am-dante') {
     return liszt ? { src: liszt, loopAfterSrc: infernoWind } : { src: infernoWind }

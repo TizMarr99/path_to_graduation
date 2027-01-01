@@ -988,8 +988,8 @@ function PlayCategorySession({ category, preferredChallengeId, reviewingRoomEnd,
   useBackgroundAudio({
     src: roundMusicSrc,
     loopAfterSrc: artGameMusic?.loopAfterSrc,
-    volume: isFearActive ? 0.018 : 0.18,
-  }, shouldPlayRoundMusic)
+    volume: isFearActive ? 0.018 : (artGameMusic?.volume ?? 0.18),
+  }, shouldPlayRoundMusic && !artGameMusic?.pause)
 
   // Immersive room intro narrative gate (shown once)
   if (shouldShowRoomIntro) {

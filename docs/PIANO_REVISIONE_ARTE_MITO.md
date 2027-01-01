@@ -47,7 +47,7 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 18 | Rivisto. Si esplora con zoom. Dopo il blocco compaiono la domanda e la riproduzione con il dettaglio coperto. |
 | 19 | Integrato e molto apprezzato. Centratura del cartellino corretta rispetto al quadro, anche nella seconda fase. |
 | 20–21 | Integrati. Divinità e legami hanno presentazioni dedicate, da preservare e rifinire se necessario. |
-| 22–23 | Aperti e riservati a un lavoro verticale. Arianna e musica richiedono una visione complessiva. |
+| 22–23 | Integrati nella sfida. Restano le prove su dispositivo e di ascolto prolungato. |
 | 24 | Costo progressivo e simbolo della moneta integrati. Controllato in Indovina il mito che il bordo del campo non si sovrapponga alla conferma a 1366 e 360 px. |
 | 25 | Aperto. Le guide e gli indizi sono già in gioco. Rivedere la scelta dei miti e delle opere. Cercare episodi familiari in cui il gesto o l’attributo decisivo si distingua nel quadro. |
 | 26–27 | Aperti e riservati a un lavoro verticale. Telaio immersivo, immagini e assegnazione direttamente sulla mappa. |
@@ -87,6 +87,8 @@ Punto 1. Studiare ritratti e linguaggio della sala prima di proporre immagini me
 Questi tre incarichi richiedono ciascuno una propria direzione visiva e interattiva. Prima osservare il gioco e i media esistenti, poi definire una proposta concreta e realizzarla. Conservare la continuità dei salvataggi e verificare i passaggi modificati. Evitare di affrontarli come semplice restyling di schede.
 
 ### F — Filo di Arianna e musica
+
+[Studi visivi, vincoli e stato del gioco](PIANO_FILO_ARIANNA.md)
 
 Punti 22 e 23. Il filo e il labirinto devono guidare l'attenzione e spiegare l'azione attraverso la scena. Ridimensionare e ripensare i medaglioni. Rendere i luoghi e gli incontri memorabili senza perdere leggibilità, orientamento o accessibilità.
 

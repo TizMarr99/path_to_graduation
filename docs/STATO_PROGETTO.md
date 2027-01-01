@@ -1,5 +1,9 @@
 # Stato del progetto e lavoro rimanente
 
+## Arte, Mitologia e Letteratura · Il filo di Arianna
+
+[Revisione dei punti 22 e 23](PIANO_FILO_ARIANNA.md). Orfeo, Perseo e Teseo hanno ambienti, epiloghi e temi sonori distinti. La fiaccola si può trascinare. Il tocco ispeziona il bronzo e una seconda azione annoda il filo. La vista generale e il riepilogo delle domande restano disponibili. Punteggio e formato della bozza sono invariati.
+
 ## Arte, Mitologia e Letteratura · Galleria e Miti nei dipinti
 
 **Integrato su `codex/arte-regia`.** Il restauro ha una griglia 2×5 con due falsi, riserva dinamica, trascinamento e alternativa con selezione. Le bozze a cinque posti si riprendono nelle due file dove erano già state collocate tessere autentiche. La lanterna e il punto di fuga si possono posizionare e trascinare sul dipinto. Per tracciare una linea, il righello segnala in successione i due punti da indicare.
@@ -8,7 +12,7 @@ In Dentro l’opera la *Grande onda* di Hokusai prende il posto della *Canestra 
 
 **Verificato localmente.** In Chromium con dati simulati verificati il restauro a 1366 e 360 px, il righello e il trascinamento del punto di fuga, le nuove domande e l’acquisto dell’indizio nei Miti. Controllato anche che campo e conferma siano separati in Indovina il mito. Per Dora Maar, verificati modifica, ripresa dopo il ricaricamento e conferma dei due abbinamenti a 1366 e 360 px. Build, lint e 60 test Node superati sul codice integrato.
 
-**Aperti prima dei tre giochi principali.** Ritratti di Virgilio e Minosse e revisione della scelta delle opere nei Miti nei dipinti. Fetonte, Europa e Andromeda sono il catalogo attuale. I nuovi indizi aiutano a rispondere, ma la scelta va rivista per avere miti più familiari con un dettaglio decisivo leggibile nel quadro. I tre interventi dedicati riguardano il Filo di Arianna e la musica, il Telaio e la mappa, e la Discesa nell’Inferno.
+**Aperti prima dei tre giochi principali.** Ritratti di Virgilio e Minosse e revisione della scelta delle opere nei Miti nei dipinti. Fetonte, Europa e Andromeda sono il catalogo attuale. I nuovi indizi aiutano a rispondere, ma la scelta va rivista per avere miti più familiari con un dettaglio decisivo leggibile nel quadro. Restano il Telaio con la mappa e la Discesa nell’Inferno.
 
 ## Arte, Mitologia e Letteratura · Ombre, Illusioni e Cartellino del 31 dicembre 2026
 
@@ -34,7 +38,7 @@ Per i punti ancora aperti vale l’elenco in testa a questo documento.
 
 ## Arte, Mitologia e Letteratura · viaggi e artefatto
 
-Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La raccolta **Le tue mete** si trova a `/mete`. La quattordicesima prova superata fa apparire il Filo di Arianna, illumina il portale nell’hub e fa partire, dopo il salvataggio, la sola mail dell’artefatto con il link alla raccolta. Buckley accompagna la sala, Satie le prove della Galleria e Gluck il labirinto di Orfeo. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, cartoline, invio e colonna sonora](PREMI_ARTE_MITO.md)
+Il risultato della prova rivela la cartolina fronte-retro appena vinta. Roma è il premio per Arte, Napoli per Mitologia e Firenze per Letteratura. La raccolta **Le tue mete** si trova a `/mete`. La quattordicesima prova superata fa apparire il Filo di Arianna, illumina il portale nell’hub e fa partire, dopo il salvataggio, la sola mail dell’artefatto con il link alla raccolta. Buckley accompagna la sala, Satie le prove della Galleria e tre temi originali i labirinti. L’apertura di Liszt introduce la discesa di Dante, seguita dal vento. [Soglie, cartoline, invio e colonna sonora](PREMI_ARTE_MITO.md)
 
 **Collaudo dei premi.** Supabase Test riattivato. Verificati sblocco, ripresa della Tela, soglia globale, cartoline e riapertura di un archivio con un profilo fittizio. La Preview Vercel apre la raccolta dopo il login dal link della mail. La migration di tracking è applicata in Test e produzione. Una sola mail di prova è arrivata in Gmail tramite Resend. Il mittente è stato provato dall’handler locale perché la Preview manca delle chiavi server. In produzione `TEST_EMAIL` è vuota. [Dettagli della verifica](PREMI_ARTE_MITO.md#verifica)
 

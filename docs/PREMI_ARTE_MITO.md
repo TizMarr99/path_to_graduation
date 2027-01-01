@@ -37,13 +37,15 @@ Lo [scatto delle lampade](../public/arte-mito/lo-sguardo/ombre/s-03.wav) è coll
 
 ## Colonna sonora
 
-Le copie di gioco sono in `src/assets/arte-mito/`. Le tracce dedicate prendono il posto del sottofondo durante la prova. Il preludio di Liszt suona una volta, poi il vento continua in loop. Il comando della musica e la mappa possono mettere in pausa la sequenza, che riprende dallo stesso punto. I [crediti audio](../public/arte-mito/crediti-audio.txt) sono accessibili dalla mappa.
+Le copie di gioco sono in `src/assets/arte-mito/` e `public/arte-mito/audio/`. Le tracce dedicate prendono il posto del sottofondo durante la prova. Il preludio di Liszt suona una volta, poi il vento continua in loop. Il comando della musica e la mappa possono mettere in pausa la sequenza, che riprende dallo stesso punto. I [crediti audio](../public/arte-mito/crediti-audio.txt) sono accessibili dalla mappa.
 
 | Quando | File e durata | Brano e fonte |
 | --- | --- | --- |
 | Atrio, mappa e prove senza brano dedicato | `buckley-dragons-lullaby.mp3` · loop di 1:48 | *A Dragon’s Lullaby*, Scott Buckley, remaster 2023, CC BY 4.0. [Pagina dell’autore](https://www.scottbuckley.com.au/library/a-dragons-lullaby-2023/) |
 | Dentro l’opera e Gabinetto delle illusioni | `satie-gymnopedie-1.mp3` | *Gymnopédie n. 1*, Erik Satie, registrazione di Teknopazzo, CC0. [Registrazione originale](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg) |
-| Labirinto di Orfeo ed Euridice | `gluck-danza-spiriti-beati.mp3` · loop di 1:07 | *Danza degli spiriti beati*, Christoph Willibald Gluck, esecuzione sintetizzata per sei flauti dolci di David Edward Kemp, CC BY 4.0. [IMSLP #664614](https://imslp.org/wiki/File:PMLP703785-Danse_Elysees_-_Score.mp3) |
+| Labirinti di Orfeo, Perseo e Teseo | `filo.mp3` (87 s), `filo-perseo.mp3` e `filo-teseo.mp3` (77 s ciascuno) | Originali strumentali generati per il progetto con Sound, dissolvenze e pause incluse. |
+| Annodamento | `filo-nodo.mp3` (1,3 s) | Effetto originale generato con Sound. |
+| Archivio · precedente musica di Orfeo | `gluck-danza-spiriti-beati.mp3` · loop di 1:07 | *Danza degli spiriti beati*, Christoph Willibald Gluck, esecuzione sintetizzata per sei flauti dolci di David Edward Kemp, CC BY 4.0. [IMSLP #664614](https://imslp.org/wiki/File:PMLP703785-Danse_Elysees_-_Score.mp3) |
 | Ingresso nella Discesa nell’Inferno | `liszt-dante.mp3` · 27 s | *Après une lecture du Dante*, Franz Liszt, registrazione di Roberto Poli, OnClassical, CC BY-SA 3.0. [IMSLP #77127](https://imslp.org/wiki/File:PMLP09970-onclassical_poli_liszt_annees_de_pelerinage_ii_7.mp3) |
 
 ## Verifica
