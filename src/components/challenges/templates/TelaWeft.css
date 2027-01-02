@@ -1,0 +1,107 @@
+.weft-stage {
+  background: url('/arte-mito/le-storie/tela/loggia.webp') center / 100% 100%;
+  position: relative;
+}
+.weft-frame { margin: auto; width: min(100%, 119dvh); overflow: hidden; box-shadow: 0 0 2.5rem #140c08; }
+.weft-cloth { position: relative; aspect-ratio: 1672/941; container-type: inline-size; }
+.weft-base { display: block; width: 100%; }
+.weft-band, .weft-strip, .weft-window, .weft-gap, .weft-sea, .weft-chart { position: absolute; inset: 0; }
+.weft-window, .weft-gap { overflow: hidden; clip-path: inset(11.5% 0 29%); }
+.weft-window img, .weft-gap img {
+  width: 100cqi;
+  height: 100%;
+  max-width: none;
+  transform: translateX(var(--shift));
+}
+.weft-strip {
+  top: 11.5%; width: 100%; display: grid; align-items: end; justify-items: center;
+  padding-bottom: 12%; transition: background .2s;
+}
+.weft-strip span {
+  position: relative; font: bold clamp(.88rem, 2.15cqi, 1.4rem) Georgia, serif;
+  color: #fff1c8; text-shadow: 0 1px 3px #1f0800,0 1px 6px #260d00;
+  line-height: 1.8;
+}
+.weft-strip:enabled:is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, transparent, #ffdc8c38 30% 70%, transparent);
+}
+.weft-strip:enabled:is(:hover,:focus-visible) span { transform: translateY(-4px); }
+.weft-strip sup { font: bold .7em system-ui; margin-left: .1em; }
+.weft-foot {
+  min-height: 5.7rem; display: flex; align-items: center; justify-content: center;
+  padding: .6rem 3%; gap: .5rem 2rem; flex-wrap: wrap; text-align: center;
+}
+.weft-foot p, .weft-review p { font-size: clamp(1.13rem,2.4cqi,1.52rem); text-wrap: balance; }
+.weft-foot small, .loom-text small { font-size: 1rem; color: #e3c296; }
+.weft-foot em { color: #ffcd72; }
+.weft-foot button { min-height: 44px; color: #ffdf9a; margin: 0; }
+.weft-foot .weft-next { font-size: 1.2rem; border-block: 1px solid #ba8547; padding-inline: 1rem; }
+.weft-review { grid-column: 1/-1; overflow-wrap: anywhere; }
+.weft-review div { color: #ffdf9a; }
+.weft-band[data-running=true] { z-index: 1; }
+.weft-band[data-running=true] .weft-window { animation: weft-build var(--span) linear both; }
+.weft-band[data-running=true][data-state=incompleto] .weft-window:first-child {
+  animation: weft-fray var(--span) both;
+}
+.weft-band[data-running=true] .weft-window.weft-falter { animation-name: weft-slip; }
+.weft-stage[data-phase=weave] .weft-cloth {
+  transform-origin: var(--focus) 42%;
+  animation: weft-lean var(--span) ease-in-out both;
+}
+@keyframes weft-lean { 16%,78% { transform: scale(1.95); } }
+@keyframes weft-build {
+  0%,17.5% { clip-path: inset(65% 0 29%); }
+  21.5%,42.5% { clip-path: inset(53.25% 0 29%); }
+  46.5%,67.5% { clip-path: inset(41.5% 0 29%); }
+  71.5%,92.5% { clip-path: inset(29.75% 0 29%); }
+  96.5%,100% { clip-path: inset(11.5% 0 29%); }
+}
+@keyframes weft-slip {
+  0%,17.5%,92%,100% { clip-path: inset(65% 0 29%); }
+  21.5%,42.5% { clip-path: inset(53.25% 0 29%); }
+  46.5%,55% { clip-path: inset(41.5% 0 29%); }
+  100% { opacity: 0; }
+}
+@keyframes weft-fray { 0%,55% { clip-path: inset(11.5% 0 88.5%); } 94% { clip-path: inset(11.5% 0 29%); } }
+
+.weft-stage[data-dusk=true] { background-image: url('/arte-mito/le-storie/tela/lucerna.webp'); }
+.weft-base, .weft-window { transition: filter 1.6s ease; }
+.weft-stage[data-dusk=true] :is(.weft-base,.weft-window) { filter: brightness(.64) saturate(.86); }
+.weft-stage[data-dusk=true] .weft-cloth::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, #22467488, transparent 53%, #ff8c1840);
+  animation: dusk-in 1.6s ease both;
+}
+.weft-sea, .weft-chart { width: 100%; height: 100%; pointer-events: none; }
+.weft-sea { opacity: 0; }
+.weft-stage[data-phase=pull] .weft-sea { animation: unpick var(--span) ease-in-out both; }
+.weft-gap { animation: part-threads calc(var(--span) * .35) var(--delay) ease-out both; }
+.weft-yarn {
+  position: absolute; inset: 0; pointer-events: none; fill: none; stroke: #b94025;
+  stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1;
+  filter: drop-shadow(1px 5px 3px #1f0805);
+  animation: draw-yarn var(--span) ease-in both;
+}
+@keyframes draw-yarn {
+  0% { stroke-dashoffset: 0; }
+  60%,100% { stroke-dashoffset: -1.02; transform: translateY(-13%); }
+}
+.weft-chart { object-fit: contain; background: #100e0b; opacity: 0; }
+.weft-stage[data-phase=pull] .weft-chart { opacity: 1; animation: turn-cloth var(--span) both; }
+@keyframes dusk-in { from { opacity: 0; } }
+@keyframes part-threads { from { clip-path: inset(60% 48% 38%); } to { clip-path: inset(45% 3% 30%); } }
+@keyframes unpick {
+  0%,16% { opacity: 1; clip-path: polygon(0 76%,20% 76%,40% 76%,60% 76%,80% 76%,100% 76%,100% 76%,0 76%); }
+  50% { opacity: 1; clip-path: polygon(0 55%,20% 45%,40% 48%,60% 37%,80% 51%,100% 43%,100% 76%,0 76%); }
+  65%,100% { opacity: 1; clip-path: polygon(0 48%,20% 45%,40% 46%,60% 45%,80% 48%,100% 46%,100% 78%,0 78%); }
+}
+@keyframes turn-cloth {
+  0%,50% { clip-path: inset(100% 0 0); }
+  100% { clip-path: inset(0); }
+}
+@container loom (width < 41rem) {
+  .weft-frame { width: 100%; }
+  .weft-strip { padding-bottom: 4%; }
+  .weft-strip span { background: #37180cbd; border-radius: 50%; min-width: 1.5rem; }
+  .weft-foot { padding-block: 1rem; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { assignArtSlot, canSubmitArtGame, isArtText } from '../../../lib/artGames.js'
+import { assignArtSlot, canSubmitArtGame, isArtText, isTelaCorrect, telaStripOrder } from '../../../lib/artGames.js'
 import useArtStepFocus from '../../../hooks/useArtStepFocus.js'
+import TelaWeft from './TelaWeft.jsx'
 import TelaMap from './TelaMap.jsx'
 import './TelaChallenge.css'
 
@@ -13,27 +14,24 @@ function play(ref) {
   ref.current.play().catch(() => {})
 }
 
-function Scene({ round, rounds, answers, changeScene, busy, disabled }) {
+function Scene({ round }) {
   const closeup = useRef(null)
   const asset = round.assets[0]
+  // Decode the two possible outcomes during inspection, before the shuttle starts.
+  useEffect(() => {
+    const layers = ['completa', ['morti', 'stretto'].includes(round.id) ? 'memoria' : 'disfatta']
+    for (const layer of layers) {
+      const image = new Image()
+      image.src = '/arte-mito/le-storie/tela/' + layer + '.webp'
+      image.decode().catch(() => {})
+    }
+  }, [round.id])
   return <div className="loom-picture">
     <button className="loom-inspect" type="button" aria-label="Osserva il ricamo da vicino"
       onClick={() => closeup.current.showModal()}>
       <img key={round.id} src={asset.src} alt={asset.alt} fetchPriority="high" />
       <span aria-hidden="true">⌕</span>
     </button>
-    {busy && <img className="loom-flight" src={shuttle} alt="" />}
-    <nav aria-label="Scegli un ricamo" className="loom-weights">
-      {rounds.map((item, index) => {
-        const filled = isArtText(answers[item.id])
-        return <button key={item.id} type="button" disabled={disabled || busy}
-          aria-current={round === item ? 'step' : undefined}
-          aria-label={`Ricamo ${index + 1}, ${filled ? 'compilato' : 'da compilare'}`}
-          onClick={() => changeScene(item.id)}>
-          <span>{index + 1}{filled && <sup>✓</sup>}</span>
-        </button>
-      })}
-    </nav>
     <dialog className="loom-closeup" ref={closeup} aria-label="Dettaglio del ricamo">
       <div tabIndex={0}><img src={asset.src} alt={asset.alt} /></div>
       <button type="button" onClick={() => closeup.current.close()}>Chiudi ×</button>
@@ -41,7 +39,7 @@ function Scene({ round, rounds, answers, changeScene, busy, disabled }) {
   </div>
 }
 
-function Shuttle({ completed, weave, disabled }) {
+function Shuttle({ weave, disabled, label = 'Tessi' }) {
   const grip = useRef(null)
 
   function move(event) {
@@ -66,55 +64,89 @@ function Shuttle({ completed, weave, disabled }) {
     }}
     onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
     <img src={shuttle} alt="" draggable="false" />
-    <span>{completed ? 'Sfila il filo · Apri la mappa' : 'Tessi'}</span>
+    <span>{label}</span>
   </button>
 }
 
 export default function TelaChallenge({ challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled, isMusicEnabled }) {
   const slots = draftAnswer.orderedItemIds?.length === challenge.rounds.length
     ? draftAnswer.orderedItemIds : challenge.rounds.map(() => '')
-  const routeOpen = draftAnswer.telaMapOpen ?? slots.some(Boolean)
   const answers = draftAnswer.multiRoundAnswers ?? {}
-  const order = draftAnswer.artPieceOrder ?? []
-  const byId = (id) => challenge.rounds.find((round) => round.id === id)
-  const rounds = [...new Set([...order.map(byId).filter(Boolean), ...challenge.rounds])]
-  const [initialId] = useState(() => rounds.find((item) => !isArtText(answers[item.id]))?.id)
-  const round = byId(draftAnswer.telaSceneId) ?? byId(initialId) ?? rounds[0]
-  const filled = rounds.filter((item) => isArtText(answers[item.id])).length
-  const completed = filled === rounds.length
-  const heading = useArtStepFocus(routeOpen ? 'route' : round.id)
+  const byId = (id) => challenge.rounds.find((item) => item.id === id)
+  const rounds = telaStripOrder.map(byId)
+  const mapRounds = [...new Set([...(draftAnswer.artPieceOrder ?? []).map(byId).filter(Boolean), ...rounds])]
+  const round = byId(draftAnswer.telaSceneId) ?? rounds[0]
+  const revealed = draftAnswer.telaRevealed ?? (slots.some(Boolean) || !!draftAnswer.telaMapOpen)
+  // Older saves on the map had already answered all six questions.
+  const locked = draftAnswer.telaLockedIds ?? (revealed ? rounds.filter((r) => isArtText(answers[r.id])).map((r) => r.id) : [])
+  const completed = rounds.every((item) => locked.includes(item.id))
+  const routeOpen = completed && (draftAnswer.telaMapOpen ?? slots.some(Boolean))
+  const dusk = completed && !!draftAnswer.telaDusk
+  const overview = draftAnswer.telaOverview ?? !draftAnswer.telaSceneId
+  const fixed = locked.includes(round.id)
+  const correct = fixed && isTelaCorrect(round, answers[round.id])
+  const score = rounds.filter((r) => locked.includes(r.id) && isTelaCorrect(r, answers[r.id])).length
+  const heading = useArtStepFocus(routeOpen ? 'route' : overview ? 'loom' : round.id)
   const [motion, setMotion] = useState('')
+  const [duration, setDuration] = useState(0)
   const timer = useRef(null)
   const beat = useRef(null)
   const pull = useRef(null)
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  function changeScene(id) {
-    onDraftAnswerChange({ telaSceneId: id, telaMapOpen: false })
+  useEffect(() => {
+    if (motion !== 'weave' || !isMusicEnabled) return
+    const pulses = [0.25, 0.5, 0.75].filter((t) => correct || t <= 0.5)
+      .map((t) => setTimeout(() => play(!correct && t === 0.5 ? pull : beat), duration * t))
+    return () => pulses.forEach(clearTimeout)
+  }, [motion, duration, correct, isMusicEnabled])
+
+  function update(patch) {
+    onDraftAnswerChange({ telaLockedIds: locked, telaRevealed: revealed, ...patch })
   }
 
-  function weave() {
-    if (timer.current || motion || disabled || !isArtText(answers[round.id])) return
-    const index = rounds.indexOf(round)
-    const next = [...rounds.slice(index + 1), ...rounds.slice(0, index)].find((item) => !isArtText(answers[item.id]))
-    play(next ? beat : pull)
-    setMotion(next ? 'weave' : 'unwind')
+  function showMap() {
+    update({ telaMapOpen: true, telaOverview: true, telaDusk: false, telaRevealed: true })
+  }
+
+  function animate(action) {
+    if (timer.current || disabled) return
+    const weaving = action === 'weave'
+    if (weaving && (fixed || !isArtText(answers[round.id]))) return
+    if (weaving) update({ telaOverview: true, telaLockedIds: [...locked, round.id] })
+    const small = window.matchMedia('(max-width: 650px)').matches
+    const ms = weaving ? (small ? 1950 : 3900) : (small ? 3100 : 5700)
+    play(weaving ? beat : pull)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!weaving) showMap()
+      return
+    }
+    setDuration(ms)
+    setMotion(action)
     timer.current = setTimeout(() => {
       timer.current = null
       setMotion('')
-      if (next) changeScene(next.id)
-      else onDraftAnswerChange({ telaMapOpen: true, telaSceneId: round.id })
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : next ? 610 : 1450)
+      if (!weaving) showMap()
+    }, ms)
+  }
+
+  function skip() {
+    clearTimeout(timer.current)
+    beat.current?.pause()
+    pull.current?.pause()
+    timer.current = null
+    if (motion === 'pull') showMap()
+    setMotion('')
   }
 
   function place(index, id) {
     if (disabled) return
     const orderedItemIds = id ? assignArtSlot(slots, index, id) : slots.map((slot, i) => i === index ? '' : slot)
-    onDraftAnswerChange({ orderedItemIds, telaMapOpen: true })
+    update({ orderedItemIds, telaMapOpen: true })
     play(beat)
   }
 
-  return <section className="loom" data-motion={motion} data-night={routeOpen}>
+  return <section className="loom" data-motion={motion} data-night={routeOpen || dusk}>
     {isMusicEnabled && <>
       <audio ref={beat} preload="auto" src="/arte-mito/audio/tela-navetta.mp3" />
       <audio ref={pull} preload="auto" src="/arte-mito/audio/tela-ordito.mp3" />
@@ -122,38 +154,58 @@ export default function TelaChallenge({ challenge, draftAnswer, onDraftAnswerCha
     <header>
       <h3 ref={heading} tabIndex={-1}>{routeOpen ? 'Il viaggio verso Itaca' : challenge.title}</h3>
       <details><summary>Come si gioca</summary>
-        <p>{challenge.prompt} Scegli un peso per cambiare ricamo. Tocca o trascina la navetta per tessere. Puoi correggere le risposte fino alla conferma.
-          Servono 9 punti su 12, con almeno 4 risposte esatte.</p>
+        <p>{challenge.prompt} Scegli una striscia. Tocca o trascina la navetta per confermare la risposta. Potrai rivederla e modificare la rotta fino alla fine.
+          Servono almeno 4 punti per i ricami e 4 per la rotta.</p>
       </details>
     </header>
     {routeOpen ? <div className="loom-night">
-      <TelaMap rounds={rounds} answers={answers} slots={slots.map(byId)} onAssign={place} disabled={disabled} />
+      <TelaMap rounds={mapRounds} answers={answers} slots={slots.map(byId)} onAssign={place} disabled={disabled} />
       <footer>
-        <button type="button" disabled={disabled} onClick={() => changeScene(round.id)}>↶ Torna alle risposte</button>
+        <button type="button" disabled={disabled} onClick={() => update({ telaMapOpen: false, telaOverview: true })}>↶ Torna al telaio</button>
         <span role="status">{slots.filter(Boolean).length}/6 tappe</span>
         <button className="loom-submit" type="button" onClick={onSubmit}
           disabled={disabled || !canSubmitArtGame(challenge, draftAnswer)}>Conferma viaggio</button>
       </footer>
-    </div> : <div className="loom-day">
-      <Scene {...{ round, rounds, answers, changeScene, disabled }} busy={!!motion} />
-      <div className="loom-text">
-        <p role="status">Ricamo {rounds.indexOf(round) + 1} di 6 · {filled} risposte</p>
-        <label>{round.prompt}
-          <input type="text" autoComplete="off" disabled={disabled} readOnly={!!motion}
-            value={answers[round.id] ?? ''} placeholder="Scrivi la risposta"
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
-                event.preventDefault()
-                weave()
-              }
-            }}
-            onChange={(event) => onDraftAnswerChange({
-              telaSceneId: round.id, multiRoundAnswers: { ...answers, [round.id]: event.target.value },
-            })} />
-        </label>
-        <Shuttle completed={completed} weave={weave} disabled={disabled || !!motion || !isArtText(answers[round.id])} />
+    </div> : overview ? <>
+      <TelaWeft {...{ rounds, answers, locked, disabled, motion, duration, dusk }} active={round}
+        open={(id) => update({ telaSceneId: id, telaOverview: false, telaMapOpen: false })} />
+      <div className="weft-foot">
+        <div role="status">
+          {motion ? <p>{motion === 'weave' ? 'La navetta attraversa l’ordito…' : 'Il mare riaffiora sotto la lana.'}</p>
+            : dusk ? <p>Di notte, alla luce delle fiaccole, Penelope disfaceva la tela.</p>
+              : fixed ? <p>{correct ? 'Il ricamo è completo.' : 'Il filo si è sciolto. La risposta era'} <em>{round.acceptedAnswers[0]}</em></p>
+                : <p>Scegli una striscia per osservare il ricamo.</p>}
+          {!motion && !dusk && <small>{locked.length} di 6 · {score} ricami riusciti · Ne servono 4</small>}
+        </div>
+        {motion ? <button type="button" onClick={skip}>Salta animazione</button>
+          : completed && (dusk ? <Shuttle label="Sfila il filo" weave={() => animate('pull')} disabled={disabled} />
+            : <button className="weft-next" type="button" disabled={disabled}
+                onClick={() => revealed ? showMap() : update({ telaDusk: true })}>
+                {revealed ? 'Riapri la mappa' : 'Attendi la notte'}</button>)}
       </div>
-      {motion === 'unwind' && <p className="loom-verse">Ogni notte, Penelope disfaceva la tela.</p>}
+    </> : <div className="loom-day">
+      <Scene round={round} />
+      <div className="loom-text">
+        <button type="button" disabled={disabled} onClick={() => update({ telaOverview: true })}>↶ Torna al telaio</button>
+        {fixed ? <div className="weft-review">
+          <p>{round.prompt}</p>
+          <div>Hai risposto «{answers[round.id]}». {correct ? 'Risposta esatta.' : 'Risposta corretta · ' + round.acceptedAnswers[0]}</div>
+        </div> : <>
+          <label>{round.prompt}
+            <input type="text" autoComplete="off" disabled={disabled}
+              value={answers[round.id] ?? ''} placeholder="Scrivi la risposta"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                  event.preventDefault()
+                  animate('weave')
+                }
+              }}
+              onChange={(event) => update({ multiRoundAnswers: { ...answers, [round.id]: event.target.value } })} />
+          </label>
+          <Shuttle weave={() => animate('weave')} disabled={disabled || !isArtText(answers[round.id])} />
+          <small>Tessi per confermare. La risposta sarà definitiva.</small>
+        </>}
+      </div>
     </div>}
   </section>
 }

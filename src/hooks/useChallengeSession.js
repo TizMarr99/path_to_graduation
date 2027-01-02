@@ -90,6 +90,10 @@ function resolveInitialDraftAnswer(challenge, persistedDraftAnswer = null) {
     ...(nextUnconfirmedIndex >= 0 ? {
       roundCursor: Math.min(persistedDraftAnswer.roundCursor ?? 0, nextUnconfirmedIndex),
     } : {}),
+    ...(challenge.artGame === 'weaving' ? {
+      telaLockedIds: persistedDraftAnswer.telaLockedIds,
+      telaOverview: persistedDraftAnswer.telaOverview,
+    } : {}),
     ...(challenge.artGame === 'illusions' ? {
       artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, {
         ...initialDraft.artTools[id],

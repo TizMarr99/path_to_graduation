@@ -20,7 +20,7 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
     const { withArtArchiveCatalog } = await server.ssrLoadModule('/src/lib/artArchive.js')
     const { createInitialDraftAnswerForChallenge } = await server.ssrLoadModule('/src/lib/challengeDraftState.js')
     const { canSubmitVisualChallenge, evaluateVisualRound } = await server.ssrLoadModule('/src/lib/visualChallengeRules.js')
-    const { countRoutePoints, countVerseWords, assignArtSlot, initialArtView, scoreIllusion } =
+    const { countRoutePoints, countVerseWords, assignArtSlot, initialArtView, scoreIllusion, isTelaCorrect } =
       await server.ssrLoadModule('/src/lib/artGames.js')
     const { canStepInMaze, mazeNeighbors, restoreMazePath, isMazeComplete, evaluateMaze } =
       await server.ssrLoadModule('/src/lib/ariadneMaze.js')
@@ -62,26 +62,46 @@ test('Arte, Mitologia e Letteratura: catalogo, soglie, bozza e feedback', async 
       const tela = game('am-tela-ritorno')
       const draft = createInitialDraftAnswerForChallenge(tela)
       const [a, b, c, d, e, f] = tela.correctOrder
+      assert.equal(tela.minimumCorrectRounds, 8)
       assert.equal(canSubmit(tela, draft), false)
-      assert.equal(new Set(draft.artPieceOrder).size, 6)
+      assert.deepEqual(draft.artPieceOrder, ['eea', 'morti', 'sirene', 'ogigia', 'stretto', 'ciclopi'])
+      assert.deepEqual(draft.telaLockedIds, [])
       const route = [a, c, d, e, b, f]
       assert.equal(countRoutePoints(route, tela.correctOrder), 5)
       assert.deepEqual(assignArtSlot(route, 4, c), [a, b, d, e, c, f])
       assert.equal(countRoutePoints([a, a, b, c, e, f], tela.correctOrder), 5)
-      draft.orderedItemIds = route
+      draft.orderedItemIds = [b, a, d, c, e, f]
       draft.multiRoundAnswers = Object.fromEntries(tela.rounds.map((round, index) =>
         [round.id, index < 4 ? round.acceptedAnswers[0] : 'altro']))
       const resumed = JSON.parse(JSON.stringify(draft))
+      assert.equal(canSubmit(tela, resumed), false)
+      resumed.telaLockedIds = [a, b, c, d, e]
+      assert.equal(canSubmit(tela, resumed), false)
+      resumed.telaLockedIds = [a, b, c, d, e, a]
+      assert.equal(canSubmit(tela, resumed), false)
+      resumed.telaLockedIds = [a, b, c, d, e, f]
       assert.equal(canSubmit(tela, resumed), true)
-      assert.equal(evaluate(tela, resumed).scoreEarned, 9)
+      assert.equal(evaluate(tela, resumed).scoreEarned, 8)
       assert.equal(evaluate(tela, resumed).isCorrect, true)
       resumed.orderedItemIds = tela.correctOrder
       resumed.multiRoundAnswers.draftUnknown = 'sconosciuto'
       resumed.multiRoundAnswers.sirene = 'altro'
       assert.equal(evaluate(tela, resumed).scoreEarned, 9)
       assert.equal(evaluate(tela, resumed).isCorrect, false)
+      resumed.orderedItemIds = [f, e, d, a, b, c]
+      resumed.multiRoundAnswers = Object.fromEntries(tela.rounds.map((round) => [round.id, round.acceptedAnswers[0]]))
+      assert.equal(evaluate(tela, resumed).scoreEarned, 9)
+      assert.equal(evaluate(tela, resumed).isCorrect, false)
+      delete resumed.telaLockedIds
+      assert.equal(canSubmit(tela, resumed), true)
       resumed.orderedItemIds = [a, a, b, c, d, e]
       assert.equal(canSubmit(tela, resumed), false)
+      const aliases = { ciclopi: 'Mi chiamo Nessuno', eea: 'dio Hermes', morti: 'Tiresias',
+        sirene: "cera d’ape", stretto: 'Scylla', ogigia: "L'IMMORTALITA" }
+      for (const round of tela.rounds) {
+        assert.equal(isTelaCorrect(round, aliases[round.id]), true)
+        assert.equal(isTelaCorrect(round, ''), false)
+      }
     })
 
     await t.test('I giochi ritirati restano accessibili negli archivi del prototipo', () => {

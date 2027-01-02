@@ -1,4 +1,4 @@
-import { createIllusionStartingView } from './artGames.js'
+import { createIllusionStartingView, telaStripOrder } from './artGames.js'
 
 /**
  * @param {import('../types/challenge').ChallengeRuntimeState} [runtimeState]
@@ -187,7 +187,9 @@ export function createInitialDraftAnswerForChallenge(challenge) {
         telaSceneId: '',
         // Legacy sessions infer the active side of the cloth from their assigned slots.
         telaMapOpen: null,
-        artPieceOrder: shuffleIds(challenge.rounds.map(({ id }) => id)),
+        telaLockedIds: [],
+        telaOverview: true,
+        artPieceOrder: [...telaStripOrder],
         orderedItemIds: challenge.rounds.map(() => ''),
       } : {}),
     }

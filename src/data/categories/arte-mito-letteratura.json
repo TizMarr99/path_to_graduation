@@ -3226,7 +3226,7 @@
       "creditReward": 0,
       "contentVersion": 2,
       "contentStatus": "ready",
-      "minimumCorrectRounds": 9,
+      "minimumCorrectRounds": 8,
       "rounds": [
         {
           "id": "ciclopi",
@@ -3235,7 +3235,9 @@
           "acceptedAnswers": [
             "Nessuno",
             "Outis",
-            "Outis, Nessuno"
+            "Outis, Nessuno",
+            "Nessuno, Outis",
+            "Mi chiamo Nessuno"
           ],
           "solutionLabel": "Terra dei Ciclopi",
           "assets": [
@@ -3253,7 +3255,10 @@
           "acceptedAnswers": [
             "Ermes",
             "Hermes",
-            "Mercurio"
+            "Mercurio",
+            "Il dio Ermes",
+            "Il dio Hermes",
+            "Il dio Mercurio"
           ],
           "solutionLabel": "Eea",
           "assets": [
@@ -3270,7 +3275,10 @@
           "mode": "free_text",
           "acceptedAnswers": [
             "Tiresia",
-            "Teiresia"
+            "Teiresia",
+            "Tiresias",
+            "Teiresias",
+            "L’indovino Tiresia"
           ],
           "solutionLabel": "Evocazione dei morti",
           "assets": [
@@ -3287,7 +3295,9 @@
           "mode": "free_text",
           "acceptedAnswers": [
             "Cera",
-            "Cera d’api"
+            "Cera d’api",
+            "Cera d’ape",
+            "Cera di api"
           ],
           "solutionLabel": "Sirene",
           "assets": [
@@ -3304,7 +3314,8 @@
           "mode": "free_text",
           "acceptedAnswers": [
             "Scilla",
-            "Skylla"
+            "Skylla",
+            "Scylla"
           ],
           "solutionLabel": "Scilla e Cariddi",
           "assets": [
@@ -3322,7 +3333,10 @@
           "acceptedAnswers": [
             "Immortalità",
             "L’immortalità",
-            "Vita eterna"
+            "Vita eterna",
+            "Giovinezza eterna",
+            "Immortalità e giovinezza eterna",
+            "Vita e giovinezza eterna"
           ],
           "solutionLabel": "Ogigia",
           "assets": [

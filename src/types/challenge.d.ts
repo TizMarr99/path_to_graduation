@@ -515,9 +515,12 @@ export interface ChallengeDraftAnswer {
   /** Item ID to zero-based chronological slot; slot 3 accepts two items. */
   visualTimelineSlots: Record<string, number>
   visualTimelineDecadeAnswers: Record<string, string>
-  /** Current Tela scene while the loom is open and the map is hidden. */
   telaSceneId?: string
   telaMapOpen?: boolean | null
+  telaLockedIds?: string[]
+  telaOverview?: boolean
+  telaDusk?: boolean
+  telaRevealed?: boolean
   selectedChoiceId: string
   selectedItemId: string
   textAnswer: string

@@ -276,7 +276,7 @@ La riproduzione resta ingrandibile gratuitamente. Per ogni round una breve guida
 
 **Consegna.** «Ogni giorno Penelope tesseva. Ogni notte disfaceva il suo lavoro. Osserva i sei frammenti, rispondi alle domande e ricomponi il viaggio nell’ordine in cui Ulisse visse le sue avventure, da Troia a Itaca.»
 
-**Fase 1 · I frammenti della memoria.** Sul tavolo di legno appaiono sei ricami mescolati, ingrandibili, senza mappa. Il riconoscimento è implicito. Si scrive solo la risposta al quesito su ciascuna scena. La prima colonna è riservata alla redazione e segue il viaggio, anche quando il poema racconta gli eventi in un altro ordine. Tenere nascosti i titoli degli episodi fino alla conferma, anche nelle descrizioni accessibili.
+**Fase 1 · I frammenti della memoria.** Sul telaio appaiono sei strisce in ordine non cronologico. Tessi blocca la risposta e mostra l’esito. Una risposta errata lascia la striscia incompleta e svela la correzione. Il riconoscimento è implicito. Si scrive solo la risposta al quesito su ciascuna scena. La prima colonna è riservata alla redazione e segue il viaggio, anche quando il poema racconta gli eventi in un altro ordine. Tenere nascosti i titoli degli episodi fino alla conferma, anche nelle descrizioni accessibili.
 
 | Episodio | Ricamo | Domanda approvata | Soluzione |
 | --- | --- | --- | --- |
@@ -287,11 +287,11 @@ La riproduzione resta ingrandibile gratuitamente. Per ogni round una breve guida
 | [Scilla e Cariddi · XII](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_XII) | Stretto con una grotta sulla rupe e un vortice sul lato opposto | Quale delle due creature riesce a strappare sei compagni dalla nave? | Scilla |
 | [Ogigia · V](https://it.wikisource.org/wiki/Odissea_(Pindemonte)/Libro_V) | Grotta con telaio, vegetazione, quattro sorgenti e Ulisse solo sulla riva | Che cosa offre la ninfa a Ulisse affinché rinunci a tornare a Itaca? | Immortalità |
 
-**Fase 2 · Il viaggio verso Itaca.** Sul telaio appare il Mediterraneo ricamato. Una rotta tratteggiata unisce Troia e Itaca, gli unici nomi visibili, attraverso sei punti numerati da 1 a 6. Collocare gli stessi frammenti, senza distrattori, consultando liberamente immagini e risposte. Ogni inserimento ricama in oro il tratto associato anche se la scelta è errata. Nessun timer o feedback intermedio. Risposte e posizioni modificabili fino all’unica conferma.
+**Fase 2 · Il viaggio verso Itaca.** Sul telaio appare il Mediterraneo ricamato. Una rotta tratteggiata unisce Troia e Itaca, gli unici nomi visibili, attraverso sei punti numerati da 1 a 6. Collocare gli stessi frammenti, senza distrattori, consultando liberamente immagini e risposte. Ogni inserimento ricama in oro il tratto associato anche se la scelta è errata. Le posizioni si modificano fino alla conferma del viaggio, senza indicazioni di correttezza sulla rotta. Anche chi non arriva a quattro ricami può completare il viaggio.
 
 **Rivelazione.** Cala la notte, si accende una candela e Penelope disfa i tratti da correggere. Ricompone il viaggio svelando titoli e scene complete. Mostrare separatamente la correzione dei quesiti e quella della rotta. Se la prova è superata, la nave raggiunge Itaca.
 
-**Punteggio approvato.** Un punto per risposta esatta, fino a 6. Per l’ordine partire da 6 e sottrarre il numero minimo di frammenti da estrarre e reinserire per ricostruire il viaggio. Valutare i frammenti indipendentemente dal testo digitato. Con 1–3–4–5–2–6 basta reinserire il 2 dopo l’1, quindi l’ordine vale 5/6. Con quattro risposte corrette si arriva a 9/12. Servono almeno **9/12 e 4 risposte corrette su 6**. Tre risposte corrette e ordine perfetto non bastano.
+**Punteggio approvato.** Un punto per risposta esatta, fino a 6. Per l’ordine partire da 6 e sottrarre il numero minimo di frammenti da estrarre e reinserire per ricostruire il viaggio. Valutare i frammenti indipendentemente dal testo digitato. Con 1–3–4–5–2–6 basta reinserire il 2 dopo l’1, quindi l’ordine vale 5/6. Con quattro risposte corrette si arriva a 9/12. Servono **almeno 4/6 in ciascuna fase**, quindi almeno 8/12. Né 3+6 né 6+3 bastano.
 
 **Rifinitura e collaudo futuri.** Consolidare gli alias (esempi da verificare: Hermes, cera d’api, l’immortalità). Provare su telefono zoom e collocamento in due tocchi, distinguibilità delle due grotte e leggibilità dello stretto. Presentare la rotta come ricostruzione possibile. Riferimento visivo fornito dall’autore, la carta di World History Encyclopedia *I dieci anni di viaggio di Ulisse verso casa*, con il possibile itinerario di Peter Struck.
 
@@ -490,7 +490,7 @@ Sette zone e **18 giochi** nel piano attuale. I 64 elementi delle altre sei zone
 | Le storie | [Il filo di Arianna](#il-filo-di-arianna) | 2/3 indicativo | Tre labirinti dedicati a Orfeo, Perseo e Teseo. |
 | Le storie | Indovina il mito | 3/4 | Quarto mito Aracne. Primo indizio gratuito, secondo e terzo acquistabili, senza penalità di punteggio. |
 | Le storie | Miti nei dipinti | 2/3 | Fetonte, Europa e Andromeda. |
-| Le storie | [La tela del ritorno](#la-tela-del-ritorno) | 9/12, almeno 4/6 risposte | Sei quesiti sui ricami e ordine del viaggio sul telaio. |
+| Le storie | [La tela del ritorno](#la-tela-del-ritorno) | 8/12, almeno 4/6 per fase | Sei quesiti sui ricami e ordine del viaggio sul telaio. |
 | La biblioteca | Indovina la poesia | 2/3 | D'Annunzio, Pascoli e Carducci. |
 | La biblioteca | Completa il verso | 2/3 | Leopardi, Manzoni e Foscolo. Almeno l'80% delle parole mancanti per round, arrotondato per eccesso. |
 | Il viaggio di Dante | [La discesa nell’Inferno](#la-discesa-nellinferno) | 8/12, almeno 3/4 cerchi e 3/4 personaggi | Quattro scene con contrappasso integrato e un’unica conferma finale. |

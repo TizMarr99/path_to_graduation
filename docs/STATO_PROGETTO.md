@@ -2,7 +2,7 @@
 
 ## Arte, Mitologia e Letteratura · La tela del ritorno
 
-Punti 26 e 27 sul branch `codex/telaio-ritorno`. [Studi e confronto con le schermate](media/telaio-studi/README.md). I sei pesi selezionano gli episodi. Si scrive la risposta e si tocca o trascina la navetta. La rotta si ricompone sulla carta scegliendo una tappa, un lembo e poi l’azione nel dettaglio. Restano modificabili entrambe le fasi fino alla conferma. Soglia e identificatori invariati. [Compatibilità delle bozze](GUIDA_SVILUPPO.md).
+Punti 26 e 27 sul branch `codex/telaio-ritorno`. [Studi e confronto con le schermate](media/telaio-studi/README.md). [Seconda revisione a sei strisce](media/telaio-studi/strisce/README.md). Ogni striscia e il suo peso aprono un episodio. La navetta conferma definitivamente la risposta. Dopo la sesta si può attendere la notte e sfilare il filo. La rotta si ricompone sulla carta scegliendo una tappa, un lembo e poi l’azione nel dettaglio. Sulla mappa si può cambiare la rotta fino alla conferma. Occorrono 4/6 per fase. ID invariati. [Compatibilità delle bozze](GUIDA_SVILUPPO.md).
 
 Chromium con dati locali a 1366, 360 e 320 px ha verificato il percorso da zero a 12/12, la tastiera, il tocco, lo zoom, la rimozione, lo spostamento e la ripresa della mappa vuota e parziale. A 390 px con animazioni attive verificati trascinamento, passaggio alla notte e invio di risposte errate. Restano da verificare un telefono fisico, l’ascolto prolungato e la ripresa con un profilo remoto di prova.
 

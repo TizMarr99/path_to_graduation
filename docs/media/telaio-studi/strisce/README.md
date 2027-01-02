@@ -1,6 +1,6 @@
 # La tela del ritorno · Sei strisce
 
-Seconda serie di studi ImageGen a partire dai ricami del gioco. Tavole panoramiche da valutare prima dello sviluppo. [Prima versione e schermate del gioco](../README.md).
+Seconda serie di studi ImageGen a partire dai ricami del gioco. Tavole panoramiche di riferimento per il gioco su PC. [Prima versione e schermate del gioco](../README.md).
 
 ## I · L’attesa
 
@@ -27,3 +27,11 @@ Il mare dovrebbe apparire prima nelle lacune, poi sotto il bordo che si disfa. U
 ![Il Mediterraneo emerge fra i fili alla luce della lucerna](04-notte.png)
 
 La carta illustrata indica il passaggio di luce e materia. Per giocare restano la geografia, le sette curve, i sei punti e il ventaglio della versione attuale.
+
+## Il gioco in Chromium
+
+[Inizio](gioco-start.webp) · [Quattro ricami riusciti](gioco-memory.webp) · [Trasformazione](gioco-reveal.webp)
+
+Schermate del componente reale con una partita locale. La prima e la terza tavola si ritrovano nelle proporzioni del telaio e nelle lacune fra i ricami. Il primo piano durante la tessitura è meno stretto dello studio II per mostrare anche le scene vicine. Il passaggio alla carta alterna la scoperta del mare nelle lacune e lo scioglimento del bordo. L’animazione usa fili disegnati e immagini a strati. I pesi rimangono fermi.
+
+Sul desktop la navetta compie quattro passaggi in 3,9 secondi. Se la risposta è errata la trama si disfa dopo il secondo. La trasformazione notturna dura 5,7 secondi. Il telefono usa tempi più brevi. Si possono saltare le sequenze e il gioco rispetta la preferenza di movimento ridotto.

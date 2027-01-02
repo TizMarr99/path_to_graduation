@@ -39,6 +39,13 @@ export function isArtText(answer) {
   return typeof answer === 'string' && Boolean(answer.trim())
 }
 
+// Left to right on the loom. Independent of the chronology of the voyage.
+export const telaStripOrder = ['eea', 'morti', 'sirene', 'ogigia', 'stretto', 'ciclopi']
+
+export function isTelaCorrect(round, answer) {
+  return isArtText(answer) && matchesAcceptedAnswer(answer, round.acceptedAnswers)
+}
+
 export function shadowTourFinished(state, id, now = Date.now()) {
   const deadline = state.observationDeadlines?.[id]
   return Number.isFinite(deadline) && deadline <= now
@@ -69,8 +76,12 @@ export function canSubmitArtGame(challenge, draft) {
   const { artGame, rounds } = challenge
   const answers = draft.multiRoundAnswers ?? {}
   if (artGame === 'weaving') {
-    return rounds.every((round) => isArtText(answers[round.id])) &&
-      hasAllArtSlots(draft.orderedItemIds, rounds.map(({ id }) => id), rounds.length)
+    const pieceIds = rounds.map(({ id }) => id)
+    const locks = draft.telaLockedIds
+    return (locks === undefined || (Array.isArray(locks) && locks.length === rounds.length &&
+      pieceIds.every((id) => locks.includes(id)))) &&
+      rounds.every((round) => isArtText(answers[round.id])) &&
+      hasAllArtSlots(draft.orderedItemIds, pieceIds, rounds.length)
   }
   if (artGame === 'inferno') {
     return rounds.every((round) => {
@@ -181,17 +192,16 @@ export function evaluateArtGame(challenge, draft) {
   const locks = draft.lockedRounds ?? {}
   const solution = (choiceId, choices) => choices.find(({ id }) => id === choiceId)?.text
   if (artGame === 'weaving') {
-    const recognition = rounds.filter((round) => isArtText(answers[round.id]) &&
-      matchesAcceptedAnswer(answers[round.id], round.acceptedAnswers)).length
+    const recognition = rounds.filter((round) => isTelaCorrect(round, answers[round.id])).length
     const route = countRoutePoints(draft.orderedItemIds ?? [], challenge.correctOrder)
     const total = recognition + route
     return {
-      isCorrect: total >= 9 && recognition >= 4, scoreEarned: total, maxScore: 12,
-      message: `Risposte ${recognition}/6 (minimo 4). Rotta ${route}/6. Totale ${total}/12 (minimo 9).`,
+      isCorrect: recognition >= 4 && route >= 4, scoreEarned: total, maxScore: 12,
+      message: `Risposte ${recognition}/6 (minimo 4). Rotta ${route}/6 (minimo 4). Totale ${total}/12 (minimo 8).`,
       solutionLines: challenge.correctOrder.map((id, index) => {
         const round = rounds.find((entry) => entry.id === id)
-        const given = answers[id] || '—'
-        const answer = matchesAcceptedAnswer(given, round.acceptedAnswers) ? `${given} ✓` : `${given} → ${round.acceptedAnswers[0]}`
+        const given = isArtText(answers[id]) ? answers[id] : '—'
+        const answer = isTelaCorrect(round, given) ? `${given} ✓` : `${given} → ${round.acceptedAnswers[0]}`
         return `${index + 1}. ${round.solutionLabel} · ${answer}`
       }),
     }
