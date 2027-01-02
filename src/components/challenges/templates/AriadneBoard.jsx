@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { canStepInMaze, mazeNeighbors, mazeNodes, mazePoint } from '../../../lib/ariadneMaze.js'
+import { canStepInMaze, isMazeExitOpen, mazeNeighbors, mazeNodes, mazePoint } from '../../../lib/ariadneMaze.js'
 import Bronze from './AriadneBronze.jsx'
 import './ariadne-board.css'
 
@@ -73,7 +73,7 @@ function stoneTexture([x, y, width, height]) {
 }
 
 // Render each eastern and southern boundary once. A missing edge is a wall.
-function Masonry({ maze, cells }) {
+function Masonry({ maze, cells, exitOpen }) {
   const size = maze.size
   const stone = (px, py, crops, variation) => ({
     ...boardPosition([100 * px / size, 100 * py / size]),
@@ -83,7 +83,7 @@ function Masonry({ maze, cells }) {
     {cells.map(cell => {
       const x = Math.floor(Number(cell) / 10)
       const y = Number(cell) % 10
-      const exits = mazeNeighbors(maze, cell)
+      const exits = mazeNeighbors(maze, cell).filter(next => exitOpen || (cell !== maze.exit && next !== maze.exit))
       const variation = x * 7 + y * 3
       return <div key={cell}>
         {x === 0 && <i className="vertical" style={stone(x, y + .5, columnCrops, variation)} />}
@@ -109,16 +109,18 @@ export default function MazeBoard({
   const adjacent = mazeNeighbors(maze, current)
   const lit = new Set([current, ...adjacent, ...adjacent.flatMap((cell) => mazeNeighbors(maze, cell))])
   const medallions = new Map(maze.medallions.map((node) => [node.id, node]))
+  const exitOpen = isMazeExitOpen(maze, path)
   const icons = new Map([
     ...maze.medallions.map((node) => [node.id, node.image]),
     [maze.entrance, `${assets}/s-21-bronzo.webp`],
-    [maze.exit, `${assets}/s-23-bronzo.webp`],
+    ...(exitOpen ? [[maze.exit, `${assets}/s-23-bronzo.webp`]] : []),
     ...(maze.encounter ? [[maze.encounter.cell, `${assets}/s-22-bronzo.webp`]] : []),
   ])
   const cells = Array.from({ length: maze.size ** 2 }, (_, index) =>
     String(Math.floor(index / maze.size) * 10 + (index % maze.size)))
   const nodes = mazeNodes(maze, path)
   const knots = new Set(nodes.map(({ id }) => id))
+  const answered = new Set(maze.questions.slice(0, nodes.length).flatMap(question => question.cells))
   const evaluations = new Map(result?.fieldResults.map((field, index) => [nodes[index]?.id, field.isCorrect]))
   const [x, y] = position
   const width = 100 / maze.size
@@ -210,13 +212,13 @@ export default function MazeBoard({
       <div className="ariadne-scene-patina" aria-hidden="true" />
       {[...icons].filter(([cell]) => locked || lit.has(cell) || seen.has(cell) || cell === maze.encounter?.cell).map(([cell, image]) => {
         const evaluated = evaluations.has(cell)
-        return <span key={cell} className={`ariadne-scene-bronze${inspection === cell ? ' is-inspected' : ''}`}
+        return <span key={cell} data-spent={answered.has(cell) && !knots.has(cell)} className={`ariadne-scene-bronze${inspection === cell ? ' is-inspected' : ''}`}
           style={boardPosition(mazePoint(cell, maze.size))} aria-hidden="true">
           <Bronze image={image} />
           {evaluated && <span className="ariadne-scene-mark" data-correct={evaluations.get(cell)}>{evaluations.get(cell) ? '✓' : '×'}</span>}
         </span>
       })}
-      <Masonry maze={maze} cells={cells} />
+      <Masonry maze={maze} cells={cells} exitOpen={exitOpen} />
       {!locked && <>
         <svg viewBox="0 0 100 100" className="ariadne-scene-fog" aria-hidden="true">
           <g>

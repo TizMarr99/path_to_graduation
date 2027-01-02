@@ -96,3 +96,29 @@ test('a resumed local draft keeps locked rounds and restores the current round a
     assert.equal(restoreMazePath(currentRound.maze, restored.draftAnswer.multiRoundAnswers[currentRound.id]).at(-1), currentRound.maze.encounter.cell)
   } finally { await server.close() }
 })
+
+test('only the current pair can be tied, including after rewind', () => {
+  for (const { maze } of challenge.rounds) {
+    for (const path of completePaths(maze)) {
+      for (let i = 1; i < path.length; i++) {
+        const before = path.slice(0, i)
+        const question = maze.questions.find(q => q.cells.includes(path[i]))
+        if (!question) continue
+        const other = question.cells.find(cell => cell !== path[i])
+        assert.equal(canStepInMaze(maze, before, other), true)
+        const after = path.slice(0, i + 2)
+        assert.equal(canStepInMaze(maze, after, other), false)
+        assert.equal(canStepInMaze(maze, after.slice(0, -2), other), true)
+      }
+    }
+  }
+})
+
+test('Perseus cannot take the shortcut to the exit or tie the earlier helmet', () => {
+  const { maze } = challenge.rounds[1]
+  const path = ['0', '1', '11', '12', '22']
+  assert.equal(canStepInMaze(maze, path.slice(0, 3), '10'), false)
+  assert.equal(canStepInMaze(maze, path, '23'), false)
+  assert.deepEqual(restoreMazePath(maze, [...path, '23']), path)
+  assert.equal(canStepInMaze(maze, [...path, '32', '33', '43', '44', '34', '24'], '23'), true)
+})

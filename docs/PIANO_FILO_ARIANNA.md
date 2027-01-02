@@ -50,6 +50,8 @@ Il proprietario ha scelto di provare il gioco a fine lavoro. Il bivio è una ver
 
 ## Collaudo della rifinitura
 
+Un nodo spegne il bronzo alternativo della stessa domanda e ne impedisce la selezione. Sciogliendo il nodo si riattiva la coppia. L’uscita rimane murata fino all’ultimo nodo, anche in caso di risposta errata.
+
 Il test del componente in Chromium a 360 px mantiene le animazioni, quello a 1280 px usa movimento ridotto. Il filo segue il puntatore lungo i passaggi validi e si ferma sul bronzo. Verificati tutti e tre gli epiloghi, il caricamento differito dei materiali e la chiusura dell'incontro. Il test della sessione ripristina una bozza serializzata con due round confermati e la cella 33 di Teseo, controllando anche la pausa audio. Nessuna chiamata di rete aggiunta al movimento del puntatore.
 
 Da verificare su telefono fisico la fluidità, l'ascolto prolungato e la ripresa remota da Supabase. Il test di sessione usa dati locali.

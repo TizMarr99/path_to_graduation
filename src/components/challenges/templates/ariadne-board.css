@@ -362,3 +362,11 @@
   24%, 48% { box-shadow: inset 0 0 14cqw #170503bd; }
   34% { box-shadow: inset 0 0 6cqw #1705038a; }
 }
+
+.ariadne-scene-bronze[data-spent="true"] {
+  filter: saturate(.24) contrast(.74) brightness(.9);
+}
+.ariadne-scene-bronze[data-spent="true"] .ariadne-bronze {
+  box-shadow: inset 0 0 .65em #271c15ab;
+}
+.ariadne-scene-bronze[data-spent="true"]::after { display: none; }
