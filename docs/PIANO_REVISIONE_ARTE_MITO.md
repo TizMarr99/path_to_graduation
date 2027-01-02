@@ -50,7 +50,7 @@ La tabella distingue l'intervento già effettuato dalla sua approvazione. «Da v
 | 22–23 | Integrati nella sfida. Restano le prove su dispositivo e di ascolto prolungato. |
 | 24 | Costo progressivo e simbolo della moneta integrati. Controllato in Indovina il mito che il bordo del campo non si sovrapponga alla conferma a 1366 e 360 px. |
 | 25 | Aperto. Le guide e gli indizi sono già in gioco. Rivedere la scelta dei miti e delle opere. Cercare episodi familiari in cui il gesto o l’attributo decisivo si distingua nel quadro. |
-| 26–27 | Aperti e riservati a un lavoro verticale. Telaio immersivo, immagini e assegnazione direttamente sulla mappa. |
+| 26–27 | Implementati su `codex/telaio-ritorno`. [Tavole e gioco a confronto](media/telaio-studi/README.md). In attesa del riscontro sulla Preview. |
 | 28 | Integrato. Le due prove di poesia hanno pagine e campi inseriti nei versi. |
 | 29 | Aperto e riservato a un lavoro verticale. Dante richiede una nuova gerarchia della voragine e delle scene. |
 | 30 | Integrato. Il Pantheon presenta quattro solidi selezionabili e salva il nome della risposta. |

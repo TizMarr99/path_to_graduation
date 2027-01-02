@@ -17,6 +17,10 @@ const infernoWind = '/arte-mito/audio/vento-inferno.ogg'
 export const artRoomAmbientSrc = track('buckley-dragons-lullaby') || satie
 
 export function getArtRoomGameMusic(challenge, draft) {
+  if (challenge?.id === 'am-tela-ritorno') {
+    const night = draft?.telaMapOpen ?? draft?.orderedItemIds?.some(Boolean)
+    return { src: night ? '/arte-mito/audio/tela-notte.mp3' : '/arte-mito/audio/tela-alba.mp3', volume: 0.15 }
+  }
   if (challenge?.id === 'am-illusioni' || challenge?.id === 'am-artisti') {
     return satie && satie !== artRoomAmbientSrc ? { src: satie } : null
   }

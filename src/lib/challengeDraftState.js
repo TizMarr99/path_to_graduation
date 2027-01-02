@@ -184,6 +184,9 @@ export function createInitialDraftAnswerForChallenge(challenge) {
         artTools: Object.fromEntries(challenge.rounds.map(({ id }) => [id, { initialView: createIllusionStartingView(id) }])),
       } : {}),
       ...(challenge.artGame === 'weaving' ? {
+        telaSceneId: '',
+        // Legacy sessions infer the active side of the cloth from their assigned slots.
+        telaMapOpen: null,
         artPieceOrder: shuffleIds(challenge.rounds.map(({ id }) => id)),
         orderedItemIds: challenge.rounds.map(() => ''),
       } : {}),

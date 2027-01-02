@@ -1,120 +1,160 @@
-import { useEffect, useState } from 'react'
-import ChallengeAssetGallery from '../common/ChallengeAssetGallery.jsx'
-import { ArtGameHeader, ArtStepPicker, ArtText, artButton, artColumns, artMarker } from '../common/ArtGameControls.jsx'
-import { assignArtSlot, canSubmitArtGame, isArtText, positionStyle } from '../../../lib/artGames.js'
+import { useEffect, useRef, useState } from 'react'
+import { assignArtSlot, canSubmitArtGame, isArtText } from '../../../lib/artGames.js'
 import useArtStepFocus from '../../../hooks/useArtStepFocus.js'
+import TelaMap from './TelaMap.jsx'
+import './TelaChallenge.css'
 
-const tela = '/arte-mito/le-storie/tela/'
-const routePoints = [[.444, .5811], [.4108, .4443], [.2617, .3828], [.332, .5029], [.4883, .5098], [.5234, .6514]]
+const shuttle = '/arte-mito/le-storie/tela/navetta.webp'
 
-function TelaMap({ slots, onPlace, night = false, arrived = false, selected, disabled }) {
-  return <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl">
-    <img className="block h-auto w-full" src={`${tela}tr-07.webp`} alt="Telaio con una possibile rotta da Troia a Itaca" />
-    <img className="pointer-events-none absolute inset-0 size-full" src={`${tela}tr-09.svg`} alt="" />
-    <span className="absolute rounded bg-slate-950/85 px-1 text-[10px] text-amber-100 sm:text-sm" style={positionStyle([.72, .38])}>Troia</span>
-    <span className="absolute rounded bg-slate-950/85 px-1 text-[10px] text-amber-100 sm:text-sm" style={positionStyle([.59, .48])}>Itaca</span>
-    {slots.map((piece, index) => piece && <img key={index} className="pointer-events-none absolute inset-0 size-full"
-      src={`${tela}tr-${10 + index}.svg`} alt="" />)}
-    {night && <img className="pointer-events-none absolute inset-0 size-full" src={`${tela}tr-16.svg`} alt="" />}
-    {arrived && <img className="pointer-events-none absolute w-[12%] -translate-x-1/2 -translate-y-1/2"
-      style={positionStyle([.608, .57])} src={`${tela}tr-17.svg`} alt="Nave arrivata a Itaca" />}
-    {routePoints.map((point, index) => onPlace
-      ? <button className={`${artMarker} !size-6 sm:!size-9 ${slots[index] ? '!bg-amber-200 !text-slate-950' : ''}`}
-          key={index} type="button" style={positionStyle(point)} tabIndex={-1}
-          aria-label={`Colloca il frammento alla tappa ${index + 1}`} disabled={disabled || !selected}
-          onClick={() => onPlace(index)}>{index + 1}</button>
-      : <span className={`${artMarker} !size-6 sm:!size-9`} key={index} style={positionStyle(point)}>{index + 1}</span>)}
+function play(ref) {
+  if (!ref.current) return
+  ref.current.currentTime = 0
+  ref.current.volume = 0.45
+  ref.current.play().catch(() => {})
+}
+
+function Scene({ round, rounds, answers, changeScene, busy, disabled }) {
+  const closeup = useRef(null)
+  const asset = round.assets[0]
+  return <div className="loom-picture">
+    <button className="loom-inspect" type="button" aria-label="Osserva il ricamo da vicino"
+      onClick={() => closeup.current.showModal()}>
+      <img key={round.id} src={asset.src} alt={asset.alt} fetchPriority="high" />
+      <span aria-hidden="true">⌕</span>
+    </button>
+    {busy && <img className="loom-flight" src={shuttle} alt="" />}
+    <nav aria-label="Scegli un ricamo" className="loom-weights">
+      {rounds.map((item, index) => {
+        const filled = isArtText(answers[item.id])
+        return <button key={item.id} type="button" disabled={disabled || busy}
+          aria-current={round === item ? 'step' : undefined}
+          aria-label={`Ricamo ${index + 1}, ${filled ? 'compilato' : 'da compilare'}`}
+          onClick={() => changeScene(item.id)}>
+          <span>{index + 1}{filled && <sup>✓</sup>}</span>
+        </button>
+      })}
+    </nav>
+    <dialog className="loom-closeup" ref={closeup} aria-label="Dettaglio del ricamo">
+      <div tabIndex={0}><img src={asset.src} alt={asset.alt} /></div>
+      <button type="button" onClick={() => closeup.current.close()}>Chiudi ×</button>
+    </dialog>
   </div>
 }
 
-export default function TelaChallenge({ challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled }) {
+function Shuttle({ completed, weave, disabled }) {
+  const grip = useRef(null)
+
+  function move(event) {
+    if (grip.current?.id !== event.pointerId) return
+    const delta = Math.min(90, Math.max(-90, event.clientX - grip.current.x))
+    event.currentTarget.style.setProperty('--draw', delta + 'px')
+  }
+
+  function release(event) {
+    if (grip.current?.id !== event.pointerId) return
+    const distance = Math.abs(event.clientX - grip.current.x)
+    grip.current = null
+    event.currentTarget.style.removeProperty('--draw')
+    if (event.type === 'pointerup' && distance >= 42) weave()
+  }
+
+  return <button className="loom-shuttle" type="button" onClick={weave} disabled={disabled}
+    onPointerDown={(event) => {
+      if (!event.isPrimary || event.button !== 0 || disabled) return
+      grip.current = { id: event.pointerId, x: event.clientX }
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }}
+    onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
+    <img src={shuttle} alt="" draggable="false" />
+    <span>{completed ? 'Sfila il filo · Apri la mappa' : 'Tessi'}</span>
+  </button>
+}
+
+export default function TelaChallenge({ challenge, draftAnswer, onDraftAnswerChange, onSubmit, disabled, isMusicEnabled }) {
   const slots = draftAnswer.orderedItemIds?.length === challenge.rounds.length
     ? draftAnswer.orderedItemIds : challenge.rounds.map(() => '')
-  const [routeOpen, setRouteOpen] = useState(() => slots.some(Boolean))
-  const [selected, setSelected] = useState('')
+  const routeOpen = draftAnswer.telaMapOpen ?? slots.some(Boolean)
   const answers = draftAnswer.multiRoundAnswers ?? {}
-  const filled = challenge.rounds.filter((round) => isArtText(answers[round.id])).length
-  const order = draftAnswer.artPieceOrder ?? challenge.rounds.map(({ id }) => id)
-  const rounds = order.map((id) => challenge.rounds.find((round) => round.id === id)).filter(Boolean)
-  const [activePiece, setActivePiece] = useState(() => Math.max(0, order.findIndex((id) => !isArtText(answers[id]))))
-  const heading = useArtStepFocus(routeOpen ? 'route' : 'questions')
+  const order = draftAnswer.artPieceOrder ?? []
+  const byId = (id) => challenge.rounds.find((round) => round.id === id)
+  const rounds = [...new Set([...order.map(byId).filter(Boolean), ...challenge.rounds])]
+  const [initialId] = useState(() => rounds.find((item) => !isArtText(answers[item.id]))?.id)
+  const round = byId(draftAnswer.telaSceneId) ?? byId(initialId) ?? rounds[0]
+  const filled = rounds.filter((item) => isArtText(answers[item.id])).length
+  const completed = filled === rounds.length
+  const heading = useArtStepFocus(routeOpen ? 'route' : round.id)
+  const [motion, setMotion] = useState('')
+  const timer = useRef(null)
+  const beat = useRef(null)
+  const pull = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
 
-  function place(index) {
-    if (disabled || !selected) return
-    onDraftAnswerChange({ orderedItemIds: assignArtSlot(slots, index, selected) })
-    setSelected('')
+  function changeScene(id) {
+    onDraftAnswerChange({ telaSceneId: id, telaMapOpen: false })
   }
 
-  function renderAnswer(round) {
-    return <ArtText label={round.prompt} disabled={disabled} value={answers[round.id]}
-      onChange={(answer) => onDraftAnswerChange({ multiRoundAnswers: { ...answers, [round.id]: answer } })} />
+  function weave() {
+    if (timer.current || motion || disabled || !isArtText(answers[round.id])) return
+    const index = rounds.indexOf(round)
+    const next = [...rounds.slice(index + 1), ...rounds.slice(0, index)].find((item) => !isArtText(answers[item.id]))
+    play(next ? beat : pull)
+    setMotion(next ? 'weave' : 'unwind')
+    timer.current = setTimeout(() => {
+      timer.current = null
+      setMotion('')
+      if (next) changeScene(next.id)
+      else onDraftAnswerChange({ telaMapOpen: true, telaSceneId: round.id })
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : next ? 610 : 1450)
   }
 
-  return <section className="round-gallery-game space-y-4">
-    <ArtGameHeader challenge={challenge} goal="9/12 punti, con almeno 4 risposte esatte" />
-    {routeOpen ? <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 ref={heading} tabIndex={-1} className="text-lg font-semibold">Il viaggio verso Itaca</h4>
-        <button className={artButton} type="button" onClick={() => setRouteOpen(false)}>Torna alle risposte</button>
-      </div>
-      <div className={`${artColumns} @min-[40rem]:grid-rows-[auto_1fr]`}>
-        <div className="space-y-2 @min-[40rem]:col-start-2 @min-[40rem]:row-start-1">
-          <p className="text-sm text-slate-300" role="status">{selected
-            ? `Frammento ${order.indexOf(selected) + 1} selezionato. Scegli una tappa.`
-            : 'Scegli un frammento e assegnalo a una tappa.'}</p>
-          <div className="grid grid-cols-6 gap-1.5 @min-[40rem]:grid-cols-3" role="group" aria-label="Frammenti da collocare">
-            {rounds.map((round, index) => <button key={round.id} className={`${artButton} overflow-hidden !p-0.5`}
-              type="button" aria-label={`Frammento ${index + 1}`}
-              aria-description={slots.includes(round.id) ? `Assegnato alla tappa ${slots.indexOf(round.id) + 1}` : undefined}
-              aria-pressed={selected === round.id} disabled={disabled}
-              onClick={() => setSelected(selected === round.id ? '' : round.id)}>
-              <img className="mx-auto h-9 w-full object-contain sm:h-16" src={round.assets[0].src} alt="" />
-              <span className="text-xs">{index + 1}{slots.includes(round.id) && ' ✓'}</span>
-            </button>)}
-          </div>
-        </div>
-        <div className="@min-[40rem]:col-start-1 @min-[40rem]:row-span-2 @min-[40rem]:row-start-1">
-          <TelaMap slots={slots} onPlace={place} selected={selected} disabled={disabled} />
-        </div>
-        <div className="space-y-3 @min-[40rem]:col-start-2 @min-[40rem]:row-start-2">
-          <ol className="grid grid-cols-3 gap-2 sm:grid-cols-6 @min-[40rem]:grid-cols-3" aria-label="Tappe della rotta">
-            {slots.map((id, index) => {
-              const pieceIndex = order.indexOf(id)
-              return <li key={index}>
-                <button type="button" className={`${artButton} w-full`} disabled={disabled || (!selected && !id)}
-                  onClick={() => selected ? place(index) : setSelected(id)}>
-                  Tappa {index + 1}<span className="block text-xs">{id ? `Frammento ${pieceIndex + 1}` : 'Libera'}</span>
-                  {id && <img className="mx-auto mt-1 hidden h-8 w-full object-contain sm:block" src={rounds[pieceIndex]?.assets[0].src} alt="" />}
-                </button>
-              </li>
-            })}
-          </ol>
-          <div className="round-submit-row">
-            <p role="status">{slots.filter(Boolean).length}/{rounds.length} tappe completate</p>
-            <button className="round-confirm" type="button" onClick={onSubmit}
-              disabled={disabled || !canSubmitArtGame(challenge, draftAnswer)}>Conferma viaggio</button>
-          </div>
-        </div>
-      </div>
-    </> : <>
-      <h4 ref={heading} tabIndex={-1} className="text-lg font-semibold">I frammenti della memoria</h4>
-      <ArtStepPicker entries={rounds} current={activePiece} onSelect={setActivePiece}
-        isFilled={(round) => isArtText(answers[round.id])} label="Frammento" />
-      <div className="grid gap-3 md:grid-cols-2 @min-[47rem]:grid-cols-3">
-        {rounds.map((round, index) => <article key={round.id}
-          className={`round-photo-card !p-3 md:block ${index === activePiece ? '' : 'hidden'} ${isArtText(answers[round.id]) ? 'is-filled' : ''}`}>
-          <h5 className="font-semibold text-slate-100">Frammento {index + 1}</h5>
-          <ChallengeAssetGallery compact assets={round.assets} imageClassName="aspect-[3/2] max-h-[28dvh] object-contain" zoomContent={renderAnswer(round)} />
-          {renderAnswer(round)}
-        </article>)}
-      </div>
-      {activePiece < rounds.length - 1 && <button className={`${artButton} md:hidden`} type="button"
-        onClick={() => { setActivePiece(activePiece + 1); heading.current?.focus() }}>Frammento successivo</button>}
-      <div className="round-submit-row">
-        <p role="status">{filled}/{rounds.length} risposte compilate</p>
-        <button className="round-confirm" type="button" disabled={filled !== rounds.length} onClick={() => setRouteOpen(true)}>Apri il telaio</button>
-      </div>
+  function place(index, id) {
+    if (disabled) return
+    const orderedItemIds = id ? assignArtSlot(slots, index, id) : slots.map((slot, i) => i === index ? '' : slot)
+    onDraftAnswerChange({ orderedItemIds, telaMapOpen: true })
+    play(beat)
+  }
+
+  return <section className="loom" data-motion={motion} data-night={routeOpen}>
+    {isMusicEnabled && <>
+      <audio ref={beat} preload="auto" src="/arte-mito/audio/tela-navetta.mp3" />
+      <audio ref={pull} preload="auto" src="/arte-mito/audio/tela-ordito.mp3" />
     </>}
+    <header>
+      <h3 ref={heading} tabIndex={-1}>{routeOpen ? 'Il viaggio verso Itaca' : challenge.title}</h3>
+      <details><summary>Come si gioca</summary>
+        <p>{challenge.prompt} Scegli un peso per cambiare ricamo. Tocca o trascina la navetta per tessere. Puoi correggere le risposte fino alla conferma.
+          Servono 9 punti su 12, con almeno 4 risposte esatte.</p>
+      </details>
+    </header>
+    {routeOpen ? <div className="loom-night">
+      <TelaMap rounds={rounds} answers={answers} slots={slots.map(byId)} onAssign={place} disabled={disabled} />
+      <footer>
+        <button type="button" disabled={disabled} onClick={() => changeScene(round.id)}>↶ Torna alle risposte</button>
+        <span role="status">{slots.filter(Boolean).length}/6 tappe</span>
+        <button className="loom-submit" type="button" onClick={onSubmit}
+          disabled={disabled || !canSubmitArtGame(challenge, draftAnswer)}>Conferma viaggio</button>
+      </footer>
+    </div> : <div className="loom-day">
+      <Scene {...{ round, rounds, answers, changeScene, disabled }} busy={!!motion} />
+      <div className="loom-text">
+        <p role="status">Ricamo {rounds.indexOf(round) + 1} di 6 · {filled} risposte</p>
+        <label>{round.prompt}
+          <input type="text" autoComplete="off" disabled={disabled} readOnly={!!motion}
+            value={answers[round.id] ?? ''} placeholder="Scrivi la risposta"
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                event.preventDefault()
+                weave()
+              }
+            }}
+            onChange={(event) => onDraftAnswerChange({
+              telaSceneId: round.id, multiRoundAnswers: { ...answers, [round.id]: event.target.value },
+            })} />
+        </label>
+        <Shuttle completed={completed} weave={weave} disabled={disabled || !!motion || !isArtText(answers[round.id])} />
+      </div>
+      {motion === 'unwind' && <p className="loom-verse">Ogni notte, Penelope disfaceva la tela.</p>}
+    </div>}
   </section>
 }
 
@@ -127,11 +167,12 @@ export function TelaSolution({ challenge, passed, fresh, submittedOrder, isMusic
   }, [unwoven])
   return <section className="mt-4 space-y-3">
     <div className="mx-auto lg:max-w-[min(100%,60dvh)]">
-      <TelaMap slots={unwoven ? challenge.correctOrder : submittedOrder.map((id, index) => id === challenge.correctOrder[index] ? id : '')}
-        night arrived={unwoven && passed} />
+      <TelaMap rounds={challenge.rounds} slots={challenge.correctOrder.map((id, index) =>
+        unwoven || id === submittedOrder[index] ? challenge.rounds.find((entry) => entry.id === id) : null)}
+        arrived={unwoven && passed} />
     </div>
     {unwoven && passed && fresh && isMusicEnabled ? <audio autoPlay src="/arte-mito/audio/scafo-ulisse.mp3" /> : null}
-    <details className="text-sm text-cyan-100">
+    <details className="text-sm text-amber-100">
       <summary className="min-h-11 cursor-pointer py-3">Rivedi i sei frammenti</summary>
       <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {challenge.correctOrder.map((id, index) => {

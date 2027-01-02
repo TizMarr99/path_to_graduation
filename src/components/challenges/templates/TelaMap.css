@@ -1,0 +1,416 @@
+.tela-map {
+  --tela-map-ink: #e8caa4;
+  --tela-map-bright: #ffe3af;
+  --tela-map-border: #b48051;
+  --tela-map-night: #151724;
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  color: var(--tela-map-ink);
+  container-type: inline-size;
+}
+
+.tela-map__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-bottom: .45rem;
+}
+
+.tela-map__help {
+  margin: 0;
+  font-size: .925rem;
+}
+
+.tela-map__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .12rem;
+  border: 1px solid #906c54;
+  border-radius: .45rem;
+  background: #22202b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tela-map__zoom button,
+.tela-map__fan-caption button,
+.tela-map__detail-head button {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: .3rem;
+  color: var(--tela-map-bright);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tela-map__zoom button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+.tela-map__zoom span {
+  min-width: 3.2ch;
+  font-size: .8rem;
+  text-align: center;
+}
+
+.tela-map__zoom button:not(:disabled):hover,
+.tela-map__fan-caption button:hover,
+.tela-map__detail-head button:hover {
+  background: #503749;
+}
+
+.tela-map__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: 1px solid #77563b;
+  border-radius: .65rem;
+  background: var(--tela-map-night);
+  box-shadow: 0 .6rem 1.4rem #08090ac2, 0 0 1.7rem #3154663b;
+}
+
+.tela-map__viewport {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: auto;
+  scrollbar-color: #b88758 #22202b;
+}
+
+.tela-map__canvas {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  isolation: isolate;
+}
+
+.tela-map__base,
+.tela-map__layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tela-map__base {
+  filter: saturate(.78) brightness(.89);
+}
+
+.tela-map__layer,
+.tela-map__place,
+.tela-map__checkpoint {
+  position: absolute;
+}
+
+.tela-map__layer {
+  inset: 0;
+}
+
+.tela-map__night {
+  opacity: .76;
+}
+
+.tela-map__thread {
+  filter: brightness(1.35) drop-shadow(0 0 .18rem #ffa832a3);
+  animation: tela-thread-in .4s ease both;
+}
+
+@keyframes tela-thread-in {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+.tela-map__place {
+  transform: translate(-50%, -117%);
+  padding: .04em .42em;
+  border: 1px dashed #e1ba7d9e;
+  border-radius: .25em;
+  background: #132735f2;
+  color: #ffe1aa;
+  font-family: Georgia, serif;
+  font-size: clamp(.62rem, 2.35cqw, 1.06rem);
+  font-weight: 700;
+  letter-spacing: .085em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.tela-map__place--start {
+  transform: translate(-25%, -116%);
+}
+
+.tela-map__ship {
+
+  filter: drop-shadow(0 .15rem .15rem #151313);
+  pointer-events: none;
+  animation: tela-thread-in .5s ease both;
+}
+
+.tela-map__checkpoint {
+  display: grid;
+  width: min(11.7cqw, 2.75rem);
+  aspect-ratio: 1;
+  clip-path: circle(50%);
+  place-items: center;
+  transform: translate(-50%, -50%);
+  color: #ffe5b6;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 1;
+}
+
+.tela-map__checkpoint:disabled {
+  cursor: default;
+}
+
+.tela-map__checkpoint span {
+  display: grid;
+  width: clamp(1.12rem, 6cqw, 2.6rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px ridge #e9c790;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 20%, #414b4a, #1a2835 75%);
+  box-shadow: inset 0 0 0 1px #8c644b, 0 .1rem .27rem #0c0b10dc;
+  font: 700 clamp(.68rem, 2.6cqw, 1.25rem)/1 Georgia, serif;
+}
+
+.tela-map__checkpoint[data-filled='true'] span {
+  border-color: #f7d388;
+  background: repeating-linear-gradient(130deg, #f8dca0, #f8dca0 1px, #edc57d 2px, #edc57d 3px);
+  color: #37222b;
+}
+
+.tela-map__checkpoint[aria-expanded='true'] {
+  z-index: 2;
+}
+
+.tela-map__checkpoint[aria-expanded='true'] span,
+.tela-map__checkpoint:not(:disabled):hover span,
+.tela-map__checkpoint:focus-visible span {
+  outline: 2px solid #ffe7b6;
+  outline-offset: -2px;
+  box-shadow: 0 0 1rem #ffe3aab3;
+}
+
+.tela-map__fan {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: min(91%, 25rem);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.tela-map__fan-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  margin-left: var(--pin, 50%);
+  transform: translateX(-50%);
+  padding-left: .62rem;
+  border: 1px dashed #c08d63;
+  border-radius: .5rem;
+  background: #251b28;
+  color: var(--tela-map-bright);
+  font: 700 .9rem Georgia, serif;
+  pointer-events: auto;
+}
+
+.tela-map__fan-caption button {
+  width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.tela-map__fan-threads {
+  position: absolute;
+  top: 21%;
+  left: 0;
+  width: 100%;
+  height: 27%;
+  fill: none;
+  stroke: #e2bc82;
+  stroke-width: .8;
+  filter: drop-shadow(0 1px 1px #21131b);
+}
+
+.tela-map__leaves {
+  position: relative;
+  height: clamp(4.05rem, 20cqw, 7.7rem);
+  margin: -.28rem 0 0;
+}
+
+.tela-map__leaf {
+  --leaf-shape: polygon(8% 0, 92% 0, 100% 89%, 50% 100%, 0 89%);
+  position: absolute;
+  display: grid;
+  inset: calc(var(--rise) * -4%) auto 0 calc(50% + var(--spread));
+  width: clamp(2.75rem, 13%, 4.5rem);
+  padding: .25rem .13rem .5rem;
+  place-items: stretch;
+  transform: translateX(-50%) rotate(var(--angle));
+  transform-origin: center top;
+  color: var(--tela-map-bright);
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 .25rem .17rem #100d13d9);
+}
+
+.tela-map__leaf::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(89deg, #b49163 0 1px, #efd1a1 1px 2px, #916649 2px 3px);
+  clip-path: var(--leaf-shape);
+  content: '';
+}
+
+.tela-map__cloth {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: .13rem;
+  border: 2px ridge #be8d63;
+  background: repeating-linear-gradient(125deg, #491c30 0 2px, #592339 2px 3px, #63283c 3px 4px);
+  clip-path: var(--leaf-shape);
+}
+
+.tela-map__cloth span {
+  font: 700 .78rem Georgia, serif;
+}
+
+.tela-map__emblem {
+  width: 86%;
+  max-width: 2.7rem;
+  aspect-ratio: 1;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 1px 1px #22111c);
+}
+
+.tela-map__leaf[data-current] .tela-map__cloth,
+.tela-map__leaf:hover .tela-map__cloth,
+.tela-map__leaf:focus-visible .tela-map__cloth {
+  background: repeating-linear-gradient(125deg, #744027 0 2px, #804633 2px 3px, #935739 3px 4px);
+}
+
+.tela-map :is(button, [tabindex]):focus-visible,
+.tela-map__dialog button:focus-visible {
+  outline: 2px solid var(--tela-map-bright);
+  outline-offset: -2px;
+}
+
+.tela-map__dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 1rem), 32rem);
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  overflow: auto;
+  padding: .7rem;
+  border: 1px solid var(--tela-map-border);
+  border-radius: .65rem;
+  background: #211a2a;
+  color: var(--tela-map-ink);
+  box-shadow: 0 1rem 3rem #09090d;
+}
+
+.tela-map__dialog::backdrop {
+  background: #0c0e18d6;
+}
+
+.tela-map__detail {
+  display: grid;
+  gap: .7rem;
+}
+
+.tela-map__detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.tela-map__detail-head h4 {
+  margin: 0;
+  color: var(--tela-map-bright);
+  font: 700 1.25rem Georgia, serif;
+}
+
+.tela-map__detail img {
+  display: block;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  max-height: 49dvh;
+  border-radius: .4rem;
+  object-fit: contain;
+}
+
+.tela-map__detail :is(strong, p) {
+  margin: 0;
+}
+
+.tela-map__detail strong {
+  margin-right: .4em;
+  color: var(--tela-map-bright);
+}
+
+.tela-map__detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .8rem;
+}
+
+.tela-map__detail-actions button {
+  min-height: 2.75rem;
+  padding: .35rem .7rem;
+  border: 1px solid #f3c98d;
+  border-radius: .35rem;
+  background: #5e3141;
+  color: #fff0d3;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tela-map__detail-actions button:hover {
+  background: #783e50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tela-map__thread,
+  .tela-map__ship {
+    animation: none;
+  }
+}
+
+
+.tela-map__landed { display: none; }
+.tela-map__fan[data-above=true] { flex-direction: column-reverse; }
+.tela-map__fan[data-above=true] .tela-map__fan-threads { top: 54%; transform: scaleY(-1); }
+.tela-map__fan[data-above=true] .tela-map__leaves { transform: scaleY(-1); }
+.tela-map__fan[data-above=true] .tela-map__cloth > * { transform: scaleY(-1); }
+.tela-map__fan[data-above=true] .tela-map__cloth { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; }
+@container (width < 32rem) {
+  .tela-map__viewport[data-zoomed=true] { aspect-ratio: 1; }
+  .tela-map__viewport[data-zoomed=true] .tela-map__checkpoint { width: 44px; }
+  .tela-map__viewport[data-zoomed=true] .tela-map__checkpoint span { width: 1.8rem; font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tela-map__ship { display: none; }
+  .tela-map__landed { display: block; }
+}

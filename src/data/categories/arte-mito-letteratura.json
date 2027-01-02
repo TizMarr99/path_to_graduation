@@ -3241,8 +3241,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-04-v2.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/ciclopi.webp",
+              "alt": "Una grotta con pecore, forme di formaggio e un masso all’ingresso."
             }
           ]
         },
@@ -3259,8 +3259,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-01-v3.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/eea.webp",
+              "alt": "Un leone e un lupo riposano davanti al palazzo. Una coppa è rovesciata."
             }
           ]
         },
@@ -3276,8 +3276,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-06.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/morti.webp",
+              "alt": "Ombre sulla costa, una fossa e una spada."
             }
           ]
         },
@@ -3293,8 +3293,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-02.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/sirene.webp",
+              "alt": "Due figure alate cantano sopra la nave. Ossa sulla riva."
             }
           ]
         },
@@ -3310,8 +3310,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-05.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/stretto.webp",
+              "alt": "La nave fra un mostro a sei teste e un vortice."
             }
           ]
         },
@@ -3328,8 +3328,8 @@
           "assets": [
             {
               "kind": "image",
-              "src": "/arte-mito/le-storie/tela/tr-03.webp",
-              "alt": "Frammento ricamato"
+              "src": "/arte-mito/le-storie/tela/ogigia.webp",
+              "alt": "Un uomo guarda il mare vicino a un telaio e a quattro sorgenti."
             }
           ]
         }
